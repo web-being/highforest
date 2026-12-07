@@ -35,6 +35,33 @@
   --color-sunshine: oklch(55% 0.15 250);
   --color-berry: oklch(46% 0.17 322);
   --color-rest: oklch(52% 0.13 152);
+  /* the lettering on each label, for a blend's name set on the wood */
+  --ink-sunshine: oklch(94% 0.2 108);
+  --ink-berry: oklch(73% 0.125 358);
+  --ink-rest: oklch(86% 0.098 159);
+  /* each blend's own ground: a deep tone of its label, for the jar to stand before and light lettering to read on */
+  --flood-sunshine: oklch(36% 0.11 252);
+  --flood-berry: oklch(30% 0.115 322);
+  --flood-rest: oklch(33% 0.085 152);
+  --flood-muted: oklch(84% 0.025 150);  /* quiet lettering on those grounds, and across a blend's name set large behind it */
+  /* a blend's name set large behind its jar: its ground, a step lighter */
+  --lift-sunshine: oklch(43% 0.12 252);
+  --lift-berry: oklch(36% 0.125 322);
+  --lift-rest: oklch(40% 0.092 152);
+  /* a plant's own ground, light, for dark lettering: lemon, pine and fir, rose, lavender, hops, spice, honey */
+  --field-lemon: oklch(91% 0.1 100);
+  --field-pine: oklch(87% 0.05 175);
+  --field-rose: oklch(87% 0.06 8);
+  --field-lavender: oklch(85% 0.065 300);
+  --field-hops: oklch(89% 0.09 128);
+  --field-spice: oklch(83% 0.075 55);
+  --field-honey: oklch(85% 0.125 84);
+  /* poured honey: its body is --gold; where it is thick, and where the light catches it */
+  --honey-deep: oklch(56% 0.13 62);
+  --honey-light: oklch(95% 0.07 95);
+  /* a cup: its water before the honey is stirred in, and after */
+  --water: oklch(91% 0.025 220);
+  --tea: oklch(85% 0.115 86);
 
   --font-text: "Barlow", system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -73,6 +100,7 @@
   /* motion: curves from Emil Kowalski's set; UI stays under 300ms, drawers may take 500ms */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);  /* a marker moving from one item to the next */
   --dur: 150ms;
   --dur-modal: 250ms;
   --dur-morph: 300ms;

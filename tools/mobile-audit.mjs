@@ -91,8 +91,12 @@ export const probe = () => {
       if (getComputedStyle(img).aspectRatio === 'auto') add('warn', 'img-size', img, 'no width/height or aspect-ratio: layout shifts while loading')
     }
     if (img.naturalWidth && getComputedStyle(img).objectFit === 'fill') {
-      const r = img.getBoundingClientRect(), a = img.naturalWidth / img.naturalHeight, b = r.width / r.height
-      if (Math.abs(a - b) / a > 0.03) add('error', 'img-distorted', img, `natural ${a.toFixed(2)} rendered ${b.toFixed(2)}`)
+      // the picture's own box as laid out: its bounds on screen lose their proportions when it is turned, and take in its padding and border.
+      // A transform is the author's own doing and is not looked at; a box with no room for the picture shows none to distort
+      const cs = getComputedStyle(img), px = k => parseFloat(cs[k])
+      const frame = (...sides) => cs.boxSizing === 'border-box' ? sides.reduce((sum, s) => sum + px(`padding${s}`) + px(`border${s}Width`), 0) : 0
+      const w = px('width') - frame('Left', 'Right'), h = px('height') - frame('Top', 'Bottom'), a = img.naturalWidth / img.naturalHeight, b = w / h
+      if (w > 0 && h > 0 && Math.abs(a - b) / a > 0.03) add('error', 'img-distorted', img, `natural ${a.toFixed(2)} rendered ${b.toFixed(2)}`)
     }
   }
 

@@ -372,7 +372,7 @@ const page = ({ dir = '', title, desc, body, scripts = [], tail = '' }) => {
 <a class="skip" href="#content">Skip to content</a>
 
 <header class="mast" data-ground="wood">
-  <a class="wordmark" href="${root}../prototypes/home.html"><b>High</b>Forest</a>
+  <a class="wordmark" href="${root}../"><b>High</b>Forest</a>
   <nav aria-label="Site">
     <a href="${live}/shop-wellness-honey">Shop</a>
     <a href="${live}/unpasteurized-honey">The honey</a>
@@ -395,7 +395,7 @@ ${sources(main, !dir)}
     </ul>
   </nav>
   <div class="foot-base">
-    <a class="wordmark" href="${root}../prototypes/home.html"><b>High</b>Forest</a>
+    <a class="wordmark" href="${root}../"><b>High</b>Forest</a>
     <p>Structures and identity data are from <a href="https://pubchem.ncbi.nlm.nih.gov">PubChem</a>; the plates from ${e(books.kohler)}, and ${e(books.thome)}; the icons from <a href="https://lucide.dev">Lucide</a>. Scent words and plant lists are our own. In the honeys these compounds are flavourings: these pages are not medical advice and make no claim about what the honeys do. Corrections to <a href="mailto:info@highforest.world">info@highforest.world</a>. Last revised ${e(revised)}.</p>
   </div>
 </footer>${tail}

@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypes/v2.html"
+        ],
+        "createdAt": "2026-12-06T02:15:06.810Z",
+        "reason": "Agent triage, not user-confirmed: the static scan cannot resolve this page's padding (var(--pad), var(--gap), clamp() on a registered --u). The same detector on the rendered page reports no cramped-padding at 1280x800, 390x844, 320x600 and 844x390. Measured in Chromium: text sits 18-104 px inside the hero, blends and story sections, and 11-28 px below the rule above the steps."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypes/v3.html"
+        ],
+        "createdAt": "2026-12-06T16:12:02.464Z",
+        "reason": "Agent triage, not user-confirmed: the static scan cannot resolve this page's padding (var(--inset), var(--space-9), clamp()). The same detector on the rendered page (detect http://127.0.0.1:8765/prototypes/v3.html) reports no cramped-padding."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypes/v4.html"
+        ],
+        "createdAt": "2026-12-06T17:51:12.132Z",
+        "reason": "Agent triage, not user-confirmed: the static scan cannot resolve this page's padding (var(--inset), var(--space-*), clamp()). The same detector on the rendered page reports no cramped-padding."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "prototypes/v4.html"
+        ],
+        "createdAt": "2026-12-06T17:51:12.146Z",
+        "reason": "Agent triage, not user-confirmed: the static scan reads the clamp() sizes of h1 and h2 as 16px. The same detector on the rendered page reports no flat-type-hierarchy."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "prototypes/v*.html"
+        ],
+        "createdAt": "2026-12-07T12:49:25.858Z",
+        "reason": "Confirmed by the user on 2026-12-07. The static scan pairs text and ground colours that do not meet on the page: it does not resolve the tokens, color-mix() and the grounds a script sets, and it reads the large name behind the jar (decoration, approved by the user) as text. Contrast was measured on the rendered page in Chromium, section by section at 1440 and 390 px wide, and passes."
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "prototypes/v*.html"
+        ],
+        "createdAt": "2026-12-07T12:49:25.906Z",
+        "reason": "Confirmed by the user on 2026-12-07. The static scan pairs text and ground colours that do not meet on the page: it does not resolve the tokens, color-mix() and the grounds a script sets, and it reads the large name behind the jar (decoration, approved by the user) as text. Contrast was measured on the rendered page in Chromium, section by section at 1440 and 390 px wide, and passes."
+      }
+    ]
+  }
+}
