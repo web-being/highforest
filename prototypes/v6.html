@@ -1672,7 +1672,7 @@ const live = async () => {
   // pictures of where it stands (`eye`), bent a little to the tip, since a jar between two heights was two pictures faded into one;
   // only on its way to the ring, seen from above, do its pictures change
   const fine = matchMedia('(hover: hover) and (pointer: fine)')
-  const LIFT = .16, LEAN = .08, LOW = .1, TURN = 2 * PI                   // how far a jar tips up on its way to the next blend; how far from where it stands its one set of pictures can be bent before it shows (the foot doubles, the lid's top smears); the lowest eye the model is shown from
+  const LIFT = .16, LEAN = .08, LOW = .07, TURN = 2 * PI                   // how far a jar tips up on its way to the next blend; how far from where it stands its one set of pictures can be bent before it shows (the foot doubles, the lid's top smears); the lowest eye the model is shown from
   let was = 0, then = 0, spin = 0, nod = 0, pace = 0, held, want = [0, 0], look = [0, 0]
   grab.onpointerdown = e => { held = e; pace = 0; grab.setPointerCapture(e.pointerId); stage.classList.add('held') }
   grab.onpointermove = e => {

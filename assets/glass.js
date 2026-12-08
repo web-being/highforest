@@ -53,14 +53,14 @@ for (const s of Object.values(SHAPE)) {
 }
 // The honey, each blend's in each jar: what a radius takes from red, green and blue, how much it scatters, how far the lamps' light crosses
 // it first (times the way in), how much more it sends back for scattering many times over, and how much light it carries round from any
-// side (see glow). tools/bake.py's (HONEYS) is made for Cycles, which follows light through many scatterings; here it is followed in once,
+// side (see glow), and for a creamed honey the colour of its pale body (see through). tools/bake.py's (HONEYS) is made for Cycles, which follows light through many scatterings; here it is followed in once,
 // so each is fitted anew against the baked jar at rest (the honey over the label, its lit part and thin edge, the honey in the foot, by
 // the Oklab recipe of assets/brew.js's round 7; for the cream and the dark brown a wider mask of honey's hue), each jar by itself.
 // Exported, with LIDK, so that a fitting script can set them on a page
 export const HONEY = {
-  130: { sunshine: [[.859, 6.89, 35.203], 2.201, 1, .471, .113], 'soothing-berry': [[.726, 2.093, 37.809], 20, 1, 1.822, .01], 'grounding-rest': [[2.981, 6.856, 14.592], 1.461, 1, .888, .075] },
-  260: { sunshine: [[1.558, 5.16, 25.427], 2.06, 1, .673, .188], 'soothing-berry': [[.856, 2.413, 10.529], 12.784, 1, 1.55, .048], 'grounding-rest': [[3.305, 4.28, 22.286], 1.07, 1, .572, .109] },
-  500: { sunshine: [[2.331, 6.818, 15.962], 2.435, 1, .662, .206], 'soothing-berry': [[3.44, 7.177, 22.132], 17.086, 1, .622, .243], 'grounding-rest': [[3.483, 5.434, 14.881], 1.199, 1, .779, .077] },
+  130: { sunshine: [[.859, 6.89, 35.203], 2.201, 1, .471, .113], 'soothing-berry': [[.726, 2.093, 37.809], 20, 1, 1.822, .01, [.282, .193, .059]], 'grounding-rest': [[2.981, 6.856, 14.592], 1.461, 1, .888, .075] },
+  260: { sunshine: [[1.558, 5.16, 25.427], 2.06, 1, .673, .188], 'soothing-berry': [[.856, 2.413, 10.529], 12.784, 1, 1.55, .048, [.225, .149, .054]], 'grounding-rest': [[3.264, 4.248, 22.286], 1.07, 1, .419, .094] },
+  500: { sunshine: [[2.331, 6.818, 15.962], 2.435, 1, .662, .206], 'soothing-berry': [[3.44, 7.177, 22.132], 17.086, 1, .622, .243, [.259, .156, .044]], 'grounding-rest': [[3.483, 5.434, 14.881], 1.199, 1, .779, .077] },
 }
 // the room each blend's jar was baked in: the page's ground for it (tokens.css --flood-*), as light
 const oklch = (l, c, h) => {
@@ -101,13 +101,20 @@ const sheet = (g, rows, closed = true, aux) => {
   for (let i = 0; i < m - 1; i++) for (let j = 0; j < (closed ? n : n - 1); j++) g.idx.push(k(i, j), k(i, j + 1), k(i + 1, j + 1), k(i, j), k(i + 1, j + 1), k(i + 1, j))
   return [from, g.idx.length]
 }
+// an outline's corners sharper than 40° kept sharp (bake.py, lathe: smooth, sharp from 40°): the point twice, so that each face beside it
+// takes its own slope there and does not spread the corner's over its length
+const corners = pts => pts.flatMap((p, i) => {
+  if (!i || i == pts.length - 1) return [p]
+  const a = atan2(p[1] - pts[i - 1][1], p[0] - pts[i - 1][0]), b = atan2(pts[i + 1][1] - p[1], pts[i + 1][0] - p[0]), t = abs(b - a) % (2 * PI)
+  return min(t, 2 * PI - t) > 40 * RAD ? [p, p] : [p]
+})
 const ring = (r, z, a) => [r * sin(a), -r * cos(a), z]          // bake.py's lathe: round from the front (−y) toward +x
 const lathe = (outline, n, push = ring) => outline.map(([r, z]) => Array.from({ length: n }, (_, j) => push(r, z, 2 * PI * j / n)))
 // a jar's parts in its own frame, the label's middle to the front: the glass up into the lid, the label, the lid pressed in at its lugs,
 // and each blend's seal, one strip of the label's paper up from its top edge, round the lid's edge and onto its top (bake.py, sealing)
 function shapes(kind) {
   const s = SHAPE[kind], g = geo(), parts = {}
-  parts.glass = sheet(g, lathe(dedupe([...s.FOOT, ...s.NECK, [s.RIM, s.LID + .03]]), 128))
+  parts.glass = sheet(g, lathe(corners(dedupe([...s.FOOT, ...s.NECK, [s.RIM, s.LID + .03]])), 128))
   parts.label = sheet(g, lathe([[WIDE, s.LABEL[1]], [WIDE, s.LABEL[0]]], 192))
   const top = s.CAP[1][0], outside = s.CAP.slice(0, s.CAP.findIndex((p, i) => i > 3 && abs(p[1] - s.LID) < 1e-9) + 1)   // the lid's outside (no eye sees under it), its flat top in rings
   parts.lid = sheet(g, lathe(dedupe(fine([...Array.from({ length: 16 }, (_, i) => [top * i / 16, s.CAP[0][1]]), ...outside.slice(1)], s.CAPR, .015)), 192, (r, z, a) => {
@@ -184,7 +191,7 @@ vec3 shine(int i, vec3 q, vec3 m) { vec3 v = lc[i] - q; float d2 = dot(v, v); v 
 // they stand in the mirror that asks (sees: 1 the key and the strip, 2 the card, 4 the lamp behind, 8 the pale card)
 vec3 env(vec3 o, vec3 d, float rough, int sees) {
   vec3 c = room; float far = 1e9;
-  if (d.z < -1e-4) {
+  if (d.z < -1e-4 && max(abs(o.x - d.x * o.z / d.z), abs(o.y - d.y * o.z / d.z)) < 60.) {   // the floor: bake.py's, 120 radii square; past it the room
     far = -o.z / d.z; vec3 g = o + d * far, e = vec3(0.);
     for (int i = 0; i < 4; i++) e += shine(i, g, vec3(0., 0., 1.));
     c = floorc * (e / PI + room) * (1. - shadowAt(g.xy));
@@ -219,9 +226,10 @@ float sheen_(vec3 v, vec3 N) { float c = max(-dot(N, v), .02); return (.04 + (.6
 // light and scatters it. A line of sight is followed in, through the honey a step at a time, and out: through the side, the foot, or up
 // through the honey's top into the neck and the lid's dark underside; where it would leave through the label it meets the label's back
 const GLASS = COMMON + `
-uniform highp sampler2D form; uniform float top, flo, level, bandLo, bandHi, lidAt, lidR, dim, many, spread;
+uniform highp sampler2D form; uniform float top, bot, flo, level, bandLo, bandHi, lidAt, lidR, dim, many, spread;
 uniform vec3 fill;                   // the lamps' light about the jar's middle, from every side alike (see glow)
 uniform vec3 take, sct;
+uniform vec3 cream;                  // a creamed honey (Soothing Berry): a pale body that light does not cross, of this colour, lit where it lies under the glass (none: 0)
 uniform int loops;
 vec4 R(float z) { float u = clamp(z / top, 0., 1.) * ${FORM_N - 1}.; int i = min(int(u), ${FORM_N - 2}); return mix(texelFetch(form, ivec2(i, 0), 0), texelFetch(form, ivec2(i + 1, 0), 0), u - float(i)); }
 vec3 radial(vec3 q, int k) { vec4 s = R(q.z); return normalize(vec3(q.xy / max(length(q.xy), 1e-5), -(k == 0 ? s.z : s.w))); }
@@ -255,6 +263,20 @@ vec3 glow(vec3 q, vec3 d) {
   vec3 k = sqrt(1. - a), rd = (1. - k) / (1. + k);
   return (s + spread * fill * exp(-take * dim * far)) * (a + many * rd);          // and, scattered on through the whole of it, light from any side (spread)
 }
+vec3 lamplit(vec3 q) {
+  // its face lit by the lamps that reach it through the glass, where each lamp's line leaves the jar's own outline, past the label and the
+  // lid, and the room. What the label and the lid stop they stop softly, over a tenth of a radius, as light spreads in the cream before it
+  // comes out again; and of it a little comes down within the cream to its foot under the label (.015, by eye: the bake's foot a dark brown)
+  vec3 n = normalize(vec3(q.xy, max(q.z - level + .3, 0.) * 2.)), e = vec3(0.), stopped = vec3(0.);
+  for (int i = 0; i < 4; i++) {
+    vec3 v = lc[i] - q; float d2 = dot(v, v); v *= inversesqrt(d2);
+    float t = meet(q, v, 0, true), z = t > 0. ? q.z + v.z * t : 1e3;
+    vec3 l = li[i] * max(dot(-v, ln[i]), 0.) / d2;
+    float wz = .1, s = clamp(smoothstep(bandLo - wz, bandLo + wz, z) * (1. - smoothstep(bandHi - wz, bandHi + wz, z)) + smoothstep(lidAt - wz, lidAt + wz, z), 0., 1.);
+    stopped += l * s; e += l * (1. - s) * max(dot(n, v), 0.);
+  }
+  return (e + stopped * .015 * (1. - smoothstep(bandLo - .1, bandLo + .05, q.z))) / PI + room;
+}
 bool honeyAt(vec3 q) { return q.z > flo && q.z < level - .004 && dot(q.xy, q.xy) < R(q.z).y * R(q.z).y; }
 // the honey over a stretch of a line: what it takes, and what it sends on, in eight steps
 void through(vec3 o, vec3 d, float t, inout vec3 c, inout vec3 w) {
@@ -264,14 +286,28 @@ void through(vec3 o, vec3 d, float t, inout vec3 c, inout vec3 w) {
   for (int k = 0; k < 8 * loops; k++) {
     vec3 q = o + d * (dt * float(k) + deep);
     if (!honeyAt(q)) continue;
+    if (cream.r > 0.) { c += w * cream * lamplit(q); w = vec3(0.); return; }          // a creamed honey shows its face and nothing behind it
     vec3 T = exp(-(take + sct) * dt);
     c += w * (1. - T) * glow(q, d); w *= T;
   }
 }
 // a line leaving the glass under the lid that goes up into it meets its dark inside, the gold of its skirt and its underside
-bool underLid(vec3 q, vec3 d) { if (d.z <= 0. || q.z >= lidAt) return false; vec2 g = q.xy + d.xy * (lidAt - q.z) / d.z; return dot(g, g) < lidR * lidR; }
+bool underLid(vec3 q, vec3 d) {
+  float A = dot(d.xy, d.xy), B = dot(q.xy, d.xy), C = dot(q.xy, q.xy) - lidR * lidR;
+  if (C < 0. && q.z >= lidAt) return A < 1e-8 ? d.z > 0. : q.z + d.z * (-B + sqrt(B * B - A * C)) / A > lidAt;   // from within its skirt: unless it goes out under the skirt's edge
+  if (d.z <= 0. || q.z >= lidAt) return false;
+  vec2 g = q.xy + d.xy * (lidAt - q.z) / d.z; return dot(g, g) < lidR * lidR;
+}
 const vec3 INSIDE = vec3(.8, .6, .27) * .18;                                     // its gold mirroring the jar and the floor under it, by eye against the bake
 vec3 out_(vec3 q, vec3 d) { return underLid(q, d) ? INSIDE : env(q, d, .02, 5); }   // what the glass lets through sees the lamp behind, not the pale card
+// a line leaving the foot's ledge upward meets the jar again, under the body's round over it: how far (none: -1)
+float again(vec3 o, vec3 e) {
+  float a = 0., b = -1.;
+  for (int i = 1; i <= 12; i++) { float t = .03 * float(i); vec3 s = o + e * t; float r = R(s.z).x; if (dot(s.xy, s.xy) < r * r) { b = t; break; } a = t; }
+  if (b < 0.) return -1.;
+  for (int i = 0; i < 6; i++) { float m = (a + b) * .5; vec3 s = o + e * m; float r = R(s.z).x; if (dot(s.xy, s.xy) < r * r) b = m; else a = m; }
+  return b;
+}
 vec3 trace(vec3 o, vec3 d) {
   vec3 c = vec3(0.), w = vec3(1.);
   bool air = false;
@@ -279,13 +315,14 @@ vec3 trace(vec3 o, vec3 d) {
     vec3 N; float t, eta; int at = 0;
     if (!air) {
       float tx = meet(o, d, 0, true); if (tx < 1e-4) tx = 1e9;                         // out through the side
-      float tb = d.z < 0. ? (.018 - o.z) / d.z : 1e9;                                 // out through the foot
+      float tb = d.z < 0. ? (bot - o.z) / d.z : 1e9;                                  // out through the foot
       float tl = 1e9, tn = 1e9, tt = d.z > 0. ? (top - o.z) / d.z : 1e9;               // up into the neck's air; from the neck's glass into it; up into the lid
       if (d.z > 0. && o.z < level) { float s = (level - o.z) / d.z; vec3 q = o + d * s; if (length(q.xy) < R(level).y) tl = s; }
       if (o.z > level - 1e-3) { float s = meet(o, d, 1, false); if (s > 1e-4 && o.z + d.z * s > level) tn = s; }
       t = min(min(tx, tb), min(min(tl, tn), tt));
       if (t > 1e8) break;
       through(o, d, t, c, w);
+      if (w.r + w.g + w.b < 1e-4) return c;
       vec3 q = o + d * t;
       if (t == tt) { d.z = -d.z; o = q + d * 1e-3; w *= vec3(.8, .6, .27); continue; }   // the lid's underside, its gold a mirror down into the honey
       if (t == tx && q.z > bandLo && q.z < bandHi) return c;                          // the label's back: no light reaches it through the honey
@@ -308,14 +345,19 @@ vec3 trace(vec3 o, vec3 d) {
     float ci = -dot(d, N), F = fres(ci, eta);
     if (F >= 1.) { d = reflect(d, N); o += d * 1e-3; continue; }
     vec3 e = refract(d, N, eta);
-    if (at == 2) return c + w * (1. - F) * out_(o, e);
+    if (at == 2) {
+      float ta = e.z > 0. && o.z < bandLo ? again(o, e) : -1.;
+      vec3 s = o + e * max(ta, 0.), M = radial(s, 0);
+      if (ta < 0. || s.z > bandLo || dot(e, M) > -.01) return c + w * (1. - F) * out_(o, e);
+      w *= (1. - F) * (1. - fres(-dot(e, M), 1. / 1.5)); d = refract(e, M, 1. / 1.5); o = s + d * 1e-3; air = false; continue;   // in again, through the glass and honey over the ledge
+    }
     d = e; o += d * 1e-3; air = at == 1;
   }
-  return c + w * out_(o, d);
+  return c + w * INSIDE;     // a line still caught in the glass after eight faces: as dark as the lid's inside, not the lamp it last pointed to
 }
 void main() {
   // the face's slope: over the label from the outline itself, as the mesh's normals blend across the neck's ring on its one long face up into
-  // the lid; under it from the mesh, whose many short faces round the foot's small curves smoothly, as bake.py's smooth shading does
+  // the lid; under it from the mesh, whose many short faces round the foot's small curves smoothly and keep its corners, as bake.py's shading does
   vec3 v = normalize(p - eye), N = p.z > bandLo ? radial(p, 0) : normalize(n);
   if (dot(N, v) > 0.) N = -N;
   float F = fres(-dot(v, N), 1. / 1.5);
@@ -573,7 +615,7 @@ export default async function glass(cv, first = 130) {
       // each jar on its own: its parts hide each other, and it lies over what is drawn already as one thing, as opaque as `a`
       gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS)
       gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK)
-      const cam = camera(x, y, s, ti, roll, k.ht), lamps = studio(k.ht), flood = FLOOD[id], [tk, back, dim, many, spread = 0] = HONEY[kind][id]
+      const cam = camera(x, y, s, ti, roll, k.ht), lamps = studio(k.ht), flood = FLOOD[id], [tk, back, dim, many, spread = 0, cream = [0, 0, 0]] = HONEY[kind][id]
       const common = { vp: cam.vp, eye: cam.eye, turn: [cos(turn), sin(turn)], ...lamps, room: flood.map(v => v * .9 * GAIN), floorc: flood, ht: k.ht, alpha: a, far: k.shade }
       gl.bindVertexArray(k.vao)
       const part = (prog, name, vals = {}, cull = true) => {
@@ -589,7 +631,7 @@ export default async function glass(cv, first = 130) {
       part(progs.seal, 'seal-' + id, {}, false)
       part(progs.tin, 'lid', { brush: LIDK.slice(0, 4), grain: LIDK[4], coat: LIDK[5], fine: LIDK[6] }, false)
       gl.useProgram(progs.glass.p); bind(progs.glass.u.form, 1, k.form)
-      part(progs.glass, 'glass', { top: sh.MOUTH, flo: sh.FLOOR, level: sh.LEVEL, bandLo: sh.LABEL[1], bandHi: sh.LABEL[0], lidAt: sh.LID, lidR: sh.CAPR, dim, many, spread, take: tk, sct: [back, back, back], loops: 1 })
+      part(progs.glass, 'glass', { top: sh.MOUTH, bot: sh.FOOT[0][1], flo: sh.FLOOR, level: sh.LEVEL, bandLo: sh.LABEL[1], bandHi: sh.LABEL[0], lidAt: sh.LID, lidR: sh.CAPR, dim, many, spread, cream, take: tk, sct: [back, back, back], loops: 1 })
       gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST)
     }
     gl.bindVertexArray(null)
