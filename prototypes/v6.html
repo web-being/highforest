@@ -1743,10 +1743,10 @@ const live = async () => {
   const fills = $('.fills', bed), keys = $('.tour', bed), [back, on] = $$('button', keys), tally = $('.tally', bed), tocks = $$('.ticks li', tally)      // the two round keys; how far apart two kinds stand, in stages
   // each terpene's name under a jar, and the kind it goes in with: its name comes as its kind goes in
   const names = $$('.jarful a', fills).map(a => ({ a, k: groups.findIndex(s => $$('.terp', s.el).some(t => t.getAttribute('href') === a.getAttribute('href'))) }))
-  const ON = k => .15 + .06 * k, SHUT = .72, FALL = 1.4                    // where on the last stretch a kind's turn comes (the first as the jars' mouths come into sight, the last well before the jars stand), and where the lids begin; the seconds a plant takes into a jar
+  const ON = k => .36 + .28 * k / N, SHUT = .72                             // where on the last stretch a kind's first plant is in its jar (the last kind's last as the jars come to stand, at .64), and where the lids begin
   // The scroll's way through the field: up over the wood to its sentence, then down into the jars. The terpenes one by one are not on
   // that way until they are asked for (`long`): then they are unfolded into it, after the sentence, and the scroll goes through them
-  let long = kept.long > 0, river
+  let long = kept.long > 0, river, headed = null                           // the terpenes are unfolded; the scroll's part; the kind a key has sent the page to and it has not yet reached
   if (long) for (const im of $$('.step:not(:last-of-type) img', bed)) im.src = im.src.replace('/plants/s/', '/plants/')
   const ways = () => long ? [1, 1, ...Array(N - 1).fill(.6), POURED] : [1, POURED]
   const unfold = () => {
@@ -1758,19 +1758,29 @@ const live = async () => {
     river.end(); bed.parentElement.style.setProperty('--len', len); remember({ long: len })
     river = play('.field', ways(), flow, ways().length - 1); ScrollTrigger.refresh(); scrollTo(0, y); flow(river.at.v)
   }
+  // Back under the sentence the terpenes are folded away again: they are a way to the side, taken when asked for, and the scroll's own
+  // way leads from the sentence into the jars. (Once unfolded they stayed in the scroll's way, and a page loaded again kept them there)
+  const fold = () => {
+    if (!long) return
+    long = false
+    const y = scrollY                                                    // the sentence stands where it stood
+    river.end(); bed.parentElement.style.removeProperty('--len'); remember({ long: 0 })
+    river = play('.field', ways(), flow, ways().length - 1); ScrollTrigger.refresh(); scrollTo(0, y); flow(river.at.v)
+  }
+  ScrollTrigger.addEventListener('scrollEnd', () => { if (!river) return; if (river.at.v > 1.001) headed = null; else if (!headed) fold() })
   const flow = P => {
     come = clamp(P)                                                       // how far the field has come up over the wood
     const g = clamp(P - ways().length + 1)                                // how far the scroll has gone down the last stretch, into the jars. (Not asked of `river`: on a page that opens already scrolled this runs while `river` is being made, and the page fell back to a document)
     const p = long ? clamp(P - 1, 0, N) : 0                               // the sentence and the whole field at 0, then, where they are unfolded, a kind at each whole number
-    // The field's plants go into the jars, kind after kind as the scroll goes on (`ON`): each plant once, by the clock, from where it
-    // floats, up over its jar's rim and in (for a while they ran without end, out of the air; what is in the jars is what was in the
-    // field). A scroll gone back over a kind's turn finds it in the field again
-    const now = performance.now() / 1000
-    // The eye draws back as it came: leaving the last kind for the jars it draws back from that kind's plants to the whole field, at once,
-    // and only then do the plants go in (they went in from their kind's stage, as large as they stood there, and the jars had come
-    // before the first of them moved)
-    const dk = g > 0 ? N - 1 : 0                                          // the kind the eye is with: the first as it dives, the last as it draws back
-    const near = p < 1 ? smooth(part(p, .1, 1)) : long ? 1 - smooth(part(g, 0, .12)) : 1      // 0 the whole field, 1 one kind alone
+    // The field's plants go into the jars with the scroll, all the way of the jars' coming: every plant sets out as the jars begin to come
+    // (the first kinds a little before the last) and is on its way, toward its jar's mouth wherever that is, until it goes in; they go
+    // in one after another, kind after kind (`ON`), the last as the jars come to stand. Back with the scroll, out again. (They went
+    // kind by kind, and those whose turn had not come stood in the ground while the jars came up over them; before that they went by
+    // the clock)
+    const near = p < 1 ? smooth(part(p, .1, 1)) : 1                       // 0 the whole field, 1 one kind alone
+    // leaving the last kind for the jars, its plants go up out of the stage, growing small as they go, and the kinds then come down into
+    // the jars out of the air over the stage (the plants stood on, as large as their kind's stage, while the jars came up under them)
+    const off = long ? smooth(part(g, 0, .24)) : 0                         // they are still leaving as the jars' mouths come into sight and the first kind comes down: the stage is never empty
     const up = out(part(g, 0, .64)), w = clamp(p - 1, 0, N - 1), kw = min(floor(w), N - 2), col = kw + smooth(w - kw)                      // how far the jars have come; where the eye is along the kinds, which stand one under another
     const under = (1 - up) * PITCH * FH                                    // how far under their place the jars still are: they come up over most of the stretch, ever more slowly, and are filled on the way
     const gone = max(part(p, .12, .5), part(g, 0, .12)), here = part(come, .62, .96)                              // the sentence comes when the wood has gone under the paper, and goes for a kind or for the jars
@@ -1779,47 +1789,35 @@ const live = async () => {
     say.style.opacity = here * (1 - gone); say.style.transform = gone ? `scale(${(1 + .12 * gone).toFixed(3)})` : ''; say.style.visibility = here && gone < 1 ? '' : 'hidden'
     // the eye dives to a lemon that is on the stage as the dive begins, the one nearest its middle: the field has stopped by then, and
     // the lemon goes from where it is to where it stands when its kind has the stage, the field growing about it
-    // (drawing back, it is the plant of the last kind that stands nearest the stage's middle which goes back to its place in the field)
     if (!near) aim = null
-    else if (!aim || aim.k !== dk) {
-      const far = dk ? b => hypot(b.ox, b.oy) : b => { const [x, y] = afloat(b); return hypot(x, y) + (abs(x) > FW * .42 || abs(y) > FH * .42 ? FW : 0) }
-      aim = groups[dk].bits.reduce((a, b) => far(b) < far(a) ? b : a); aim.k = dk
-    }
+    else if (!aim) { const far = b => { const [x, y] = afloat(b); return hypot(x, y) + (abs(x) > FW * .42 || abs(y) > FH * .42 ? FW : 0) }; aim = groups[0].bits.reduce((a, b) => far(b) < far(a) ? b : a) }
     const [ax, ay] = aim ? afloat(aim) : [0, 0], cx = aim ? ax + (aim.ox - ax) * near : 0, cy = aim ? ay + (aim.oy - ay) * near : 0
     groups.forEach((s, k) => {
-      const turn = ON(k)
       for (const b of s.bits) {
         let x, y, size, a = 1
         if (near < 1) {
           const [fx, fy] = afloat(b), sy = fy + (1 - come) * FH * (1.15 + .9 * b.z)                                                   // the field comes up from under the stage, the nearer plants faster
-          if (k === dk) { x = fx + (b.ox - fx) * near; y = sy + (b.oy - sy) * near; size = FAR + (1 - FAR) * near }
+          if (!k) { x = fx + (b.ox - fx) * near; y = sy + (b.oy - sy) * near; size = FAR + (1 - FAR) * near }
           else {                                                          // the other kinds go by as the eye nears, and are gone
             const m = 1 + (1 / FAR - 1) * near
             x = cx + (fx - ax) * m; y = cy + (sy - ay) * m; size = FAR * m ** .85; a = 1 - part(near, .12, .5)
           }
-        } else { x = b.ox; y = b.oy + (k - col) * PITCH * FH * (1 + .25 * (b.z - .6)); size = 1 }                             // its kind has the stage, or stands over it or under it: a kind gives way upward to the next
-        if (g < turn) { if (b.fell != null) { b.fell = b.from = null; b.home = now } a *= part(now - (b.home ?? -1), 0, .4) }   // in the field; or in it again, the scroll gone back
-        else {
-          const [mx, my, mw] = mouths[s.jars[b.j % s.jars.length]], rim = my + under, tx = mx + (b.j % 5 / 4 - .5) * mw, ty = rim + SINK * pic
-          if (b.fell == null) b.fell = now + FALL * (b.j * .618 % 1)          // its turn has come: a kind's plants set out evenly over one fall's time
-          const e = (now - b.fell) / FALL
-          if (e <= 0) b.from = a > 0 && abs(x) < FW / 2 + b.h * size && abs(y) < FH / 2 + b.h * size ? [x, y, size] : 0      // it sets out from where it is; one that is not on the stage (its kind stands to one side) comes out of the air
-          else if (e >= 1) a = 0                                              // it is in its jar
-          else {                                                              // up over the rim and down through the mouth, behind the near glass, wherever the jar is on its way up
-            const fall = e * e, [x0, y0, s0] = b.from || [tx + (b.j % 5 / 4 - .5) * mw * 1.6, -FH / 2 - b.h * FAR, FAR], lift = FH * .05 + max(y0 - rim + FH * .1, 0)
-            x = x0 + (tx - x0) * smooth(e); y = y0 + (ty - y0) * fall - lift * sin(PI * e); size = s0 + (FAR * .7 - s0) * e
-            a = 1 - part(fall, .86, 1)
-          }
-          a *= 1 - part(g, .9, .97)                                           // by the end of the stretch nothing is left in the air or in the field: a scroll that came here at one bound found the plants it had not yet sent off still floating over the closed jars
+        } else { x = b.ox * (1 - .4 * off); y = b.oy + (k - col - 1.05 * off) * PITCH * FH * (1 + .25 * (b.z - .6)); size = 1 + (FAR - 1) * off }      // its kind has the stage, or stands over it or under it: a kind gives way upward to the next, and the last goes up out of the stage for the jars
+        const rank = (k + b.j * .618 % 1) / N, e = part(g, .03 + .12 * rank, ON(0) + (ON(N) - ON(0)) * rank)      // how far it is on its way into its jar: its place among all the plants says when it sets out and when it is in
+        if (e >= 1) a = 0
+        else if (e > 0) {                                                 // up over the rim and down through the mouth, behind the near glass, wherever the jar is on its way up; one that is not on the stage comes out of the air over it
+          const [mx, my, mw] = mouths[s.jars[b.j % s.jars.length]], rim = my + under, tx = mx + (b.j % 5 / 4 - .5) * mw, ty = rim + SINK * pic, fall = e * e
+          const [x0, y0, s0] = a > 0 && abs(x) < FW / 2 + b.h * size && abs(y) < FH / 2 + b.h * size ? [x, y, size] : [tx + (b.j % 5 / 4 - .5) * mw * 1.6, -FH / 2 - b.h * FAR, FAR], lift = FH * .05 + max(y0 - rim + FH * .1, 0)
+          x = x0 + (tx - x0) * smooth(e); y = y0 + (ty - y0) * fall - lift * sin(PI * e); size = s0 + (FAR * .7 - s0) * e; a = 1 - part(fall, .86, 1)
         }
         put(b, x, y, size, a)
       }
     })
-    // the jars come up open, in the row; each jar's name comes under it, and each terpene's as its kind's turn comes. Past `SHUT` each
+    // the jars come up open, in the row; each jar's name comes under it, and each terpene's as the first of its kind goes in. Past `SHUT` each
     // lid comes down, sits a little high on its thread, and is turned down the rest of the way: the scroll does that, and undoes it
     for (const el of trios) { el.style.visibility = g > 0 ? '' : 'hidden'; el.style.transform = `translateY(${under.toFixed(1)}px)` }
     fills.style.opacity = part(g, .14, .24).toFixed(2); fills.style.visibility = g > .14 ? '' : 'hidden'; fills.style.transform = `translateY(${under.toFixed(1)}px)`      // what is said under the jars comes up with them
-    for (const { a, k } of names) { const turn = ON(k); a.style.opacity = part(g, turn + .02, turn + .07).toFixed(2) }
+    for (const { a, k } of names) a.style.opacity = part(g, ON(k) - .03, ON(k) + .02).toFixed(2)
     lids.forEach((el, i) => {
       const e = part(g, SHUT + .03 + .03 * i, SHUT + .13 + .03 * i), turn = part(g, SHUT + .14 + .03 * i, SHUT + .22 + .03 * i)
       el.style.opacity = part(e, 0, .3); el.style.setProperty('--turn', turn.toFixed(3))
@@ -1831,7 +1829,7 @@ const live = async () => {
     const i = min(floor(p), N - 1), over = round(p), key = g > 0 ? `j${over}` : i
     if (key !== ground) { const [from, to] = g > 0 ? [over ? steps[over - 1].ground : 'var(--color-paper)', honey.ground] : [i ? steps[i - 1].ground : 'var(--color-paper)', steps[i].ground]; bed.style.setProperty('--from', from); bed.style.setProperty('--to', to); ground = key }
     bed.style.setProperty('--w', smooth(g > 0 ? part(g, 0, .6) : part(p - i, .4, .9)).toFixed(3))      // the ground turns to honey from the first of the jars' coming
-    stood = resting(scenes, g > .03 ? N : p - 1, stood, .42)             // a kind's words stand as long as its plants have the stage; as the jars come up, the words of the honey stand
+    stood = resting(scenes, g > .1 ? N : p - 1, stood, .42)             // a kind's words stand as long as its plants have the stage; as the jars come up, the words of the honey stand
     const at = g > .12 ? N : p < .5 ? -1 : over - 1
     if (at !== about) {
       marks.forEach((m, i) => m.toggleAttribute('data-on', i === at)); tocks.forEach((t, i) => t.toggleAttribute('data-on', i === at)); $('b', tally).textContent = `0${clamp(at + 1, 0, N)}`
@@ -1844,7 +1842,7 @@ const live = async () => {
   // the field: they are unfolded into the scroll's way, and the page goes to the one asked for. From there the scroll goes through all
   // of them and on into the jars; sideways (the round keys, a swipe, the arrow keys) goes from one to the next too. Escape, or the key
   // back from the first, returns to the whole field
-  const visit = k => { unfold(); river.go(clamp(k, 0, N) + 1) }
+  const visit = k => { unfold(); river.go((headed = clamp(k, 0, N)) + 1) }
   const among = () => round(clamp(river.at.v - 1, 0, N))                 // the kind the scroll is at; 0: the whole field
   marks.forEach((m, i) => $('button', m).onclick = () => visit(i + 1))
   $('.explore', bed).onclick = () => visit(1)
@@ -1857,14 +1855,15 @@ const live = async () => {
   })
   sideways(bed, d => river.at.v > .98 && river.at.v < (long ? N + 1.02 : 1.02) && (long || d > 0) && visit(among() + d))
   addEventListener('keydown', e => e.key === 'Escape' && long && among() && river.at.v < N + 1.02 && !$(':modal, .tip:popover-open') && !root.classList.contains('reading') && visit(0))
-  // the field rises while it comes up, while the sentence stands and while its plants go into the jars; unfolded, it slows to a stop as
-  // the scroll begins its dive, and goes on from where it stopped. While the plants go in the stage is laid at every frame
+  // the field rises while it comes up and while the sentence stands; it slows to a stop as the scroll leaves the sentence (for the dive
+  // where the terpenes are unfolded, for the jars where not) and goes on from where it stopped: what the scroll then does to the plants
+  // it does alone
   let fed = 0
   const rise = t => {
-    const dt = min(t - fed, .1), P = river.at.v, g = P - river.n + 1
+    const dt = min(t - fed, .1), P = river.at.v
     fed = t
-    if (P <= 0 || document.hidden || (P >= 1.1 && !(g > 0 && g < 1))) return
-    risen += dt * RISE * FH * (long ? 1 - part(P, 1, 1.1) : 1); flow(P)
+    if (P <= 0 || P >= 1.1 || document.hidden) return
+    risen += dt * RISE * FH * (1 - part(P, 1, 1.08)); flow(P)
   }
 
   // ─── the cup: made before the eye (assets/brew.js draws the mug, the jar, the jug, the kettle, the spoon, the water and the honey live).

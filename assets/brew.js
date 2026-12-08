@@ -1,8 +1,8 @@
 // High Forest's cup being made, drawn live on a canvas of its own: the scene of tools/cup.py (a glass tea mug on a foot, the 130 g jar of
 // Sunshine open beside it, cold water poured from a glass jug, boiling water from a gooseneck kettle, a heaping teaspoon of honey stirred
 // in) as meshes shaded while they are drawn, in the studio of tools/bake.py and through the same tone curve as the jars assets/shot.js
-// draws, so that it stands on the page as one of them. The canvas is clear where nothing is: the page's paper is the ground. Glass shows
-// that paper through it as it sees it, so the paper is taken to be tokens.css --color-paper, as in the film.
+// draws, so that it stands on the page as one of them. The canvas is clear where nothing is: the page's ground is the ground, and glass
+// shows it through it as it sees it, tokens.css --color-paper as in the film unless the page says otherwise (see ground).
 //
 // The measures are tools/cup.py's, in radii of the jar (3.3 cm): the mug's outline and handle, the jug, the kettle and its neck, the
 // teaspoon, the streams that thin as they speed up, the water's level by the volume poured, its meniscus, the craters and rings where a
@@ -66,6 +66,11 @@
 //                              it in, and goes back where it was left after. The cursor says grab, grabbing while held. Sets el's
 //                              touch-action to pan-y: across turns, up and down scrolls. A fine pointer over el leans the eye a little
 //   brew.eye(turn, tip)        or the page turns the set and tips the eye itself (radians from where they rest); brew.eye(null) lets go
+//   brew.ground(top, foot)     the page's ground behind the canvas, as it shows: [r, g, b] in sRGB 0 to 1 at the canvas's top and at its
+//                              foot, a straight blend between (one colour for all of it; none, or never called, the paper, tokens.css
+//                              --color-paper). Glass, water and gloss show it where the line of sight ends on the canvas; the ground's
+//                              shadows and caustics are laid over it; the room's light takes its mean. Seen through the tea it is taken
+//                              toward its grey, so that the tea keeps its gold
 //   brew.live(on)              the stage is in view: only then does it draw, and only while something moves
 //   brew.at                    { rest, beat, playing } as it stands; brew.drawn: the triangles and draw calls of the last picture, and
 //                              where the mug stood on the canvas, [x, y, width, height] in CSS pixels
@@ -488,6 +493,9 @@ const oklch = (l, c, h) => {
 }
 const PAPER = oklch(.974, .006, 165)
 const untone = c => c <= .8 ? c : .8 - .2 * log(1 - (min(c, .999) - .8) / .2)   // the tone curve undone (tools/cup.py, sweep)
+const show = c => c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055   // a linear value as sRGB codes it, and back
+const unshow = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4
+const ROOMK = .9 * GAIN * dot(PAPER, [.2126, .7152, .0722]) / dot(PAPER.map(untone), [.2126, .7152, .0722])   // the room's light against the ground's (tools/cup.py: the world the paper at .9)
 
 // ─── the shaders ───
 const f = v => (+v).toFixed(5)
@@ -497,7 +505,10 @@ precision highp int;
 const float PI = 3.14159265, CH = ${f(CH)}, CF = ${f(CF)}, SCATTER = ${f(BACK)};
 const vec3 GT = vec3(${f(GLASS_TAKE[0])}, ${f(GLASS_TAKE[1])}, ${f(GLASS_TAKE[2])}), TAKE = vec3(${f(TAKE[0])}, ${f(TAKE[1])}, ${f(TAKE[2])});
 const int ROWS = ${ROWS};
-uniform vec3 eye, ground, room;     // ground: what the paper under and behind the set comes out as, before the tone curve; room: the dim air
+uniform vec3 eye, room;             // room: the dim air's light, the page's ground at .9 of the studio's exposure
+uniform vec3 pageTop, pageFoot;     // the page's ground as it shows, sRGB, at the canvas's top and at its foot (a straight blend between)
+uniform vec3 lightTop, lightFoot;   // and what light makes them so before the tone curve (see unshow): blended for what glass shows, near enough
+uniform vec4 seenY, seenW;          // the eye's arithmetic onto the canvas, whatever a pass draws into: its rows for height and depth
 uniform vec3 lc[4], ln[4], li[4], ll[4];
 uniform vec4 lx[4], ly[4];
 uniform vec3 fc[2], fn[2];
@@ -529,6 +540,13 @@ float fres(float ci, float eta) {   // how much a face mirrors, unpolarized: ci 
   float ct = sqrt(1. - s), a = (eta * ci - ct) / (eta * ci + ct), b = (ci - eta * ct) / (ci + eta * ct);
   return .5 * (a * a + b * b);
 }
+// The page's ground as it shows at a height of the canvas (0 its top, 1 its foot); what light makes it so before the tone curve (the sRGB
+// coding undone, then the curve's roll-off); and what of it lies behind a point of the world, where the eye sees that point on the canvas:
+// what glass shows through it and gloss mirrors, so that the mug's inside is the page's ground where it stands and not a patch of paper
+vec3 pageAt(float y) { return mix(pageTop, pageFoot, clamp(y, 0., 1.)); }
+vec3 unshow(vec3 c) { vec3 l = mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); return mix(l, .8 - .2 * log(1. - (min(l, vec3(.999)) - .8) / .2), step(.8, l)); }
+float heightOf(vec3 x) { vec4 q = vec4(x, 1.); return clamp(.5 - .5 * dot(seenY, q) / max(dot(seenW, q), 1e-4), 0., 1.); }
+vec3 groundAt(vec3 x) { return mix(lightTop, lightFoot, heightOf(x)); }
 // the light on the ground at g, against what the open floor has there: the set's shadows, soft from the softboxes, coloured by what they
 // came through (water, tea, honey, glass) and dark under what stops light, with the room's light shut out about where things stand
 vec3 litBy(vec2 g) {
@@ -566,11 +584,11 @@ float lamped(vec2 g) {
 }
 // what a line from o goes on to see: the ground (paper, the set's shadows on it), the sweep of paper behind, the black cards, the lamps, the dim room
 vec3 env(vec3 o, vec3 d, float rough) {
-  float far = 1e9; vec3 c = room;
-  vec3 lit = mix(room, ground, paper);
+  float far = 1e9; vec3 c, lit;
   float tg = d.z < -1e-5 ? -o.z / d.z : 1e9, ts = d.y > 1e-5 ? (${f(SWEEP)} - o.y) / d.y : 1e9;   // the ground, or the paper behind first
-  if (ts < tg && o.z + d.z * ts < 40.) { c = lit * mix(1., .3, smoothstep(2.5, 12., abs(o.x + d.x * ts - ${f((AT[0] + JAR[0]) / 2)}))); far = ts; }   // lit behind the set, dimmer to either side
-  else if (tg < 1e9) { far = tg; vec2 g = o.xy + d.xy * far; c = lit * mix(vec3(1.), litBy(g) * contact(g), paper) * mix(min(lamped(g) / floor0, 1.1), 1., .8 * smoothstep(.1, .5, rough)); }   // a rough mirror sees the fall-off blurred away
+  if (!(ts < tg && o.z + d.z * ts < 40.) && tg > 1e8) c = groundAt(o + d * 20.) * ${f(ROOMK)};   // the room: the page's ground where the line goes, dimmer
+  if (ts < tg && o.z + d.z * ts < 40.) { lit = mix(room, groundAt(o + d * ts), paper); c = lit * mix(1., .3, smoothstep(2.5, 12., abs(o.x + d.x * ts - ${f((AT[0] + JAR[0]) / 2)}))); far = ts; }   // lit behind the set, dimmer to either side
+  else if (tg < 1e9) { far = tg; vec2 g = o.xy + d.xy * far; lit = mix(room, groundAt(vec3(g, 0.)), paper); c = lit * mix(vec3(1.), litBy(g) * contact(g), paper) * mix(min(lamped(g) / floor0, 1.1), 1., .8 * smoothstep(.1, .5, rough)); }   // a rough mirror sees the fall-off blurred away
   if (cards > .5) for (int i = 0; i < 2; i++) {
     float dn = dot(d, fn[i]);
     if (abs(dn) < 1e-5) continue;
@@ -623,11 +641,14 @@ uniform int row, sees, waves;
 uniform float top, flo, ior, low, dim;   // its mouth, its hollow's floor, its liquid's index, how fast the liquid's colour thins upward, how much honey the lamps' light crosses to reach it
 uniform vec4 liq;                    // the liquid: where dot(liq.xyz, q) < liq.w in the vessel's frame
 uniform vec3 take, sct, backc;       // what a radius of the liquid takes and scatters, at its floor; the label's back, seen from within
+uniform float steep;                 // how far toward its grey the ground is taken that is seen through tea (see brew's draw of the mug)
 uniform vec2 band;                   // the label's foot and top (none: 0, 0)
 uniform mat4 vp; uniform sampler2D seen; uniform vec4 box; uniform vec2 boxk;   // the layer of what stands in the mug, and where it lies on the page
 uniform vec4 src[3]; uniform vec3 live, wav; uniform vec4 sl; uniform vec3 kk; uniform vec4 men[4];   // the water's top (see rise)
 vec3 W(vec3 q) { return q * inv; }
 vec3 envL(vec3 q, vec3 d, float r) { return env(W(q) + org, W(d), r); }
+bool steeped = false;                // this line has crossed the tea
+vec3 through_(vec3 q, vec3 d) { vec3 e = envL(q, d, .02); return steeped ? mix(e, vec3(dot(e, vec3(.2126, .7152, .0722))), steep) : e; }
 vec4 R(float z) { return rim(row, z, top); }
 vec3 radial(vec3 q, int k) { vec4 s = R(q.z); return normalize(vec3(q.xy / max(length(q.xy), 1e-5), -(k == 0 ? s.z : s.w))); }
 // where a line from o along d meets the surface of radius by height, the outside's (k 0) or the inside's (k 1): the nearer crossing going in
@@ -708,7 +729,7 @@ vec3 trace(vec3 o, vec3 d, int m) {
       if (t > 1e8) break;
       q = o + d * t;
       w *= exp(-GT * t);                                                  // the glass's own green over the way through it
-      if (t == tb || t == tt) return c + w * envL(q, d, .02);
+      if (t == tb || t == tt) return c + w * through_(q, d);
       if (t == tx) {
         if (q.z > band.x && q.z < band.y) return c + w * backc;         // the label's back, from within
         N = -radial(q, 0); eta = ${f(GLASS)}; next = 2;
@@ -729,10 +750,10 @@ vec3 trace(vec3 o, vec3 d, int m) {
       if (wet) {                                                          // what the liquid takes and scatters on the way, and what it sends on
         vec3 x = W((o + q) * .5) + org, T = exp(-(take + sct) * dens(o.z, q.z) * t);
         c += w * (1. - T) * sct / max(take + sct, vec3(1e-5)) * light(x, W(d)) * exp(-take * dim);
-        w *= T;
+        w *= T; steeped = steep > 0.;
       }
       if (sees == 1 && looked < 2) { vec4 s = inside((o + q) * .5); c += w * s.rgb * 2.; w *= 1. - s.a; looked++; }
-      if (t == tm) return c + w * envL(q, d, .02);
+      if (t == tm) return c + w * through_(q, d);
       if (t == ts) {
         vec3 s = surf(q); N = wet ? -s : s; eta = wet ? ior : 1. / ior; next = 1;
         if (dot(N, d) > 0.) N = -N;
@@ -747,10 +768,10 @@ vec3 trace(vec3 o, vec3 d, int m) {
     if (b < 5 && m == 1) c += w * F * envL(q, reflect(d, N), .02);              // what a face mirrors back into the hollow; in the glass it stays in the glass
     w *= 1. - F;
     vec3 e = refract(d, N, eta);
-    if (next == 2) return c + w * envL(q, e, .02);
+    if (next == 2) return c + w * through_(q, e);
     d = e; o = q + d * 1e-3; m = next;
   }
-  return c + w * envL(o, d, .02);
+  return c + w * through_(o, d);
 }
 void main() {
   vec3 dw = normalize(p - eye), N = normalize(n), o_ = inv * (eye - org), d = inv * dw, c;
@@ -846,11 +867,12 @@ void main() {
   vec3 k = TAKE + SCATTER, T = exp(-k * (2. * r * max(ci, .2) + .02));
   put(F * env(p, reflect(v, N), .02) + (1. - F) * (env(p, refract(v, N, 1. / ${f(HONEY)}), .1) * T + SCATTER / k * light(p, v) * exp(-TAKE * r) * (1. - T)));
 }`
-// the ground: the page's paper made as light or as dark, and as coloured, as the light pass found it: darkened where the canvas covers
+// the ground: the page's ground made as light or as dark, and as coloured, as the light pass found it: darkened where the canvas covers
 // the page, lightened (added to it) where light gathered
 const DARK = COMMON + IN_ + `
 void main() {
-  vec3 page = tone(ground), want = tone(ground * litBy(p.xy) * contact(p.xy));
+  float y = heightOf(p);
+  vec3 page = pageAt(y), want = tone(mix(lightTop, lightFoot, y) * litBy(p.xy) * contact(p.xy));   // the page as it shows here
   float a = clamp(1. - min(min(want.r / page.r, want.g / page.g), want.b / page.b), 0., 1.);
   o = vec4(max(want - (1. - a) * page, 0.), a) * alpha;
 }`
@@ -1548,7 +1570,9 @@ export default async function brew(cv, { step = () => {} } = {}) {
   const resting = () => floorN < STILLN
 
   // ─── a picture ───
-  const PAPERU = { ground: PAPER.map(untone), room: PAPER.map(v => .9 * GAIN * v) }    // the world about the set: the paper at .9 (tools/cup.py: bake.stand)
+  // the page's ground: the paper (tokens.css --color-paper) until the page says otherwise (see ground); the room's light its mean, at .9
+  const lit_ = c => c.map(v => untone(unshow(v)))                                 // what light makes a shown colour, before the tone curve
+  let backdrop = { pageTop: PAPER.map(show), pageFoot: PAPER.map(show), lightTop: PAPER.map(untone), lightFoot: PAPER.map(untone), room: PAPER.map(v => .9 * GAIN * v) }
   const hollowPts = [0, 1, 2, 3].flatMap(i => Array.from({ length: 16 }, (_, j) => { const a = 2 * PI * j / 16, z = CF + (CH - CF) * i / 3, r = inner(z) + .02; return [r * cos(a), r * sin(a), z] }))   // about the mug's foot
   const drawn = { tris: 0, calls: 0 }
   const draw = (st, fr) => {
@@ -1559,8 +1583,8 @@ export default async function brew(cv, { step = () => {} } = {}) {
     // how dark each shadow is, of the round jar's fitted one: the glass mug's a little over half, by eye against the film's (a glass lets
     // most light through); the jar's and the lid's whole once they are down
     const kinds = [[.55, 1, 0, 0], [st.jar.a * ease(st.jar.land * 1.4 - .4), 0, 0, 0], [st.lid.a * ease(st.lid.land * 1.4 - .4), 0, 0, 0]]
-    const common = { eye: v.e, vp, ...LIT, ...PAPERU, casts: casts.flat(), kinds: kinds.flat(), form: 0, art: 1, seen: 2,
-      mug: [MT[0], MT[1], st.lv, 0], floorT: 3, floorBox: [...FLOOR_BOX, 0], loops: 1, clip: 0, layer: 0, alpha: 1, cards: 1, paper: 1, rod: 0, nmat: m3(I3), model: m4(frame(I3, [0, 0, 0])) }
+    const common = { eye: v.e, vp, seenY: rows[1], seenW: rows[3], ...LIT, ...backdrop, casts: casts.flat(), kinds: kinds.flat(), form: 0, art: 1, seen: 2,
+      mug: [MT[0], MT[1], st.lv, 0], floorT: 3, floorBox: [...FLOOR_BOX, 0], loops: 1, steep: 0, clip: 0, layer: 0, alpha: 1, cards: 1, paper: 1, rod: 0, nmat: m3(I3), model: m4(frame(I3, [0, 0, 0])) }
     const draws = (prog, part, vals) => {
       if (only && !only.has(prog)) return
       const [a, b] = shapes.parts[part]
@@ -1638,7 +1662,9 @@ export default async function brew(cv, { step = () => {} } = {}) {
     // the spoon, the honey, the streams, less what is under the water
     things(1, 0)
     // the mug, its water, and what stands in it, seen through them
-    draws(progs.vessel, 'mug', { ...jarU(st.mug), row: 0, top: CH, flo: CF, ior: WATER, low: st.low, dim: 0, liq: [0, 0, 1, max(st.lv, CF + 1e-3)], take: add(mul(WATER_TAKE, max(1 - 40 * st.fill, 0)), mul(TAKE, TINT * st.fill)), sct: [1, 1, 1].map(() => BACK * TINT * HAZE * st.fill),
+    // seen through the tea, the page's ground is taken toward its grey as the honey dissolves, so that the tea keeps its gold on a blue ground
+    // (a gold liquid before blue comes out olive; on paper, grey already, it changes nothing)
+    draws(progs.vessel, 'mug', { ...jarU(st.mug), steep: .7 * min(40 * st.fill, 1), row: 0, top: CH, flo: CF, ior: WATER, low: st.low, dim: 0, liq: [0, 0, 1, max(st.lv, CF + 1e-3)], take: add(mul(WATER_TAKE, max(1 - 40 * st.fill, 0)), mul(TAKE, TINT * st.fill)), sct: [1, 1, 1].map(() => BACK * TINT * HAZE * st.fill),
       backc: [0, 0, 0], band: [0, 0], sees, box, boxk, waves: 1, src: st.waves.src.flat(), live: st.waves.live, wav: st.waves.wav, sl: st.waves.sl, kk: st.waves.kk, men: MEN })
     draws(progs.rod, 'handle', { ...placedU(st.mug), ior: GLASS, tk: GLASS_TAKE, rod: 1 })
     // the jug and the kettle, which come and go
@@ -1804,6 +1830,13 @@ export default async function brew(cv, { step = () => {} } = {}) {
 
   return {
     size, go, seek, hand,
+    // the page's ground behind the canvas, as it shows (sRGB, 0 to 1): top at the canvas's top, foot at its foot, a straight blend between;
+    // one colour for all of it; none, the paper
+    ground: (top, foot = top) => {
+      if (!top) top = foot = PAPER.map(show)
+      backdrop = { pageTop: top, pageFoot: foot, lightTop: lit_(top), lightFoot: lit_(foot), room: top.map((v, i) => .9 * GAIN * (unshow(v) + unshow(foot[i])) / 2) }
+      floorKey = ''; dirty = true; kick()
+    },
     eye: (yaw, pitch) => { page = yaw == null ? null : [wrap(yaw), clamp(pitch || 0, PITCH[0], PITCH[1])]; aim(); kick() },
     live: on => { isLive = !!on; if (!isLive) { cancelAnimationFrame(raf); raf = 0; last = 0 } else { if (S > R1) E = 0; dirty = true; kick() } },
     get at() {

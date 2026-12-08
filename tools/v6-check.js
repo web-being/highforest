@@ -480,12 +480,13 @@ async page => {
     const ys = [...st.querySelectorAll('.step:not(:last-of-type) .bit')].filter(el => getComputedStyle(el).visibility !== 'hidden').map(el => { const r = el.getBoundingClientRect(); return (r.top + r.height / 2 - s.top) / s.height })
     return { falls: [...st.querySelectorAll('.step:not(:last-of-type) .bit')].filter(el => getComputedStyle(el).visibility !== 'hidden' && +el.style.getPropertyValue('--k') < .9).length, lids: [...st.querySelectorAll('.trio .lid')].map(el => +(+getComputedStyle(el).opacity).toFixed(2)).join(), jars: figs.every(r => r.top > s.top && r.bottom < s.bottom && r.left >= s.left && r.right <= s.right), feet: Math.max(...figs.map(r => (r.bottom - s.top) / s.height)), flying: ys.length, lowest: Math.max(...ys), high: ys.filter(y => y < .5).length }
   })
-  // The pour, on a page whose terpenes have not been asked for: the scroll goes from the sentence into the jars, which come up slowly.
-  // The field's plants go into them, kind after kind as the scroll goes on: each plant once, by the clock (for a while they ran without
-  // end; before that they went as far as the scroll, and stood still with it). 6% of the way nothing is named and the field is whole.
-  // Held a third of the way, four seconds on: the plants of the kinds whose turn has come are in the jars and their terpenes are named, the
-  // rest of the field is still there, no lid has come; a second and a half more and no other plant has gone. Held half way, four
-  // seconds on: fewer are left, the jars stand whole on the stage, and the scroll is where the hand left it
+  // The pour, on a page whose terpenes have not been asked for: the scroll goes from the sentence into the jars, which come up slowly,
+  // and the field's plants go into them with it, all the way of the jars' coming: every plant sets out as the jars begin to come and
+  // is on its way until it goes in, kind after kind, the last as the jars come to stand. (They went kind by kind, and those whose turn
+  // had not come stood in the ground while the jars came up over them; before that they went by the clock.) 6% of the way nothing is
+  // named and the field is whole. A third of the way most plants are on their way, drawn smaller than in the field, none lies under a
+  // jar's rim where the jar would stand over it, no lid has come, and a second and a half on every plant is where it was: the scroll
+  // moves them, and nothing else. Half way fewer are left in sight, terpenes are named, and the jars stand whole on the stage
   const pour6 = fetched.length
   await fresh(); await to(F + 900); await page.waitForTimeout(500)
   const named = () => page.evaluate(() => [...document.querySelectorAll('.jarful a')].filter(a => +getComputedStyle(a).opacity > .95 && a.checkVisibility({ checkOpacity: true, visibilityProperty: true })).length)
@@ -497,15 +498,19 @@ async page => {
   const sized6 = await page.evaluate(() => { const ims = [...document.querySelectorAll('.field .step:not(:last-of-type) img')].filter(i => i.src.includes('/assets/plants/')); return `${ims.filter(i => i.src.includes('/plants/s/')).length} of ${ims.length}` })
   check(/^(\d+) of \1$/.test(sized6) && fetched.slice(pour6).every(u => !/\/assets\/plants\/[a-z0-9-]+\.webp$/.test(u)), `the field's plants on a page not unfolded: ${sized6} are the small pictures, and ${fetched.slice(pour6).filter(u => /\/assets\/plants\/[a-z0-9-]+\.webp$/.test(u)).length} full ones have been asked for (none should)`)
   check(fall.lids === '0,0,0' && await named() === 0 && sown6 > 20, `the pour 6% of its way: the lids stand at ${fall.lids}, ${await named()} terpenes are named under the jars (none should be yet), ${sown6} plants of the field are in sight (none should have left it)`)
-  await hold(F + 900 + 475); await page.waitForTimeout(4000)
+  const placed = () => page.evaluate(() => [...document.querySelectorAll('.field .step:not(:last-of-type) .bit')].map(el => getComputedStyle(el).visibility === 'hidden' ? '' : el.style.translate).join('|'))
+  const going7 = () => page.evaluate(() => [...document.querySelectorAll('.field .step:not(:last-of-type) .bit')].filter(el => getComputedStyle(el).visibility !== 'hidden' && +el.style.getPropertyValue('--k') < .385).length)
+  await page.evaluate(y => { clearInterval(self.held); scrollTo(0, y) }, F + 900 + 475); await page.waitForTimeout(1500)
   fall = await falling()
-  const third6 = fall.flying, some = await named()
+  const third6 = await going7(), some = await named(), was6 = await placed()
+  // a plant that is still in sight is over its jar's mouth or beside the jars, not under a rim with a jar standing over it
+  const under7 = await page.evaluate(() => { const jars = [...document.querySelectorAll('.field .trio:not(.fore) figure')].map(f => f.getBoundingClientRect())
+    return [...document.querySelectorAll('.field .step:not(:last-of-type) .bit')].filter(el => { if (getComputedStyle(el).visibility === 'hidden' || +getComputedStyle(el).opacity < .5) return false; const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return jars.some(j => x > j.left + j.width * .2 && x < j.right - j.width * .2 && y > j.top + j.height * .45 && y < j.bottom) }).length })
   await page.waitForTimeout(1500)
-  const stays6 = (await falling()).flying
-  check(fall.lids === '0,0,0' && third6 > 4 && third6 < sown6 && stays6 === third6 && some > 2 && some < 22, `the pour held a third of its way, four seconds on: ${third6} of the field's ${sown6} plants are in sight (the kinds whose turn has come should be in the jars, the others still there), the lids at ${fall.lids}, ${some} of 22 terpenes named; a second and a half more and ${stays6} are in sight (no other should have gone)`)
-  await page.evaluate(y => { clearInterval(self.held); scrollTo(0, y) }, F + 900 + 720); await page.waitForTimeout(4000)
+  check(fall.lids === '0,0,0' && third6 > 20 && !under7 && some < 22 && await placed() === was6 && (await at()).y === F + 900 + 475, `the pour a third of its way: ${third6} plants are on their way into the jars (drawn smaller than in the field; most of them should be), ${under7} stand under a jar's rim within its picture (none should: a jar does not come up over a plant), the lids at ${fall.lids}, ${some} of 22 terpenes named; a second and a half on the plants ${await placed() === was6 ? 'are where they were' : 'have moved (only the scroll should move them)'}, and the page stands ${(await at()).y - F - 900}px into the pour (475, where it was left)`)
+  await page.evaluate(y => scrollTo(0, y), F + 900 + 720); await page.waitForTimeout(1500)
   fall = await falling()
-  check(fall.lids === '0,0,0' && fall.jars && fall.flying < third6 && await named() > some && (await at()).y === F + 900 + 720, `the pour half way, four seconds on: the jars are ${fall.jars ? 'all' : 'not all'} on the stage, their lids at ${fall.lids}; ${fall.flying} plants are left in sight (fewer than the ${third6} at a third), ${await named()} of 22 terpenes are named (more than ${some}), and the page stands ${(await at()).y - F - 900}px into the pour (720, where it was left)`)
+  check(fall.lids === '0,0,0' && fall.jars && fall.flying < sown6 && await named() > 2 && (await at()).y === F + 900 + 720, `the pour half way: the jars are ${fall.jars ? 'all' : 'not all'} on the stage, their lids at ${fall.lids}; ${fall.flying} of the field's ${sown6} plants are left in sight (fewer: the first kinds are in), ${await named()} of 22 terpenes are named (the first kinds'), and the page stands ${(await at()).y - F - 900}px into the pour (720, where it was left)`)
   // the lids, watched frame by frame while the scroll goes the rest of the way in three seconds. Each comes down from well above its
   // jar, is seen whole a little over its place before it is turned (the page's SEAT: 0.034 of the picture's height), goes down the rest
   // of the way only as it turns, and ends on its place, turned, with nothing left to move it
@@ -537,9 +542,9 @@ async page => {
   // a scroll that goes back undoes what the scroll did: held on the way back, 40% of the way in, the lids are off again, the kinds
   // whose turn is past that are in the field again, the others stay in their jars, and only their terpenes are named. Back under the
   // sentence the field stands whole. A scroll let go within a fifth of a window of the pour's end is carried to it
-  await hold(F + 900 + 576); await page.waitForTimeout(1800)
+  await hold(F + 900 + 648); await page.waitForTimeout(900)
   fall = await falling()
-  check(fall.lids === '0,0,0' && fall.flying > 0 && fall.flying < sown6 && await named() > 2 && await named() < 22, `the field on its way back from the closed jars, 40% of the way in: the lids stand at ${fall.lids} (off again), ${fall.flying} of ${sown6} plants are in sight (those whose turn comes later are in the field again), ${await named()} of 22 terpenes are named`)
+  check(fall.lids === '0,0,0' && fall.flying > 0 && fall.flying < sown6 && await named() > 2 && await named() < 22, `the field on its way back from the closed jars, 45% of the way in: the lids stand at ${fall.lids} (off again), ${fall.flying} of ${sown6} plants are in sight (those whose turn comes later are in the field again), ${await named()} of 22 terpenes are named`)
   await free(); await to(F + 900); await page.waitForTimeout(600)
   const undone = await page.evaluate(() => ({ lids: [...document.querySelectorAll('.field .trio .lid')].map(el => +(+getComputedStyle(el).opacity).toFixed(2)).join(), field: [...document.querySelectorAll('.field .step:not(:last-of-type) .bit')].filter(el => getComputedStyle(el).visibility !== 'hidden' && +getComputedStyle(el).opacity === 1).length }))
   check((await at()).step === -1 && undone.lids === '0,0,0' && undone.field > 12, `the field, back under its sentence: step ${(await at()).step + 1} is named (none), the lids stand at ${undone.lids}, and ${undone.field} plants of the field stand whole`)
@@ -550,19 +555,24 @@ async page => {
   const sixth = await at()
   // where each kind's plants stand: the mean place of those in sight, in parts of the stage from its middle, and their largest size
   const laid7 = () => page.evaluate(() => { const st = document.querySelector('.field .stage').getBoundingClientRect()
-    return [...document.querySelectorAll('.field .step:not(:last-of-type)')].map(step => { const bs = [...step.querySelectorAll('.bit')].filter(b => getComputedStyle(b).visibility !== 'hidden'), mid = k => bs.reduce((n, b) => { const r = b.getBoundingClientRect(); return n + (k ? r.top + r.height / 2 - st.top - st.height / 2 : r.left + r.width / 2 - st.left - st.width / 2) / (k ? st.height : st.width) }, 0) / (bs.length || 1)
+    return [...document.querySelectorAll('.field .step:not(:last-of-type)')].map(step => { const bs = [...step.querySelectorAll('.bit')].filter(b => { if (getComputedStyle(b).visibility === 'hidden') return false; const r = b.getBoundingClientRect(); return r.bottom > st.top + 8 && r.top < st.bottom - 8 && r.right > st.left + 8 && r.left < st.right - 8 }), mid = k => bs.reduce((n, b) => { const r = b.getBoundingClientRect(); return n + (k ? r.top + r.height / 2 - st.top - st.height / 2 : r.left + r.width / 2 - st.left - st.width / 2) / (k ? st.height : st.width) }, 0) / (bs.length || 1)
       return { n: bs.length, x: +mid(0).toFixed(2), y: +mid(1).toFixed(2), k: Math.max(0, ...bs.map(b => +b.style.getPropertyValue('--k'))) } }) })
   // between two kinds the one gives way upward to the next: half way from the fifth to the sixth both are in sight, the sixth under the
   // fifth and not beside it (they stood side by side, and passed sideways)
   await hold(sixth.y - 270); await page.waitForTimeout(500)
   const between7 = (await laid7()).slice(4)
   check(between7.every(k => k.n > 0) && between7[1].y - between7[0].y > .4 && Math.abs(between7[1].x - between7[0].x) < .3, `half way from the fifth kind to the sixth: ${between7[0].n} and ${between7[1].n} of their plants are in sight, the sixth's ${(between7[1].y - between7[0].y).toFixed(2)} of the stage's height under the fifth's and ${(between7[1].x - between7[0].x).toFixed(2)} of its width beside them (under, not beside)`)
-  // leaving the last kind for the jars the eye draws back at once to the whole field, every kind small again as under the sentence, before
-  // any plant goes into a jar and before any terpene is named (they went in from their kind's stage, as large as they stood there)
-  await hold(sixth.y + 185); await page.waitForTimeout(700)
-  const drawn7 = await laid7(), named7 = await named()
+  // leaving the last kind for the jars its plants go up out of the stage, growing small as they go, and no other kind is in sight; further
+  // on the kinds come down into the jars out of the air, the last kind's own plants among them later (its plants stood on, as large as their kind's
+  // stage, while the jars came up under them; then the whole field came back and stood)
+  await to(sixth.y); await page.waitForTimeout(600)
+  const rest7 = (await laid7())[5]
+  await hold(sixth.y + 100); await page.waitForTimeout(600)
+  const left7 = await laid7()
+  await hold(sixth.y + 350); await page.waitForTimeout(600)
+  const rain7 = await laid7(), named7 = await named()
   await free()
-  check(drawn7.every(k => k.n > 0 && k.k < .6) && !named7, `13% of the way from the last kind to the jars: ${drawn7.filter(k => k.n > 0).length} of 6 kinds have plants in sight, the largest drawn at ${Math.max(...drawn7.map(k => k.k)).toFixed(2)} of its size (under 0.6: the whole field, as under the sentence), ${named7} terpenes named under the jars (none yet)`)
+  check(left7[5].n > 0 && left7[5].k < .95 && left7[5].y < rest7.y - .1 && left7.slice(0, 5).every(k => !k.n) && rain7.slice(0, 5).reduce((n, k) => n + k.n, 0) > 0 && named7 > 0, `leaving the last kind: 7% of the way to the jars its plants are drawn at ${left7[5].k.toFixed(2)} of their size (1 at rest) and stand ${(rest7.y - left7[5].y).toFixed(2)} of the stage higher, with ${left7.slice(0, 5).reduce((n, k) => n + k.n, 0)} plants of other kinds in sight (none); 24% of the way ${rain7.slice(0, 5).reduce((n, k) => n + k.n, 0)} plants of the other kinds are in sight on their way down out of the air (some should be), and ${named7} terpenes are named (some)`)
   await to(sixth.y + 1440)
   check(sixth.step === 5 && sixth.y === F + 1800 + 5 * 540 && (await at()).step === 6, `the list's last name leads to step ${sixth.step + 1}, ${sixth.y - F}px into the field (the sixth kind, at ${1800 + 5 * 540}); the pour's length on from there, step ${(await at()).step + 1} is named (the jars)`)
 
@@ -912,6 +922,15 @@ async page => {
   await page.locator('.bar .pick button[data-kind="50"]').click(); await page.waitForTimeout(2500)
   const clear7 = await page.evaluate(() => { const on = document.querySelector('.slide[data-on]'); return Math.round(on.querySelector('.copy > :first-child').getBoundingClientRect().top - document.querySelector('.blends h1').getBoundingClientRect().bottom) })
   check(clear7 >= 6, `at 1165×800 with the 50 g jar chosen: the page's first line ends ${clear7}px over the blend's heading (6 or more; under 0 it lies on it)`)
+  // the terpenes one by one are a way to the side: back under the sentence (here by the Escape key) they are folded away again, the field
+  // is as long as it was before they were asked for, and a scroll on from the sentence goes into the jars, not into the first kind
+  // (once unfolded they stayed in the scroll's way, on a page loaded again too)
+  await fresh(); await to(F + 900); await page.locator('.explore').click(); await toured()
+  const open7 = await top('.cup') - F
+  await page.keyboard.press('Escape'); await toured(); await still()
+  const folded7 = [await top('.cup') - F, (await at()).y - F, await page.evaluate(() => JSON.parse(sessionStorage.getItem('highforest') || '{}').long || 0)].join()
+  await flick()
+  check(open7 === 3240 + 900 + 5 * 540 && folded7 === '3240,900,0' && (await at()).step === 6, `the terpenes asked for and left by Escape: unfolded the field is ${open7}px long (${3240 + 900 + 5 * 540}); back under the sentence its length, the page's place in it and what is kept for a reload stand as ${folded7} (3240,900,0); a scroll on from there names step ${(await at()).step + 1} (7, the jars)`)
   // loaded again, the page finds itself as it was: with the terpenes unfolded and the third of them on the stage it is as long as it was,
   // at the same place, with the same kind named (it started folded again, a shorter page, and the place the browser brought back lay
   // somewhere else in it); and the blend that stood, the second, stands
