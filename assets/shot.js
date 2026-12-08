@@ -68,9 +68,9 @@ export const TIP = .1                         // and in radians above level, whe
 // in its own radii, and how high the eye may go over it (./hex.js, HEX)
 export const KINDS = {
   50: { ht: 2.207, top: .9, cm: 5.25, face: 0, rest: .22 },
-  130: { ht: 1.573, label: [.856, .155], rim: .966, eyes: [[TIP, 1.08, 1], [.26, 1.12, 1.3], [.42, 1.12, 1.3]], shade: [2.7, 1.6], ground: [3, 2.6], seal: [-.494, -.475, -.54], lid: 1.073, cm: 4.9, face: .42, rest: .22 },
-  260: { ht: 2.275, label: [1.52, .181], rim: .945, eyes: [[TIP, 1.08, 1.42], [.26, 1.12, 1.54], [.42, 1.12, 1.54]], shade: [3.05, 1.96], ground: [3.35, 2.75], seal: [-.895, -.753, -.835], lid: 1.79, cm: 8, face: .18, rest: .22 },
-  500: { ht: 3.4, label: [2.335, 1.008], rim: .945, eyes: [[TIP, 1.08, 2.08], [.26, 1.18, 2.06], [.42, 1.18, 2.06]], shade: [3.6, 2.52], ground: [3.9, 2.85], seal: [-.86, -.709, -.733], lid: 2.944, cm: 12.4, face: .18, rest: .22 },
+  130: { ht: 1.573, label: [.856, .155], rim: .966, eyes: [[TIP, 1.08, 1], [.22, 1.12, 1.3], [.42, 1.12, 1.3]], shade: [2.7, 1.6], ground: [3, 2.6], seal: [-.494, -.475, -.54], lid: 1.073, cm: 4.9, face: .42, rest: .22 },
+  260: { ht: 2.275, label: [1.52, .181], rim: .945, eyes: [[TIP, 1.08, 1.42], [.22, 1.12, 1.54], [.42, 1.12, 1.54]], shade: [3.05, 1.96], ground: [3.35, 2.75], seal: [-.895, -.753, -.835], lid: 1.79, cm: 8, face: .18, rest: .22 },
+  500: { ht: 3.4, label: [2.335, 1.008], rim: .945, eyes: [[TIP, 1.08, 2.08], [.22, 1.18, 2.06], [.42, 1.18, 2.06]], shade: [3.6, 2.52], ground: [3.9, 2.85], seal: [-.86, -.709, -.733], lid: 2.944, cm: 12.4, face: .18, rest: .22 },
 }
 const REACH = .06                             // how far past the last eye its pictures are moved
 const TAPS = 8                                // looks at the label while it turns
@@ -120,7 +120,7 @@ void main() {
   vec3 lid = e + d * ((form.x - e.y) / min(d.y, -1e-6));
   float r = length(lid.xz), rim = mix(WIDE, form.w, smoothstep(0., -1., lid.z / max(r, 1e-4)));
   bool top = e.y > form.x && D >= 0. && side.y > form.x, wall = D >= 0. && abs(side.y) <= form.x;
-  float past = !top ? 0. : d.y < 0. ? smoothstep(-1., 1., (r - rim) / max(fwidth(r), 1e-5)) : 1.;
+  float past = !top ? 0. : d.y < 0. && r < rim + 1. ? smoothstep(-1., 1., (r - rim) / max(fwidth(r), 1e-5)) : 1.;   // a radius past the rim is past: near the eye's level a pixel spans no end of lid, and a line would show there
   vec3 p = top ? lid : wall ? side : e + d;
   // a lug lifts the skirt's foot, and the skirt over it less the higher up: its picture is moved so, and under the lifted foot shows
   // what shows under the foot (the glass below is not moved)

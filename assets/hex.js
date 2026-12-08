@@ -44,10 +44,11 @@ const [TOP, FOOT] = HEX.label, GAP = .04                              // the lab
 // the room each blend stands in: its ground (tokens.css, --flood-*), as linear sRGB
 const ROOM = { sunshine: [0, .04716, .17524], 'soothing-berry': [.06252, .00593, .078], 'grounding-rest': [.00071, .05315, .01295] }
 // each honey: what a radius of it takes from red, green and blue, and how much of each it scatters back (white). Fitted so that, at rest,
-// the honey just over the label comes out as the 130 g jar's does on the page (assets/shot.js; tools/bake.py, HONEYS), within a few of 255:
-// Sunshine (95, 55, 37), Soothing Berry (119, 97, 66), Grounding Rest (49, 35, 33). This jar is drawn another way than the round jars are
-// traced, so the same numbers would not give the same honey (they gave it twice as bright)
-const HONEY = { sunshine: [[1.283, 2.862, 17.801], [.471, .471, .471]], 'soothing-berry': [[2.948, 3.497, 4.726], [3.878, 3.878, 3.878]], 'grounding-rest': [[1.909, 5.078, 41.213], [.122, .122, .122]] }
+// the honey just over the label (its median, as tools/shot-check.js reads it) comes out as the 130 g jar's does on the page (assets/shot.js;
+// tools/bake.py, HONEYS), within a few of 255: Sunshine (87, 39, 11) to the 130 g jar's (87, 39, 16), Soothing Berry (114, 92, 51) to
+// (114, 92, 51), Grounding Rest (43, 30, 14) to (43, 30, 14). This jar is drawn another way than the round jars are traced, so the same
+// numbers would not give the same honey (they gave it twice as bright)
+const HONEY = { sunshine: [[1.33, 3.118, 7.126], [.455, .455, .455]], 'soothing-berry': [[2.96, 3.49, 5.046], [3.454, 3.454, 3.454]], 'grounding-rest': [[3.457, 4.284, 5.733], [.731, .731, .731]] }
 const SCATTER = 1, PER = 23.8 / 31.2
 const GOLD = [.8, .6, .27]                                            // the lid's tin, as tools/bake.py has it
 // the studio of tools/bake.py about the jar's middle (x right, y up, z toward the eye; a taller jar's studio stands higher by as much,

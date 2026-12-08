@@ -13,13 +13,12 @@
 //     by no more than LABEL: with no panel on the labels, or the panel 10 degrees out of place, every label stands 22 to 67 from its proof.
 //   Measured when the proofs were made (2026-12-07, Chromium on SwiftShader), for sunshine, soothing-berry and grounding-rest: the label,
 //   the whole picture, the seal, the label turned to its back:
-//     130 g   1.95, 3.89, 3.04    1.90, 2.72, 2.28    0.69, 2.52, 1.51    2.16, 4.39, 3.63
-//     260 g   1.14, 3.60, 2.67    1.79, 2.90, 2.52    0.70, 1.64, 1.88    2.23, 5.00, 4.50
-//     500 g   1.29, 3.22, 2.80    1.73, 2.33, 2.28    0.68, 1.31, 2.42    2.08, 4.35, 4.00
-//   The limits stand about half as high again as the worst (the label's, LABEL, and the whole picture's, WHOLE, as they were set on
-//   2026-12-06, still do; the back's worst is under LABEL). The first jar shows the sum's own error. The other two also carry one known
-//   shortcut: the light on every label is the one traced in the first jar's blue room, which leaves their labels up to 5 of 255 too blue,
-//   more on the panel's white;
+//     130 g   2.00, 3.99, 3.06    1.79, 2.65, 2.24    0.87, 2.46, 2.20    2.29, 4.58, 3.71
+//     260 g   1.43, 3.68, 2.60    1.99, 3.03, 2.46    1.12, 1.73, 1.19    2.36, 5.10, 4.48
+//     500 g   1.48, 3.31, 2.60    1.90, 2.57, 2.15    0.74, 1.16, 0.92    2.07, 4.30, 3.87
+//   The limits, set on 2026-12-06 and 2026-12-07 at about half as high again as the worst then, still hold (the back's worst is under
+//   LABEL). The first jar shows the sum's own error. The other two also carry one known shortcut: the light on every label is the one
+//   traced in the first jar's blue room, which leaves their labels up to 5 of 255 too blue, more on the panel's white;
 //   and the check itself sees a label out of place: a jar turned a hundredth of a radian fits better moved (by two pixels, at the
 //   proofs' size).
 // The lugs are not held here: each lifts the skirt's foot by about 3 pixels at the proofs' size, in a band that is dark either way.
@@ -29,18 +28,30 @@
 // more than TIPPED on average, and its seal (over the lid's top too, once the eye is above it) by no more than SEAL_TIPPED; a jar tipped
 // two hundredths further fits better moved. Measured 2026-12-07 over the jar and its edge, then over the whole picture, then its seal,
 // then how far the same jar untipped is from that proof:
-//   130 g   at 0.18    6.37, 4.07, 0.87, 37      at 0.34    3.75, 2.55, 0.80, 57
-//   260 g   at 0.21    7.15, 5.52, 3.62, 28      at 0.4     4.01, 3.20, 1.00, 46
-//   500 g   at 0.175   8.91, 7.70, 1.64, 21      at 0.325   7.53, 5.91, 1.85, 37      at 0.48   6.13, 4.82, 1.28, 50
-// The lowest is the worst in each because the two eyes it lies between do not stand in the same studio: the
-// level eye has the back lamp in its mirrors, a raised eye a pale card (tools/bake.py, aim), and halfway the
-// glass under the lid shows half of each. The taller the jar, the further a step between two eyes moves its
-// lid: with three eyes the 500 g jar stood 12.2 from Cycles halfway up its first step, so it has a fourth.
+//   130 g   at 0.16    4.30, 2.72, 0.85, 30      at 0.32    4.26, 2.93, 1.06, 54
+//   260 g   at 0.16    5.26, 3.91, 1.82, 24      at 0.32    4.47, 3.49, 2.38, 45
+//   500 g   at 0.16    5.99, 5.16, 1.26, 18      at 0.32    6.16, 4.87, 3.12, 36
+// Every eye stands in one studio (tools/bake.py, aim), so halfway between two the glass shows one light; what is left is the shape: the
+// taller the jar, the further a step between two eyes moves its lid, so the 500 g jar is the worst.
+// One setup for every size, and one look (Oklab, ×100, the median of the pixels read):
+//   every round jar has the 130 g jar's eyes and rest (KINDS eyes and rest: tools/bake.py, TIPS), the rest the first of the higher eyes,
+//   so at rest one eye's pictures stand alone;
+//   at rest, a blend's label ground (its top margin, at the front) is within GROUND of the 130 g jar's: 1.0, 3.8, 1.2 at 260 g and 1.5,
+//   4.7, 2.4 at 500 g (before the labels were aligned, tools/labels.py align, 4.3 to 9.2);
+//   at rest, a blend's honey just over the label is within SIZES of the 130 g jar's, the 50 g jar's too: 1.9, 2.7, 2.0 at 260 g, 2.1,
+//   2.4, 2.3 at 500 g, and 0.5, 0.0, 0.0 at 50 g (./hex.js's HONEY is fitted to this very reading); and in each jar the three blends'
+//   honeys are at least HONEY apart (10.2 to 25.1). SIZES is HONEY: a size's honey is nearer its own blend's than two blends may come;
+//   tipped from TIP to past its last eye, at nine tilts, a jar's honey and the middle of its label step by no more than TILT from one
+//   tilt to the next and drift by no more than DRIFT in all (each kind's Sunshine jar): steps at most 0.4 and 0.4 at 130 g, 0.7 and
+//   0.7 at 260 g, 1.3 and 0.7 at 500 g; drifts 0.4 and 0.7, 1.1 and 1.5, 1.7 and 1.6 (the honey's, then the label's).
+//   Each fails when broken (2026-12-07): the 500 g jar's eyes at .25 and .4; the larger labels as they were before aligned (grounds 7.3
+//   to 9.1 off); the honeys as they were (sizes 8.0 to 34.3 off, blends 0.4 to 5.8 apart); the 50 g jar's honeys as they were (8.3 to
+//   14.7 off); the 130 g jar's lowest eye as traced before, in another studio (a step of 12.9, a drift of 17.7).
 // A Playwright function, not a module: hand it a page of a browser that has WebGL2, with the repo served at
 // localhost:4173 (python3 -m http.server 4173). It returns the list of failures; an empty list is a pass.
 //   const failures = await (eval(readFileSync('tools/shot-check.js', 'utf8')))(page)
 async (page) => {
-  const base = 'http://localhost:4173', failures = [], LABEL = 5.7, WHOLE = 3.4, TIPPED = 9.9, SEAL = 4, SEAL_TIPPED = 5.5, SEALS = 10000, GROUND = 99, HONEY = 8, SIZES = 99, TILT = 99, DRIFT = 99
+  const base = 'http://localhost:4173', failures = [], LABEL = 5.7, WHOLE = 3.4, TIPPED = 9.9, SEAL = 4, SEAL_TIPPED = 5.5, SEALS = 10000, GROUND = 7, HONEY = 8, SIZES = HONEY, TILT = 2, DRIFT = 2.5
   // a file just changed is asked for again, not taken from the browser's memory of it (the server sets no term on that memory). Chromium only;
   // let go of at the end, or the next check on this page would run without that memory too (the atlas's check counts on pictures it has already seen)
   const net = await page.context().newCDPSession(page).then(async s => { await s.send('Network.enable'); await s.send('Network.setCacheDisabled', { cacheDisabled: true }); return s }).catch(() => null)
@@ -50,7 +61,7 @@ async (page) => {
     const { default: jars, IDS, KINDS, TIP } = await import(base + '/assets/shot.js')
     const EYE = 7.5, FACE = .42, BACK = 1.75, REACH = 3                     // the eye, as in shot.js; the proofs' turns, the front and the panel's (tools/bake.py, FACE and BACK); how far a better fit is looked for, pixels
     const WIDE = 1.004, STRIP = .223, TAB = .35                             // the label's cylinder; the seal's half width round it, and how far it reaches onto the lid's top (tools/bake.py)
-    const BETWEEN = [.18, .34]                                              // tools/bake.py, TIP_PROOFS: the eyes every kind's tipped proofs were traced from
+    const BETWEEN = [.16, .32]                                              // tools/bake.py, TIP_PROOFS: the eyes every kind's tipped proofs were traced from
     const load = url => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(Error('No picture at ' + url)); im.src = url })
     const pen = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true })
     const read = (im, w, h) => { const p = pen(w, h); p.drawImage(im, 0, 0, w, h); return p.getImageData(0, 0, w, h).data }

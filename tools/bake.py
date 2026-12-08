@@ -148,26 +148,27 @@ MURK = 20                         # the most a radius of honey may scatter back:
 # the page shows one honey
 SAME = {'sunshine': (90, 43, 20), 'soothing-berry': (124, 96, 55), 'grounding-rest': (47, 33, 14)}
 # honey: what a radius of it takes from red, green and blue; how much light it scatters back, and in what colour. Each blend's own, as
-# `fit` makes it (python tools/bake.py [260|500] fit, 2026-12-07), at rest: in the 130 g jar its honey just over the label comes out at
-# Sunshine (90, 43, 20) and Grounding Rest (47, 33, 14), the photograph's (LOOK) within a few of 255, and Soothing Berry (124, 96, 55),
+# `fit` makes it (python tools/bake.py [260|500] fit, 2026-12-07), the same at rest and from the highest eye: in the 130 g jar its honey
+# just over the label comes out at Sunshine (90, 43, 19) and Grounding Rest (46, 32, 15), the photograph's (LOOK) within a few of 255,
+# and Soothing Berry (118, 96, 55),
 # as light and as yellow as this studio lets it come (it scatters all MURK allows); in the larger jars at the same (SAME). Not physical:
 # in a dark room a honey shows its colour only by what it sends back, so these scatter more than clear honey does, and a honey that
 # scatters is lighter the more of it there is, so each size has its own numbers for one look
 HONEYS = {
     '130': {
-        'sunshine':       ((.689, 4.826, 30), 2.324, (1, 1, 1)),
-        'soothing-berry': ((2.99, 7.886, 30), 20, (1, 1, 1)),
-        'grounding-rest': ((2.212, 4.808, 20.7), 1.396, (1, 1, 1)),
+        'sunshine':       ((.659, 4.739, 30), 2.201, (1, 1, 1)),
+        'soothing-berry': ((3.552, 7.54, 30), 20, (1, 1, 1)),
+        'grounding-rest': ((2.254, 4.909, 17.26), 1.461, (1, 1, 1)),
     },
     '260': {
-        'sunshine':       ((1.066, 5.507, 26.03), 1.976, (1, 1, 1)),
-        'soothing-berry': ((2.408, 6.727, 25.32), 12.377, (1, 1, 1)),
-        'grounding-rest': ((2.466, 4.61, 24.37), 1.061, (1, 1, 1)),
+        'sunshine':       ((1.048, 5.579, 24.67), 2.06, (1, 1, 1)),
+        'soothing-berry': ((2.786, 6.558, 24.26), 12.784, (1, 1, 1)),
+        'grounding-rest': ((2.471, 4.663, 22.16), 1.07, (1, 1, 1)),
     },
     '500': {
-        'sunshine':       ((1.601, 5.429, 24.18), 2.333, (1, 1, 1)),
-        'soothing-berry': ((2.547, 6.976, 26.17), 16.038, (1, 1, 1)),
-        'grounding-rest': ((2.793, 4.438, 21.57), 1.127, (1, 1, 1)),
+        'sunshine':       ((1.572, 5.521, 22.27), 2.435, (1, 1, 1)),
+        'soothing-berry': ((2.903, 6.816, 25.23), 17.086, (1, 1, 1)),
+        'grounding-rest': ((2.787, 4.512, 18.58), 1.199, (1, 1, 1)),
     },
 }[KIND]
 GOLD = (.8, .6, .27)
@@ -600,34 +601,37 @@ def stills(samples=1536, k=None):
         save(f'{ROOT}/assets/jars/photo/{id}.webp', rgb, al)
 
 def fit(rounds=10, px=100, samples=64):
-    """Each blend's honey made to look as the shop photographed it (LOOK) in the 130 g jar, and in a larger jar as it then looks in the
-    130 g jar (SAME), in this studio, on its own ground: the honey just over the label, as the page draws it at rest. Physical truth is let go where it must be: in a dark room a honey shows its
-    colour only by the light it sends back, so it scatters as much as that takes (white light, at most MURK), and takes from red, green and
-    blue what gives the hue; and a honey that scatters looks lighter the more of it there is, so each size has its own. Each round corrects
-    the hue by what a radius takes (Beer and Lambert, through about a radius) and the lightness by how much it scatters. Prints this size's
-    HONEYS."""
-    tip = TIPS[0]                     # the eye a page rests a jar at stands on this one (assets/shot.js, KINDS rest)
-    k = aim(build(), tip)
-    e, up = np.array([0, EYE * sin(tip), EYE * cos(tip)]), np.array([0, cos(tip), -sin(tip)])
-    row = lambda z: round((TH - (e + (np.array([0, z - HT / 2, 1]) - e) * (EYE * EYE / ((e - np.array([0, z - HT / 2, 1])) @ e))) @ up) * int(px))
-    band = (slice(row(LABEL[0] + .12), row(LABEL[0] + .03)), slice(round((TW - .4) * int(px)), round((TW + .4) * int(px))))    # the jar's front, just over the label
-    Y = np.array([.2126, .7152, .0722])
-    patch = lambda: np.maximum(np.median(tone(shoot(k, 'fit', (TW, TH), int(px), int(samples))[band][..., :3].reshape(-1, 3) * GAIN), 0), 1e-5)
+    """Each blend's honey made to look as the owner photographed it (LOOK) in the 130 g jar, and in a larger jar as it then looks in the
+    130 g jar (SAME), in this studio, on its own ground, and the same from the eye a page rests a jar at and from the highest it raises it
+    to: the honey just over the label (from .03 to .12 radii over its top edge, the jar's front). Physical truth is let go where it must be:
+    in a dark room a honey shows its colour only by the light it sends back, so it scatters as much as that takes (white light, at most
+    MURK), and takes from red, green and blue what gives the hue; a honey that scatters too much glows where the key's light falls into it
+    from above, which the highest eye sees; and a honey that scatters looks lighter the more of it there is, so each size has its own.
+    Each round corrects the hue by what a radius takes (Beer and Lambert, through about a radius) and the lightness by how much it scatters,
+    by what the two eyes are off by between them. Prints this size's HONEYS."""
+    k, Y = build(), np.array([.2126, .7152, .0722])
+    def patch(tip):
+        aim(k, tip)
+        e, up = np.array([0, EYE * sin(tip), EYE * cos(tip)]), np.array([0, cos(tip), -sin(tip)])
+        row = lambda z: round((TH - (e + (np.array([0, z - HT / 2, 1]) - e) * (EYE * EYE / ((e - np.array([0, z - HT / 2, 1])) @ e))) @ up) * int(px))
+        a = shoot(k, 'fit', (TW, TH), int(px), int(samples))[row(LABEL[0] + .12):row(LABEL[0] + .03), round((TW - .4) * int(px)):round((TW + .4) * int(px))]
+        return np.maximum(np.median(tone(a[..., :3].reshape(-1, 3) * GAIN), 0), 1e-5)
     for id, name in IDS.items():
         take, back = np.array(HONEYS[id][0], float), HONEYS[id][1]
         stand(k, id, token(f'flood-{name}')); ink(k, 'black'); seen(k, lugs=False)
-        want = decode(np.array(LOOK[id]) / 255)
-        if KIND != '130':     # the 130 g jar's honey seen through this jar's own glass, which there mirrors the pale card: what the glass gives with the honey black
+        want = [decode(np.array(LOOK[id]) / 255)] * 2
+        if KIND != '130':     # the 130 g jar's honey seen through this jar's own glass, which mirrors the room: what the glass gives with the honey black
             HONEYS[id] = ((30, 30, 30), 0, (1, 1, 1)); pour(k, id)
-            want = decode(np.array(SAME[id]) / 255) + patch()
-        want = np.maximum(want, .002)
+            want = [decode(np.array(SAME[id]) / 255) + patch(tip) for tip in TIPS]
+        want = [np.maximum(w, .002) for w in want]
         for n in range(int(rounds) + 1):
             HONEYS[id] = (tuple(take), back, (1, 1, 1)); pour(k, id)
-            got = patch()
-            print(f'{KIND} g {id} round {n}: drawn {np.round(encode(got) * 255).astype(int)}, wanted {np.round(encode(want) * 255).astype(int)}; taking {np.round(take, 2)}, scattering {back:.3f}', flush=True)
+            got = [patch(tip) for tip in TIPS]
+            print(f'{KIND} g {id} round {n}: drawn ' + ', '.join(f'at {tip} {np.round(encode(g) * 255).astype(int)}' for tip, g in zip(TIPS, got)) +
+                  f', wanted {np.round(encode(want[0]) * 255).astype(int)}; taking {np.round(take, 2)}, scattering {back:.3f}', flush=True)
             if n == int(rounds): break
-            back = float(np.clip(back * (want @ Y / (got @ Y)) ** .8, .01, MURK))
-            take = np.clip(take + np.log(got / (got @ Y) / (want / (want @ Y))), .02, 30)
+            back = float(np.clip(back * np.exp(np.mean([np.log(w @ Y / (g @ Y)) for w, g in zip(want, got)])) ** .8, .01, MURK))
+            take = np.clip(take + np.mean([np.log(g / (g @ Y) / (w / (w @ Y))) for w, g in zip(want, got)], 0), .02, 30)
     print(f"    '{KIND}': {{\n" + ''.join(f"        '{id}': {(tuple(np.round(t, 3).tolist()), round(b, 3), h)},\n" for id, (t, b, h) in HONEYS.items()) + '    },')
 
 def above(id='sunshine', samples=1536):
