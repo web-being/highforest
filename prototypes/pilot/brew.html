@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One teaspoon makes a cup, live</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+/* the cup being made, drawn live by assets/brew.js as the home page will use it: a part five screens tall whose stage stands still while
+   the scroll passes it. The scroll is the story: each screen of it one step, played forward or back as far as the scroll has come, so that
+   a scroll too quick skips nothing; the step being done is marked. The heading and the steps lie over the canvas, which fills the stage; the scene keeps to the room beside them (under them on a narrow stage). A drag on the jar or the mug turns it, elsewhere
+   it turns the eye round the cup; a fine pointer leans it. ?clock: the older way, the scroll asking for a rest and the scene playing to it */
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-m, 1.125rem)/1.45 var(--font-body, system-ui, sans-serif); }
+.lead, .after { display: grid; place-items: center; height: 100svh; color: var(--color-muted); font: 600 var(--text-xs, .8rem)/1.3 var(--font-label, var(--font-display)); letter-spacing: .14em; text-transform: uppercase; }
+.cup { position: relative; height: 500svh; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: grid; grid-template: "head" auto "." 1fr "steps" auto / minmax(0, 1fr); padding: 5rem var(--inset, 1.25rem) var(--space-6, 2rem); box-sizing: border-box; cursor: grab; user-select: none; -webkit-user-select: none; }
+.stage:active { cursor: grabbing; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage header, .steps { position: relative; z-index: 1; pointer-events: none; }
+h2 { grid-area: head; margin: 0; max-width: 11em; font: 700 clamp(1.75rem, 8vw, 3.5rem)/.95 var(--font-display); text-transform: uppercase; }
+.steps { grid-area: steps; display: grid; margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-4, 1rem); padding-block: var(--space-3, .75rem); }
+.steps b { font: 700 clamp(3rem, 2rem + 3vw, 4.5rem)/.85 var(--font-display); white-space: nowrap; }
+.steps p { margin: 0; font: 600 var(--text-l, 1.375rem)/1.1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
+.steps li:not([data-on]) { display: none; }
+.steps .sum { grid-template-columns: minmax(0, 1fr); gap: var(--space-2, .5rem); }
+@media (min-width: 861px) and (min-aspect-ratio: 1/1) {
+  .stage { grid-template: "head" auto "steps" 1fr / minmax(0, 30rem); padding-top: 6rem; }
+  .steps { align-self: center; }
+  .steps li:not(.sum) { grid-template-columns: 5.25rem minmax(0, 1fr); }
+  .steps li { border-top: 1px solid var(--color-rule); opacity: .62; transition: opacity var(--dur-morph, .4s) var(--ease-out, ease-out); }
+  .steps li:not([data-on]) { display: grid; }
+  .steps li[data-on] { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<div class="lead">Scroll</div>
+<section class="cup" id="cup">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <header><h2>One teaspoon makes a cup</h2></header>
+    <ol class="steps">
+      <li><b>½</b><p>cold or room-temperature water</p></li>
+      <li><b>½</b><p>boiling water</p></li>
+      <li><b>1</b><p>heaping teaspoon of honey, stirred in</p></li>
+      <li class="sum"><b>40–50&nbsp;°C</b><p>104–122&nbsp;°F in the cup: warm, not boiling</p></li>
+    </ol>
+  </div>
+</section>
+<div class="after">The end of the part</div>
+<script type="module">
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+const part = $('.cup'), stage = $('.stage'), cv = $('.stage canvas'), steps = $$('.steps li'), wide = matchMedia('(min-width: 861px) and (min-aspect-ratio: 1/1)')
+// the step being done is marked from the moment its beat starts, and stays marked at the rest after it
+const brew = await (await import('../../assets/brew.js')).default(cv, { step: b => steps.forEach((el, i) => el.toggleAttribute('data-on', i === b)) })
+self.brew = brew                                       // for a harness that drives it
+// the canvas fills the stage; the scene's room is what is right of the steps on a wide stage, and on a narrow one what is between the
+// heading and the step shown under it, as high as the tallest step stands
+const tallest = () => {                              // the steps' top with each shown in turn: the highest of them
+  const on = steps.map(el => el.hasAttribute('data-on'))
+  const top = Math.min(...steps.map(li => (steps.forEach(el => el.toggleAttribute('data-on', el === li)), $('.steps').getBoundingClientRect().top)))
+  steps.forEach((el, i) => el.toggleAttribute('data-on', on[i]))
+  return top
+}
+const fit = () => {
+  const r = stage.getBoundingClientRect(), list = $('.steps').getBoundingClientRect(), head = $('header').getBoundingClientRect()
+  const room = wide.matches ? { x: list.right - r.left + 24, y: 16, w: r.right - list.right - 24, h: r.height - 32 } : { x: 0, y: head.bottom - r.top, w: r.width, h: Math.max(tallest() - head.bottom, 120) }
+  brew.size(r.width, r.height, +new URLSearchParams(location.search).get('ratio') || 2, room)   // ?ratio=1 for a slow harness
+}
+fit(); new ResizeObserver(fit).observe(stage); wide.onchange = fit; document.fonts.ready.then(fit)   // the steps' height is known once their face has come
+brew.hand(stage)
+// how far the scroll has come through the part, in screens: the story's place
+const place = () => Math.min(4, Math.max(0, -part.getBoundingClientRect().top / innerHeight))
+if (new URLSearchParams(location.search).has('clock')) {
+  let settled
+  const still = () => { clearTimeout(settled); settled = setTimeout(() => brew.go(Math.round(place())), 'onscrollend' in self ? 0 : 140) }
+  addEventListener('onscrollend' in self ? 'scrollend' : 'scroll', still, { passive: true })
+  new IntersectionObserver(([e]) => { brew.live(e.isIntersecting); if (e.isIntersecting) brew.go(Math.round(place())) }).observe(stage)
+} else {
+  let asked = 0
+  addEventListener('scroll', () => asked ||= requestAnimationFrame(() => { asked = 0; brew.seek(place()) }), { passive: true })
+  brew.seek(place())
+  new IntersectionObserver(([e]) => brew.live(e.isIntersecting)).observe(stage)
+}
+</script>
+</body>
+</html>

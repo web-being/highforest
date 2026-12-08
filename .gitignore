@@ -1,3 +1,11 @@
 .playwright-mcp/
 .DS_Store
 __pycache__/
+
+# kept on this machine only: fetched and generated sources, working papers, comparison pictures
+/assets/jars/src/
+/assets/plants/src/
+/docs/
+/todo.md
+/prototypes/pilot/*.jpg
+/prototypes/pilot/*.png

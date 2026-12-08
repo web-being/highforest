@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The jar, live beside baked</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+/* the hero's jar drawn live (assets/glass.js) beside the jar put together from tools/bake.py's pictures (assets/shot.js), at one pose:
+   a pointer on either turns it (across) and tips it (up and down); the size and the blend are chosen below. ?one: the live jar alone */
+body { margin: 0; height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--ground); color: #fff; font: 500 .9rem/1.3 var(--font-body, system-ui, sans-serif); }
+main { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; touch-action: none; cursor: grab; }
+main:active { cursor: grabbing; }
+body.one main { grid-template-columns: 1fr; }
+body.one .baked { display: none; }
+figure { position: relative; margin: 0; min-width: 0; }
+figure canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+figcaption { position: absolute; left: 1rem; top: .75rem; opacity: .7; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; padding: .75rem 1rem; background: rgb(0 0 0 / .2); }
+nav span { display: flex; gap: .25rem; }
+button { font: inherit; color: inherit; background: none; border: 1px solid rgb(255 255 255 / .35); border-radius: 99px; padding: .25rem .7rem; cursor: pointer; }
+button[aria-pressed="true"] { background: rgb(255 255 255 / .9); color: #000; }
+output { margin-left: auto; opacity: .75; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <figure class="live"><canvas></canvas><figcaption>live: assets/glass.js</figcaption></figure>
+  <figure class="baked"><canvas></canvas><figcaption>baked: assets/shot.js</figcaption></figure>
+</main>
+<nav>
+  <span data-set="kind"><button value="130">130 g</button><button value="260">260 g</button><button value="500">500 g</button></span>
+  <span data-set="id"><button value="sunshine">Sunshine</button><button value="soothing-berry">Soothing Berry</button><button value="grounding-rest">Grounding Rest</button></span>
+  <button data-rest>rest</button>
+  <output></output>
+</nav>
+<script type="module">
+import glass from '../../assets/glass.js'
+import shot, { KINDS } from '../../assets/shot.js'
+
+const q = new URLSearchParams(location.search)
+if (q.has('one')) document.body.classList.add('one')
+// the page's ground for each blend (tokens.css --flood-*), as sRGB 0..255: the ground the jar stands on and its shadow is laid over
+const FLOOD = { sunshine: [.36, .11, 252], 'soothing-berry': [.30, .115, 322], 'grounding-rest': [.33, .085, 152] }
+const srgb = ([l, c, h]) => {
+  const a = c * Math.cos(h * Math.PI / 180), b = c * Math.sin(h * Math.PI / 180), L = (l + .3963377774 * a + .2158037573 * b) ** 3, M = (l - .1055613458 * a - .0638541728 * b) ** 3, S = (l - .0894841775 * a - 1.2914855480 * b) ** 3
+  return [4.0767416621 * L - 3.3077115913 * M + .2309699292 * S, -1.2684380046 * L + 2.6097574011 * M - .3413193965 * S, -.0041960863 * L - .7034186147 * M + 1.7076147010 * S]
+    .map(v => Math.max(0, v)).map(v => 255 * (v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055))
+}
+const pose = { kind: +(q.get('kind') || 130), id: q.get('id') || 'sunshine', turn: 0, tip: 0, roll: +(q.get('roll') || 0) }
+const rest = () => { pose.turn = KINDS[pose.kind].face; pose.tip = KINDS[pose.kind].rest }
+rest()
+if (q.has('turn')) pose.turn = +q.get('turn')
+if (q.has('tip')) pose.tip = +q.get('tip')
+
+const [liveCv, bakedCv] = document.querySelectorAll('canvas'), out = document.querySelector('output')
+const t0 = performance.now()
+const live = await glass(liveCv, pose.kind)
+const ready = performance.now() - t0
+const baked = q.has('one') ? null : await shot(bakedCv, pose.kind)
+self.live = live; self.baked = baked; self.pose = pose
+
+const sizes = () => { for (const [cv, d] of [[liveCv, live], [bakedCv, baked]]) d?.size(cv.clientWidth, cv.clientHeight, devicePixelRatio) }
+const item = cv => {
+  const h = Math.min(cv.clientHeight * .6, cv.clientWidth * .7 * KINDS[pose.kind].ht / 2)        // as tall as the stage lets it be, and no wider than it
+  return { id: pose.id, kind: pose.kind, x: cv.clientWidth / 2, y: cv.clientHeight * .47, h, turn: pose.turn, tip: pose.tip, roll: pose.roll, a: 1, shadow: 1, ground: srgb(FLOOD[pose.id]) }
+}
+let raf = 0, frames = 0, spent = 0
+const render = () => {
+  raf = 0
+  const t = performance.now()
+  live([item(liveCv)])
+  baked?.([item(bakedCv)])
+  spent += performance.now() - t; frames++
+  out.textContent = `${pose.kind} g ${pose.id}   turn ${pose.turn.toFixed(2)}   tip ${pose.tip.toFixed(2)}   ready in ${ready.toFixed(0)} ms`
+}
+const ask = () => raf ||= requestAnimationFrame(render)
+self.render = render; self.item = item; self.canvases = [liveCv, bakedCv]
+const ground = () => document.body.style.setProperty('--ground', `rgb(${srgb(FLOOD[pose.id]).join(' ')})`)
+const mark = () => document.querySelectorAll('[data-set] button').forEach(b => b.setAttribute('aria-pressed', String(b.value == pose[b.parentNode.dataset.set])))
+document.querySelectorAll('[data-set] button').forEach(b => b.onclick = async () => {
+  const k = b.parentNode.dataset.set
+  if (k == 'kind') { await Promise.all([live.kind(+b.value), baked?.kind(+b.value)]); pose.kind = +b.value; rest() } else pose.id = b.value
+  ground(); mark(); ask()
+})
+document.querySelector('[data-rest]').onclick = () => { rest(); ask() }
+// a pointer turns the jar across and tips it up and down, as the hero's does
+let held = null
+const main = document.querySelector('main')
+main.onpointerdown = e => { held = [e.clientX, e.clientY, pose.turn, pose.tip]; main.setPointerCapture(e.pointerId) }
+main.onpointermove = e => { if (!held) return; pose.turn = held[2] + (e.clientX - held[0]) / 120; pose.tip = Math.min(.6, Math.max(.04, held[3] + (e.clientY - held[1]) / 300)); ask() }
+main.onpointerup = main.onpointercancel = () => { held = null }
+addEventListener('resize', () => { sizes(); ask() })
+ground(); mark(); sizes()
+await baked?.tips
+ask()
+</script>
+</body>
+</html>
