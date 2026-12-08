@@ -61,6 +61,7 @@
   --honey-light: oklch(95% 0.07 95);
   /* a cup: its water before the honey is stirred in, and after */
   --water: oklch(91% 0.025 220);
+  --sky: oklch(86% 0.045 225);   /* over the water: the top of the ground the cup is made on, which runs down into --water */
   --tea: oklch(85% 0.115 86);
   /* a printed label: its paper and its ink */
   --label: oklch(100% 0 0);

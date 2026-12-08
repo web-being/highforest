@@ -393,7 +393,7 @@ async page => {
   await free(); await to(F + 900); await page.waitForTimeout(400)
   const [dive1, dive2] = await page.evaluate(() => new Promise(done => {
     const spots = () => [...document.querySelectorAll('.field .step:not(:last-of-type)')].map(st => [...st.querySelectorAll('.bit')].map(el => { const at = [...el.style.translate.matchAll(/-50% ([+-]) (-?[\d.]+)px/g)].map(m => (m[1] === '-' ? -1 : 1) * m[2]); return getComputedStyle(el).visibility === 'hidden' || at.length !== 2 ? null : at }))
-    const lemon = [...document.querySelectorAll('.field .step:first-of-type .bit')], small = Math.min(...lemon.map(el => +el.style.getPropertyValue('--k') || 1)), near = () => (Math.max(...lemon.map(el => +el.style.getPropertyValue('--k') || 0)) - small) / (1 - small), got = [], t0 = performance.now()
+    const lemon = [...document.querySelectorAll('.field .step:first-of-type .bit')], small = Math.min(...lemon.map(el => +el.style.scale || 1)), near = () => (Math.max(...lemon.map(el => +el.style.scale || 0)) - small) / (1 - small), got = [], t0 = performance.now()
     const look = () => { if (near() > (got.length ? .3 : .06)) got.push(spots()); got.length === 2 || performance.now() - t0 > 8000 ? done(got.length === 2 ? got : [spots(), spots()]) : requestAnimationFrame(look) }
     document.querySelector('.explore').click(); look()
   }))
@@ -478,7 +478,7 @@ async page => {
   const falling = () => page.evaluate(() => {
     const st = document.querySelector('.field .stage'), s = st.getBoundingClientRect(), trio = st.querySelector('.trio'), figs = [...trio.querySelectorAll('figure')].map(el => el.getBoundingClientRect())
     const ys = [...st.querySelectorAll('.step:not(:last-of-type) .bit')].filter(el => getComputedStyle(el).visibility !== 'hidden').map(el => { const r = el.getBoundingClientRect(); return (r.top + r.height / 2 - s.top) / s.height })
-    return { falls: [...st.querySelectorAll('.step:not(:last-of-type) .bit')].filter(el => getComputedStyle(el).visibility !== 'hidden' && +el.style.getPropertyValue('--k') < .9).length, lids: [...st.querySelectorAll('.trio .lid')].map(el => +(+getComputedStyle(el).opacity).toFixed(2)).join(), jars: figs.every(r => r.top > s.top && r.bottom < s.bottom && r.left >= s.left && r.right <= s.right), feet: Math.max(...figs.map(r => (r.bottom - s.top) / s.height)), flying: ys.length, lowest: Math.max(...ys), high: ys.filter(y => y < .5).length }
+    return { falls: [...st.querySelectorAll('.step:not(:last-of-type) .bit')].filter(el => getComputedStyle(el).visibility !== 'hidden' && +el.style.scale < .9).length, lids: [...st.querySelectorAll('.trio .lid')].map(el => +(+getComputedStyle(el).opacity).toFixed(2)).join(), jars: figs.every(r => r.top > s.top && r.bottom < s.bottom && r.left >= s.left && r.right <= s.right), feet: Math.max(...figs.map(r => (r.bottom - s.top) / s.height)), flying: ys.length, lowest: Math.max(...ys), high: ys.filter(y => y < .5).length }
   })
   // The pour, on a page whose terpenes have not been asked for: the scroll goes from the sentence into the jars, which come up slowly,
   // and the field's plants go into them with it, all the way of the jars' coming: every plant sets out as the jars begin to come and
@@ -499,7 +499,7 @@ async page => {
   check(/^(\d+) of \1$/.test(sized6) && fetched.slice(pour6).every(u => !/\/assets\/plants\/[a-z0-9-]+\.webp$/.test(u)), `the field's plants on a page not unfolded: ${sized6} are the small pictures, and ${fetched.slice(pour6).filter(u => /\/assets\/plants\/[a-z0-9-]+\.webp$/.test(u)).length} full ones have been asked for (none should)`)
   check(fall.lids === '0,0,0' && await named() === 0 && sown6 > 20, `the pour 6% of its way: the lids stand at ${fall.lids}, ${await named()} terpenes are named under the jars (none should be yet), ${sown6} plants of the field are in sight (none should have left it)`)
   const placed = () => page.evaluate(() => [...document.querySelectorAll('.field .step:not(:last-of-type) .bit')].map(el => getComputedStyle(el).visibility === 'hidden' ? '' : el.style.translate).join('|'))
-  const going7 = () => page.evaluate(() => [...document.querySelectorAll('.field .step:not(:last-of-type) .bit')].filter(el => getComputedStyle(el).visibility !== 'hidden' && +el.style.getPropertyValue('--k') < .385).length)
+  const going7 = () => page.evaluate(() => [...document.querySelectorAll('.field .step:not(:last-of-type) .bit')].filter(el => getComputedStyle(el).visibility !== 'hidden' && +el.style.scale < .385).length)
   await page.evaluate(y => { clearInterval(self.held); scrollTo(0, y) }, F + 900 + 475); await page.waitForTimeout(1500)
   fall = await falling()
   const third6 = await going7(), some = await named(), was6 = await placed()
@@ -556,7 +556,7 @@ async page => {
   // where each kind's plants stand: the mean place of those in sight, in parts of the stage from its middle, and their largest size
   const laid7 = () => page.evaluate(() => { const st = document.querySelector('.field .stage').getBoundingClientRect()
     return [...document.querySelectorAll('.field .step:not(:last-of-type)')].map(step => { const bs = [...step.querySelectorAll('.bit')].filter(b => { if (getComputedStyle(b).visibility === 'hidden') return false; const r = b.getBoundingClientRect(); return r.bottom > st.top + 8 && r.top < st.bottom - 8 && r.right > st.left + 8 && r.left < st.right - 8 }), mid = k => bs.reduce((n, b) => { const r = b.getBoundingClientRect(); return n + (k ? r.top + r.height / 2 - st.top - st.height / 2 : r.left + r.width / 2 - st.left - st.width / 2) / (k ? st.height : st.width) }, 0) / (bs.length || 1)
-      return { n: bs.length, x: +mid(0).toFixed(2), y: +mid(1).toFixed(2), k: Math.max(0, ...bs.map(b => +b.style.getPropertyValue('--k'))) } }) })
+      return { n: bs.length, x: +mid(0).toFixed(2), y: +mid(1).toFixed(2), k: Math.max(0, ...bs.map(b => +b.style.scale)) } }) })
   // between two kinds the one gives way upward to the next: half way from the fifth to the sixth both are in sight, the sixth under the
   // fifth and not beside it (they stood side by side, and passed sideways)
   await hold(sixth.y - 270); await page.waitForTimeout(500)
@@ -569,10 +569,10 @@ async page => {
   const rest7 = (await laid7())[5]
   await hold(sixth.y + 100); await page.waitForTimeout(600)
   const left7 = await laid7()
-  await hold(sixth.y + 350); await page.waitForTimeout(600)
+  await hold(sixth.y + 300); await page.waitForTimeout(600)
   const rain7 = await laid7(), named7 = await named()
   await free()
-  check(left7[5].n > 0 && left7[5].k < .95 && left7[5].y < rest7.y - .1 && left7.slice(0, 5).every(k => !k.n) && rain7.slice(0, 5).reduce((n, k) => n + k.n, 0) > 0 && named7 > 0, `leaving the last kind: 7% of the way to the jars its plants are drawn at ${left7[5].k.toFixed(2)} of their size (1 at rest) and stand ${(rest7.y - left7[5].y).toFixed(2)} of the stage higher, with ${left7.slice(0, 5).reduce((n, k) => n + k.n, 0)} plants of other kinds in sight (none); 24% of the way ${rain7.slice(0, 5).reduce((n, k) => n + k.n, 0)} plants of the other kinds are in sight on their way down out of the air (some should be), and ${named7} terpenes are named (some)`)
+  check(left7[5].n > 0 && left7[5].k < .95 && left7[5].y < rest7.y - .1 && left7.slice(0, 5).every(k => !k.n) && rain7.slice(0, 5).reduce((n, k) => n + k.n, 0) > 0 && named7 > 0, `leaving the last kind: 7% of the way to the jars its plants are drawn at ${left7[5].k.toFixed(2)} of their size (1 at rest) and stand ${(rest7.y - left7[5].y).toFixed(2)} of the stage higher, with ${left7.slice(0, 5).reduce((n, k) => n + k.n, 0)} plants of other kinds in sight (none); 21% of the way ${rain7.slice(0, 5).reduce((n, k) => n + k.n, 0)} plants of the other kinds are in sight on their way down out of the air (some should be), and ${named7} terpenes are named (some)`)
   await to(sixth.y + 1440)
   check(sixth.step === 5 && sixth.y === F + 1800 + 5 * 540 && (await at()).step === 6, `the list's last name leads to step ${sixth.step + 1}, ${sixth.y - F}px into the field (the sixth kind, at ${1800 + 5 * 540}); the pour's length on from there, step ${(await at()).step + 1} is named (the jars)`)
 

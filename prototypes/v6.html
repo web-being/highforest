@@ -382,11 +382,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .live .stage[data-at="0"] .note, .live .stage[data-at="7"] .note { opacity: 0; }      /* it is for the terpenes one by one: not under the sentence, not at the jars */
 .live .step { position: absolute; inset: 0; display: block; padding: 0; overflow: visible; background: none; pointer-events: none; }
 .live .float { display: block; position: absolute; inset: 0; }
-/* a plant of the field is put where the eye sees it (translate) and as large as it is near (--k); left alone it drifts along its own length */
-.live .field .bit { z-index: 1; display: block; left: 50%; top: 50%; height: calc(var(--s) * var(--u)); scale: var(--k, 1); animation-name: drift; will-change: translate; }
+/* a plant of the field is put where the eye sees it (translate) and as large as it is near (scale), by the script; left alone it drifts along its own length */
+.live .field .bit { z-index: 1; display: block; left: 50%; top: 50%; height: calc(var(--s) * var(--u)); animation-name: drift; will-change: translate; }
 @keyframes drift { to { transform: translateY(calc(-1.6 * var(--u))); rotate: calc(var(--r, 0) * 1deg + 4deg); } }
 .live .field a.bit { z-index: 5; pointer-events: auto; }
-/* its name comes up under a pointer, upright and at the page's own size however the plant is turned and however far off it is */
+/* its name comes up under a pointer, upright and at the page's own size however the plant is turned and however far off it is (--k: its plant's scale, told as the pointer comes) */
 .live .field a.bit::after { content: attr(data-name); position: absolute; left: 50%; top: 100%; padding: 0.4rem 0.7rem; border-radius: 2rem; background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.12em; white-space: nowrap; translate: -50% 0; rotate: calc(var(--r, 0) * -1deg); scale: calc(1 / var(--k, 1)); opacity: 0; transition: opacity var(--dur) var(--ease-out); pointer-events: none; }
 .live .field a.bit:hover::after, .live .field a.bit:focus-visible::after { opacity: 1; }
 /* a step's words are there with the step, not brought in after it: its name and the jars that carry it are what the step is for */
@@ -462,6 +462,8 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .live .cup header, .live .steps, .live .cup .also { position: relative; z-index: 1; }
 .live .cup .stage:has(.rolls) { cursor: grab; }
 .live .cup .stage:has(.rolls):active { cursor: grabbing; }
+.live .cup .stage:has(.rolls) { background: linear-gradient(var(--sky), var(--water)); }      /* the cup is made under a sky: bluer behind the kettle, down to the water blue of the part that follows and of the photograph's sky after it. Only where the scene is drawn: it is told this ground, and shows it through its glass */
+.live .cup .stage:has(.rolls) .steps li:not([data-on]) { opacity: 0.74; }      /* a step that waits its turn, on the darker ground: 4.5:1 and over */
 .live .brew.rolls { visibility: hidden; }      /* the scene has come: it stands in the stage, and the picture of the made cup is not needed */
 .steps { display: grid; }
 .steps li { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-top: 1px solid var(--color-rule); }
@@ -1431,11 +1433,11 @@ const live = async () => {
     const passed = t => { const far = t * long, i = min(max(ends.findLastIndex(e => e <= far), 0), n - 1); return (i + (far - ends[i]) / lens[i]) / n }      // how many rests the scroll has passed, of all
     const rest = t => { const r = rests.reduce((a, r) => abs(r - t) < abs(a - t) ? r : a), i = rests.findLastIndex(e => e < t); return i >= 0 && i < n && (free === true || i === free) && abs(r - t) * long > .2 ? t : r }
     const at = { v: 0 }
-    const tween = gsap.to(at, { v: n, ease: passed, onUpdate: () => lay(at.v), scrollTrigger: { trigger, start: 'top top', end: 'bottom bottom', scrub: .3,
-      snap: { snapTo: rest, duration: { min: .45, max: 1.2 }, delay: .05, ease: 'power2.inOut', inertia: false } } }), st = tween.scrollTrigger
+    const tween = gsap.to(at, { v: n, ease: passed, onUpdate: () => lay(at.v), scrollTrigger: { trigger, start: 'top top', end: 'bottom bottom', scrub: .15,
+      snap: { snapTo: rest, duration: { min: .3, max: .8 }, delay: .03, ease: 'power2.out', inertia: false } } }), st = tween.scrollTrigger      // a part trails the hand by a sixth of a second (it was a third) and is carried to its rest at once and quickly (it set out slowly and took up to 1.2 s)
     // ScrollTrigger does not look where a scroll ends in its own first half second. Measured again after it, it does; the measuring moves `at` without a word
     gsap.delayedCall(.5, () => st.getTween(true) || (st.refresh(), lay(at.v)))
-    return { at, n, go: i => gsap.to(window, { scrollTo: st.start + (st.end - st.start) * rests[clamp(round(i), 0, n)], duration: 1.2, ease: 'power2.inOut', overwrite: true }), end: () => { st.kill(); tween.kill() } }
+    return { at, n, go: i => gsap.to(window, { scrollTo: st.start + (st.end - st.start) * rests[clamp(round(i), 0, n)], duration: .9, ease: 'power2.inOut', overwrite: true }), end: () => { st.kill(); tween.kill() } }
   }
   // What a stage holds to the side of the scroll's way (the other blends, the terpenes one by one) is asked for sideways: a wheel turned
   // sideways, a finger drawn sideways, the arrow keys while the stage fills the window. `step` is told which way: 1 on, -1 back. A wheel
@@ -1736,14 +1738,19 @@ const live = async () => {
     const seen = a > 0 && abs(x) < FW / 2 + b.h * size && abs(y) < FH / 2 + b.h * size
     if (seen !== b.seen) b.el.style.visibility = (b.seen = seen) ? '' : 'hidden'
     if (!seen) return
-    b.el.style.translate = `calc(-50% + ${x.toFixed(1)}px) calc(-50% + ${y.toFixed(1)}px)`
-    b.el.style.setProperty('--k', size.toFixed(3)); b.el.style.opacity = a < 1 ? a.toFixed(3) : ''
+    // only what has changed is written: under the sentence a plant only moves, and each of 45 was told its size and its opacity again at
+    // every frame, through a custom property that every rule reading it was worked out again for
+    const at = `calc(-50% + ${x.toFixed(1)}px) calc(-50% + ${y.toFixed(1)}px)`, k = size.toFixed(3), o = a < 1 ? a.toFixed(3) : ''
+    if (at !== b.at) b.el.style.translate = b.at = at
+    if (k !== b.k) b.el.style.scale = b.k = k
+    if (o !== b.o) b.el.style.opacity = b.o = o
   }
+  for (const on of ['pointerover', 'focusin']) bed.addEventListener(on, e => { const el = e.target.closest?.('a.bit'); el && el.style.setProperty('--k', el.style.scale || 1) })      // a plant's name is as large as the page's words: it is told its plant's scale as the pointer comes
   // what is said under the jars; the two round keys
   const fills = $('.fills', bed), keys = $('.tour', bed), [back, on] = $$('button', keys), tally = $('.tally', bed), tocks = $$('.ticks li', tally)      // the two round keys; how far apart two kinds stand, in stages
   // each terpene's name under a jar, and the kind it goes in with: its name comes as its kind goes in
   const names = $$('.jarful a', fills).map(a => ({ a, k: groups.findIndex(s => $$('.terp', s.el).some(t => t.getAttribute('href') === a.getAttribute('href'))) }))
-  const ON = k => .36 + .28 * k / N, SHUT = .72                             // where on the last stretch a kind's first plant is in its jar (the last kind's last as the jars come to stand, at .64), and where the lids begin
+  const ON = k => .2 + .44 * k / N, SHUT = .72                              // where on the last stretch a kind's first plant is in its jar (the first kind's as the jars' mouths come into sight and their heading comes; the last kind's last as the jars come to stand, at .64), and where the lids begin
   // The scroll's way through the field: up over the wood to its sentence, then down into the jars. The terpenes one by one are not on
   // that way until they are asked for (`long`): then they are unfolded into it, after the sentence, and the scroll goes through them
   let long = kept.long > 0, river, headed = null                           // the terpenes are unfolded; the scroll's part; the kind a key has sent the page to and it has not yet reached
@@ -1803,7 +1810,7 @@ const live = async () => {
             x = cx + (fx - ax) * m; y = cy + (sy - ay) * m; size = FAR * m ** .85; a = 1 - part(near, .12, .5)
           }
         } else { x = b.ox * (1 - .4 * off); y = b.oy + (k - col - 1.05 * off) * PITCH * FH * (1 + .25 * (b.z - .6)); size = 1 + (FAR - 1) * off }      // its kind has the stage, or stands over it or under it: a kind gives way upward to the next, and the last goes up out of the stage for the jars
-        const rank = (k + b.j * .618 % 1) / N, e = part(g, .03 + .12 * rank, ON(0) + (ON(N) - ON(0)) * rank)      // how far it is on its way into its jar: its place among all the plants says when it sets out and when it is in
+        const rank = (k + b.j * .618 % 1) / N, e = part(g, .1 * rank, ON(0) + (ON(N) - ON(0)) * rank)      // how far it is on its way into its jar: its place among all the plants says when it sets out and when it is in
         if (e >= 1) a = 0
         else if (e > 0) {                                                 // up over the rim and down through the mouth, behind the near glass, wherever the jar is on its way up; one that is not on the stage comes out of the air over it
           const [mx, my, mw] = mouths[s.jars[b.j % s.jars.length]], rim = my + under, tx = mx + (b.j % 5 / 4 - .5) * mw, ty = rim + SINK * pic, fall = e * e
@@ -1890,6 +1897,10 @@ const live = async () => {
     io.disconnect()
     import('../assets/brew.js').then(m => m.default($('.brewing', sight), { step: (b, making) => { lit(max(b, 0)); sight.toggleAttribute('data-making', making) } })).then(made => {
       pot = made; fitted(); document.fonts.ready.then(fitted)
+      // the scene is told the ground the page paints behind it, so that its glass and its water show that and not paper: a token's
+      // colour as the browser makes it, in sRGB
+      const tone = name => { const pen = document.createElement('canvas').getContext('2d'); pen.fillStyle = getComputedStyle(root).getPropertyValue(name); pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map(v => v / 255) }
+      pot.ground(tone('--sky'), tone('--water'))
       new ResizeObserver(fitted).observe(sight)
       pot.hand(sight); cup.classList.add('rolls')
       new IntersectionObserver(([e]) => pot.live(e.isIntersecting)).observe(sight)

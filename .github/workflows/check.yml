@@ -1,0 +1,29 @@
+# The home page's browser check, run on GitHub after a push so that nobody waits on it: about ten minutes on a desk, longer here.
+# It does not gate the site: GitHub Pages publishes the branch whatever this says. A red run is a note that a behaviour the check
+# knows of has changed. The runner has no graphics hardware, so the cup's live scene is not drawn here (the page shows its still
+# picture, and the check holds it to that); run `GPU=1 node tools/check.mjs` on a Mac to check the scene itself.
+name: check
+on:
+  push:
+    branches: [main]
+    paths: ['prototypes/v6.html', 'assets/**', 'tokens.css', 'tools/v6-check.js', 'tools/check.mjs', '.github/workflows/check.yml']
+  workflow_dispatch:
+concurrency:
+  group: check
+  cancel-in-progress: true
+jobs:
+  v6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: The page's check
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /dev/null 2>&1 &
+          sleep 2
+          node tools/check.mjs v6-check.js
