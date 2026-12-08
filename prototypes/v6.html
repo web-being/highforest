@@ -89,6 +89,10 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .btn.line:hover { background: var(--color-ink); color: var(--color-paper); }
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
 .act [data-sold], figcaption, .fine, blockquote footer { color: var(--color-muted); font-size: var(--text-s); }
+/* what buyers have said of it, in one line beside a way to buy: it leads to their words */
+.proof { font-size: var(--text-s); }
+.proof a { display: inline-flex; align-items: baseline; gap: 0.5em; min-height: var(--tap); align-items: center; text-decoration: none; }
+.proof a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .more { display: inline-flex; align-items: center; min-height: var(--tap); white-space: nowrap; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 .more:hover, p a:hover { text-decoration-thickness: 2px; }
 /* a mark drawn in line; one that says no is struck through, and what the stroke crosses is cut away either side of it, so the ground
@@ -109,6 +113,7 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .mark { flex: none; width: 2.4em; height: 1.4em; fill: currentColor; stroke: currentColor; }
 @media (max-width: 359px) { .mast { gap: 0.5rem; } .word { font-size: var(--text-m); letter-spacing: 0.04em; } .mast .btn { padding-inline: 1rem; } .mast .btn svg, .live .act .btn svg { display: none; } .live .act { column-gap: 0.75rem; } }      /* the mark, the name and the button, on the narrowest phone */
 .mast .btn { justify-self: end; }
+@media (max-width: 520px) { .mast .from { display: none; } }      /* the price of the trio that costs least, beside the bar's button where there is room */
 .progress { display: none; }
 .live .progress { display: block; position: fixed; inset: 0 0 auto; z-index: calc(var(--z-nav) + 1); height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; }
 @media (max-width: 860px) {
@@ -233,7 +238,7 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
   .live .slide .copy { top: calc(var(--top) + 1.75rem); bottom: auto; min-height: 0; gap: var(--space-3); }
   .live .slide .copy h2 { font-size: clamp(1.75rem, 8vw, 3.5rem); }
   .live .lede { font-size: var(--text-s); }
-  .live .chips, .live .spec, .live .bar .pick { display: none; }
+  .live .chips, .live .spec, .live .slide .proof, .live .bar .pick { display: none; }
   .live .holds, .live .act .pick { display: inline-flex; }
   .live .act .pick { letter-spacing: 0.02em; }
   .live .act .pick button { padding-inline: 0.5rem; }      /* four keys and the words for the blend's terpenes in one row of the narrowest stage */
@@ -747,7 +752,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <header class="mast" data-ground="wood">
   <a class="word" href="v6.html" aria-label="High Forest"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true"><use href="#mark"/></svg><span><b>High</b>Forest</span></a>
   <nav aria-label="Site"><a href="#blends">Blends</a><a href="#terpenes">Terpenes</a><a href="#cup">The cup</a><a href="#honey">The honey</a><a href="#shops">Shops</a><a href="#questions">Questions</a><a class="lang" href="https://highforest.ca/fr" lang="fr" hreflang="fr">Français</a></nav>
-  <a class="btn line" href="https://highforest.ca/bundle-of-3-fr">Try all three <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
+  <a class="btn line" href="https://highforest.ca/bundle-of-3-fr">Try all three<span class="from"> · CA$20</span> <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
 </header>
 <svg class="vh" aria-hidden="true"><defs><mask id="strike" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24"/><path d="M4.5 3.5l15 17"/></mask><path id="ring" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"/><symbol id="mark" viewBox="0 0 48 28"><path d="M2.5 20.5 12.5 8.6l3.4 3.5L24.4 2.4l5.4 6.9 3.6-2 12.1 13.2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.50 15.60L10.80 19.13L10.06 19.13L11.73 22.26L10.49 22.26L12.60 25.40L6.40 25.40L8.51 22.26L7.27 22.26L8.94 19.13L8.20 19.13ZM16.60 12.60L18.15 17.21L17.27 17.21L19.26 21.30L17.78 21.30L20.30 25.40L12.90 25.40L15.42 21.30L13.94 21.30L15.93 17.21L15.05 17.21ZM24.00 10.60L25.76 15.93L24.76 15.93L27.02 20.66L25.34 20.66L28.20 25.40L19.80 25.40L22.66 20.66L20.98 20.66L23.24 15.93L22.24 15.93ZM31.40 12.60L32.95 17.21L32.07 17.21L34.06 21.30L32.58 21.30L35.10 25.40L27.70 25.40L30.22 21.30L28.74 21.30L30.73 17.21L29.85 17.21ZM38.50 15.60L39.80 19.13L39.06 19.13L40.73 22.26L39.49 22.26L41.60 25.40L35.40 25.40L37.51 22.26L36.27 22.26L37.94 19.13L37.20 19.13Z" stroke="none"/><path d="M3 26.6h42" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol></defs></svg>
 
@@ -770,10 +775,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
         <p class="lede"><b>Sunshine.</b> Uplifting. Citrus peel, rosemary and pine over a light summer honey of clover, dandelion and apple blossom.</p>
         <ul class="chips"><li><img src="../assets/plants/s/lemon-peel.webp" width="538" height="640" alt="">Citrus peel</li><li><img src="../assets/plants/s/rosemary-sprig.webp" width="427" height="640" alt="">Rosemary</li><li><img src="../assets/plants/s/pine-cone.webp" width="568" height="640" alt="">Pine</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/sunshine-tea">Shop Sunshine <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span>CA$15</span></span> <span class="pick" role="group" aria-label="Jar size"><button type="button" aria-pressed="false" data-kind="50" data-price="CA$20 for the trio" data-cups="6" data-shop="https://highforest.ca/bundle-of-3-fr">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-price="CA$15" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-price="CA$22" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-price="CA$35" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-sunshine">8 terpenes</button></p>
+        <p class="proof"><a href="#voices"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-sunshine"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288">Eight terpenes · see which they are ·</textPath></text></svg><b aria-hidden="true">8</b><span class="vh">Eight terpenes: see which they are</span></button>
-        <dl><div><dt>For</dt><dd>A lift</dd></div><div><dt>Time</dt><dd>Morning</dd></div><div><dt>Honey</dt><dd>Summer wildflower</dd></div><div><dt>Makes</dt><dd data-makes>About 15 cups</dd></div></dl>
+        <dl><div><dt>For</dt><dd>A lift</dd></div><div><dt>Taste</dt><dd>Bright, fresh</dd></div><div><dt>Time</dt><dd>Morning</dd></div><div><dt>Honey</dt><dd>Summer wildflower</dd></div><div><dt>Makes</dt><dd data-makes>About 15 cups</dd></div></dl>
       </div>
     </article>
 
@@ -791,10 +797,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
         <p class="lede"><b>Soothing Berry.</b> Calm focus. Rose, geranium and verbena over wild-blueberry-blossom honey from Saguenay.</p>
         <ul class="chips"><li><img src="../assets/plants/s/rosebud.webp" width="577" height="640" alt="">Rose</li><li><img src="../assets/plants/s/geranium.webp" width="613" height="640" alt="">Geranium</li><li><img src="../assets/plants/s/verbena.webp" width="456" height="640" alt="">Verbena</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/soothing-berry-fr">Shop Soothing Berry <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span>CA$15</span></span> <span class="pick" role="group" aria-label="Jar size"><button type="button" aria-pressed="false" data-kind="50" data-price="CA$20 for the trio" data-cups="6" data-shop="https://highforest.ca/bundle-of-3-fr">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-price="CA$15" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-price="CA$22" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-price="CA$35" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-berry">7 terpenes</button></p>
+        <p class="proof"><a href="#voices"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-berry"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288">Seven terpenes · see which they are ·</textPath></text></svg><b aria-hidden="true">7</b><span class="vh">Seven terpenes: see which they are</span></button>
-        <dl><div><dt>For</dt><dd>Calm focus</dd></div><div><dt>Time</dt><dd>Afternoon</dd></div><div><dt>Honey</dt><dd>Wild blueberry blossom</dd></div><div><dt>Makes</dt><dd data-makes>About 15 cups</dd></div></dl>
+        <dl><div><dt>For</dt><dd>Calm focus</dd></div><div><dt>Taste</dt><dd>Soft, floral, fruity</dd></div><div><dt>Time</dt><dd>Afternoon</dd></div><div><dt>Honey</dt><dd>Wild blueberry blossom</dd></div><div><dt>Makes</dt><dd data-makes>About 15 cups</dd></div></dl>
       </div>
     </article>
 
@@ -812,10 +819,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
         <p class="lede"><b>Grounding Rest.</b> For sleep. Balsam fir, hops and lavender over dark buckwheat honey.</p>
         <ul class="chips"><li><img src="../assets/plants/s/beta-pinene.webp" width="624" height="640" alt="">Balsam fir</li><li><img src="../assets/plants/s/hop-pair.webp" width="613" height="640" alt="">Hops</li><li><img src="../assets/plants/s/lavender-spike.webp" width="333" height="640" alt="">Lavender</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/grounding-rest-fr">Shop Grounding Rest <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span>CA$15</span></span> <span class="pick" role="group" aria-label="Jar size"><button type="button" aria-pressed="false" data-kind="50" data-price="CA$20 for the trio" data-cups="6" data-shop="https://highforest.ca/bundle-of-3-fr">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-price="CA$15" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-price="CA$22" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-price="CA$35" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-rest">7 terpenes</button></p>
+        <p class="proof"><a href="#voices"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-rest"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288">Seven terpenes · see which they are ·</textPath></text></svg><b aria-hidden="true">7</b><span class="vh">Seven terpenes: see which they are</span></button>
-        <dl><div><dt>For</dt><dd>Sleep</dd></div><div><dt>Time</dt><dd>Evening</dd></div><div><dt>Honey</dt><dd>Buckwheat</dd></div><div><dt>Makes</dt><dd data-makes>About 15 cups</dd></div></dl>
+        <dl><div><dt>For</dt><dd>Sleep</dd></div><div><dt>Taste</dt><dd>Dark, robust, malty</dd></div><div><dt>Time</dt><dd>Evening</dd></div><div><dt>Honey</dt><dd>Buckwheat</dd></div><div><dt>Makes</dt><dd data-makes>About 15 cups</dd></div></dl>
       </div>
     </article>
 
@@ -1025,6 +1033,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <header>
     <h2 class="rise">Other ways to take it</h2>
     <img src="../assets/plants/teaspoon.webp" width="640" height="526" alt="" loading="lazy">
+    <p class="act"><a class="btn" href="#trio">Taste all three · CA$20 <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
   </header>
   <ul>
     <li><b>Cold</b><p>Stir a heaping teaspoon into room-temperature water until it has dissolved, then add ice or chill it. In cold water honey dissolves slowly.</p></li>
@@ -1044,7 +1053,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   </div>
 </section>
 
-<section class="voices" data-mast="day">
+<section class="voices" id="voices" data-mast="day">
   <div class="stage">
     <header><h2 class="rise">What people say</h2><p class="fine">The shop’s 15 Google reviews average 5.0. Eleven could be read on 7 December 2026: eight on Google, with Google’s dates and the writers’ pictures as Google shows them, and three as the shop’s own site quotes them.</p></header>
     <ul class="cards">
@@ -1219,8 +1228,9 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <div data-kind="260"><dt>3 × 260&nbsp;g</dt><dd>CA$11 less than three bought singly</dd><dd>CA$55</dd></div>
     </dl>
   </div>
+  <p class="proof"><a href="#voices"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a></p>
   <p class="act"><a class="btn" href="https://highforest.ca/bundle-of-3-fr">Get all three <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
-  <p class="fine">Shipping within Canada, free on orders of CA$100 or more. Unopened jars can be returned within 30 days. <a href="#shops">Also in 14 shops in Quebec</a>.</p>
+  <p class="fine">Shipping within Canada: free on orders of CA$100 or more, its cost shown at checkout under that. Unopened jars can be returned within 30 days. <a href="#shops">Also in 14 shops in Quebec</a>.</p>
 </section>
 </main>
 
