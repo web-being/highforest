@@ -548,6 +548,21 @@ async page => {
   // with the terpenes unfolded the jars are after the last of them, and the scroll goes on to them from there
   await to(F + 900); await page.locator('.index button').last().click(); await toured()
   const sixth = await at()
+  // where each kind's plants stand: the mean place of those in sight, in parts of the stage from its middle, and their largest size
+  const laid7 = () => page.evaluate(() => { const st = document.querySelector('.field .stage').getBoundingClientRect()
+    return [...document.querySelectorAll('.field .step:not(:last-of-type)')].map(step => { const bs = [...step.querySelectorAll('.bit')].filter(b => getComputedStyle(b).visibility !== 'hidden'), mid = k => bs.reduce((n, b) => { const r = b.getBoundingClientRect(); return n + (k ? r.top + r.height / 2 - st.top - st.height / 2 : r.left + r.width / 2 - st.left - st.width / 2) / (k ? st.height : st.width) }, 0) / (bs.length || 1)
+      return { n: bs.length, x: +mid(0).toFixed(2), y: +mid(1).toFixed(2), k: Math.max(0, ...bs.map(b => +b.style.getPropertyValue('--k'))) } }) })
+  // between two kinds the one gives way upward to the next: half way from the fifth to the sixth both are in sight, the sixth under the
+  // fifth and not beside it (they stood side by side, and passed sideways)
+  await hold(sixth.y - 270); await page.waitForTimeout(500)
+  const between7 = (await laid7()).slice(4)
+  check(between7.every(k => k.n > 0) && between7[1].y - between7[0].y > .4 && Math.abs(between7[1].x - between7[0].x) < .3, `half way from the fifth kind to the sixth: ${between7[0].n} and ${between7[1].n} of their plants are in sight, the sixth's ${(between7[1].y - between7[0].y).toFixed(2)} of the stage's height under the fifth's and ${(between7[1].x - between7[0].x).toFixed(2)} of its width beside them (under, not beside)`)
+  // leaving the last kind for the jars the eye draws back at once to the whole field, every kind small again as under the sentence, before
+  // any plant goes into a jar and before any terpene is named (they went in from their kind's stage, as large as they stood there)
+  await hold(sixth.y + 185); await page.waitForTimeout(700)
+  const drawn7 = await laid7(), named7 = await named()
+  await free()
+  check(drawn7.every(k => k.n > 0 && k.k < .6) && !named7, `13% of the way from the last kind to the jars: ${drawn7.filter(k => k.n > 0).length} of 6 kinds have plants in sight, the largest drawn at ${Math.max(...drawn7.map(k => k.k)).toFixed(2)} of its size (under 0.6: the whole field, as under the sentence), ${named7} terpenes named under the jars (none yet)`)
   await to(sixth.y + 1440)
   check(sixth.step === 5 && sixth.y === F + 1800 + 5 * 540 && (await at()).step === 6, `the list's last name leads to step ${sixth.step + 1}, ${sixth.y - F}px into the field (the sixth kind, at ${1800 + 5 * 540}); the pour's length on from there, step ${(await at()).step + 1} is named (the jars)`)
 

@@ -31,7 +31,8 @@
 // the label and the lid, coloured by what light came through (the honey's amber, the tea's gold, the water's faint blue), and the light
 // the glass gathers falls as a caustic, in its colour. While anything moves each picture's light is one fixed set of samples on the scene
 // as it stands (the same scene, the same light: nothing crawls); standing, it averages further sets toward the same answer, and rests. The
-// canvas is multisampled. Left out, as no live picture does them well: the bubbles a plunge drives down, the steam, the streaks of honey wound round
+// canvas is multisampled. Steam rises from the hot water, faint, its curls a function of the story's place (see steamAt). Left out, as no live picture
+// does them well: the bubbles a plunge drives down, the streaks of honey wound round
 // by the stir (the water's gold rises from the bottom as one layer).
 //
 // Time is the story's own: moments, as tools/cup.py reckons falls and waves in. The page's scroll is the story (seek): the picture is a
@@ -940,7 +941,7 @@ uniform float seed, spot, share; uniform int count, loops;
 out vec3 pc;
 vec4 rim(int r, float z, float h) { float u = clamp(z / h, 0., 1.) * float(ROWS - 1); int i = min(int(u), ROWS - 2); return mix(texelFetch(form, ivec2(i, r), 0), texelFetch(form, ivec2(i + 1, r), 0), u - float(i)); }
 float fres(float ci, float eta) { float s = eta * eta * (1. - ci * ci); if (s >= 1.) return 1.; float ct = sqrt(1. - s), a = (eta * ci - ct) / (eta * ci + ct), b = (ci - eta * ct) / (ci + eta * ct); return .5 * (a * a + b * b); }
-float hash(float n) { return fract(sin(n * 12.9898 + seed * 78.233) * 43758.5453); }
+float hash(float n) { n = fract((n + seed * 7.13) * .1031); n *= n + 33.33; n *= n + n; return fract(n); }   // arithmetic (Hoskins), as the steam's
 int ROW; float TOP;
 vec3 radial(vec3 q, int k) { vec4 s = rim(ROW, q.z, TOP); return normalize(vec3(q.xy / max(length(q.xy), 1e-5), -(k == 0 ? s.z : s.w))); }
 float meet(vec3 o, vec3 d, int k, bool out_) {
@@ -1031,7 +1032,7 @@ void main() {
 // pale grey on the other, so that it reads against pale paper
 const STEAM = COMMON + IN_ + `
 uniform float rise, amount;
-float h21(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+float h21(vec2 q) { vec3 p3 = fract(q.xyx * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }   // arithmetic (Hoskins): a sine of a large number is slow on some GPUs
 float vn(vec2 q) { vec2 i = floor(q), f = fract(q); f *= f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + 1.), f.x), f.y); }
 float fbm(vec2 q) { float s = 0., w = .5; for (int i = 0; i < 4; i++) { s += w * vn(q); q = q * 2.03 + vec2(1.7, 9.2); w *= .5; } return s; }
 void main() {
@@ -1039,7 +1040,7 @@ void main() {
   vec2 q = vec2(l.x * 2., hgt * 3. - rise);
   q += vec2(fbm(q * 1.2 + 3.1), fbm(q * 1.2 + 7.7)) * .9 - .45;           // its curls
   float d = smoothstep(.47, .74, fbm(q * 2.2 + vec2(0., -.4 * rise)));
-  float a = amount * .42 * d * smoothstep(0., .1, hgt) * (1. - smoothstep(.2, .88, hgt)) * (1. - smoothstep(wide * .5, wide, abs(l.x)));
+  float a = amount * .55 * d * smoothstep(0., .1, hgt) * (1. - smoothstep(.2, .88, hgt)) * (1. - smoothstep(wide * .5, wide, abs(l.x)));
   vec3 c = mix(vec3(.72, .76, .8), vec3(1.), smoothstep(-.7, .7, .3 * (d - .5) - l.x));
   o = vec4(c * a, a) * alpha;
 }`

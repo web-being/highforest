@@ -3,13 +3,13 @@
 # and parts and loose pieces of the same plants, honey and a cup (BITS), all in one style, each set at
 # one scale. They are generated pictures, not photographs of anything in the honey.
 # For each name in PLANTS and BITS this
-#   makes assets/plants/src/<id>.png where there is none: asks the image tool of the Codex CLI
+#   makes assets/plants/src/<id>.webp (lossless) where there is none: asks the image tool of the Codex CLI
 #     (`codex`, signed in with a ChatGPT account) for the plant in STYLE on a transparent ground
 #   writes assets/plants/<id>.webp, and a small copy assets/plants/s/<id>.webp for where a plant is shown small (a page fetches the
 #     small ones first): the object cut to its own bounds, specks at the frame's edge
 #     dropped, and room left around a heavy object, so that all read as one size when each is
 #     fitted into the same square
-# To restyle the set, change STYLE and delete assets/plants/src/. To redo one, delete its .png.
+# To restyle the set, change STYLE and delete assets/plants/src/. To redo one, delete its src/<id>.webp.
 # Needs Pillow, and codex only when a picture is missing.
 # usage: python3 tools/plants.py [--sheet <out.jpg>]   (--sheet lays the set on the blend grounds to check by eye)
 import shutil, subprocess, sys, tempfile
@@ -78,17 +78,17 @@ def make(ids):   # the pictures asked for together, in one sitting of the image 
         run = subprocess.run(['codex', 'exec', '-m', MODEL, '--skip-git-repo-check', '-s', 'workspace-write', '-C', dir],
                              input=ask, text=True, capture_output=True)
         for id in ids:
-            if (Path(dir) / f'{id}.png').exists(): shutil.copy(Path(dir) / f'{id}.png', SRC / f'{id}.png')
+            if (Path(dir) / f'{id}.png').exists(): Image.open(Path(dir) / f'{id}.png').convert('RGBA').save(SRC / f'{id}.webp', lossless=True, quality=100, method=4, exact=True)      # kept without loss, a third lighter than the PNG the tool writes
     return (run.stdout + run.stderr)[-1500:]
 
 
 def cut(id):
-    im = Image.open(SRC / f'{id}.png').convert('RGBA')
+    im = Image.open(SRC / f'{id}.webp').convert('RGBA')
     solid = im.getchannel('A').point(lambda a: 255 * (a >= 128))
     (w, h), own = im.size, solid.getbbox()
-    if not own: sys.exit(f'{id}.png is empty; delete it to have it made again')
-    if all(solid.getpixel(p) for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))): sys.exit(f'{id}.png has no transparent ground; delete it to have it made again')
-    if not (own[0] and own[1] and own[2] < w and own[3] < h): print(f'{id}.png: the object runs off its frame')
+    if not own: sys.exit(f'src/{id}.webp is empty; delete it to have it made again')
+    if all(solid.getpixel(p) for p in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))): sys.exit(f'src/{id}.webp has no transparent ground; delete it to have it made again')
+    if not (own[0] and own[1] and own[2] < w and own[3] < h): print(f'src/{id}.webp: the object runs off its frame')
     near = solid.filter(ImageFilter.MaxFilter(25))                # the object and its soft edge; what lies farther out is a speck
     im.putalpha(Image.composite(im.getchannel('A'), Image.new('L', im.size), near))
     box = near.getbbox()
@@ -97,11 +97,11 @@ def cut(id):
 
 ALL = PLANTS | BITS
 SRC.mkdir(parents=True, exist_ok=True)
-lack = [id for id in ALL if not (SRC / f'{id}.png').exists()]
+lack = [id for id in ALL if not (SRC / f'{id}.webp').exists()]
 if lack:
     if not shutil.which('codex'): sys.exit('No picture for ' + ', '.join(lack) + ' and no `codex` to make one. Install the Codex CLI and sign in.')
     with ThreadPoolExecutor(4) as pool: said = list(pool.map(make, [lack[i:i + 5] for i in range(0, len(lack), 5)]))
-    lack = [id for id in lack if not (SRC / f'{id}.png').exists()]
+    lack = [id for id in lack if not (SRC / f'{id}.webp').exists()]
     if lack: sys.exit('codex made no ' + ', '.join(lack) + ':\n' + '\n'.join(said))
 done = {}
 for group in PLANTS, BITS:                                          # each set is scaled among its own

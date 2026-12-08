@@ -405,15 +405,16 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .jarful a:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
 .jarful a:hover img { scale: 1.15; }
 /* on the live stage the jars stand at the right, at about mid-height, each over its list; the step's words stand to the left of them */
-.live .trio { position: absolute; z-index: 0; left: auto; right: var(--gutter); top: 50%; translate: 0 -50%; width: min(62vw, 104svh); }
-.live .step .fills { left: auto; right: var(--gutter); bottom: auto; top: calc(50svh + min(62vw, 104svh) * 0.165 + 0.25rem); width: min(62vw, 104svh); margin: 0; container-type: inline-size; }
+.live .trio { position: absolute; z-index: 0; left: auto; right: var(--gutter); top: 45%; translate: 0 -50%; width: min(62vw, 104svh); }
+.live .step .fills { left: auto; right: var(--gutter); bottom: auto; top: calc(45svh + min(62vw, 104svh) * 0.165 + 0.25rem); width: min(62vw, 104svh); margin: 0; container-type: inline-size; }
+.live .jarful { justify-self: stretch; }      /* a third of the row to each jar, however narrow its list (as wide as their lists only, the three stood to the left of their jars) */
 .live .jarful > li { justify-items: center; text-align: center; }
-.live .jarful ul { justify-self: stretch; }
-.live .jarful a { min-height: clamp(1.5rem, 3.1cqi, 1.875rem); font-size: clamp(0.75rem, 1.7cqi, 1rem); }      /* two names side by side under a jar, whatever the stage's width: the type follows the row of jars */
+.live .jarful ul { justify-self: stretch; flex-flow: column; align-items: center; gap: 0.25rem; }      /* one under another, under the jar: two side by side were too much */
+.live .jarful a { min-height: clamp(1.375rem, 2.8cqi, 1.75rem); font-size: clamp(0.75rem, 1.7cqi, 1rem); }      /* two names side by side under a jar, whatever the stage's width: the type follows the row of jars */
 .live .jarful a img { width: clamp(1.125rem, 2.6cqi, 1.5rem); height: clamp(1.125rem, 2.6cqi, 1.5rem); }
 .live .jarful b { margin-bottom: 0.25rem; font-size: clamp(0.9375rem, 2.2cqi, var(--text-l)); }
 .live .step:last-of-type .copy { z-index: 6; will-change: opacity; }      /* the jars' words stand before the plants that have yet to go in. A layer of their own: the plants are layers (will-change), and Chromium painted them over words that were not, whatever their z-index */
-.live .step:last-of-type .copy:not(.fills) { top: 50svh; bottom: auto; translate: 0 -50%; width: min(23rem, 27vw); }      /* its words to the left of the jars and level with them: the middle of the two on the jars' middle; the sentence under the heading */
+.live .step:last-of-type .copy:not(.fills) { top: 45svh; bottom: auto; translate: 0 -50%; width: min(23rem, 27vw); }      /* its words to the left of the jars and level with them: the middle of the two on the jars' middle; the sentence under the heading */
 .live .step:last-of-type .copy:not(.fills) h3 { font-size: clamp(2.25rem, 1rem + 3.4vw, 4.5rem); }
 /* the jars a second time, over the plants: of each only what stands in front of its mouth (all that is under the near rim), so a plant that comes down into a jar goes in behind its glass; and the lids */
 .live .trio.fore { display: flex; z-index: 6; pointer-events: none; }
@@ -440,7 +441,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   .live .jarful { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .live .jarful > li { grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; justify-items: start; gap: 0 var(--space-2); text-align: left; }
   .live .jarful b { font-size: var(--text-s); }
-  .live .jarful ul { display: flex; flex-wrap: nowrap; justify-content: flex-start; justify-self: stretch; width: auto; gap: var(--space-2); margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .live .jarful ul { display: flex; flex-flow: row; align-items: stretch; justify-content: flex-start; justify-self: stretch; width: auto; gap: var(--space-2); margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
   .live .jarful a { min-height: var(--tap); font-size: var(--text-m); }
   .live .jarful a img { width: 1.75rem; height: 1.75rem; }
   .live .step:last-of-type .copy:not(.fills) { top: auto; bottom: 8svh; translate: none; width: min(52rem, calc(100% - 2 * var(--gutter))); }
@@ -1739,10 +1740,10 @@ const live = async () => {
     b.el.style.setProperty('--k', size.toFixed(3)); b.el.style.opacity = a < 1 ? a.toFixed(3) : ''
   }
   // what is said under the jars; the two round keys
-  const fills = $('.fills', bed), keys = $('.tour', bed), [back, on] = $$('button', keys), tally = $('.tally', bed), tocks = $$('.ticks li', tally), SIDE = 1.15      // the two round keys; how far apart two kinds stand, in stages
+  const fills = $('.fills', bed), keys = $('.tour', bed), [back, on] = $$('button', keys), tally = $('.tally', bed), tocks = $$('.ticks li', tally)      // the two round keys; how far apart two kinds stand, in stages
   // each terpene's name under a jar, and the kind it goes in with: its name comes as its kind goes in
   const names = $$('.jarful a', fills).map(a => ({ a, k: groups.findIndex(s => $$('.terp', s.el).some(t => t.getAttribute('href') === a.getAttribute('href'))) }))
-  const ON = k => .16 + .075 * k, SHUT = .72, FALL = 1.4                   // where on the last stretch a kind's turn comes (the jars' mouths are in sight by the first), and where the lids begin; the seconds a plant takes into a jar
+  const ON = k => .15 + .06 * k, SHUT = .72, FALL = 1.4                    // where on the last stretch a kind's turn comes (the first as the jars' mouths come into sight, the last well before the jars stand), and where the lids begin; the seconds a plant takes into a jar
   // The scroll's way through the field: up over the wood to its sentence, then down into the jars. The terpenes one by one are not on
   // that way until they are asked for (`long`): then they are unfolded into it, after the sentence, and the scroll goes through them
   let long = kept.long > 0, river
@@ -1765,8 +1766,12 @@ const live = async () => {
     // floats, up over its jar's rim and in (for a while they ran without end, out of the air; what is in the jars is what was in the
     // field). A scroll gone back over a kind's turn finds it in the field again
     const now = performance.now() / 1000
-    const near = p < 1 ? smooth(part(p, .1, 1)) : 1                       // 0 the whole field, 1 one kind alone
-    const up = out(part(g, 0, .64)), w = clamp(p - 1, 0, N - 1), kw = min(floor(w), N - 2), col = kw + smooth(w - kw)                      // how far the jars have come; where the eye is along the row of kinds, which stand side by side
+    // The eye draws back as it came: leaving the last kind for the jars it draws back from that kind's plants to the whole field, at once,
+    // and only then do the plants go in (they went in from their kind's stage, as large as they stood there, and the jars had come
+    // before the first of them moved)
+    const dk = g > 0 ? N - 1 : 0                                          // the kind the eye is with: the first as it dives, the last as it draws back
+    const near = p < 1 ? smooth(part(p, .1, 1)) : long ? 1 - smooth(part(g, 0, .12)) : 1      // 0 the whole field, 1 one kind alone
+    const up = out(part(g, 0, .64)), w = clamp(p - 1, 0, N - 1), kw = min(floor(w), N - 2), col = kw + smooth(w - kw)                      // how far the jars have come; where the eye is along the kinds, which stand one under another
     const under = (1 - up) * PITCH * FH                                    // how far under their place the jars still are: they come up over most of the stretch, ever more slowly, and are filled on the way
     const gone = max(part(p, .12, .5), part(g, 0, .12)), here = part(come, .62, .96)                              // the sentence comes when the wood has gone under the paper, and goes for a kind or for the jars
     bed.style.setProperty('--in', part(come, .12, .58).toFixed(3)); bed.style.pointerEvents = come < .999 ? 'none' : ''                   // till it has come, what is under it is what a hand reaches
@@ -1774,21 +1779,25 @@ const live = async () => {
     say.style.opacity = here * (1 - gone); say.style.transform = gone ? `scale(${(1 + .12 * gone).toFixed(3)})` : ''; say.style.visibility = here && gone < 1 ? '' : 'hidden'
     // the eye dives to a lemon that is on the stage as the dive begins, the one nearest its middle: the field has stopped by then, and
     // the lemon goes from where it is to where it stands when its kind has the stage, the field growing about it
+    // (drawing back, it is the plant of the last kind that stands nearest the stage's middle which goes back to its place in the field)
     if (!near) aim = null
-    else if (!aim) { const far = b => { const [x, y] = afloat(b); return hypot(x, y) + (abs(x) > FW * .42 || abs(y) > FH * .42 ? FW : 0) }; aim = groups[0].bits.reduce((a, b) => far(b) < far(a) ? b : a) }
+    else if (!aim || aim.k !== dk) {
+      const far = dk ? b => hypot(b.ox, b.oy) : b => { const [x, y] = afloat(b); return hypot(x, y) + (abs(x) > FW * .42 || abs(y) > FH * .42 ? FW : 0) }
+      aim = groups[dk].bits.reduce((a, b) => far(b) < far(a) ? b : a); aim.k = dk
+    }
     const [ax, ay] = aim ? afloat(aim) : [0, 0], cx = aim ? ax + (aim.ox - ax) * near : 0, cy = aim ? ay + (aim.oy - ay) * near : 0
     groups.forEach((s, k) => {
-      const turn = ON(long ? N - 1 - k : k)                                    // unfolded, the kind that has the stage goes first
+      const turn = ON(k)
       for (const b of s.bits) {
         let x, y, size, a = 1
         if (near < 1) {
           const [fx, fy] = afloat(b), sy = fy + (1 - come) * FH * (1.15 + .9 * b.z)                                                   // the field comes up from under the stage, the nearer plants faster
-          if (!k) { x = fx + (b.ox - fx) * near; y = sy + (b.oy - sy) * near; size = FAR + (1 - FAR) * near }
+          if (k === dk) { x = fx + (b.ox - fx) * near; y = sy + (b.oy - sy) * near; size = FAR + (1 - FAR) * near }
           else {                                                          // the other kinds go by as the eye nears, and are gone
             const m = 1 + (1 / FAR - 1) * near
             x = cx + (fx - ax) * m; y = cy + (sy - ay) * m; size = FAR * m ** .85; a = 1 - part(near, .12, .5)
           }
-        } else { x = b.ox + (k - col) * SIDE * FW * (1 + .25 * (b.z - .6)); y = b.oy; size = 1 }                               // its kind has the stage, or stands to one side of it
+        } else { x = b.ox; y = b.oy + (k - col) * PITCH * FH * (1 + .25 * (b.z - .6)); size = 1 }                             // its kind has the stage, or stands over it or under it: a kind gives way upward to the next
         if (g < turn) { if (b.fell != null) { b.fell = b.from = null; b.home = now } a *= part(now - (b.home ?? -1), 0, .4) }   // in the field; or in it again, the scroll gone back
         else {
           const [mx, my, mw] = mouths[s.jars[b.j % s.jars.length]], rim = my + under, tx = mx + (b.j % 5 / 4 - .5) * mw, ty = rim + SINK * pic
@@ -1810,7 +1819,7 @@ const live = async () => {
     // lid comes down, sits a little high on its thread, and is turned down the rest of the way: the scroll does that, and undoes it
     for (const el of trios) { el.style.visibility = g > 0 ? '' : 'hidden'; el.style.transform = `translateY(${under.toFixed(1)}px)` }
     fills.style.opacity = part(g, .14, .24).toFixed(2); fills.style.visibility = g > .14 ? '' : 'hidden'; fills.style.transform = `translateY(${under.toFixed(1)}px)`      // what is said under the jars comes up with them
-    for (const { a, k } of names) { const turn = ON(long ? N - 1 - k : k); a.style.opacity = part(g, turn + .02, turn + .07).toFixed(2) }
+    for (const { a, k } of names) { const turn = ON(k); a.style.opacity = part(g, turn + .02, turn + .07).toFixed(2) }
     lids.forEach((el, i) => {
       const e = part(g, SHUT + .03 + .03 * i, SHUT + .13 + .03 * i), turn = part(g, SHUT + .14 + .03 * i, SHUT + .22 + .03 * i)
       el.style.opacity = part(e, 0, .3); el.style.setProperty('--turn', turn.toFixed(3))
