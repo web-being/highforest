@@ -1,0 +1,456 @@
+{
+  "page": {
+    "lang": "en",
+    "title": "High Forest – aromatic Quebec honey for the cup",
+    "description": "Three unpasteurized Quebec honeys blended with terpenes, the aroma compounds of citrus peel, lavender and balsam fir. A teaspoon in warm water makes the cup."
+  },
+  "url": {
+    "home": "v6.html",
+    "other": "v6.fr.html",
+    "trio": "https://highforest.ca/bundle-of-3-fr",
+    "sunshine": "https://highforest.ca/sunshine-tea",
+    "berry": "https://highforest.ca/soothing-berry-fr",
+    "rest": "https://highforest.ca/grounding-rest-fr",
+    "store": "https://highforest.ca/shop-wellness-honey",
+    "fontaine": "https://highforest.ca/celebrating-collaboration-miel-fontaine",
+    "unpasteurized": "https://highforest.ca/unpasteurized-honey",
+    "blog": "https://highforest.ca/blog-high-forest-terpene-infused-honey",
+    "privacy": "https://highforest.ca/privacy-policy-highforest",
+    "terms": "https://highforest.ca/terms-of-service-highforest-terms-of-service"
+  },
+  "nav": {
+    "label": "Site",
+    "blends": "Blends",
+    "terpenes": "Terpenes",
+    "cup": "The cup",
+    "honey": "The honey",
+    "shops": "Shops",
+    "questions": "Questions",
+    "lang": {
+      "code": "fr",
+      "label": "Français"
+    },
+    "try": "Try all three<span class=\"from\"> · CA$20</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+  },
+  "blends": {
+    "label": "The three blends",
+    "title": "The scent of a Quebec forest, stirred into honey",
+    "sunshine": {
+      "nameSize": "--n: 5",
+      "name": "<span>Sun</span><span>shine</span>",
+      "jar": "Jar of Sunshine honey",
+      "title": "<span class=\"vh\">Sunshine. </span>For the morning cup",
+      "lede": "<b>Sunshine.</b> Uplifting. Citrus peel, rosemary and pine over a light summer honey of clover, dandelion and apple blossom.",
+      "plants": {
+        "citrus": "Citrus peel",
+        "rosemary": "Rosemary",
+        "pine": "Pine"
+      },
+      "shop": "Shop Sunshine <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+      "terpenes": "8 terpenes",
+      "for": "A lift",
+      "taste": "Bright, fresh",
+      "time": "Morning",
+      "honey": "Summer wildflower"
+    },
+    "price": {
+      "130g": "CA$15",
+      "50g": "CA$20 for the trio",
+      "260g": "CA$22",
+      "500g": "CA$35"
+    },
+    "size": "Jar size",
+    "proof": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> 5.0 from 15 Google reviews",
+    "seal": {
+      "eight": {
+        "ring": "Eight terpenes · see which they are ·",
+        "label": "Eight terpenes: see which they are"
+      },
+      "seven": {
+        "ring": "Seven terpenes · see which they are ·",
+        "label": "Seven terpenes: see which they are"
+      }
+    },
+    "spec": {
+      "for": "For",
+      "taste": "Taste",
+      "time": "Time",
+      "honey": "Honey",
+      "makes": "Makes"
+    },
+    "cups": {
+      "130g": "About 15 cups",
+      "50g": "About 6 cups",
+      "260g": "About 30 cups",
+      "500g": "About 60 cups"
+    },
+    "berry": {
+      "nameSize": "--n: 8",
+      "name": "<span>Soothing</span><span>Berry</span>",
+      "jar": "Jar of Soothing Berry honey",
+      "title": "<span class=\"vh\">Soothing Berry. </span>For the afternoon cup",
+      "lede": "<b>Soothing Berry.</b> Calm focus. Rose, geranium and verbena over wild-blueberry-blossom honey from Saguenay.",
+      "plants": {
+        "rose": "Rose",
+        "geranium": "Geranium",
+        "verbena": "Verbena"
+      },
+      "shop": "Shop Soothing Berry <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+      "terpenes": "7 terpenes",
+      "for": "Calm focus",
+      "taste": "Soft, floral, fruity",
+      "time": "Afternoon",
+      "honey": "Wild blueberry blossom"
+    },
+    "rest": {
+      "nameSize": "--n: 9",
+      "name": "<span>Grounding</span><span>Rest</span>",
+      "jar": "Jar of Grounding Rest honey",
+      "title": "<span class=\"vh\">Grounding Rest. </span>For the evening cup",
+      "lede": "<b>Grounding Rest.</b> For sleep. Balsam fir, hops and lavender over dark buckwheat honey.",
+      "plants": {
+        "fir": "Balsam fir",
+        "hops": "Hops",
+        "lavender": "Lavender"
+      },
+      "shop": "Shop Grounding Rest <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+      "terpenes": "7 terpenes",
+      "for": "Sleep",
+      "taste": "Dark, robust, malty",
+      "time": "Evening",
+      "honey": "Buckwheat"
+    },
+    "intro": {
+      "title": "Terpene infused honey",
+      "lede": "Terpenes are the aroma compounds of citrus peel, lavender and balsam fir. <a href=\"../botanical-terpenes/\">The terpene atlas</a> names each one.",
+      "above": "A jar of Grounding Rest honey seen from above: a gold lid, a green label"
+    },
+    "facts": {
+      "quebec": "Quebec honey",
+      "unpasteurized": "Unpasteurized",
+      "foodGrade": "Food-grade terpenes",
+      "noCannabis": "No cannabis, THC or CBD",
+      "handmade": "Handmade in small batches"
+    },
+    "prev": "Previous blend",
+    "next": "Next blend",
+    "makes": "About {n} cups",
+    "weight": "{g}&nbsp;g,"
+  },
+  "sheets": {
+    "sunshine": {
+      "title": "In Sunshine"
+    },
+    "close": "Close",
+    "note": {
+      "eight": "Eight terpenes, each with what it smells of and a plant that makes it. Each opens its page in the terpene atlas.",
+      "seven": "Seven terpenes, each with what it smells of and a plant that makes it. Each opens its page in the terpene atlas."
+    },
+    "berry": {
+      "title": "In Soothing Berry"
+    },
+    "rest": {
+      "title": "In Grounding Rest"
+    }
+  },
+  "terp": {
+    "limonene": {
+      "name": "Limonene",
+      "smell": "bright, citrus · lemon",
+      "caps": "LIMONENE",
+      "lower": "limonene"
+    },
+    "alphaPinene": {
+      "name": "<i>α</i>-Pinene",
+      "smell": "fresh, coniferous · Scots pine",
+      "caps": "α-PINENE",
+      "plain": "α-Pinene",
+      "lower": "<i>α</i>-pinene"
+    },
+    "betaPinene": {
+      "name": "<i>β</i>-Pinene",
+      "smell": "green, woody · silver fir",
+      "caps": "β-PINENE",
+      "plain": "β-Pinene",
+      "lower": "<i>β</i>-pinene"
+    },
+    "phellandrene": {
+      "name": "<i>α</i>-Phellandrene",
+      "smell": "fresh, green · fennel",
+      "caps": "α-PHELLANDRENE",
+      "plain": "α-Phellandrene",
+      "lower": "<i>α</i>-phellandrene"
+    },
+    "geraniol": {
+      "name": "Geraniol",
+      "smell": "floral, rose-like · cabbage rose",
+      "caps": "GERANIOL",
+      "lower": "geraniol"
+    },
+    "citronellol": {
+      "smell": "rosy, citrus-like · lemon balm"
+    },
+    "caryophyllene": {
+      "name": "<i>β</i>-Caryophyllene",
+      "smell": "peppery, woody · clove",
+      "caps": "β-CARYOPHYLLENE",
+      "plain": "β-Caryophyllene",
+      "lower": "<i>β</i>-caryophyllene"
+    },
+    "humulene": {
+      "name": "Humulene",
+      "smell": "woody, dry · hops",
+      "caps": "HUMULENE",
+      "lower": "humulene"
+    },
+    "myrcene": {
+      "name": "Myrcene",
+      "smell": "earthy, herbal · hops",
+      "caps": "MYRCENE",
+      "lower": "myrcene"
+    },
+    "terpinolene": {
+      "name": "Terpinolene",
+      "smell": "fresh, herbal · nutmeg",
+      "caps": "TERPINOLENE",
+      "lower": "terpinolene"
+    },
+    "linalool": {
+      "name": "Linalool",
+      "smell": "soft, floral · lavender",
+      "caps": "LINALOOL",
+      "lower": "linalool"
+    }
+  },
+  "tip": {
+    "isIn": "<span></span> is in",
+    "shop": "Shop <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "note": "One of the {n} terpenes in this blend, added as a flavouring. The amounts are not published.",
+    "shopBlend": "Shop {blend}"
+  },
+  "field": {
+    "label": "The terpenes and their plants",
+    "title": "Terpenes are the aroma compounds of citrus peel, lavender and balsam fir.",
+    "lede": "Eleven go into the jars. Each has a page of its own in <a href=\"../botanical-terpenes/\">the terpene atlas</a>.",
+    "explore": "Explore the terpenes <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "note": "Each terpene, with a plant that makes it and the jars that carry it",
+    "tour": {
+      "back": "The terpene before, or all of them",
+      "next": "The next terpene",
+      "before": "The terpene before",
+      "all": "All the terpenes"
+    },
+    "kind": {
+      "lemon": "Lemon",
+      "pine": "Pine and fir",
+      "rose": "Rose and lemon balm",
+      "lavender": "Lavender",
+      "hops": "Mango, hops, fennel",
+      "clove": "Clove and nutmeg"
+    },
+    "isIn": "is in",
+    "into": {
+      "title": "Into Quebec honey",
+      "text": "It is these aroma compounds that go into the jar, blended into three unpasteurized honeys: one for the morning, one for the afternoon, one for the evening."
+    },
+    "jarful": "The terpenes in each jar"
+  },
+  "names": {
+    "sunshine": "Sunshine",
+    "berry": "Soothing Berry",
+    "rest": "Grounding Rest"
+  },
+  "cup": {
+    "title": "One teaspoon makes a cup",
+    "photo": "A glass mug of pale golden honey water with a teaspoon standing in it, beside an open jar of Sunshine honey and its lid",
+    "step": {
+      "1": "cold or room-temperature water",
+      "2": "boiling water",
+      "3": "heaping teaspoon of honey, stirred in",
+      "4": "104–122&nbsp;°F in the cup: warm, not boiling"
+    },
+    "also": "It also stirs into cold water, or goes straight from the spoon. A 130&nbsp;g jar makes about 15 cups. <a class=\"more\" href=\"https://highforest.ca/highforest-product-guide\">Preparation and storage</a>"
+  },
+  "ways": {
+    "title": "Other ways to take it",
+    "try": "Taste all three · CA$20 <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "cold": {
+      "title": "Cold",
+      "text": "Stir a heaping teaspoon into room-temperature water until it has dissolved, then add ice or chill it. In cold water honey dissolves slowly."
+    },
+    "spoon": {
+      "title": "From the spoon",
+      "text": "Straight from the jar, a quarter teaspoon or a heaping one. Undiluted, the taste is at its strongest."
+    },
+    "tea": {
+      "title": "In tea",
+      "text": "In a tea that suits the blend, once it is warm and no longer hot."
+    },
+    "kitchen": {
+      "title": "In the kitchen",
+      "text": "In a mocktail or a cocktail, in a vinaigrette, on a cheese board, in a smoothie, over yogurt. Kept under 50&nbsp;°C (122&nbsp;°F), as in the cup."
+    }
+  },
+  "honey": {
+    "photo": "Two beekeepers in bee suits stand in a flowering meadow at the edge of a wood",
+    "title": "Quebec honey, unpasteurized",
+    "source": "The honey comes from Miel Fontaine, a human-scale beekeeping company in Sainte-Cécile-de-Milton, Montérégie. Jacques and Louise have produced honey there since 2007.",
+    "kinds": "Summer wildflower honey goes into Sunshine, wild blueberry blossom honey from Saguenay–Lac-Saint-Jean into Soothing Berry, buckwheat honey into Grounding Rest.",
+    "fontaine": "Meet Miel Fontaine",
+    "why": "Why unpasteurized"
+  },
+  "voices": {
+    "title": "What people say",
+    "intro": "The shop’s 15 Google reviews average 5.0. Eleven could be read on 7 December 2026: eight on Google, with Google’s dates and the writers’ pictures as Google shows them, and three as the shop’s own site quotes them.",
+    "stars": "5 out of 5 stars",
+    "ago": {
+      "months3": "3 months ago",
+      "months10": "10 months ago",
+      "year": "a year ago"
+    },
+    "source": "Google review <svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M3 1h6v6M9 1 1 9\"/></svg>"
+  },
+  "not": {
+    "title": "What it is not",
+    "cannabis": {
+      "title": "Not cannabis",
+      "text": "No cannabis, THC or CBD, and nothing that intoxicates. Terpenes are found throughout the plant world."
+    },
+    "supplement": {
+      "title": "Not a supplement",
+      "text": "A food: honey for the cup, taken for its taste. Not a remedy and not a sleep aid."
+    },
+    "infants": {
+      "title": "Not for infants",
+      "text": "Never give honey to a child under 12 months. If you are pregnant, ask your healthcare provider before taking unpasteurized honey. If you are allergic to honey, bee products or a botanical on the label, read the ingredient list first."
+    }
+  },
+  "inside": {
+    "title": "What is in the jar",
+    "intro": "Each blend is a honey of its own with terpenes of its own. A terpene's name opens its page in the atlas. The label on the jar is the list to go by.",
+    "sunshine": {
+      "photo": "The shop's photograph of a 130 g jar of Sunshine",
+      "honey": "Unpasteurized summer wildflower honey, mostly of dandelion, clover, raspberry and wild apple blossom."
+    },
+    "honey": "Honey",
+    "terpenes": "Terpenes",
+    "berry": {
+      "photo": "The shop's photograph of a 130 g jar of Soothing Berry",
+      "honey": "Unpasteurized wild blueberry blossom honey from Saguenay–Lac-Saint-Jean."
+    },
+    "rest": {
+      "photo": "The shop's photograph of a 130 g jar of Grounding Rest",
+      "honey": "Unpasteurized buckwheat honey, dark, with malty notes."
+    },
+    "nutri": {
+      "title": "Nutrition Facts<span>1 teaspoon serving (7&nbsp;g)</span>",
+      "calories": "Calories 20",
+      "daily": "% Daily Value*",
+      "fat": "Fat 0&nbsp;g",
+      "carbs": "Carbohydrate 6&nbsp;g",
+      "sugars": "Sugars 6&nbsp;g",
+      "protein": "Protein 0&nbsp;g",
+      "negligible": "Negligible source of saturated and trans fats, fibre, cholesterol, sodium, potassium, calcium and iron.",
+      "scale": "*5% or less is a little, 15% or more is a lot",
+      "note": "The shop's panel, one for the three blends."
+    }
+  },
+  "jars": {
+    "title": "Three blends, four jars",
+    "price": {
+      "50g": "In the trio: three for CA$20",
+      "130g": "CA$15 · three for CA$35",
+      "260g": "CA$22 · three for CA$55"
+    },
+    "choose": "Choose a jar <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "photo": "Twelve jars of High Forest honey: each of the three blends in a 50 g, a 130 g, a 260 g and a 500 g jar"
+  },
+  "shops": {
+    "map": {
+      "label": "Map of the 14 shops",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "close": "Close popup",
+      "credit": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"
+    },
+    "title": "In 14 shops in Quebec",
+    "intro": "The shop's own list, read on 7 December 2026. A name shows the shop on the map; the shop keeps <a href=\"https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg\" target=\"_blank\" rel=\"noopener\">a map of its own</a>.",
+    "site": "Website",
+    "phoneExt": "450-534-1671 ext. 800",
+    "region": {
+      "townships": "Eastern Townships",
+      "laurentians": "Laurentians"
+    }
+  },
+  "ask": {
+    "title": "Questions",
+    "first": {
+      "q": "Which blend first?",
+      "a": "Sunshine is bright and citrusy, for mornings. Soothing Berry is floral and fruity, for an afternoon pause. Grounding Rest is warm and woody, for evenings. If you cannot say, <a href=\"https://highforest.ca/bundle-of-3-fr\">the trio</a> holds all three."
+    },
+    "sizes": {
+      "q": "What sizes are there?",
+      "a": "Each blend comes in 130&nbsp;g (CA$15), 260&nbsp;g (CA$22) and 500&nbsp;g (CA$35). The trio comes as three jars of 50&nbsp;g (CA$20), 130&nbsp;g (CA$35) or 260&nbsp;g (CA$55)."
+    },
+    "cups": {
+      "q": "How many cups in a jar?",
+      "a": "About 15 in a 130&nbsp;g jar, at one heaping teaspoon a cup. The nutrition table counts a teaspoon as 7&nbsp;g: 20 Calories, 6&nbsp;g of sugars."
+    },
+    "keep": {
+      "q": "How do I keep it?",
+      "a": "In a cupboard, lid closed, not in the fridge. Honey that has crystallized has not spoiled: stand the closed jar in warm water, about 40&nbsp;°C (104&nbsp;°F) and no hotter than 50&nbsp;°C (122&nbsp;°F), until it runs again. It is best before three years from the day it was made."
+    },
+    "shipping": {
+      "q": "Shipping and returns?",
+      "a": "Shipping is within Canada, and free on orders of CA$100 or more; below that, its cost and the delivery time are shown at checkout. Unopened jars can be returned within 30 days for a refund. An order that arrives damaged or wrong is put right if you write within 30 days."
+    },
+    "shops": {
+      "q": "Can I buy it in a shop?",
+      "a": "Yes, in 14 shops in Quebec: in Montréal, the Eastern Townships, Sherbrooke and the Laurentians. <a href=\"#shops\">The list of them</a>."
+    }
+  },
+  "write": {
+    "title": "Write to us",
+    "intro": "About a blend, an order, or a shop that carries the jars.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Write the email <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "note": "Opens your mail program with the message ready. Or write to <a href=\"mailto:info@highforest.world\">info@highforest.world</a>.",
+    "subject": "From the site: {name}"
+  },
+  "trio": {
+    "title": "Get all three",
+    "row": {
+      "sunshine": "Morning · a lift",
+      "berry": "Afternoon · calm focus",
+      "rest": "Evening · sleep"
+    },
+    "label": "The trio: one jar of each blend",
+    "note": {
+      "50g": "to taste them: about 6 cups of each",
+      "130g": "CA$10 less than three bought singly",
+      "260g": "CA$11 less than three bought singly"
+    },
+    "price": {
+      "50g": "CA$20",
+      "130g": "CA$35",
+      "260g": "CA$55"
+    },
+    "get": "Get all three <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "fine": "Shipping within Canada: free on orders of CA$100 or more, its cost shown at checkout under that. Unopened jars can be returned within 30 days. <a href=\"#shops\">Also in 14 shops in Quebec</a>."
+  },
+  "end": {
+    "more": "More",
+    "atlas": "Terpene atlas",
+    "honey": "The honey",
+    "guide": "Product guide",
+    "findShop": "Find a shop",
+    "blog": "Blog",
+    "contact": "Contact",
+    "elsewhere": "Elsewhere",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "fine": "A food, not a supplement. Not for infants under 12 months. Uplifting, calm focus and sleep describe a blend's aroma and the hour it is made for, not an effect on health."
+  }
+}

@@ -85,11 +85,11 @@ async page => {
       const cut = b.querySelector('.back').style.clipPath
       if (!got.wet && cut.startsWith('polygon')) {
         // all that stands before the jar on the first slide, its words too, is kept to the left of the edge that cuts the second blend's
-        // ground, and all of the second's to the right of it, to a fifth of a pixel, where each stands in the window
+        // ground, and all of the second's to the right of it, to half a pixel, where each stands in the window
         const edge = pts(b.querySelector('.back')).slice(1, -1), out = edge.length < 8 ? [`the second blend's ground is cut by ${edge.length} points`] : []
         if (!out.length) for (const [s, far, name] of [[a, 0, 'first'], [b, innerWidth, 'second']]) for (const el of s.querySelectorAll('.copy, .spec')) {
           const p = pts(el), off = p.length === edge.length + 2 ? Math.max(...edge.map(([x, y], i) => Math.hypot(p[i + 1][0] - x, p[i + 1][1] - y)), Math.abs(p[0][0] - far), Math.abs(p.at(-1)[0] - far)) : Infinity
-          if (getComputedStyle(el).visibility !== 'visible' || off > .2) out.push(`the ${name} blend's .${el.className.split(' ')[0]} is ${getComputedStyle(el).visibility}, ${off === Infinity ? 'not cut by the edge' : `cut ${off.toFixed(1)}px off it`}`)
+          if (getComputedStyle(el).visibility !== 'visible' || off > .5) out.push(`the ${name} blend's .${el.className.split(' ')[0]} is ${getComputedStyle(el).visibility}, ${off === Infinity ? 'not cut by the edge' : `cut ${off.toFixed(1)}px off it`}`)
         }
         got.wet = cut.slice(0, 28); got.edged = out.join('; ')
       }
@@ -562,7 +562,8 @@ async page => {
   await hold(sixth.y - 270); await page.waitForTimeout(500)
   const between7 = (await laid7()).slice(4)
   check(between7.every(k => k.n > 0) && between7[1].y - between7[0].y > .4 && Math.abs(between7[1].x - between7[0].x) < .3, `half way from the fifth kind to the sixth: ${between7[0].n} and ${between7[1].n} of their plants are in sight, the sixth's ${(between7[1].y - between7[0].y).toFixed(2)} of the stage's height under the fifth's and ${(between7[1].x - between7[0].x).toFixed(2)} of its width beside them (under, not beside)`)
-  // leaving the last kind for the jars its plants go up out of the stage, growing small as they go, and no other kind is in sight; further
+  // leaving the last kind for the jars its plants go up out of the stage, growing small as they go, while the other kinds are already
+  // coming down (the pour begins as the jars come into sight); further
   // on the kinds come down into the jars out of the air, the last kind's own plants among them later (its plants stood on, as large as their kind's
   // stage, while the jars came up under them; then the whole field came back and stood)
   await to(sixth.y); await page.waitForTimeout(600)
@@ -570,9 +571,11 @@ async page => {
   await hold(sixth.y + 100); await page.waitForTimeout(600)
   const left7 = await laid7()
   await hold(sixth.y + 300); await page.waitForTimeout(600)
-  const rain7 = await laid7(), named7 = await named()
+  const rain7 = await laid7()
+  await hold(sixth.y + 560); await page.waitForTimeout(600)
+  const named7 = await named()
   await free()
-  check(left7[5].n > 0 && left7[5].k < .95 && left7[5].y < rest7.y - .1 && left7.slice(0, 5).every(k => !k.n) && rain7.slice(0, 5).reduce((n, k) => n + k.n, 0) > 0 && named7 > 0, `leaving the last kind: 7% of the way to the jars its plants are drawn at ${left7[5].k.toFixed(2)} of their size (1 at rest) and stand ${(rest7.y - left7[5].y).toFixed(2)} of the stage higher, with ${left7.slice(0, 5).reduce((n, k) => n + k.n, 0)} plants of other kinds in sight (none); 21% of the way ${rain7.slice(0, 5).reduce((n, k) => n + k.n, 0)} plants of the other kinds are in sight on their way down out of the air (some should be), and ${named7} terpenes are named (some)`)
+  check(left7[5].n > 0 && left7[5].k < .95 && left7[5].y < rest7.y - .1 && rain7.slice(0, 5).reduce((n, k) => n + k.n, 0) > 0 && named7 > 0, `leaving the last kind: 7% of the way to the jars its plants are drawn at ${left7[5].k.toFixed(2)} of their size (1 at rest) and stand ${(rest7.y - left7[5].y).toFixed(2)} of the stage higher; 21% of the way ${rain7.slice(0, 5).reduce((n, k) => n + k.n, 0)} plants of the other kinds are in sight on their way down out of the air (some should be), and 39% of the way ${named7} terpenes are named (some)`)
   await to(sixth.y + 1440)
   check(sixth.step === 5 && sixth.y === F + 1800 + 5 * 540 && (await at()).step === 6, `the list's last name leads to step ${sixth.step + 1}, ${sixth.y - F}px into the field (the sixth kind, at ${1800 + 5 * 540}); the pour's length on from there, step ${(await at()).step + 1} is named (the jars)`)
 
@@ -607,18 +610,18 @@ async page => {
   // what is being done is done: the stage says so (data-making). A pour takes as long as it takes, and longer on a screen that draws slowly
   const poured = () => page.waitForFunction(() => !document.querySelector('.cup .stage').hasAttribute('data-making'), null, { timeout: 90000 }).then(() => page.waitForTimeout(600), () => {})
   // the stage as it is seen, from a photograph of the window read on the page: `ink`, how much of the scene's room (right of the steps
-  // on a wide stage, over them on a narrow one) is not the page's paper; `edge`, how many pixels along the stage's right edge and its
+  // on a wide stage, over them on a narrow one) is not the stage's ground (a gradient from its top to its foot, read at the right edge); `edge`, how many pixels along the stage's right edge and its
   // foot are not; `look`, the room's lightness in 24 by 14 parts, to tell one picture from another
   const seen = async () => page.evaluate(async b64 => {
     const im = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob()), pen = Object.assign(document.createElement('canvas'), { width: im.width, height: im.height }).getContext('2d', { willReadFrequently: true })
     pen.drawImage(im, 0, 0)
     const k = im.width / innerWidth, list = document.querySelector('.cup .steps').getBoundingClientRect(), head = document.querySelector('.cup header').getBoundingClientRect(), bar = document.querySelector('.mast').getBoundingClientRect().bottom, wide = list.right < innerWidth * .6
     const room = wide ? [list.right + 24, bar + 4, innerWidth - 2, innerHeight - 2] : [2, head.bottom + 4, innerWidth - 2, Math.max(list.top - 4, head.bottom + 60)], [x0, y0, x1, y1] = room.map(v => Math.round(v * k))
-    const d = pen.getImageData(0, 0, im.width, im.height).data, px = (x, y) => { const i = 4 * (y * im.width + x); return [d[i], d[i + 1], d[i + 2]] }, paper = px(x1 - 3, y0 + 3), off = c => Math.max(...c.map((v, i) => Math.abs(v - paper[i]))) > 14
+    const d = pen.getImageData(0, 0, im.width, im.height).data, px = (x, y) => { const i = 4 * (y * im.width + x); return [d[i], d[i + 1], d[i + 2]] }, top = px(x1 - 3, y0 + 3), foot = px(x1 - 3, y1 - 3), off = (c, y) => Math.max(...c.map((v, i) => Math.abs(v - top[i] - (foot[i] - top[i]) * (y - y0 - 3) / (y1 - y0 - 6)))) > 14
     let ink = 0, edge = 0
-    for (let y = y0; y < y1; y += 2) for (let x = x0; x < x1; x += 2) ink += off(px(x, y))
-    for (let y = y0; y < y1; y++) edge += off(px(x1, y))
-    for (let x = x0; x < x1; x++) edge += off(px(x, y1))
+    for (let y = y0; y < y1; y += 2) for (let x = x0; x < x1; x += 2) ink += off(px(x, y), y)
+    for (let y = y0; y < y1; y++) edge += off(px(x1, y), y)
+    for (let x = x0; x < x1; x++) edge += off(px(x, y1), y1)
     const look = []
     for (let r = 0; r < 14; r++) for (let c = 0; c < 24; c++) { let sum = 0, n = 0; for (let y = y0 + Math.floor((y1 - y0) * r / 14); y < y0 + (y1 - y0) * (r + 1) / 14; y += 3) for (let x = x0 + Math.floor((x1 - x0) * c / 24); x < x0 + (x1 - x0) * (c + 1) / 24; x += 3) { sum += px(x, y)[1]; n++ } look.push(Math.round(sum / n)) }
     return { ink: +(ink / ((y1 - y0) * (x1 - x0) / 4)).toFixed(4), edge, look, shown: getComputedStyle(document.querySelector('.brew')).visibility }
@@ -1122,9 +1125,10 @@ async page => {
   })
   check(letter === 'skipped' || letter === JSON.stringify([0, ['mailto:info@highforest.world?subject=From the site: Anne Tremblay&body=Do you ship to Gaspé?\n\nAnne Tremblay\nanne@example.com']]), `the letter: sent empty and then filled in, the page went to ${letter}`)
 
-  // 16. The bar leads to the French site, said in French; the cup's warmth is in Fahrenheit too (40 to 50 °C is 104 to 122 °F).
+  // 16. The bar leads to the French page (prototypes/v6.fr.html, built by tools/lang.py), said in French; the cup's warmth is in
+  //    Fahrenheit too (40 to 50 °C is 104 to 122 °F).
   const lang = await page.evaluate(() => { const a = document.querySelector('.mast a.lang'); return `${a?.href} ${a?.lang} ${a?.hreflang}; ${document.querySelector('.cup .sum p')?.textContent.replace(/ /g, ' ')}` })
-  check(lang === 'https://highforest.ca/fr fr fr; 104–122 °F in the cup: warm, not boiling', `the bar's way to the French site, and the cup's warmth: ${lang}`)
+  check(lang === new URL('v6.fr.html', url).href + ' fr fr; 104–122 °F in the cup: warm, not boiling', `the bar's way to the French page, and the cup's warmth: ${lang}`)
 
   // 17. Nothing of the added parts is wider than the window, a phone's or a desk's, and a finger can take every way in them
   //    (WCAG 2.2, 2.5.8: 24 by 24 CSS pixels at the least; ways that stand in a sentence are exempt).

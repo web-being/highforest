@@ -1,0 +1,42 @@
+# The French home page is built from the English one and content/fr.json by tools/lang.py. An edit made on GitHub, by hand or in an
+# admin panel, reaches the pages here: English edited in content/en.json is written into prototypes/v6.html (only the keys this push
+# changed in en.json, so that edits made to the page since are kept), the page's English is written back into content/en.json, and
+# prototypes/v6.fr.html is built again; what changed is committed. The commit is pushed with the workflow's own token, and GitHub
+# starts no workflow for a push made with it: the run does not start again on its own commit (the `if` below says so too).
+name: lang
+on:
+  push:
+    branches: [main]
+    paths: ['content/*.json', 'prototypes/v6.html']
+concurrency:
+  group: lang
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  pages:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: English from en.json into the page, the page's English into en.json, the French page built
+        run: |
+          before='${{ github.event.before }}' base=''
+          if git fetch -q --depth=1 origin "$before" 2>/dev/null && git show "$before:content/en.json" > "$RUNNER_TEMP/en.json" 2>/dev/null; then
+            base="--base $RUNNER_TEMP/en.json"
+          fi
+          python3 tools/lang.py push $base
+          python3 tools/lang.py pull
+          python3 tools/lang.py build || true      # a key fr.json lacks keeps its English on the French page; the last step says so
+      - name: Commit what changed, in the name of whoever pushed the edit
+        env:
+          WHO: ${{ github.event.pusher.name }}
+          MAIL: ${{ github.event.pusher.email }}
+        run: |
+          git add prototypes/v6.html prototypes/v6.fr.html content/en.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="$WHO" -c user.email="$MAIL" commit -q -m 'The pages from their words: prototypes/v6.html, content/en.json and the French page built from content/fr.json'
+          git push
+      - name: Text without a key, keys fr.json lacks
+        run: python3 tools/lang.py check
