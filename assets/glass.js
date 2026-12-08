@@ -58,9 +58,9 @@ for (const s of Object.values(SHAPE)) {
 // the Oklab recipe of assets/brew.js's round 7; for the cream and the dark brown a wider mask of honey's hue), each jar by itself.
 // Exported, with LIDK, so that a fitting script can set them on a page
 export const HONEY = {
-  130: { sunshine: [[.921, 6.382, 30], 2.201, 1, .401, .102], 'soothing-berry': [[3.351, 4.919, 23.977], 20, 1, .95, .005], 'grounding-rest': [[3.125, 6.336, 17.26], 1.461, 1, .686, .077] },
-  260: { sunshine: [[1.552, 5.207, 24.67], 2.06, 1, .63, .153], 'soothing-berry': [[2.86, 4.309, 9.77], 12.784, 1, .95, .025], 'grounding-rest': [[3.185, 4.312, 22.16], 1.07, 1, .578, .111] },
-  500: { sunshine: [[2.272, 5.738, 22.27], 2.435, 1, .574, .148], 'soothing-berry': [[3.797, 7.316, 25.23], 17.086, 1, .548, .184], 'grounding-rest': [[3.386, 5.329, 18.58], 1.199, 1, .73, .078] },
+  130: { sunshine: [[.859, 6.89, 35.203], 2.201, 1, .471, .113], 'soothing-berry': [[.726, 2.093, 37.809], 20, 1, 1.822, .01], 'grounding-rest': [[2.981, 6.856, 14.592], 1.461, 1, .888, .075] },
+  260: { sunshine: [[1.558, 5.16, 25.427], 2.06, 1, .673, .188], 'soothing-berry': [[.856, 2.413, 10.529], 12.784, 1, 1.55, .048], 'grounding-rest': [[3.305, 4.28, 22.286], 1.07, 1, .572, .109] },
+  500: { sunshine: [[2.331, 6.818, 15.962], 2.435, 1, .662, .206], 'soothing-berry': [[3.44, 7.177, 22.132], 17.086, 1, .622, .243], 'grounding-rest': [[3.483, 5.434, 14.881], 1.199, 1, .779, .077] },
 }
 // the room each blend's jar was baked in: the page's ground for it (tokens.css --flood-*), as light
 const oklch = (l, c, h) => {
@@ -122,7 +122,9 @@ function shapes(kind) {
   })
   // the outline the glass is traced by inside: its outside and the hollow's radius by height, and their slopes (a row of a texture)
   const out = dedupe([...s.FOOT.slice(3), ...s.NECK, [s.RIM, s.MOUTH]]), hol = s.HOLLOW.slice(1), N = FORM_N, row = new Float32Array(N * 4)
-  const fo = z => interp(z, out.map(p => p[1]), out.map(p => p[0])), fi = z => z < s.FLOOR ? 0 : interp(z, hol.map(p => p[1]), hol.map(p => p[0]))
+  // the 130 g jar's foot stands on a small ring (bake.py, FOOT): traced inside as the glass straight down from over it, whose small rounds would
+  // break a grazing line into a dashed line of glints, and which no line from over the ground sees much of
+  const toe = kind == 130 ? .09 : 0, fo = z => interp(max(z, toe), out.map(p => p[1]), out.map(p => p[0])), fi = z => z < s.FLOOR ? 0 : interp(z, hol.map(p => p[1]), hol.map(p => p[0]))
   for (let i = 0; i < N; i++) {
     const z = s.MOUTH * i / (N - 1), e = s.MOUTH / (N - 1) / 2, slope = (f, z) => (f(min(z + e, s.MOUTH)) - f(max(z - e, 0))) / (min(z + e, s.MOUTH) - max(z - e, 0))
     row.set([fo(z), fi(z), slope(fo, z), z > s.FLOOR + e ? slope(fi, z) : 0], i * 4)
@@ -208,6 +210,9 @@ vec3 tone(vec3 c) {
   return mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c));
 }
 void put(vec3 c) { o = vec4(tone(c), 1.) * alpha; }
+// the paper's gloss: rough (.38) paper whitens toward its edge far less than a mirror does (Lagarde's Schlick for roughness), and what it
+// mirrors its colour does not also send back
+float sheen_(vec3 v, vec3 N) { float c = max(-dot(N, v), .02); return (.04 + (.62 - .04) * pow(1. - c, 5.)) * 2. / (1. + sqrt(1. + .0207 * (1. - c * c) / (c * c))); }   // and less of it at a slant, its roughness hiding itself (Smith, GGX, .38² = .144)
 `
 // the glass and the honey in it, as tools/bake.py made them: one clear body (glass and honey bend light alike, 1.5) inside the jar's outside, up
 // to the honey's top, and the neck's glass round the air over it; in that body the honey, the hollow's shape (form's second number), takes
@@ -244,7 +249,11 @@ vec3 glow(vec3 q, vec3 d) {
   }
   vec3 a = sct / max(take + sct, vec3(1e-5));
   float far = min(.5, 1. / (take.g + sct.g));                                     // how far light from any side gets in: half a radius, or in a thick honey as far as it scatters
-  return (s + spread * fill * exp(-take * dim * far)) * a / (1. - many * a);      // and, scattered on through the whole of it, light from any side (spread)
+  // what scatters once, and what a deep honey sends back after scattering many times: its diffuse reflectance at that albedo, (1 − √(1 − a)) /
+  // (1 + √(1 − a)) (a half-space that scatters evenly), so a creamed honey, which scatters far more than it takes, comes back pale and not
+  // in the colour of its first scattering alone
+  vec3 k = sqrt(1. - a), rd = (1. - k) / (1. + k);
+  return (s + spread * fill * exp(-take * dim * far)) * (a + many * rd);          // and, scattered on through the whole of it, light from any side (spread)
 }
 bool honeyAt(vec3 q) { return q.z > flo && q.z < level - .004 && dot(q.xy, q.xy) < R(q.z).y * R(q.z).y; }
 // the honey over a stretch of a line: what it takes, and what it sends on, in eight steps
@@ -305,8 +314,9 @@ vec3 trace(vec3 o, vec3 d) {
   return c + w * out_(o, d);
 }
 void main() {
-  // the face's slope from the outline itself, not from the mesh's normals, which blend across a crease (the neck's ring, the foot's)
-  vec3 v = normalize(p - eye), N = p.z > .04 ? radial(p, 0) : normalize(n);
+  // the face's slope: over the label from the outline itself, as the mesh's normals blend across the neck's ring on its one long face up into
+  // the lid; under it from the mesh, whose many short faces round the foot's small curves smoothly, as bake.py's smooth shading does
+  vec3 v = normalize(p - eye), N = p.z > bandLo ? radial(p, 0) : normalize(n);
   if (dot(N, v) > 0.) N = -N;
   float F = fres(-dot(v, N), 1. / 1.5);
   vec3 r = reflect(v, N);
@@ -316,14 +326,14 @@ void main() {
 const PAPER = COMMON + `
 uniform sampler2D art; uniform vec2 band;
 vec3 lit(vec3 N) { vec3 e = vec3(0.); for (int i = 0; i < 4; i++) e += shine(i, p, N); return e / PI + room; }
-vec3 gloss(vec3 v, vec3 N) { float fr = .04 + .96 * pow(1. - max(-dot(N, v), 0.), 5.); return fr * env(p, reflect(v, N), .45, 11); }
+vec3 gloss(vec3 v, vec3 N) { return sheen_(v, N) * env(p, reflect(v, N), .45, 11); }
 void main() {
   vec3 v = normalize(p - eye), N = normalize(n);
   vec2 uv = vec2(atan(l.x, -l.y) / (2. * PI) + .5, (band.y - l.z) / (band.y - band.x));
   float w = fract(uv.x + .5);                                                     // where the art's ends meet the round goes on unbroken: the
   vec2 dx = dFdx(uv), dy = dFdy(uv), dw = vec2(dFdx(w), dFdy(w));                // gradient taken from whichever of the two is smooth there
   if (abs(dw.x) + abs(dw.y) < abs(dx.x) + abs(dy.x)) { dx.x = dw.x; dy.x = dw.y; }
-  put(textureGrad(art, uv, dx, dy).rgb * lit(N) + gloss(v, N));
+  put(textureGrad(art, uv, dx, dy).rgb * lit(N) * (1. - sheen_(v, N)) + gloss(v, N));
 }`
 // the seal: the same paper, printed in each column as the label's top margin there
 const SEAL = COMMON + `
@@ -333,8 +343,8 @@ void main() {
   if (dot(N, v) > 0.) N = -N;
   vec3 e = vec3(0.); for (int i = 0; i < 4; i++) e += shine(i, p, N);
   vec3 c = textureLod(art, vec2(x.x, ${f(MARGIN)}), 3.).rgb;
-  float fr = .04 + .96 * pow(1. - max(-dot(N, v), 0.), 5.);
-  put(c * (e / PI + room) + fr * env(p, reflect(v, N), .45, 11));
+  float fr = sheen_(v, N);                                                        // as the label's paper (see gloss)
+  put(c * (e / PI + room) * (1. - fr) + fr * env(p, reflect(v, N), .45, 11));
 }`
 // the lid: lacquered tin, brushed round, as the owner settled it in assets/brew.js (a satin lobe stretched along the brush, even)
 const TIN = COMMON + `
@@ -414,12 +424,19 @@ const breath = () => new Promise(ok => requestAnimationFrame(() => ok()))
 const bitmap = im => createImageBitmap(im, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }).catch(() => im)   // decoded off the page's thread
 
 export default async function glass(cv, first = 130) {
+  // drawn in software one picture takes seconds: there the jar is not drawn, and the page keeps assets/shot.js. That is asked of a canvas
+  // of its own, let go at once, so that the page's canvas, if this does not start, is still free to be what assets/shot.js asks of it
+  {
+    const probe = document.createElement('canvas').getContext('webgl2')
+    if (!probe) throw Error('No WebGL2 here.')
+    const maker = probe.getExtension('WEBGL_debug_renderer_info'), drawnBy = probe.getParameter(maker ? maker.UNMASKED_RENDERER_WEBGL : probe.RENDERER)
+    probe.getExtension('WEBGL_lose_context')?.loseContext()
+    if (/swiftshader|llvmpipe|software|basic render/i.test(drawnBy)) throw Error(`No graphics hardware here (${drawnBy}): the jar is not drawn in software.`)
+  }
   const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, depth: true, stencil: false })
   if (!gl) throw Error('No WebGL2 here.')
-  // drawn in software one picture takes seconds: there the jar is not drawn, and the page keeps assets/shot.js
-  const maker = gl.getExtension('WEBGL_debug_renderer_info'), drawnBy = gl.getParameter(maker ? maker.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
-  if (/swiftshader|llvmpipe|software|basic render/i.test(drawnBy)) throw Error(`No graphics hardware here (${drawnBy}): the jar is not drawn in software.`)
-  if (first == 50) throw Error('The 50 g jar comes by draw.kind(50).')
+  // the 50 g jar first (a reader who chose it comes back to it): ./hex.js draws it, and the round jars come when first asked for
+  const round_ = first == 50 ? null : first
   const at = name => new URL(`./jars/${name}.webp`, import.meta.url)
   // a kind: its meshes, its labels, its shadows (the grey one, and each honey's)
   const fetched = async kind => {
@@ -429,7 +446,7 @@ export default async function glass(cv, first = 130) {
     await breath()
     return { kind, ...KINDS[kind], shape: SHAPE[kind], mesh: shapes(kind), arts, cast, casts }
   }
-  const sets = { [first]: { ...await fetched(first), on: true } }
+  const sets = round_ ? { [round_]: { ...await fetched(round_), on: true } } : {}
 
   let parallel = null, progs, quad, tex
   const begin = (vs, fs) => {
@@ -530,10 +547,10 @@ export default async function glass(cv, first = 130) {
   const bind = (u, i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); if (u) gl.uniform1i(u.loc, i) }   // a program may not use it
   const draw = list => {
     if (gl.isContextLost() || !progs) return
-    // a screen that cannot keep twenty pictures a second at the ratio asked for is given a softer picture, as assets/brew.js does
+    // a screen that cannot keep twenty pictures a second at the ratio asked for is given a softer picture, as assets/brew.js does: a picture
+    // is late when the frame after it comes more than 50 ms after it was asked for (how often the page asks is the page's own affair)
     const t = performance.now()
-    late = last && t - last > 50 && t - last < 400 ? late + 1 : 0; last = t
-    if (late > 5 && ask * soft > .5) { soft *= .75; late = 0; fill() }
+    if (!last) { last = t; requestAnimationFrame(f => { late = f - last > 50 ? late + 1 : 0; last = 0; if (late > 5 && ask * soft > .5) { soft *= .75; late = 0; fill() } }) }
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     for (const body of [false, true]) for (const { id, kind = 130, x, y, h, turn = 0, tip = TIP, roll = 0, a = 1, shadow = 0, ground } of list) {
@@ -579,11 +596,12 @@ export default async function glass(cv, first = 130) {
   }
   draw.size = (w, h, ratio = devicePixelRatio) => { W = w; H = h; ask = clamp(ratio, 1, 3); fill() }
   draw.tips = Promise.resolve()                                    // nothing waits on another eye: every eye is drawn
-  const ready = { [first]: Promise.resolve(sets[first]) }
+  const ready = round_ ? { [round_]: Promise.resolve(sets[round_]) } : {}
   const got = kind => ready[kind] ||= fetched(kind).then(k => sets[kind] = k).catch(e => { delete ready[kind]; throw e })
   draw.kind = kind => kind == 50 ? (ready[50] ||= import('./hex.js').then(m => m.default(gl)).then(h => { hex = h }, e => { delete ready[50]; throw e }))
     : got(kind).then(k => { if (k.on) return; k.on = true; gl.isContextLost() || dress(k) })
   draw.warm = kind => (kind == 50 ? import('./hex.js') : got(kind)).then(() => {}, () => {})
+  if (!round_) await draw.kind(50)
   draw.drop = kind => {
     const k = sets[kind]
     if (!k?.on || !k.vao) return
