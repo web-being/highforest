@@ -20,6 +20,7 @@ addEventListener('error', () => self.playing || document.documentElement.classLi
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../tokens.css">
 <style>
 /* Hallmark · macrostructure: a pinned sequence · three blends side by side under one line of what the honey is, passed by arrows, a
@@ -1730,7 +1731,9 @@ const live = async () => {
   // opening hung on that frame. Not where the reader has asked to save data
   const ahead = navigator.connection?.saveData ? [] : $$('.blends img, .field img')
   const idle = f => self.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 150)
-  const read = () => { const im = ahead.shift(); if (!im) return; im.loading = 'eager'; im.decode().then(() => {}, () => {}).then(() => idle(read)) }
+  // the lid's pictures as it is turned on, a quarter turn in twelve (tools/trio.py; the first is the lid at rest): read last of all
+  const twist = [], spun = () => { if (!navigator.connection?.saveData) for (let i = 0; i < 12; i++) { twist[i] = Object.assign(new Image, { src: `../assets/jars/photo/lid${i ? '-' + i : ''}.webp` }); twist[i].decode().catch(() => {}) } }
+  const read = () => { const im = ahead.shift(); if (!im) return spun(); im.loading = 'eager'; im.decode().then(() => {}, () => {}).then(() => idle(read)) }
   idle(read)
   for (const b of sizes) b.onclick = async () => {
     const g = +b.dataset.kind
@@ -1865,13 +1868,16 @@ const live = async () => {
       }
     })
     // the jars come up open, in the row; each jar's name comes under it, and each terpene's as the first of its kind goes in. Past `SHUT` each
-    // lid comes down, sits a little high on its thread, and is turned down the rest of the way: the scroll does that, and undoes it
+    // lid comes down, sits a little high on its thread, and is turned down the rest of the way, a quarter turn in twelve pictures: the
+    // scroll does that, and undoes it
     for (const el of trios) { el.style.visibility = g > 0 ? '' : 'hidden'; el.style.transform = `translateY(${under.toFixed(1)}px)` }
     fills.style.opacity = part(g, .14, .24).toFixed(2); fills.style.visibility = g > .14 ? '' : 'hidden'; fills.style.transform = `translateY(${under.toFixed(1)}px)`      // what is said under the jars comes up with them
     for (const { a, k } of names) a.style.opacity = part(g, ON(k) - .03, ON(k) + .02).toFixed(2)
     lids.forEach((el, i) => {
       const e = part(g, SHUT + .03 + .03 * i, SHUT + .13 + .03 * i), turn = part(g, SHUT + .14 + .03 * i, SHUT + .22 + .03 * i)
       el.style.opacity = part(e, 0, .3); el.style.setProperty('--turn', turn.toFixed(3))
+      const f = twist[round(smooth(turn) * 12) % 12], im = el.firstElementChild
+      if (f?.complete && f.naturalWidth && im.src !== f.src) { im.decoding = 'sync'; im.src = f.src }
       el.style.transform = turn < 1 ? `translateY(${(-(1 - out(e)) * FH * .4 - (1 - smooth(turn)) * SEAT * pic).toFixed(1)}px)` : ''
     })
     for (const b of honey.bits) put(b, b.ox, b.oy + (1 - out(part(g, .2, .4))) * FH * .08, 1, part(g, .2, .36))

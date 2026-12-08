@@ -85,7 +85,7 @@ async page => {
       const cut = b.querySelector('.back').style.clipPath
       if (!got.wet && cut.startsWith('polygon')) {
         // all that stands before the jar on the first slide, its words too, is kept to the left of the edge that cuts the second blend's
-        // ground, and all of the second's to the right of it, to half a pixel, where each stands in the window
+        // ground, and all of the second's to the right of it, to half a pixel (the page places a cut by whole pixels, and its words may stand at a part of one), where each stands in the window
         const edge = pts(b.querySelector('.back')).slice(1, -1), out = edge.length < 8 ? [`the second blend's ground is cut by ${edge.length} points`] : []
         if (!out.length) for (const [s, far, name] of [[a, 0, 'first'], [b, innerWidth, 'second']]) for (const el of s.querySelectorAll('.copy, .spec')) {
           const p = pts(el), off = p.length === edge.length + 2 ? Math.max(...edge.map(([x, y], i) => Math.hypot(p[i + 1][0] - x, p[i + 1][1] - y)), Math.abs(p[0][0] - far), Math.abs(p.at(-1)[0] - far)) : Infinity
