@@ -26,12 +26,13 @@
  * enrichment: the jar, in three sizes, traced by light from its measured outlines (tools/bake.py), turned and tipped on the page from those passes
  *   (assets/shot.js); the three open jars and their shadows traced in a studio of their own (tools/trio.py); generated plant pictures (tools/plants.py); a film of the cup traced by light frame by frame, its water and honey shaped by rule, not simulated, and its four rests traced again from eight places round it (tools/cup.py); the shop's own mark,
  *   drawn again in a few strokes for the bar and set whole across the foot (tools/mark.py)
- * motion: the document's own scroll, read by GSAP ScrollTrigger (scrubbed, resting on each slide and step); two things go by the clock,
- *   not the scroll: the field rising under its sentence, and the plants going into the jars with the lids after them, once the jars stand;
+ * motion: the document's own scroll, read by GSAP ScrollTrigger (scrubbed, resting on the slide or step nearest where it stopped); two things go by the clock,
+ *   not the scroll: the field rising under its sentence, and the plants going into the jars with the lids after them, as the jars come up;
  *   where the film of the cup stands still, on a wide stage, the eye goes a little way round the cup toward a fine pointer
  * studied: yes · the order of parts and the kinds of transition of a recorded concept site ("Coldfront", an ice-cream brand):
  *   a slider wiped by a liquid edge, a statement, steps opened by a growing disc, cards that run sideways, a row, a footer with drips.
  *   None of its words, colours, type or pictures are here.
+ * tips: a blend's terpenes, and the blend a terpene's jar stands for, open as dark popovers beside what was pressed; nothing dims the page
  * a blend's name set large behind its jar is a backdrop at about 1.3:1; the name is read from the button and the label
  * every fact is the shop's own (highforest.ca, read 2026-12-06); where its pages disagree the page takes the one most of them give
  */
@@ -43,6 +44,7 @@
   --cap: 38svh;                        /* a name behind a jar is no taller than this */
   --ky: 1; --oy: 0px;                  /* how far down a stage its plants may float, and from where */
   --head: clamp(2.5rem, 1.4rem + 3.4vw, 4.75rem);
+  --day: var(--color-paper);           /* the daylight ground, for a part that re-reads the tokens as wood and still has to meet the day above it */
 }
 @media (max-aspect-ratio: 1/1), (max-width: 860px) {
   :root { --top: 43svh; --u: min(1svh, 1.5vw); --cap: 15svh; --ky: 0.36; --oy: 9svh; }
@@ -75,9 +77,11 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .act [data-sold], figcaption, .fine, blockquote footer { color: var(--color-muted); font-size: var(--text-s); }
 .more { display: inline-flex; align-items: center; min-height: var(--tap); white-space: nowrap; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 .more:hover, p a:hover { text-decoration-thickness: 2px; }
-/* a mark drawn in line; one that says no is struck through, the ground showing either side of the stroke */
+/* a mark drawn in line; one that says no is struck through, and what the stroke crosses is cut away either side of it, so the ground
+   shows there whatever the ground is (the mask #strike: what is white in it is kept, what is black is cut) */
 .ico { width: 2.5rem; height: 2.5rem; fill: none; stroke: var(--color-accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.ico .cut { stroke: var(--color-paper); stroke-width: 4.5; }
+#strike rect { fill: white; }
+#strike path { fill: none; stroke: black; stroke-width: 4.5; stroke-linecap: round; }
 
 /* the bar across the top: clear, in the ink of whatever ground is under it */
 .mast { position: absolute; inset: 0 0 auto; z-index: var(--z-nav); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: 0.75rem var(--gutter); color: var(--color-ink); font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; transition: color var(--dur-morph) var(--ease-out); }
@@ -113,7 +117,6 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .live .rise .w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .live .rise .w > span { display: inline-block; translate: 0 112%; transition: translate 0.9s var(--ease-out) calc(var(--l, 0) * 110ms + 80ms); }
 .live .in .rise .w > span, .live .rise.in .w > span, .live [data-on] .rise .w > span { translate: none; }
-.live .scene:not([data-on]) .rise .w > span { transition: translate 0s 0.2s; }
 
 /* ─── the three blends: one stage, a slide for each ─── */
 .blends .stage { position: relative; }
@@ -178,13 +181,11 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .live .held .grab { cursor: grabbing; }
 .live .slide .copy { position: absolute; z-index: 3; left: var(--gutter); top: calc(var(--top) + 2.25rem); width: min(24rem, 28vw); pointer-events: auto; }
 .live .spec { position: absolute; z-index: 3; right: var(--gutter); top: var(--top); display: grid; grid-auto-flow: row; justify-items: end; width: min(13rem, 17vw); pointer-events: auto; }
-/* a scene's words: those of the scene the scroll is nearest, there at once and all together. A scroll does not always come to rest on a scene, and words that waited for the rest were sometimes not there */
-.live .scene .copy > *, .live .scene .spec > * { opacity: 0; translate: 0 0.5rem; transition: opacity 0.2s linear, translate 0.2s linear; }
-.live .scene[data-on] .copy > *, .live .scene[data-on] .spec > * { opacity: 1; translate: none; transition: opacity 0.25s linear, translate 0.3s var(--ease-out); }
-.live .scene .rise .w > span { transition: translate 0.35s var(--ease-out); }
-.live .scene:not([data-on]) .copy, .live .scene:not([data-on]) .spec { visibility: hidden; transition: visibility 0s 0.2s; }
+/* a slide's words go with the slide: the honey's edge that takes a blend's ground takes its words, and leaves the next blend's behind it.
+   The script shows them and cuts them along the edge */
+.live .scene .copy, .live .scene .spec { visibility: hidden; }
+.live .scene .rise .w > span { translate: none; transition: none; }
 .copy > :nth-child(2) { --i: 1; } .copy > :nth-child(3) { --i: 2; } .copy > :nth-child(4) { --i: 3; }
-.spec > :nth-child(1) { --i: 2; } .spec > :nth-child(2) { --i: 4; }
 .live .bar { display: grid; position: absolute; z-index: 4; left: var(--gutter); right: var(--gutter); bottom: var(--space-5); grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
 .count { display: flex; align-items: center; gap: var(--space-4); }
 .count p { white-space: nowrap; }
@@ -220,22 +221,36 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
   .live .front .bit:nth-child(2) { left: 8%; top: calc(var(--oy) + 72% * var(--ky)); }
 }
 
-/* ─── what a blend carries: a sheet over the page, each terpene a way into its page of the atlas ─── */
-.sheet { inset: 0; width: min(27rem, calc(100vw - 2 * var(--gutter))); max-height: min(88svh, 46rem); margin: auto; padding: var(--space-4) var(--space-5) var(--space-5); border: 0; border-radius: var(--round); overflow: auto; overscroll-behavior: contain; background: var(--color-paper); color: var(--color-ink); box-shadow: 0 1.5rem 4rem var(--shade); opacity: 0; translate: 0 1rem; transition: opacity var(--dur-modal) var(--ease-out), translate var(--dur-modal) var(--ease-out), overlay var(--dur-modal) allow-discrete, display var(--dur-modal) allow-discrete; }
-.sheet:popover-open { opacity: 1; translate: none; }
-@starting-style { .sheet:popover-open { opacity: 0; translate: 0 1rem; } }
-.sheet::backdrop { background: var(--veil); }
+/* ─── a tip: what a thing on the page has to say, dark, beside the thing, a corner of it pointing there. A blend's terpenes, each a way
+   into its page of the atlas, beside the blend's seal; the blend a jar stands for, and the way to it in the shop, over that jar. The
+   script lays a tip beside what opened it; without the script it stands in the middle of the window ─── */
+.tip { inset: 0; margin: auto; width: min(27rem, calc(100vw - 1rem)); max-height: min(calc(100svh - 1rem), 46rem); padding: var(--space-4) var(--space-5) var(--space-5); border: 1px solid var(--color-rule); border-radius: var(--round); overflow: visible; background: var(--color-paper); color: var(--color-ink); box-shadow: 0 1.5rem 4rem var(--shade); opacity: 0; scale: 0.96; transform-origin: var(--ax, 50%) var(--ay, 50%); transition: opacity var(--dur-modal) var(--ease-out), scale var(--dur-modal) var(--ease-out), overlay var(--dur-modal) allow-discrete, display var(--dur-modal) allow-discrete; }
+.tip[data-side] { inset: var(--y) auto auto var(--x); margin: 0; }
+.tip:popover-open { display: grid; grid-template-columns: minmax(0, 1fr); opacity: 1; scale: 1; }
+@starting-style { .tip:popover-open { opacity: 0; scale: 0.96; } }
+/* its corner: a square on the side that faces the thing, turned on its point, the half of it that is outside the tip */
+.tip[data-side]::after { content: ""; position: absolute; left: var(--ax); top: var(--ay); width: 0.875rem; height: 0.875rem; border: solid var(--color-rule); border-width: 1px 1px 0 0; background: var(--color-paper); clip-path: polygon(0 0, 100% 0, 100% 100%); translate: -50% -50%; rotate: 45deg; }
+.tip[data-side="left"]::after { left: 100%; }
+.tip[data-side="right"]::after { left: 0; rotate: 225deg; }
+.tip[data-side="over"]::after { top: 100%; rotate: 135deg; }
+.tip[data-side="under"]::after { top: 0; rotate: -45deg; }
+.tip[data-side="on"]::after { content: none; }      /* no side had room: it lies over the thing */
+.tip h3 { font-size: var(--text-xl); }
+.tip.small { width: min(17rem, calc(100vw - 1rem)); justify-items: start; gap: var(--space-2); padding: var(--space-4); }
+.tip.small .label { color: var(--color-muted); }
+.tip.small .btn { min-height: var(--tap); margin-top: var(--space-2); }
+.sheet:popover-open { grid-template-rows: auto auto minmax(0, 1fr); }
 .sheet header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
-.sheet h3 { font-size: var(--text-xl); }
 .shut { flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); margin-right: -0.75rem; border-radius: 50%; }
 .shut svg { width: 0.875rem; height: 0.875rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.shut:hover { background: var(--color-paper-2); }
+.shut:hover { background: color-mix(in oklab, currentColor 14%, transparent); }
 .sheet .fine { margin-block: var(--space-1) var(--space-3); }
+.rows { margin-inline: calc(var(--space-5) * -1); padding-inline: var(--space-5); overflow: auto; overscroll-behavior: contain; }      /* a list longer than the window has room for runs under its heading */
 .rows li { border-top: 1px solid var(--color-rule); }
 .rows a { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: 4rem; padding-block: 0.375rem; text-decoration: none; }
 .rows img { width: 3.25rem; height: 3.25rem; object-fit: contain; transition: scale var(--dur-morph) var(--ease-out); }
 .rows b { display: block; font: 600 var(--text-l)/1.1 var(--font-display); letter-spacing: 0.03em; text-transform: uppercase; }
-.rows b i, .terp i { font-style: normal; text-transform: none; }   /* a Greek letter set in capitals reads as a Latin one */
+.rows b i, .terp i, .tip .label i { font-style: normal; text-transform: none; }   /* a Greek letter set in capitals reads as a Latin one */
 .rows span span { display: block; color: var(--color-muted); font-size: var(--text-s); }
 .rows svg { width: 1rem; height: 0.625rem; fill: none; stroke: currentColor; stroke-width: 1.5; transition: translate var(--dur-morph) var(--ease-out); }
 .rows a:hover img { scale: 1.12; }
@@ -313,8 +328,8 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .trio.fore, .live .trio .cap { display: none; }
 .index { display: none; }
 /* the field's stage comes to stand over the blends' last one, which holds under it: clear at first, so that its plants come up over the jar in its ring, then of paper (--in) */
-.live .field { position: relative; z-index: 1; height: 900svh; margin-top: -200svh; }
-.live .field .stage { --ground: color-mix(in oklab, color-mix(in oklab, var(--to, var(--color-paper)) calc(var(--w, 0) * 100%), var(--from, var(--color-paper))) calc(var(--in, 0) * 100%), transparent); position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; background: var(--ground); }
+.live .field { position: relative; z-index: 1; height: 900svh; margin-top: -200svh; pointer-events: none; }      /* it lies over the blends' last stage before it is seen: a hand there reaches the jar in its ring */
+.live .field .stage { --ground: color-mix(in oklab, color-mix(in oklab, var(--to, var(--color-paper)) calc(var(--w, 0) * 100%), var(--from, var(--color-paper))) calc(var(--in, 0) * 100%), transparent); position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; background: var(--ground); pointer-events: auto; }
 .live .field .stage::before { content: ""; position: absolute; z-index: 6; inset: 0 0 auto; height: 6.5rem; background: linear-gradient(var(--ground) 25%, transparent); pointer-events: none; }      /* under the bar the plants fade into the ground: the bar's words are read over them */
 .lit { display: none; }
 .live .lit { display: block; position: absolute; inset: 60svh 0 0; pointer-events: none; }      /* where the bar stands over paper: from when the field's ground has mostly come */
@@ -346,8 +361,6 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .live .trio.fore figure { aspect-ratio: 1296 / 1248; }
 .before { clip-path: polygon(17.7% 22.6%, 17.9% 24.8%, 20.4% 26.9%, 25.2% 28.9%, 32.1% 30.4%, 40.6% 31.4%, 50.0% 31.8%, 59.4% 31.4%, 67.9% 30.4%, 74.8% 28.9%, 79.6% 26.9%, 82.1% 24.8%, 82.3% 22.6%, 100% 22.6%, 100% 100%, 0 100%, 0 22.6%); }
 .live .index { display: grid; position: absolute; z-index: 7; right: var(--gutter); top: 50%; translate: 0 -50%; counter-reset: i; justify-items: end; }
-.live .field .stage::after { content: ""; position: absolute; z-index: 2; right: 0; top: 50%; translate: 0 -50%; width: calc(var(--gutter) + 17rem); height: 19rem; background: linear-gradient(to right, transparent, var(--ground) 5rem); -webkit-mask-image: linear-gradient(transparent, black 3.5rem, black calc(100% - 3.5rem), transparent); mask-image: linear-gradient(transparent, black 3.5rem, black calc(100% - 3.5rem), transparent); opacity: 0; transition: opacity var(--dur-morph) linear; pointer-events: none; }      /* while the field rises under its sentence its plants pass behind the list at the side: they fade into the ground there, over the plants and under the sentence, and the list is read */
-.live .field .stage[data-at="0"]::after { opacity: 1; }
 .index li { counter-increment: i; }
 .index button { min-height: var(--tap); padding-left: 1.5rem; font: inherit; letter-spacing: inherit; text-transform: inherit; white-space: nowrap; opacity: 0.62; transition: opacity var(--dur-morph) var(--ease-out), translate var(--dur-morph) var(--ease-out); }
 .index button::after { content: counter(i, decimal-leading-zero); display: inline-block; width: 2.25em; text-align: right; }
@@ -356,7 +369,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 @media (hover: hover) and (pointer: fine) { .index button { min-height: 1.75rem; } }
 @media (max-aspect-ratio: 1/1), (max-width: 860px) {
   .live .field { --u: min(1svh, 1.3vw); }
-  .live .index, .live .field .stage::after { display: none; }
+  .live .index { display: none; }
   .live .step .copy { bottom: 8svh; }
   .carry li { grid-template-columns: minmax(0, 1fr) repeat(3, 3rem); }
   .terp { font-size: clamp(0.875rem, 4.4vw, var(--text-m)); white-space: nowrap; }     /* the longest name, β-caryophyllene, on one line beside three jars at 320px */
@@ -388,10 +401,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
   .live .cup header { grid-area: head; }
   .live .steps { grid-area: steps; align-self: center; max-width: 30rem; }
   .live .cup .also { grid-area: also; }
-  /* a wide stage shows the film's whole frame, from under the bar to the stage's foot: the water falls the height of the window */
-  .live .brew { grid-area: brew; justify-self: center; width: auto; max-width: 100%; height: 100svh; margin-block: -6rem calc(var(--space-6) * -1); aspect-ratio: 5 / 8; }
+  /* a wide stage shows the film's whole frame, from under the bar to a little over the stage's foot: the water falls the height of the window.
+     The frame's sides cut the jar and the kettle: there they go out softly */
+  .live .brew { grid-area: brew; justify-self: center; width: auto; max-width: 100%; height: 93svh; margin-top: -6rem; aspect-ratio: 5 / 8; }
   .live .brew img, .live .film { object-position: 50% 100%; }      /* the still picture is the film's lower square: it stands where that will */
-  .live .film { -webkit-mask-image: linear-gradient(transparent 5%, black 13%); mask-image: linear-gradient(transparent 5%, black 13%); }
+  .live .film { -webkit-mask-image: linear-gradient(transparent 5%, black 13%), linear-gradient(to right, transparent, black 7%, black 93%, transparent); mask-image: linear-gradient(transparent 5%, black 13%), linear-gradient(to right, transparent, black 7%, black 93%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 }
 @media (max-aspect-ratio: 1/1), (max-width: 860px) {
   /* a narrow stage holds the cup and the one step being done */
@@ -402,18 +416,19 @@ a.pot:hover img { translate: 0 -0.25rem; }
   .live .steps li:not([data-on]), .live .cup .also { display: none; }
 }
 
-/* ─── the honey and the people: their picture across the page ─── */
+/* ─── the honey and the people: their picture across the page. Its sky comes out of the ground of the part above it ─── */
 .people { position: relative; display: grid; background: var(--color-paper); }
+.people::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--above, var(--day)), transparent 22svh); pointer-events: none; }
 .view { width: 100%; height: 62svh; object-fit: cover; object-position: 32% 40%; }
-.people .copy { max-width: 36rem; gap: var(--space-4); padding: var(--space-7) var(--inset) var(--space-8); }
+.people .copy { max-width: 36rem; gap: var(--space-4); padding: var(--space-7) var(--inset) var(--space-8); container-type: inline-size; }
 .people .act { gap: 0 var(--space-5); }
-.people .copy { container-type: inline-size; }
-.people h2 { font-size: min(var(--head), 15.5cqi); }
+.people h2 { font-size: min(var(--head), 15.5cqi); }      /* its longest word, unpasteurized, on one line */
 @media (min-width: 861px) and (min-aspect-ratio: 1/1) {
   .people { min-height: 100svh; align-items: end; justify-items: end; padding: var(--space-8) var(--inset); overflow: clip; }
   .view { position: absolute; inset: 0; height: 100%; }
-  .people::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, var(--veil), var(--veil-0)); pointer-events: none; }
-  .people .copy { z-index: 1; max-width: 30rem; padding: var(--space-6); border-radius: var(--round); background: var(--color-paper); }
+  /* the words stand on the photograph, to the right of the two in the meadow: the wood's dark is laid under them, whole where they are, gone before it reaches the two and the sky */
+  .people::after { background: linear-gradient(var(--above, var(--day)), transparent 22svh), radial-gradient(ellipse 42% 50% at 80% 80%, var(--veil) 50%, var(--veil-0)); }
+  .people .copy { z-index: 1; width: min(29rem, 100%); padding: 0; }      /* a width of its own: a box that measures its heading by its own width (cqi) has none to take from its words */
   .live .view { scale: calc(1.12 - var(--p, 0.5) * 0.12); transform-origin: 32% 40%; }
 }
 .live .people .copy > :not(h2) { opacity: 0; translate: 0 1.25rem; transition: opacity 0.8s var(--ease-out) calc(var(--i, 0) * 90ms + 250ms), translate 0.9s var(--ease-out) calc(var(--i, 0) * 90ms + 250ms); }
@@ -448,6 +463,7 @@ blockquote footer a { text-underline-offset: 0.25em; }
 .range { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-6) var(--space-7); padding: var(--space-9) var(--inset) var(--space-8); }
 .range .copy { gap: var(--space-5); max-width: 34rem; }
 .range img { width: 100%; mix-blend-mode: multiply; mask: linear-gradient(to right, transparent, #000 5%), linear-gradient(transparent, #000 5%, #000 92%, transparent); mask-composite: intersect; }      /* a photograph on white: on the page's paper its white is the paper, and its edges go out softly (but for the right, where its own jars are cut) */
+.range figure { margin-right: calc(var(--inset) * -1); }      /* the shop's photograph is cut at its right, through its own jars: it runs off the page there, and the cut is the window's */
 .sizes { width: 100%; }
 .sizes div { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--color-rule); }
 .sizes div:last-child { border-bottom: 1px solid var(--color-rule); }
@@ -459,14 +475,20 @@ blockquote footer a { text-underline-offset: 0.25em; }
 /* ─── the three jars in a row ─── */
 .three { --color-paper: var(--field-honey); position: relative; display: grid; justify-items: center; gap: var(--space-7); padding: var(--space-9) var(--inset) var(--space-8); overflow: clip; background: var(--color-paper); text-align: center; }
 .three h2 { position: relative; z-index: 1; max-width: 14em; }
-.ribbon { position: absolute; left: 0; top: 36%; width: 100%; height: 42%; overflow: visible; }
-.ribbon path { fill: none; stroke: var(--honey-light); stroke-width: clamp(1.5rem, 4vw, 3.5rem); stroke-linecap: round; stroke-dasharray: 1; vector-effect: non-scaling-stroke; }
+.shelf { position: relative; display: grid; justify-items: center; width: 100%; }
+.ribbon { position: absolute; left: 50%; top: 24%; width: 100vw; height: 104%; overflow: visible; translate: -50% 0; }      /* behind the jars, from edge to edge of the window, at their feet */
+.ribbon path { fill: none; stroke: var(--honey-light); stroke-width: clamp(1.5rem, 4vw, 3.5rem); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.live .ribbon { --run: calc(var(--p, 0) * (100% + 6rem)); -webkit-mask: linear-gradient(to right, black calc(var(--run) - 6rem), transparent var(--run)) no-clip; mask: linear-gradient(to right, black calc(var(--run) - 6rem), transparent var(--run)) no-clip; }      /* it runs in from the left as its part comes (--p, 0 to 1), thinning out at its head */
 .row { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5) clamp(0.5rem, 3vw, 3rem); width: min(100%, 64rem); }
 .row a { display: grid; justify-items: center; gap: 0.25rem; text-decoration: none; }
 .row img { width: 100%; margin-bottom: 0.75rem; transition: translate var(--dur-drawer) var(--ease-out), rotate var(--dur-drawer) var(--ease-out); }
 .row a:hover img { translate: 0 -0.5rem; rotate: -2deg; }
 .row b { font: 700 clamp(1rem, 0.6rem + 2vw, 1.75rem)/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
 .row span { color: var(--color-muted); font-size: var(--text-s); }
+.deal { --color-rule: color-mix(in oklab, currentColor 26%, transparent); position: relative; z-index: 1; display: grid; gap: var(--space-3); width: min(100%, 27rem); text-align: left; }
+.deal .label { text-align: center; }
+.deal .sizes div { grid-template-columns: 7rem minmax(0, 1fr) auto; }
+.deal .sizes dd:last-child { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; }
 .three .act { position: relative; z-index: 1; justify-content: center; }
 .three .fine { position: relative; z-index: 1; max-width: 31rem; }
 .three .fine a { text-underline-offset: 0.25em; }
@@ -514,7 +536,7 @@ blockquote footer a { text-underline-offset: 0.25em; }
   <nav aria-label="Site"><a href="#blends">Blends</a><a href="#terpenes">Terpenes</a><a href="#cup">The cup</a><a href="#honey">The honey</a><a href="#questions">Questions</a></nav>
   <a class="btn line" href="https://highforest.ca/bundle-of-3-fr">Try all three <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
 </header>
-<svg class="vh" aria-hidden="true"><defs><path id="ring" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"/><symbol id="mark" viewBox="0 0 48 28"><path d="M2.5 20.5 12.5 8.6l3.4 3.5L24.4 2.4l5.4 6.9 3.6-2 12.1 13.2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.50 15.60L10.80 19.13L10.06 19.13L11.73 22.26L10.49 22.26L12.60 25.40L6.40 25.40L8.51 22.26L7.27 22.26L8.94 19.13L8.20 19.13ZM16.60 12.60L18.15 17.21L17.27 17.21L19.26 21.30L17.78 21.30L20.30 25.40L12.90 25.40L15.42 21.30L13.94 21.30L15.93 17.21L15.05 17.21ZM24.00 10.60L25.76 15.93L24.76 15.93L27.02 20.66L25.34 20.66L28.20 25.40L19.80 25.40L22.66 20.66L20.98 20.66L23.24 15.93L22.24 15.93ZM31.40 12.60L32.95 17.21L32.07 17.21L34.06 21.30L32.58 21.30L35.10 25.40L27.70 25.40L30.22 21.30L28.74 21.30L30.73 17.21L29.85 17.21ZM38.50 15.60L39.80 19.13L39.06 19.13L40.73 22.26L39.49 22.26L41.60 25.40L35.40 25.40L37.51 22.26L36.27 22.26L37.94 19.13L37.20 19.13Z" stroke="none"/><path d="M3 26.6h42" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol></defs></svg>
+<svg class="vh" aria-hidden="true"><defs><mask id="strike" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24"/><path d="M4.5 3.5l15 17"/></mask><path id="ring" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"/><symbol id="mark" viewBox="0 0 48 28"><path d="M2.5 20.5 12.5 8.6l3.4 3.5L24.4 2.4l5.4 6.9 3.6-2 12.1 13.2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.50 15.60L10.80 19.13L10.06 19.13L11.73 22.26L10.49 22.26L12.60 25.40L6.40 25.40L8.51 22.26L7.27 22.26L8.94 19.13L8.20 19.13ZM16.60 12.60L18.15 17.21L17.27 17.21L19.26 21.30L17.78 21.30L20.30 25.40L12.90 25.40L15.42 21.30L13.94 21.30L15.93 17.21L15.05 17.21ZM24.00 10.60L25.76 15.93L24.76 15.93L27.02 20.66L25.34 20.66L28.20 25.40L19.80 25.40L22.66 20.66L20.98 20.66L23.24 15.93L22.24 15.93ZM31.40 12.60L32.95 17.21L32.07 17.21L34.06 21.30L32.58 21.30L35.10 25.40L27.70 25.40L30.22 21.30L28.74 21.30L30.73 17.21L29.85 17.21ZM38.50 15.60L39.80 19.13L39.06 19.13L40.73 22.26L39.49 22.26L41.60 25.40L35.40 25.40L37.51 22.26L36.27 22.26L37.94 19.13L37.20 19.13Z" stroke="none"/><path d="M3 26.6h42" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol></defs></svg>
 
 <main>
 <section class="blends" id="blends" aria-label="The three blends" data-mast="wood">
@@ -594,9 +616,9 @@ blockquote footer a { text-underline-offset: 0.25em; }
       </div>
       <ul class="facts">
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 4.1 12 6.35v4.5L8.1 13.1 4.2 10.85v-4.5zM12 6.35l3.9-2.25 3.9 2.25v4.5l-3.9 2.25L12 10.85M8.1 13.1v4.5l3.9 2.25 3.9-2.25v-4.5"/></svg>Quebec honey</li>
-      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c.3 3.2 4.8 4.9 4.8 9.6a4.8 4.8 0 0 1-9.6 0c0-1.9.9-3.3 2-4.3.1 1.5.8 2.4 1.7 2.7-.6-2.9-.2-5.8 1.1-8z"/><path class="cut" d="M4.5 3.5l15 17"/><path d="M4.5 3.5l15 17"/></svg>Unpasteurized</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#strike)"><path d="M12 3.5c.3 3.2 4.8 4.9 4.8 9.6a4.8 4.8 0 0 1-9.6 0c0-1.9.9-3.3 2-4.3.1 1.5.8 2.4 1.7 2.7-.6-2.9-.2-5.8 1.1-8z"/></g><path d="M4.5 3.5l15 17"/></svg>Unpasteurized</li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7l4.33 2.5v5L12 17l-4.33-2.5v-5zM12 7V3.8M12 17v2.4l-2.2 1.8M12 19.4l2.2 1.8M12.5 9.2l2.3 1.33"/></svg>Food-grade terpenes</li>
-      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16c-1.5-3.6-1.5-8 0-11.5 1.5 3.5 1.5 7.9 0 11.5zM12 16c-3-1.6-5.4-4.6-6.4-8 3.3 1.3 5.7 4.3 6.4 8zM12 16c3-1.6 5.4-4.6 6.4-8-3.3 1.3-5.7 4.3-6.4 8zM12 16c-2.6.9-5.4.6-7.6-.8 2.5-1.2 5.4-.9 7.6.8zM12 16c2.6.9 5.4.6 7.6-.8-2.5-1.2-5.4-.9-7.6.8zM12 16v4.5"/><path class="cut" d="M4.5 3.5l15 17"/><path d="M4.5 3.5l15 17"/></svg>No cannabis, THC or CBD</li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#strike)"><path d="M12 16c-1.5-3.6-1.5-8 0-11.5 1.5 3.5 1.5 7.9 0 11.5zM12 16c-3-1.6-5.4-4.6-6.4-8 3.3 1.3 5.7 4.3 6.4 8zM12 16c3-1.6 5.4-4.6 6.4-8-3.3 1.3-5.7 4.3-6.4 8zM12 16c-2.6.9-5.4.6-7.6-.8 2.5-1.2 5.4-.9 7.6.8zM12 16c2.6.9 5.4.6 7.6-.8-2.5-1.2-5.4-.9-7.6.8zM12 16v4.5"/></g><path d="M4.5 3.5l15 17"/></svg>No cannabis, THC or CBD</li>
       <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4" width="13" height="3.6" rx="1"/><path d="M7 7.6v.9c0 .9-1.5 1.3-1.5 3V18a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-6.5c0-1.7-1.5-2.1-1.5-3v-.9M5.5 13h13M5.5 17h13"/></svg>Handmade in small batches</li>
       </ul>
     </div>
@@ -612,7 +634,7 @@ blockquote footer a { text-underline-offset: 0.25em; }
   </div>
 </section>
 
-<div class="sheet" id="in-sunshine" popover aria-labelledby="in-sunshine-h">
+<div class="tip sheet" id="in-sunshine" popover role="dialog" aria-labelledby="in-sunshine-h" data-ground="wood">
   <header><h3 id="in-sunshine-h">In Sunshine</h3><button class="shut" type="button" popovertarget="in-sunshine" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13"/></svg></button></header>
   <p class="fine">Eight terpenes, each with what it smells of and a plant that makes it. Each opens its page in the terpene atlas.</p>
   <ul class="rows">
@@ -627,7 +649,7 @@ blockquote footer a { text-underline-offset: 0.25em; }
   </ul>
 </div>
 
-<div class="sheet" id="in-berry" popover aria-labelledby="in-berry-h">
+<div class="tip sheet" id="in-berry" popover role="dialog" aria-labelledby="in-berry-h" data-ground="wood">
   <header><h3 id="in-berry-h">In Soothing Berry</h3><button class="shut" type="button" popovertarget="in-berry" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13"/></svg></button></header>
   <p class="fine">Seven terpenes, each with what it smells of and a plant that makes it. Each opens its page in the terpene atlas.</p>
   <ul class="rows">
@@ -641,7 +663,7 @@ blockquote footer a { text-underline-offset: 0.25em; }
   </ul>
 </div>
 
-<div class="sheet" id="in-rest" popover aria-labelledby="in-rest-h">
+<div class="tip sheet" id="in-rest" popover role="dialog" aria-labelledby="in-rest-h" data-ground="wood">
   <header><h3 id="in-rest-h">In Grounding Rest</h3><button class="shut" type="button" popovertarget="in-rest" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1 1 13"/></svg></button></header>
   <p class="fine">Seven terpenes, each with what it smells of and a plant that makes it. Each opens its page in the terpene atlas.</p>
   <ul class="rows">
@@ -653,6 +675,13 @@ blockquote footer a { text-underline-offset: 0.25em; }
     <li><a href="../botanical-terpenes/caryophyllene/"><img src="../assets/plants/caryophyllene.webp" width="637" height="640" alt="" loading="lazy"><span><b><i>β</i>-Caryophyllene</b><span>peppery, woody · clove</span></span><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></li>
     <li><a href="../botanical-terpenes/humulene/"><img src="../assets/plants/humulene.webp" width="547" height="640" alt="" loading="lazy"><span><b>Humulene</b><span>woody, dry · hops</span></span><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></li>
   </ul>
+</div>
+
+<div class="tip small" id="in-jar" popover role="dialog" aria-labelledby="in-jar-of in-jar-h" data-ground="wood">
+  <p class="label" id="in-jar-of"><span></span> is in</p>
+  <h3 id="in-jar-h"></h3>
+  <p class="fine"></p>
+  <a class="btn" href="https://highforest.ca/shop-wellness-honey" autofocus>Shop <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
 </div>
 
 <section class="field" id="terpenes" aria-label="The terpenes and their plants">
@@ -795,9 +824,9 @@ blockquote footer a { text-underline-offset: 0.25em; }
 <section class="not" data-ground="wood" data-mast="wood">
   <h2 class="rise">What it is not</h2>
   <ul>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16c-1.5-3.6-1.5-8 0-11.5 1.5 3.5 1.5 7.9 0 11.5zM12 16c-3-1.6-5.4-4.6-6.4-8 3.3 1.3 5.7 4.3 6.4 8zM12 16c3-1.6 5.4-4.6 6.4-8-3.3 1.3-5.7 4.3-6.4 8zM12 16c-2.6.9-5.4.6-7.6-.8 2.5-1.2 5.4-.9 7.6.8zM12 16c2.6.9 5.4.6 7.6-.8-2.5-1.2-5.4-.9-7.6.8zM12 16v4.5"/><path class="cut" d="M4.5 3.5l15 17"/><path d="M4.5 3.5l15 17"/></svg><b>Not cannabis</b><p>No cannabis, THC or CBD, and nothing that intoxicates. Terpenes are found throughout the plant world.</p></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="3.4" y="8.2" width="17.2" height="7.6" rx="3.8"/><path d="M12 8.2v7.6"/></g><path class="cut" d="M4.5 3.5l15 17"/><path d="M4.5 3.5l15 17"/></svg><b>Not a supplement</b><p>A food: honey for the cup, taken for its taste. Not a remedy and not a sleep aid.</p></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 6.4c0-1.8.5-3 1.5-3s1.5 1.2 1.5 3M8.5 6.4h7v2.2h-7zM9.2 8.6l-.9 2.4v7.2a2.3 2.3 0 0 0 2.3 2.3h2.8a2.3 2.3 0 0 0 2.3-2.3V11l-.9-2.4M10.7 13.2h2.6M10.7 16.4h2.6"/><path class="cut" d="M4.5 3.5l15 17"/><path d="M4.5 3.5l15 17"/></svg><b>Not for infants</b><p>Never give honey to a child under 12 months. If you are pregnant, ask your healthcare provider before taking unpasteurized honey. If you are allergic to honey, bee products or a botanical on the label, read the ingredient list first.</p></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#strike)"><path d="M12 16c-1.5-3.6-1.5-8 0-11.5 1.5 3.5 1.5 7.9 0 11.5zM12 16c-3-1.6-5.4-4.6-6.4-8 3.3 1.3 5.7 4.3 6.4 8zM12 16c3-1.6 5.4-4.6 6.4-8-3.3 1.3-5.7 4.3-6.4 8zM12 16c-2.6.9-5.4.6-7.6-.8 2.5-1.2 5.4-.9 7.6.8zM12 16c2.6.9 5.4.6 7.6-.8-2.5-1.2-5.4-.9-7.6.8zM12 16v4.5"/></g><path d="M4.5 3.5l15 17"/></svg><b>Not cannabis</b><p>No cannabis, THC or CBD, and nothing that intoxicates. Terpenes are found throughout the plant world.</p></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#strike)"><g transform="rotate(-45 12 12)"><rect x="3.4" y="8.2" width="17.2" height="7.6" rx="3.8"/><path d="M12 8.2v7.6"/></g></g><path d="M4.5 3.5l15 17"/></svg><b>Not a supplement</b><p>A food: honey for the cup, taken for its taste. Not a remedy and not a sleep aid.</p></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#strike)"><path d="M10.5 6.4c0-1.8.5-3 1.5-3s1.5 1.2 1.5 3M8.5 6.4h7v2.2h-7zM9.2 8.6l-.9 2.4v7.2a2.3 2.3 0 0 0 2.3 2.3h2.8a2.3 2.3 0 0 0 2.3-2.3V11l-.9-2.4M10.7 13.2h2.6M10.7 16.4h2.6"/></g><path d="M4.5 3.5l15 17"/></svg><b>Not for infants</b><p>Never give honey to a child under 12 months. If you are pregnant, ask your healthcare provider before taking unpasteurized honey. If you are allergic to honey, bee products or a botanical on the label, read the ingredient list first.</p></li>
   </ul>
 </section>
 
@@ -829,14 +858,24 @@ blockquote footer a { text-underline-offset: 0.25em; }
 
 <section class="three" id="trio" data-mast="day">
   <h2 class="rise">One for the morning, one for the afternoon, one for the evening</h2>
-  <svg class="ribbon" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-40 190C150 60 330 290 600 170S1010 60 1240 170"/></svg>
+  <div class="shelf">
+  <svg class="ribbon" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 190C150 60 330 290 600 170S1010 60 1240 170"/></svg>
   <ul class="row">
     <li><a href="https://highforest.ca/sunshine-tea"><img src="../assets/jars/photo/sunshine.webp" width="1200" height="989" alt="Jar of Sunshine honey" loading="lazy"><b>Sunshine</b><span>Morning · from CA$15</span></a></li>
     <li><a href="https://highforest.ca/soothing-berry-fr"><img src="../assets/jars/photo/soothing-berry.webp" width="1200" height="989" alt="Jar of Soothing Berry honey" loading="lazy"><b>Soothing Berry</b><span>Afternoon · from CA$15</span></a></li>
     <li><a href="https://highforest.ca/grounding-rest-fr"><img src="../assets/jars/photo/grounding-rest.webp" width="1200" height="989" alt="Jar of Grounding Rest honey" loading="lazy"><b>Grounding Rest</b><span>Evening · from CA$15</span></a></li>
   </ul>
-  <p class="act"><a class="btn" href="https://highforest.ca/bundle-of-3-fr">Try all three <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span>Three 50&nbsp;g jars CA$20 · three 130&nbsp;g CA$35 · three 260&nbsp;g CA$55</span></p>
-  <p class="fine">Three 130&nbsp;g jars bought one by one come to CA$45. Shipping within Canada, free on orders of CA$100 or more. Unopened jars can be returned within 30 days. <a href="https://highforest.ca/shop-wellness-honey">Also in 14 shops in Quebec</a>.</p>
+  </div>
+  <div class="deal">
+    <p class="label">The trio: one jar of each blend</p>
+    <dl class="sizes">
+      <div><dt>3 × 50&nbsp;g</dt><dd>sold only as a trio</dd><dd>CA$20</dd></div>
+      <div><dt>3 × 130&nbsp;g</dt><dd>CA$45 bought one by one</dd><dd>CA$35</dd></div>
+      <div><dt>3 × 260&nbsp;g</dt><dd>CA$66 bought one by one</dd><dd>CA$55</dd></div>
+    </dl>
+  </div>
+  <p class="act"><a class="btn" href="https://highforest.ca/bundle-of-3-fr">Try all three <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
+  <p class="fine">Shipping within Canada, free on orders of CA$100 or more. Unopened jars can be returned within 30 days. <a href="https://highforest.ca/shop-wellness-honey">Also in 14 shops in Quebec</a>.</p>
 </section>
 </main>
 
@@ -863,6 +902,43 @@ const clamp = (v, a = 0, b = 1) => min(b, max(a, v)), part = (v, a, b) => clamp(
 const smooth = t => t * t * (3 - 2 * t), out = t => 1 - (1 - t) ** 3
 const num = (el, name) => +el.style.getPropertyValue(name) || 0
 
+// ─── tips: a popover is laid beside what opened it, on the first of `sides` that has room for it (left of the thing, right of it, over
+// it, under it), its corner pointing at the thing; where no side has room it lies over the thing. It keeps clear of the bar where the
+// window is high enough. A page that moves takes the tip away ───
+const beside = (tip, by, sides) => {
+  const b = by.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = root.clientWidth, vh = innerHeight, gap = 14, edge = 8, head = $('.mast').offsetHeight
+  const room = { left: b.left - gap - w >= edge, right: b.right + gap + w <= vw - edge, over: b.top - gap - h >= head, under: b.bottom + gap + h <= vh - edge }
+  const side = sides.find(s => room[s]) ?? 'on', mx = b.left + b.width / 2, my = b.top + b.height / 2
+  const x = side === 'left' ? b.left - gap - w : side === 'right' ? b.right + gap : clamp(mx - w / 2, edge, vw - edge - w)
+  const y = side === 'over' ? b.top - gap - h : side === 'under' ? b.bottom + gap : max(edge, min(max(head, my - h / 2), vh - edge - h))
+  tip.dataset.side = side
+  for (const [k, v] of Object.entries({ '--x': x, '--y': y, '--ax': clamp(mx - x, 20, w - 20), '--ay': clamp(my - y, 20, h - 20) })) tip.style.setProperty(k, `${v.toFixed(1)}px`)
+}
+const pop = (tip, by, sides) => { tip.showPopover({ source: by }); beside(tip, by, sides) }      // the thing is named as what opened it, where a browser takes the name: the tip then comes after it for a keyboard
+addEventListener('scroll', () => $('.tip:popover-open')?.hidePopover(), { passive: true })
+// a blend's terpenes, beside its seal (on a narrow stage, over the words that stand for the seal)
+for (const by of $$('[popovertarget]:not(.shut)')) by.addEventListener('click', e => {
+  const tip = document.getElementById(by.getAttribute('popovertarget'))
+  e.preventDefault(); tip.matches(':popover-open') ? tip.hidePopover() : pop(tip, by, ['left', 'right', 'over', 'under'])
+})
+// a jar beside a terpene's name: it says which blend it is, and the way to the shop is from there. Without the script the jar is the way itself
+const said = $('#in-jar'), pots = $$('a.pot')
+let which, again                                                            // the jar the tip is about; whether a press found the tip open on that jar (the press shuts it, and the click that follows is not to open it again)
+for (const pot of pots) {
+  pot.setAttribute('aria-haspopup', 'dialog')
+  pot.addEventListener('pointerdown', () => again = which === pot && said.matches(':popover-open'))
+  pot.addEventListener('click', e => {
+    e.preventDefault()
+    if (again) return again = false
+    const blend = $('span', pot).textContent, n = pots.filter(p => p.href === pot.href).length
+    $('.label span', said).innerHTML = $('.terp', pot.parentElement).innerHTML
+    $('h3', said).textContent = blend
+    $('.fine', said).textContent = `One of the ${n} terpenes in this blend, added as a flavouring. The amounts are not published.`
+    Object.assign($('.btn', said), { href: pot.href }).firstChild.data = `Shop ${blend} `
+    pop(said, which = pot, ['over', 'under', 'right', 'left'])
+  })
+}
+
 const live = async () => {
   const { gsap, ScrollTrigger, ScrollToPlugin } = self
   const stage = $('.blends .stage')
@@ -876,15 +952,12 @@ const live = async () => {
   }
   const lines = () => { for (const el of $$('.rise')) { let top, l = -1; for (const w of $$('.w', el)) { if (w.offsetTop !== top) { top = w.offsetTop; l++ } w.style.setProperty('--l', l) } } }
 
-  // a part that stands still while the scroll plays it from 0 to n; it comes to rest on whole numbers.
-  // A scroll that has left a rest goes on to the next one that way; one that has barely moved returns
+  // a part that stands still while the scroll plays it from 0 to n; it comes to rest on the whole number nearest where the scroll stopped:
+  // a scroll that has not gone half way to the next rest returns to the one it left
   const play = (trigger, n, lay) => {
     const at = { v: 0 }
-    let rest = 0
-    const to = v => { const x = v * n; return clamp(abs(x - rest) > .07 ? (x > rest ? ceil(x - .02) : floor(x + .02)) : rest, 0, n) / n }
     const st = gsap.to(at, { v: n, ease: 'none', onUpdate: () => lay(at.v), scrollTrigger: { trigger, start: 'top top', end: 'bottom bottom', scrub: .3,
-      onUpdate: self => { const x = self.progress * n; if (abs(x - round(x)) < .02) rest = round(x) },
-      snap: { snapTo: to, duration: { min: .45, max: 1.2 }, delay: .05, ease: 'power2.inOut', inertia: false } } }).scrollTrigger
+      snap: { snapTo: v => round(v * n) / n, duration: { min: .45, max: 1.2 }, delay: .05, ease: 'power2.inOut', inertia: false } } }).scrollTrigger
     // ScrollTrigger does not look where a scroll ends in its own first half second. Measured again after it, it does; the measuring moves `at` without a word
     gsap.delayedCall(.5, () => st.getTween(true) || (st.refresh(), lay(at.v)))
     return { at, go: i => gsap.to(window, { scrollTo: st.start + (st.end - st.start) * clamp(i, 0, n) / n, duration: 1.2, ease: 'power2.inOut', overwrite: true }) }
@@ -902,8 +975,7 @@ const live = async () => {
   const count = $('.count b'), ticks = $$('.ticks li'), [prev, next] = $$('.turn button')
   const intro = $('.intro', stage), orbit = $('.orbit', intro), kicker = $('h1', stage), bar = $('.bar', stage), mast = $('.mast')
   const last = slides.length - 1, EDGE = 32                                 // points down the wet edge
-  let W = 1, H = 1, jar = {}, shown = -2, sheet                          // the sheet of terpenes that is open, if one is
-  for (const el of $$('.sheet')) el.addEventListener('toggle', e => sheet = e.newState === 'open' ? el : sheet === el ? null : sheet)
+  let W = 1, H = 1, jar = {}, shown = -2
 
   const measure = () => {
     W = stage.clientWidth; H = stage.clientHeight
@@ -921,6 +993,7 @@ const live = async () => {
       z.ring = { x: c.left - a.left + c.width / 2, y: c.top - a.top + c.height / 2 + wide * (over - below) / 2, h: wide }
     }
     for (const s of slides) {
+      s.fore = [s.front, ...$$('.copy, .spec', s.el)].map(el => ({ el, x: el.offsetLeft, y: el.offsetTop }))      // what stands before the jar: the plants in front of it and the words, each where it is on the stage
       for (const b of s.bits) {            // a plant flies in from farther out along the line from the jar to where it stands; its own turn is undone, since it turns the way it moves too
         const dx = (b.el.offsetLeft - jar.x) * .9, dy = (b.el.offsetTop - jar.y) * .9 + H * .12, r = -num(b.el, '--r') * PI / 180
         b.dx = dx * cos(r) - dy * sin(r); b.dy = dx * sin(r) + dy * cos(r)
@@ -943,12 +1016,13 @@ const live = async () => {
   }
   const LAID = -.19, swap = { v: 1 }                                         // how far the jar has changed from one size (`from`) to another (`kind`)
   let kind = 130, from = kind
-  // The jar shown first is the one that stands on this stage nearest its own size. A jar's height in centimetres is its outline (tools/bake.py)
-  // at the radius the honey it is sold by gives it, filled to the neck (honey weighs about 1.42 g a millilitre). A screen does not say how
+  // The jar shown first is the one that stands on this stage nearest its own size, of those that at their own size would stand no taller
+  // than half the stage: the 500 g jar is first on a large screen only. A jar's height in centimetres is its outline (tools/bake.py) at
+  // the radius the honey it is sold by gives it, filled to the neck (honey weighs about 1.42 g a millilitre). A screen does not say how
   // large it is: one with a fine pointer is taken for a desk's (about 43 of the page's pixels to a centimetre), one touched for a phone's or
   // a tablet's (about 60 and 52)
   const CM = { 130: 4.9, 260: 8, 500: 12.4 }
-  const fit = () => { const k = matchMedia('(hover: hover) and (pointer: fine)').matches ? 43 : min(W, H) < 600 ? 60 : 52, off = g => abs(log(SIZE[g].jar.h / (CM[g] * k))); return +Object.keys(SIZE).reduce((a, g) => off(g) < off(a) ? g : a) }
+  const fit = () => { const k = matchMedia('(hover: hover) and (pointer: fine)').matches ? 43 : min(W, H) < 600 ? 60 : 52, own = g => CM[g] * k, off = g => abs(log(SIZE[g].jar.h / own(g))); return +Object.keys(CM).filter(g => own(g) <= H / 2).reduce((a, g) => off(g) < off(a) ? g : a, 130) }
   const stand = (P, g = kind) => { const z = SIZE[g], q = smooth(part(P - last, .08, .9)), mix = (a, b) => a + (b - a) * q; return { q, x: mix(z.jar.x, z.ring.x), y: mix(z.jar.y, z.ring.y), h: mix(z.jar.h, z.ring.h), tip: mix(z.rest, z.high), roll: mix(0, LAID) } }
 
   measure(); kind = from = fit()
@@ -958,15 +1032,15 @@ const live = async () => {
   const lay = P => {
     P = min(P, last + 1)
     const p = min(P, last), k = min(floor(p), last - 1), w = p - k, u = smooth(part(w, 0, .55)), wet = u > 0 && u < 1
-    let left = 'none', right = 'none'
+    let cut = () => 'none'                                               // what the honey's edge leaves of a thing that stands at [x, y] on the stage: what is left of the edge or, with `right`, what is right of it
     pour.style.visibility = wet ? 'visible' : 'hidden'
     if (wet) {
       const wave = (v, a, b, c) => sin(2 * PI * (a * v + b * u + c)), swell = sin(PI * u)
       const x0 = W * 1.09 - W * 1.18 * u, amp = W * .026 * (.6 + swell)
       const edge = Array.from({ length: EDGE + 1 }, (_, j) => { const v = j / EDGE; return [x0 + amp * (.62 * wave(v, 1.15, 1.4, 0) + .38 * wave(v, 2.6, -2.2, .3)) - (v - .5) * W * .07, v * H] })
       const thick = edge.map((_, j) => 2 + (W * .02 + W * .013 * wave(j / EDGE, 1.7, 3, .1)) * swell ** .5)
-      const path = pts => pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L'), px = edge.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')
-      left = `polygon(0 0,${px},0 100%)`; right = `polygon(100% 0,${px},100% 100%)`
+      const path = pts => pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')
+      cut = (x, y, right) => { const far = (right ? W : 0) - x; return `polygon(${far}px ${-y}px,${edge.map(([ex, ey]) => `${(ex - x).toFixed(1)}px ${(ey - y).toFixed(1)}px`).join(',')},${far}px ${H - y}px)` }
       lip.setAttribute('d', `M${path(edge)}L${path(edge.map(([x, y], j) => [x - thick[j], y]).reverse())}Z`)
       shine.setAttribute('d', `M${path(edge.slice(2, -2).map(([x, y], j) => [x - thick[j + 2] * .58, y]))}`)
       drops.forEach((c, j) => {
@@ -976,13 +1050,13 @@ const live = async () => {
     }
     slides.forEach((s, i) => {
       const mine = i ? clamp(p - i + 1) : 1, cover = clamp(p - i)              // how far it has come in; how far the next has come over it
-      const seen = mine > 0 && cover < 1, mid = mine < 1 && wet
+      const seen = mine > 0 && cover < 1, mid = mine < 1 && wet, fore = seen && !(cover > 0 && !wet) ? 'visible' : 'hidden'
       s.back.style.visibility = seen ? 'visible' : 'hidden'
-      s.front.style.visibility = seen && !(cover > 0 && !wet) ? 'visible' : 'hidden'
+      for (const t of s.fore) t.el.style.visibility = fore
       s.el.classList.toggle('idle', !seen)
       if (!seen) return
-      s.back.style.clipPath = mid ? right : 'none'                       // the honey comes from the right, and the next blend behind it
-      s.front.style.clipPath = cover > 0 ? left : mid ? right : 'none'
+      s.back.style.clipPath = mid ? cut(0, 0, 1) : 'none'                // the honey comes from the right, and the next blend behind it
+      for (const t of s.fore) t.el.style.clipPath = cover > 0 ? cut(t.x, t.y) : mid ? cut(t.x, t.y, 1) : 'none'      // what stands before the jar, its words too, goes as the edge passes it and comes behind the edge
       s.words.forEach((el, j) => el.style.transform = `translateX(${((1 - out(part(mine, .26 + j * .1, .8 + j * .14))) * W * 1.05).toFixed(1)}px)`)
       s.bits.forEach((b, j) => {
         const e = out(part(mine, .4 + .28 * j / s.bits.length, .74 + .26 * j / s.bits.length))
@@ -990,24 +1064,24 @@ const live = async () => {
         b.el.style.transform = e < 1 ? `translate(${(b.dx * (1 - e)).toFixed(1)}px,${(b.dy * (1 - e)).toFixed(1)}px) scale(${(.45 + .55 * e).toFixed(3)})` : ''
       })
     })
-    const on = resting(slides.map(s => s.el), P, shown, .5)
-    if (on !== shown) sheet?.hidePopover()
+    const on = resting(slides.map(s => s.el), P, shown, .5)             // the words that can be reached are those of the slide the scroll is nearest
     if (on !== shown && on >= 0 && on <= last) {
       count.textContent = `0${on + 1}`
       ticks.forEach((t, i) => t.toggleAttribute('data-on', i === on))
       prev.ariaDisabled = on === 0; next.ariaDisabled = on === last
     }
     shown = on
-    // the wood opens in a circle from behind the jar. What stood before the jar on the last slide is let go of by the same circle; the words about it have gone by then
-    const v = P - last, at = stand(P), front = slides[last].front
-    const hole = v > 0 && v < 1 ? `${(hypot(max(at.x, W - at.x), max(at.y, H - at.y)) * smooth(part(v, .02, .8)) + 1).toFixed(1)}px at ${at.x.toFixed(1)}px ${at.y.toFixed(1)}px` : ''
-    intro.style.visibility = v > 0 ? 'visible' : ''; intro.style.clipPath = hole && `circle(${hole})`; intro.inert = v < .5
+    // the wood opens in a circle from behind the jar. What stood before the jar on the last slide, its words too, is let go of by the same circle
+    const v = P - last, at = stand(P), wide = v > 0 && v < 1 ? (hypot(max(at.x, W - at.x), max(at.y, H - at.y)) * smooth(part(v, .02, .8)) + 1).toFixed(1) : 0
+    intro.style.visibility = v > 0 ? 'visible' : ''; intro.style.clipPath = wide ? `circle(${wide}px at ${at.x.toFixed(1)}px ${at.y.toFixed(1)}px)` : ''; intro.inert = v < .5
     intro.classList.toggle('in', v > .6)
-    front.style.maskImage = front.style.webkitMaskImage = hole && `radial-gradient(circle ${hole}, transparent calc(100% - 1px), black)`
-    if (v >= 1) front.style.visibility = 'hidden'
+    for (const t of slides[last].fore) {
+      t.el.style.maskImage = t.el.style.webkitMaskImage = wide ? `radial-gradient(circle ${wide}px at ${(at.x - t.x).toFixed(1)}px ${(at.y - t.y).toFixed(1)}px, transparent calc(100% - 1px), black)` : ''
+      if (v >= 1) t.el.style.visibility = 'hidden'
+    }
     kicker.style.opacity = bar.style.opacity = 1 - part(v, 0, .2); bar.style.visibility = v < .5 ? '' : 'hidden'
-    const wide = at.h * KINDS[130].ht / KINDS[kind].ht                     // the 130 g jar is as wide as its picture is high, a taller one narrower by as much as it is taller
-    Object.assign(grab.style, { left: `${at.x - wide / 2}px`, top: `${at.y - at.h * .42}px`, width: `${wide}px`, height: `${at.h * .84}px` })
+    const girth = at.h * KINDS[130].ht / KINDS[kind].ht                    // the 130 g jar is as wide as its picture is high, a taller one narrower by as much as it is taller
+    Object.assign(grab.style, { left: `${at.x - girth / 2}px`, top: `${at.y - at.h * .42}px`, width: `${girth}px`, height: `${at.h * .84}px` })
   }
 
   // the jar: it turns once while the honey passes, the way the honey pushes it, and comes round as the next blend. It stands a little under
@@ -1025,7 +1099,7 @@ const live = async () => {
     held = e
   }
   grab.onpointerup = grab.onpointercancel = () => { held = null; stage.classList.remove('held') }
-  stage.onpointermove = e => { if (!fine.matches || held) return; const a = stage.getBoundingClientRect(); want = [clamp((e.clientX - a.left - jar.x) / W, -.5, .5), clamp((e.clientY - a.top - jar.y) / H, -.5, .5)] }
+  stage.onpointermove = e => { if (!fine.matches || held) return; const a = stage.getBoundingClientRect(), at = stand(blends.at.v); want = [clamp((e.clientX - a.left - at.x) / W, -.5, .5), clamp((e.clientY - a.top - at.y) / H, -.5, .5)] }      // from where the jar stands now: on a slide, or in its ring
   stage.onpointerleave = () => want = [0, 0]
   const shoot = t => {
     const P = min(blends.at.v, last + 1), p = min(P, last), k = min(floor(p), last - 1), w = p - k, q = stand(P).q, dt = min(t - then, .1), ease = 1 - exp(-dt * 6)
@@ -1075,15 +1149,15 @@ const live = async () => {
   // in its ring, the nearer plants faster, and the ground under it turns to paper. Under the sentence it rises by the clock for as long as
   // the sentence stands: what leaves over the top comes in again from under. The scroll dives to a lemon that is on the stage just then
   // and the rest go by; then each kind gives way to the next, upward. After the last the three jars come up open in the same row. Once
-  // they stand the clock takes over: every kind falls into the jars that carry it from over the stage, and each lid comes down, sits on
-  // its thread and is turned down tight. A scroll that goes back takes it all back ───
+  // they are on their way up the clock takes over: every kind falls into the jars that carry it from over the stage, and each lid comes
+  // down, sits on its thread and is turned down tight. A scroll that goes back does not run the clock back: the jars go down as they are ───
   const bed = $('.field .stage'), say = $('.say', bed), trios = $$('.trio', bed), trio = trios[0], lids = $$('.lid', bed), marks = $$('.index li', bed), list = $('.index', bed), tall = matchMedia('(max-aspect-ratio: 1/1), (max-width: 860px)')
   const steps = $$('.step', bed).map(el => ({ el, ground: el.style.getPropertyValue('--field'),
     jars: [0, 1, 2].filter(i => $$('.carry li:not(.key)', el).some(li => !$$('.pot', li)[i].matches('.none'))),         // the jars that carry a terpene of this step
     bits: $$('.bit', el).map((el, j) => ({ el, j, x: num(el, '--x'), y: num(el, '--y'), z: num(el, '--z') / 10 })) }))
   const scenes = steps.map(s => s.el), groups = steps.slice(0, -1), honey = steps.at(-1), N = groups.length
   const MOUTH = .226, SINK = .27, PITCH = 1.15                            // a jar's mouth, down its picture (tools/bake.py: the rim seen from the stills' eye); how far under it a plant goes, in heights of the picture; how far apart two kinds stand, in stages
-  const SEAT = .034, RISE = .02, POUR = 4.6                               // how far over its place a lid sits until it is turned down, in heights of the picture; how fast the field rises, in stages a second; how long the kinds take to go into the jars and the lids to close them, seconds
+  const SEAT = .034, RISE = .02, POUR = 4.2                               // how far over its place a lid sits until it is turned down, in heights of the picture; how fast the field rises, in stages a second; how long the kinds take to go into the jars and the lids to close them, seconds
   let FW = 1, FH = 1, FAR = .4, mouths = [], pic = 1, come = 0, stood = -2, about = -2, ground = -1, risen = 0, aim = null
   const gauge = () => {
     FW = bed.clientWidth; FH = bed.clientHeight
@@ -1114,11 +1188,18 @@ const live = async () => {
   }
   // how far the kinds have gone into the jars and the lids have closed them: played by the clock, not by the scroll
   const into = { v: 0 }, pouring = gsap.to(into, { v: 1, duration: POUR, ease: 'none', paused: true, onUpdate: () => flow(river.at.v) })
+  const DUE = k => .055 * k                                              // when a kind's turn to fall comes, of the clock's whole run
   const flow = P => {
     come = clamp(P)                                                       // how far the field has come up over the wood
-    const p = max(P - 1, 0), g = clamp(p - N), h = into.v                 // p: the sentence at 0, then a kind at each whole number; g: how far the jars have come up into the row; h: how far the kinds have gone into them
+    const p = max(P - 1, 0), g = clamp(p - N)                             // p: the sentence at 0, then a kind at each whole number; g: how far the jars have come up into the row
+    // The clock starts as the jars come up. It waits at the last kind's turn until that kind has left the stage over the top, which it has
+    // when the jars stand. A scroll that goes back does not run it back: what is in the jars stays in them and they go down closed, and
+    // the clock is set back once they have gone
+    if (!g) into.v && pouring.pause(0); else if (g > .25 && (into.v < DUE(N - 1) || g > .7)) pouring.play(); else pouring.pause()
+    const h = into.v                                                      // how far the kinds have gone into the jars
     const near = p < 1 ? smooth(part(p, .1, 1)) : 1                       // 0 the whole field, 1 one kind alone
     const up = smooth(part(g, 0, .7)), w = clamp(p - 1, 0, N - 1), kw = min(floor(w), N - 2), row = kw + smooth(w - kw) + up                 // where the eye is down the row of kinds; after the last of them the jars stand in the row
+    const under = (1 - up) * PITCH * FH, air = part(g, .15, .3)           // how far under their place the jars still are; how much is seen of what is falling: nothing, once a scroll has gone back as far as the last kind
     const gone = part(p, .12, .5), here = part(come, .62, .96)                                                  // the sentence comes when the wood has gone under the paper
     bed.style.setProperty('--in', part(come, .12, .58).toFixed(3)); bed.style.pointerEvents = come < 1 ? 'none' : ''                   // till it has come, what is under it is what a hand reaches
     list.style.opacity = here; list.style.visibility = here ? '' : 'hidden'
@@ -1130,7 +1211,7 @@ const live = async () => {
     const [ax, ay] = aim ? afloat(aim) : [0, 0], cx = aim ? ax + (aim.ox - ax) * near : 0, cy = aim ? ay + (aim.oy - ay) * near : 0
     groups.forEach((s, k) => {
       for (const b of s.bits) {
-        const t0 = .055 * k + .018 * (b.j % 8), e = part(h, t0, t0 + .24)                                                            // when it falls, kind after kind
+        const t0 = DUE(k) + .018 * (b.j % 8), e = part(h, t0, t0 + .24)                                                              // when it falls, kind after kind
         let x, y, size, a = 1
         if (near < 1) {
           const [fx, fy] = afloat(b), sy = fy + (1 - come) * FH * (1.15 + .9 * b.z)                                                   // the field comes up from under the stage, the nearer plants faster
@@ -1139,24 +1220,23 @@ const live = async () => {
             const m = 1 + (1 / FAR - 1) * near
             x = cx + (fx - ax) * m; y = cy + (sy - ay) * m; size = FAR * m ** .85; a = 1 - part(near, .12, .5)
           }
-        } else if (e > 0) {                                               // out of the air over the stage, down a narrowing way into a jar that carries it: through its mouth, behind the near glass
+        } else if (e > 0 && air) {                                        // out of the air over the stage, down a narrowing way into a jar that carries it, wherever the jar is on its way up: through its mouth, behind the near glass
           const [mx, my, mw] = mouths[s.jars[b.j % s.jars.length]], top = -FH / 2 - b.h * FAR, fall = e * e
-          x = mx + (b.j % 5 / 4 - .5) * mw * (1 + 1.6 * (1 - fall)) + sin(e * 5 + b.j) * FW * .008; y = top + (my + SINK * pic - top) * fall
-          size = FAR * (1 - .3 * fall); a = 1 - part(fall, .86, 1)
-        } else { x = b.ox; y = b.oy + (k - row) * PITCH * FH * (1 + .25 * (b.z - .6)); size = 1 }                // its kind has the stage, or stands above or below it
+          x = mx + (b.j % 5 / 4 - .5) * mw * (1 + 1.6 * (1 - fall)) + sin(e * 5 + b.j) * FW * .008; y = top + (my + under + SINK * pic - top) * fall
+          size = FAR * (1 - .3 * fall); a = (1 - part(fall, .86, 1)) * air
+        } else { x = b.ox; y = b.oy + (k - row) * PITCH * FH * (1 + .25 * (b.z - .6)); size = 1; a = e > 0 ? 1 - part(g, 0, .15) : 1 }                // its kind has the stage, or stands above or below it. One that had fallen is there again when a scroll has come back to its kind: it is not flown out of the jar
         put(b, x, y, size, a)
       }
     })
-    // the jars come up open, in the row. Once they stand the clock runs (and runs back, faster, when the scroll leaves): the kinds fall in, what is
-    // of the honey comes to stand by them, and each lid comes down, sits a little high on its thread, and is turned down the rest of the way
-    if (g > .8) pouring.timeScale(1).play(); else if (g < .5) pouring.timeScale(3).reverse()
-    for (const el of trios) { el.style.visibility = g > 0 ? '' : 'hidden'; el.style.transform = `translateY(${((1 - up) * PITCH * FH).toFixed(1)}px)` }
+    // the jars come up open, in the row. As the clock runs the kinds fall in, what is of the honey comes to stand by them, and each lid
+    // comes down, sits a little high on its thread, and is turned down the rest of the way
+    for (const el of trios) { el.style.visibility = g > 0 ? '' : 'hidden'; el.style.transform = `translateY(${under.toFixed(1)}px)` }
     lids.forEach((el, i) => {
       const e = part(h, .62 + .04 * i, .76 + .04 * i), turn = part(h, .8 + .04 * i, .92 + .04 * i)
       el.style.opacity = part(e, 0, .3); el.style.setProperty('--turn', turn.toFixed(3))
       el.style.transform = turn < 1 ? `translateY(${(-(1 - out(e)) * FH * .4 - (1 - smooth(turn)) * SEAT * pic).toFixed(1)}px)` : ''
     })
-    for (const b of honey.bits) put(b, b.ox, b.oy + (1 - out(part(h, .2, .5))) * FH * .08, 1, part(h, .2, .45))
+    for (const b of honey.bits) put(b, b.ox, b.oy + (1 - out(part(h, .2, .5))) * FH * .08, 1, part(h, .2, .45) * part(g, 0, .3))
     // the ground is the colour of the kind the eye is over
     const i = min(floor(p), N)
     if (i !== ground) { bed.style.setProperty('--from', i ? steps[i - 1].ground : 'var(--color-paper)'); bed.style.setProperty('--to', steps[i].ground); ground = i }
@@ -1250,7 +1330,7 @@ const live = async () => {
   for (const el of $$('[data-mast]')) under.push(ScrollTrigger.create({ trigger: el, start: 'top 28px', end: 'bottom 28px', onToggle: () => { const on = under.findLast(g => g.isActive); if (on) mast.dataset.ground = on.trigger.dataset.mast } }))
   // pictures that drift as their part passes: --p runs from 0, as it comes into the window, to 1, as it leaves
   for (const el of $$('.people')) ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onUpdate: self => el.style.setProperty('--p', self.progress.toFixed(4)) })
-  gsap.fromTo('.ribbon path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.three', start: 'top 70%', end: 'top 5%', scrub: .4 } })
+  gsap.fromTo('.ribbon', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '.three', start: 'top 70%', end: 'top 5%', scrub: .4 } })
   gsap.fromTo('.drips', { scaleY: .12 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.end', start: 'top bottom', end: 'top 35%', scrub: .4 } })
   const arrive = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); arrive.unobserve(e.target) } }, { rootMargin: '0px 0px -22% 0px' })
   for (const el of $$('.say, .cup header, .people, .voices header, .not, .range, .three, .ask, .end')) arrive.observe(el)

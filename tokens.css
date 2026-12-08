@@ -62,6 +62,9 @@
   /* a cup: its water before the honey is stirred in, and after */
   --water: oklch(91% 0.025 220);
   --tea: oklch(85% 0.115 86);
+  /* a printed label: its paper and its ink */
+  --label: oklch(100% 0 0);
+  --label-ink: oklch(15% 0 0);
 
   --font-text: "Barlow", system-ui, sans-serif;
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;

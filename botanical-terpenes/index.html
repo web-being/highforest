@@ -16,12 +16,14 @@
 <link rel="stylesheet" href="./atlas.css">
 <script type="module" src="./atlas.js"></script>
 <script type="module" src="./isomers.js"></script>
+<script type="module" src="./jars.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
+<svg class="sr" aria-hidden="true"><symbol id="mark" viewBox="0 0 48 28"><path d="M2.5 20.5 12.5 8.6l3.4 3.5L24.4 2.4l5.4 6.9 3.6-2 12.1 13.2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.50 15.60L10.80 19.13L10.06 19.13L11.73 22.26L10.49 22.26L12.60 25.40L6.40 25.40L8.51 22.26L7.27 22.26L8.94 19.13L8.20 19.13ZM16.60 12.60L18.15 17.21L17.27 17.21L19.26 21.30L17.78 21.30L20.30 25.40L12.90 25.40L15.42 21.30L13.94 21.30L15.93 17.21L15.05 17.21ZM24.00 10.60L25.76 15.93L24.76 15.93L27.02 20.66L25.34 20.66L28.20 25.40L19.80 25.40L22.66 20.66L20.98 20.66L23.24 15.93L22.24 15.93ZM31.40 12.60L32.95 17.21L32.07 17.21L34.06 21.30L32.58 21.30L35.10 25.40L27.70 25.40L30.22 21.30L28.74 21.30L30.73 17.21L29.85 17.21ZM38.50 15.60L39.80 19.13L39.06 19.13L40.73 22.26L39.49 22.26L41.60 25.40L35.40 25.40L37.51 22.26L36.27 22.26L37.94 19.13L37.20 19.13Z" stroke="none"/><path d="M3 26.6h42" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol></svg>
 
 <header class="mast" data-ground="wood">
-  <a class="wordmark" href="./../"><b>High</b>Forest</a>
+  <a class="logo" href="./../" aria-label="High Forest"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true"><use href="#mark"/></svg><span><b>High</b>Forest</span></a>
   <nav aria-label="Site">
     <a href="https://highforest.ca/shop-wellness-honey">Shop</a>
     <a href="https://highforest.ca/unpasteurized-honey">The honey</a>
@@ -758,21 +760,21 @@
     <h2>The honeys</h2>
     <ul>
       <li>
-        <a href="https://highforest.ca/sunshine-tea"><img src="./../assets/jars/sunshine.webp" width="720" height="600" loading="lazy" decoding="async" alt=""><b>Sunshine</b><span>summer wildflower honey</span></a>
+        <a href="https://highforest.ca/sunshine-tea"><img src="./../assets/jars/sunshine.webp" width="720" height="600" loading="lazy" decoding="async" alt="" data-jar="sunshine"><b>Sunshine</b><span>summer wildflower honey</span></a>
         <p class="with">Flavoured with <a href="./limonene/">limonene</a>, <a href="./alpha-pinene/">α-pinene</a>, <a href="./beta-pinene/">β-pinene</a>, <a href="./phellandrene/">α-phellandrene</a>, <a href="./geraniol/">geraniol</a>, <a href="./citronellol/">citronellol</a>, <a href="./caryophyllene/">β-caryophyllene</a> and <a href="./humulene/">humulene</a>.</p>
       </li>
       <li>
-        <a href="https://highforest.ca/soothing-berry-fr"><img src="./../assets/jars/soothing-berry.webp" width="720" height="600" loading="lazy" decoding="async" alt=""><b>Soothing Berry</b><span>wild-blueberry-blossom honey</span></a>
+        <a href="https://highforest.ca/soothing-berry-fr"><img src="./../assets/jars/soothing-berry.webp" width="720" height="600" loading="lazy" decoding="async" alt="" data-jar="soothing-berry"><b>Soothing Berry</b><span>wild-blueberry-blossom honey</span></a>
         <p class="with">Flavoured with <a href="./limonene/">limonene</a>, <a href="./alpha-pinene/">α-pinene</a>, <a href="./beta-pinene/">β-pinene</a>, <a href="./myrcene/">myrcene</a>, <a href="./geraniol/">geraniol</a>, <a href="./caryophyllene/">β-caryophyllene</a> and <a href="./humulene/">humulene</a>.</p>
       </li>
       <li>
-        <a href="https://highforest.ca/grounding-rest-fr"><img src="./../assets/jars/grounding-rest.webp" width="720" height="600" loading="lazy" decoding="async" alt=""><b>Grounding Rest</b><span>buckwheat honey</span></a>
+        <a href="https://highforest.ca/grounding-rest-fr"><img src="./../assets/jars/grounding-rest.webp" width="720" height="600" loading="lazy" decoding="async" alt="" data-jar="grounding-rest"><b>Grounding Rest</b><span>buckwheat honey</span></a>
         <p class="with">Flavoured with <a href="./myrcene/">myrcene</a>, <a href="./phellandrene/">α-phellandrene</a>, <a href="./terpinolene/">terpinolene</a>, <a href="./linalool/">linalool</a>, <a href="./citronellol/">citronellol</a>, <a href="./caryophyllene/">β-caryophyllene</a> and <a href="./humulene/">humulene</a>.</p>
       </li>
     </ul>
   </nav>
   <div class="foot-base">
-    <a class="wordmark" href="./../"><b>High</b>Forest</a>
+    <a class="logo" href="./../" aria-label="High Forest"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true"><use href="#mark"/></svg><span><b>High</b>Forest</span></a>
     <p>Structures and identity data are from <a href="https://pubchem.ncbi.nlm.nih.gov">PubChem</a>; the plates from Köhler’s Medizinal-Pflanzen, Gera, 1887, and O. W. Thomé, Flora von Deutschland, Österreich und der Schweiz, Gera, 1885; the icons from <a href="https://lucide.dev">Lucide</a>. Scent words and plant lists are our own. In the honeys these compounds are flavourings: these pages are not medical advice and make no claim about what the honeys do. Corrections to <a href="mailto:info@highforest.world">info@highforest.world</a>. Last revised 12 November 2026.</p>
   </div>
 </footer>

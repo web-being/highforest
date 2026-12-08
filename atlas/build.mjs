@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Builds the terpene atlas into ../botanical-terpenes/ from data.mjs, the PubChem structure records in
-// mol/ (as drawn) and mol3d/ (in space) and the icons in icons/: the index, a page per compound, the
-// boiling-point page and the evidence page. The plate images it places are made by tools/plates.mjs.
+// mol/ (as drawn) and mol3d/ (in space), the icons in icons/ and the shop's mark in mark.svg: the index,
+// a page per compound, the boiling-point page and the evidence page. The plate images it places are made
+// by tools/plates.mjs.
 // usage: node atlas/build.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { terpenes, blends, families, rungs, books, grades, doses, spoon, strengths, refs, revised } from './data.mjs'
@@ -25,6 +26,10 @@ const size = file => {
 }
 // a line icon from Lucide (ISC licence, icons/LICENSE): its paths, on an <svg> of our own
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${readFileSync(here(`icons/${name}.svg`), 'utf8').replace(/[\s\S]*<svg[^>]*>|<\/svg>/g, '').replace(/\s+/g, ' ').trim()}</svg>`
+// the shop's logo as the main page's bar sets it: its mark, inked in the colour of the words, and the name with "High" in bold.
+// The mark is drawn once on a page, as a symbol, and the logo at the top and the one at the foot show it
+const mark = `<svg class="sr" aria-hidden="true"><symbol id="mark" viewBox="0 0 48 28">${readFileSync(here('mark.svg'), 'utf8').replace(/[\s\S]*<svg[^>]*>|<\/svg>/g, '').trim()}</symbol></svg>`
+const logo = root => `<a class="logo" href="${root}../" aria-label="High Forest"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true"><use href="#mark"/></svg><span><b>High</b>Forest</span></a>`
 
 // ── structures ─────────────────────────────────────────────────────────────
 // A PubChem record (MDL molfile, V2000). The page's y runs down, so y is turned over; x and z are kept,
@@ -326,7 +331,7 @@ const site = 'https://highforest.ca/botanical-terpenes'
 // the shop and the guide are pages of the live site: full addresses, so they also work from a staging host
 const live = 'https://highforest.ca'
 // the cut-out photographs of the jars in assets/jars/, and in small/ the same 96 px high for a tooltip
-// (cwebp -q 80 -alpha_q 90 -resize 0 96)
+// (cwebp -q 80 -alpha_q 90 -resize 0 96). Their names are the ones assets/shot.js draws the jars by
 const jars = { sunshine: 'sunshine', berry: 'soothing-berry', rest: 'grounding-rest' }
 const atlas = [['', 'What are terpenes?'], ['boiling-points/', 'Boiling points'], ['do-terpenes-do-anything/', 'Do terpenes do anything?']]
 const nav = (root, here) => `
@@ -365,14 +370,15 @@ const page = ({ dir = '', title, desc, body, scripts = [], tail = '' }) => {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="${root}../tokens.css">
-<link rel="stylesheet" href="${root}atlas.css">${scripts.map(src => `
+<link rel="stylesheet" href="${root}atlas.css">${[...scripts, 'jars.js'].map(src => `
 <script type="module" src="${root}${src}"></script>`).join('')}
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
+${mark}
 
 <header class="mast" data-ground="wood">
-  <a class="wordmark" href="${root}../"><b>High</b>Forest</a>
+  ${logo(root)}
   <nav aria-label="Site">
     <a href="${live}/shop-wellness-honey">Shop</a>
     <a href="${live}/unpasteurized-honey">The honey</a>
@@ -389,13 +395,13 @@ ${sources(main, !dir)}
     <h2>The honeys</h2>
     <ul>${Object.entries(blends).map(([k, b]) => `
       <li>
-        <a href="${live}${b.url}"><img src="${root}../assets/jars/${jars[k]}.webp" width="720" height="600" loading="lazy" decoding="async" alt=""><b>${e(b.name)}</b><span>${e(b.honey)}</span></a>
+        <a href="${live}${b.url}"><img src="${root}../assets/jars/${jars[k]}.webp" width="720" height="600" loading="lazy" decoding="async" alt="" data-jar="${jars[k]}"><b>${e(b.name)}</b><span>${e(b.honey)}</span></a>
         <p class="with">Flavoured with ${inBlend(k).map(t => `<a href="${root}${t.id}/">${e(t.name.toLowerCase())}</a>`).join(', ').replace(/, (?=[^,]*$)/, ' and ')}.</p>
       </li>`).join('')}
     </ul>
   </nav>
   <div class="foot-base">
-    <a class="wordmark" href="${root}../"><b>High</b>Forest</a>
+    ${logo(root)}
     <p>Structures and identity data are from <a href="https://pubchem.ncbi.nlm.nih.gov">PubChem</a>; the plates from ${e(books.kohler)}, and ${e(books.thome)}; the icons from <a href="https://lucide.dev">Lucide</a>. Scent words and plant lists are our own. In the honeys these compounds are flavourings: these pages are not medical advice and make no claim about what the honeys do. Corrections to <a href="mailto:info@highforest.world">info@highforest.world</a>. Last revised ${e(revised)}.</p>
   </div>
 </footer>${tail}
@@ -404,7 +410,7 @@ ${sources(main, !dir)}
 `
   mkdirSync(here(`../botanical-terpenes/${dir}`), { recursive: true })
   writeFileSync(here(`../botanical-terpenes/${dir}index.html`), html)
-  written.push([dir, html])
+  written.push([dir, html, root])
   return main.length
 }
 
@@ -681,8 +687,8 @@ const made = [
 ]
 writeFileSync(here('../botanical-terpenes/boiling-points/terpene-boiling-points.csv'), csv)
 
-// the pages are High Forest's own and speak as it does ("we", "our honeys"): its name stands in a page's title, not in its text
-for (const [dir, html] of written) if (/High Forest/.test(html.slice(html.indexOf('<body>')))) throw new Error(`${dir}index.html speaks of High Forest by name in its text`)
+// the pages are High Forest's own and speak as it does ("we", "our honeys"): its name stands in a page's title and its logo, not in its text
+for (const [dir, html, root] of written) if (/High Forest/.test(html.slice(html.indexOf('<body>')).replaceAll(logo(root), ''))) throw new Error(`${dir}index.html speaks of High Forest by name in its text`)
 
 // every page stands on what it points to: a local link or file exists, an anchor has its target on the page
 for (const [dir, html] of written) for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {

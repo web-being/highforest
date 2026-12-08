@@ -18,7 +18,7 @@ const { PI, cos, sin, min, round } = Math
 
 const HT = 1.573, LID = 1.073                 // in radii: the jar's height; where the lid ends above the base
 const LABEL = [.856, .155]                    // the label's top and bottom above the base
-const SPAN = 100 * PI / 180                   // the label art runs this far either side of the front (tools/jars.py)
+const SPAN = PI                              // the label art runs the whole way round: this far either side of the front (tools/labels.py)
 const EYE = 7.5                               // the eye, in radii from the axis
 const TURNS = 128                             // facets round the jar
 export const IDS = ['sunshine', 'soothing-berry', 'grounding-rest']

@@ -65,8 +65,10 @@ a:hover { text-decoration-color: var(--color-accent); }
 
 /* ── masthead, over the wood that opens every page ────── */
 .mast { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-5); padding-block: var(--space-2); }
-.wordmark { display: inline-flex; align-items: center; min-height: var(--tap); font: 500 var(--text-l) / 1 var(--font-label); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; }
-.wordmark b { font-weight: 700; }
+/* the shop's logo, set as the main page's bar sets it: the mark in the ink of the words, the name close-set as on the shop's own sheet */
+.logo { display: inline-flex; align-items: center; gap: 0.5em; min-height: var(--tap); font: 500 var(--text-l) / 1 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+.logo b { font-weight: 700; }
+.mark { flex: none; width: 2.4em; height: 1.4em; fill: currentColor; stroke: currentColor; }
 .mast nav { display: flex; gap: var(--space-2); margin-inline: calc(var(--space-3) * -1); }
 .mast nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-3); text-decoration: none; white-space: nowrap; color: inherit; }
 .mast nav a:hover { color: var(--color-accent); }
@@ -503,6 +505,11 @@ tbody a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .foot-honeys img { width: min(100%, 13rem); margin-bottom: var(--space-4); filter: brightness(0.86) saturate(0.9) contrast(1.04) drop-shadow(0 1.4rem 0.9rem var(--shade)); transition: transform var(--dur-morph) var(--ease-out), filter var(--dur-morph) var(--ease-out); }
 .foot-honeys b { font: 600 var(--text-xl) / 1 var(--font-display); letter-spacing: 0.005em; text-transform: uppercase; }
 .foot-honeys a > span { margin-top: var(--space-1); color: var(--color-muted); }
+/* the jars drawn in light (jars.js, ../assets/row.js), on one canvas behind the words: each stands where its photograph stood. The photograph,
+   unseen, stays the jar's place and the link's own ground: a hand on it turns the jar, and a swipe up or down still scrolls */
+.foot-honeys .shots { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.foot-honeys[data-live] img { opacity: 0; touch-action: pan-y; }
+.foot-honeys[data-held] img { cursor: grabbing; }
 /* what is in the jar, as a sentence: quiet, with the compounds in ink, each a way to its page */
 .with { max-width: 32ch; margin-top: var(--space-3); line-height: 1.6; color: var(--color-muted); }
 .with a { color: var(--color-ink); text-decoration-line: none; white-space: nowrap; }
@@ -518,7 +525,7 @@ tbody a { display: inline-flex; align-items: center; min-height: var(--tap); }
   .card:hover .card-plant { transform: scale(1.09); }
   .next a:hover { transform: translateY(-3px); }
   .next a:hover::after { color: var(--color-accent); }
-  .foot-honeys > ul > li > a:hover img { transform: translateY(-4px); filter: brightness(1) drop-shadow(0 1.6rem 1rem var(--shade)); }
+  .foot-honeys:not([data-live]) > ul > li > a:hover img { transform: translateY(-4px); filter: brightness(1) drop-shadow(0 1.6rem 1rem var(--shade)); }
 }
 
 /* ── narrower ─────────────────────────────────────────── */
@@ -589,4 +596,6 @@ tbody a { display: inline-flex; align-items: center; min-height: var(--tap); }
   .sections, .strength, .skip, .viewer, .pager, .turn-key, .tip, .pick-dots { display: none; }
   html:has(.viewer[open]) { overflow: visible; padding-right: 0; } /* printed with a dossier open, the index is not held */
   .plate { position: static; }
+  .foot-honeys .shots { display: none; }
+  .foot-honeys[data-live] img { opacity: 1; } /* on paper the photographs: a canvas drawn in light may print blank */
 }

@@ -3,7 +3,7 @@
 
 The sheet (assets/jars/src/header…highforest-logo…png, 3030 px wide, black on white) holds the mark, a rule,
 the name and a motto. The mark is its first band of ink from the top, down to the rule; here it becomes
-assets/mark-wide.webp: white, its ink in the alpha, 2400 px wide, for a footer to set across the page
+assets/mark-wide.webp: white, its ink in the alpha, 1600 px wide, for a footer to set across the page at 7% (at 2400 px it weighed 144 KB, fetched with the first screen)
 (mask-image). assets/mark.webp is the same drawing at 640 px.
 
   python tools/mark.py
@@ -23,6 +23,6 @@ band = band[:rule[0] - 4] if len(rule) else band                 # and a few row
 cols = np.flatnonzero(band.max(0) > .5)
 band = np.clip((band[:, cols[0]:cols[-1] + 1] - .08) / .84, 0, 1)     # the sheet is a JPEG: its paper is not quite white, its ink not quite black
 h, w = band.shape
-im = Image.fromarray((np.dstack([np.ones((h, w, 3)), band]) * 255 + .5).astype(np.uint8)).resize((2400, round(h * 2400 / w)), Image.LANCZOS)
+im = Image.fromarray((np.dstack([np.ones((h, w, 3)), band]) * 255 + .5).astype(np.uint8)).resize((1600, round(h * 1600 / w)), Image.LANCZOS)
 im.save(f'{ROOT}/assets/mark-wide.webp', quality=90, alpha_quality=90, method=6, exact=False)
 print(f'assets/mark-wide.webp  {im.size[0]}×{im.size[1]}  {os.path.getsize(f"{ROOT}/assets/mark-wide.webp") / 1024:.0f} KB')

@@ -17,10 +17,13 @@
 #
 # The 260 g and 500 g jars are other glasses with other labels (the name left, a badge right), and the shop
 # shows each in a photograph several times as large. Given a size, this lays those three labels flat and
-# writes them straight to assets/jars/label/<grams>/<id>.webp, for tools/bake.py and assets/shot.js: at that
-# size the photograph is the label art as it is, its mark too, and tools/labels.py has nothing to take back out. Their
-# labels are printed with a slow change of colour across, which a light fitted to one label would take for
-# its own and divide out: the light is what the three photographs of a size agree on, column by column.
+# writes them straight to assets/jars/label/<grams>/<id>.webp, for tools/bake.py and assets/shot.js, the whole
+# way round with the panel on the back (tools/labels.py, whole): at that size the photograph is the label art
+# as it is, its mark too, but for the photograph's grain and the screen the label was printed with, taken out
+# as from the 130 g labels (tools/labels.py, clean), and its dull colour, aligned to the 130 g label's of the
+# same blend (tools/labels.py, align, so labels.py runs first). Their labels are printed with a slow change of
+# colour across, which a light fitted to one label would take for its own and divide out: the light is what the
+# three photographs of a size agree on, column by column.
 #
 # Needs numpy, scipy and Pillow, and cwebp. Sources are fetched once into assets/jars/src/.
 # usage: python3 tools/jars.py [260|500] [--debug <dir>]   (--debug writes every fit as an overlay to check by eye)
@@ -31,6 +34,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 from scipy.optimize import least_squares
 from scipy.signal import correlate
+from labels import align, clean, whole
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / 'assets/jars/src', ROOT / 'assets/jars/turn'
@@ -292,7 +296,7 @@ if KIND:                          # a larger jar: its three labels laid flat, an
     light = np.median([prof / np.median(prof) for *_, prof in seen.values()], 0)       # the studio's light across a label: what the three agree on
     for jid, (P, cx, g, ground, _) in seen.items():
         art, *_, left = unwrap(P, cx, g, ground, light / light.min())   # the mark stands well inside what the photograph shows: nothing is set again
-        webp(art, to / f'{jid}.webp', 90)
+        webp(whole(align(clean(art), KIND, jid), KIND, jid), to / f'{jid}.webp', 90)    # in its own inks, and the 130 g label's colours
         print(KIND, jid, f'{art.shape[1]}x{art.shape[0]}', '· R', round(g['R'], 1), '· edge fit, px', [round(float(e), 2) for e in g['err']], '· rise, radii', round(g['kt'] / g['R'], 3), round(g['kb'] / g['R'], 3), '· gives way on the left at', left.round(1))
         if debug:
             V = P * .6 + .4 * ground[..., None] * np.array([1, 0, 1], np.float32)

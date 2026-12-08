@@ -61,6 +61,11 @@ async (page) => {
     await fresh('')
     await page.locator('.hero-facts a[href="#terpenes"]').click()
     await page.waitForFunction(() => new Promise(done => { const y = scrollY; setTimeout(() => done(y > 0 && scrollY === y), 250) })) // the page has come to rest at the section
+    // the tile is brought into the window and the page left to come to rest before it is pressed: the page glides (scroll-behavior: smooth),
+    // and a tile pressed while it still glides opens over a page that goes on gliding under the dossier; closing then puts the page back
+    // where it was pressed, which is right, and not where the glide ended (this check once held that against the page, when the machine was busy)
+    await page.locator('#caryophyllene .card').scrollIntoViewIfNeeded()
+    await page.waitForFunction(() => new Promise(done => { const y = scrollY; setTimeout(() => done(scrollY === y), 250) }))
     await page.locator('#caryophyllene .card').click(); await page.waitForTimeout(600)
     const before = await at()
     check(before.where === `${index}caryophyllene`, `an open dossier has the address ${before.where}`)

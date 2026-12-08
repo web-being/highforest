@@ -5,7 +5,8 @@
 # For each name in PLANTS and BITS this
 #   makes assets/plants/src/<id>.png where there is none: asks the image tool of the Codex CLI
 #     (`codex`, signed in with a ChatGPT account) for the plant in STYLE on a transparent ground
-#   writes assets/plants/<id>.webp: the object cut to its own bounds, specks at the frame's edge
+#   writes assets/plants/<id>.webp, and a small copy assets/plants/s/<id>.webp for where a plant is shown small (a page fetches the
+#     small ones first): the object cut to its own bounds, specks at the frame's edge
 #     dropped, and room left around a heavy object, so that all read as one size when each is
 #     fitted into the same square
 # To restyle the set, change STYLE and delete assets/plants/src/. To redo one, delete its .png.
@@ -21,6 +22,7 @@ OUT = ROOT / 'assets/plants'
 SRC = OUT / 'src'
 MODEL = 'gpt-6-astra'             # named, since a Codex default may be a model a ChatGPT sign-in cannot use
 SIDE = 640                        # the longer side of a picture, in pixels
+SMALL = 320                       # and of its small copy (assets/plants/s/): a plant that floats on a page is drawn no larger than 133 CSS pixels
 LEAN = 0.8                        # the heaviest object is drawn no smaller than this part of the lightest
 GROUNDS = (0, 62, 122), (69, 18, 82), (8, 60, 30)   # near the three blend grounds of tokens.css, for the sheet
 
@@ -50,6 +52,9 @@ BITS = {
     'clove-one': 'one whole dried clove, dark red-brown: a stalk with a four-pointed crown and a round bud',
     'nutmeg-half': 'half a nutmeg seed, cut lengthwise, showing its pale brown marbled inside',
     'mace': 'one blade of dried mace, orange-red, lacy and curled',
+    'rosemary-sprig': 'one short sprig of fresh rosemary (Salvia rosmarinus): a woody stem thick with narrow dark-green needle-like leaves, pale underneath',
+    'geranium': 'one small cluster of rose geranium flowers (Pelargonium graveolens), pale pink with darker veins, with one deeply lobed, soft green leaf on a short stem',
+    'verbena': 'the top of a lemon verbena sprig (Aloysia citrodora): long, narrow, pointed bright-green leaves in whorls of three on a slender stem',
     'honey-splash': 'a crown-shaped splash of thick golden honey, as if a drop had just fallen into it: a ring of glossy amber honey rising in soft rounded peaks, with a few drops in the air above; translucent warm amber-gold, glowing as if lit from behind',
     'honeycomb': 'a broken chunk of natural honeycomb, golden wax cells filled with glistening honey, a little honey running from one corner',
     'honey-dipper': 'a wooden honey dipper at an angle, its grooved head coated in golden honey, a short thick thread of honey running off its tip',
@@ -109,6 +114,8 @@ for group in PLANTS, BITS:                                          # each set i
         obj = im.resize((round(page.width * part), round(page.height * part)), Image.LANCZOS)
         page.paste(obj, ((page.width - obj.width) // 2, (page.height - obj.height) // 2))
         page.save(OUT / f'{id}.webp', quality=82, method=6, exact=True)
+        (OUT / 's').mkdir(exist_ok=True)
+        page.resize((page.width * SMALL // SIDE, page.height * SMALL // SIDE), Image.LANCZOS).save(OUT / 's' / f'{id}.webp', quality=80, method=6, exact=True)
         done[id] = page
         print(f'{id}.webp  {page.width}×{page.height}  drawn at {part:.2f}')
 

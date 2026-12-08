@@ -4,37 +4,51 @@
 The jar is the one assets/jar.js draws: the same outline, measured from the shop's photographs, the same
 eye (7.5 radii off, a tenth of a radian above level) and the same labels. Here Blender's Cycles follows
 the light through glass 0.07 of a radius thick and through the honey, off a brushed gold lid and a glossy
-label, in a studio of three lamps. The honey's colours and the lid's are set by eye against the same
-photographs (assets/jars/src): nothing here is measured but the outline.
+label, in a studio of three lamps. The lid's colours are set by eye against the same photographs
+(assets/jars/src); each blend's honey is fitted to the look the shop's photographs give it (fit).
 
-A jar is a body of revolution, so turning it changes one thing only: what the label shows. A page
-therefore needs no more than this to show the jar at any turn:
+A jar is a body of revolution, so turning it changes only what turns with it: what the label shows (and
+the label's seal and the lid's lugs, below). A page therefore needs no more than this to show the jar at any turn:
 
   assets/jars/bake/<id>.webp   the jar with its label unprinted (black): glass, honey, lid, the label's own gloss
-  assets/jars/bake/light.webp  the light that falls on the label: a white label, less the black one
-  assets/jars/bake/shadow.webp the shadow it casts on the ground
+  assets/jars/bake/light.webp  the light that falls on the label and on its seal: a white label, less the black one
+  assets/jars/bake/sheen.webp  the seal's own gloss, which for the label the body holds: the black seal alone
+  assets/jars/bake/shadow.webp the shadow it casts on the ground: how dark
+  assets/jars/bake/shadow-<id>.webp  and how much of the light the ground keeps there, red, green and blue, halved (a caustic keeps more than all)
   assets/jars/photo/<id>.webp  the whole jar, label and shadow and all, traced in one piece: the still
 
-and the page adds  body + light × the label's ink at (angle − turn, height).  The first three hold light
+and the page adds  body + light × the label's ink at (angle − turn, height).  The first four hold light
 as it is, at half strength (twice white fits in them); the still has the tone curve of shot.js applied.
 
+The label goes the whole way round, the shop's Nutrition Facts on its back (tools/labels.py), and from its top edge
+a strip of its paper, the seal, runs up the glass, round the lid's edge and onto its top: in the shop's photographs
+always at the same place against the name (SEAL). The seal turns with the label, so it is no part of the body: the
+page draws it as ink on light, as it does the label, and adds its gloss (sheen.webp). For those the label's paper is
+laid over all the seal could cover, a sleeve on the label's cylinder from its top edge round the lid's edge and on
+across the top (SLEEVE), and taken white less black with the label, and black alone. The eye alone sees the sleeve: it hides the glass and honey behind it, so the light
+there is the paper's own, and it takes no light from anything else. The lid is a twist cap, its skirt's foot pressed in
+at a few places round (its lugs, DENTS): they turn with the jar as well, so the body is traced without them, and the
+page lifts the picture of the skirt's foot where each one stands, as far as the lug lifts it. Every other picture of
+this jar, here and in tools/trio.py and tools/cup.py, has them.
+
 A jar tipped toward the eye shows its lid's top, and that is no turn: the light has to be followed again.
-So the body and the light are traced from two eyes more, higher up (TIPS), into bake/<id>-<n>.webp and
-bake/light-<n>.webp; between two eyes the page moves each picture over the jar's own shape and fades one
-into the other.
+So the body, the light and the sheen are traced from two eyes more, higher up (TIPS), into bake/<id>-<n>.webp,
+bake/light-<n>.webp and bake/sheen-<n>.webp; between two eyes the page moves each picture over the jar's own
+shape and fades one into the other.
 
 The 260 g and 500 g jars are other glasses: upright walls, a square shoulder, a lid as wide as the body. Their
 outlines are measured from the shop's photographs of each size, the camera's place worked out from how the
 label's edges rise toward the jar's sides (it stood 18 radii off and 2.5 up, for all six). A size given first
 bakes that jar instead, into folders of its name: bake/<grams>/, with labels from label/<grams>/ (tools/jars.py).
-Each has its seal, a strip of the label's paper from the label over the lid, which is stuck on by hand in a
-different place on every jar: it is left off.
 
   python tools/bake.py [260|500]       all of it (for a larger jar: the passes and the shadow; the stills are of the 130 g jar)
   python tools/bake.py tips            the pictures from the higher eyes only
+  python tools/bake.py stills          the stills only
   python tools/bake.py above [id]      one jar seen from above with no ground under it, into assets/jars/photo/<id>-above.webp: a still for a ring on the page
   python tools/bake.py look [id] [px]  one jar on its ground, small and quick, into the folder given by $BAKE_OUT (or this one), to judge by eye
+  python tools/bake.py [260|500] fit   the honeys fitted to the look of the shop's photographs (LOOK), in that size of jar
   python tools/bake.py proof           the three of them so, into tools/proof/: what the page's sum must come to (tools/shot-check.js);
+                                       the three turned to BACK, the panel on their backs to the eye;
                                        and the first from eyes between two of the baked ones (TIP_PROOFS), which the page has to make up
 
 Needs Python 3.13 with bpy 5 (pip install bpy), numpy and Pillow."""
@@ -54,8 +68,21 @@ def arc(cx, cy, r, a, b, n=10, ry=None):
     return [(cx + r * cos(radians(a + (b - a) * i / n)), cy + (ry or r) * sin(radians(a + (b - a) * i / n))) for i in range(n + 1)]
 
 # ─── the outline, in radii of the body (assets/jar.js) ───
-SPAN = radians(100)               # the label art runs this far either side of its middle
 EYE, TIP, FACE = 7.5, .1, .42     # the eye's distance and height (radians above level); the turn the stills are taken at
+BACK = 1.75                       # a turn that brings every label's panel round to the eye
+WIDE = 1.004                      # the label's outer face; its seal lies on a cylinder as wide, and on the lid's top
+STRIP, TAB = .223, .35            # the seal: half its width, as an angle round the jar; how far it reaches onto the lid's top, radii
+# Where each label's seal has its middle, radians from the art's middle: in the shop's photographs of the 260 g and 500 g Sunshine and
+# Grounding Rest jars (assets/jars/src) the strip runs from 3.0 degrees short of where the name's first letter begins to 22.6 past it
+# (the four within 2.5), so on each label here 9.8 degrees past that letter, read off its art. One place for all
+SEAL = {'130': (-.494, -.475, -.540), '260': (-.895, -.753, -.835), '500': (-.860, -.709, -.733)}
+MARGIN = .04                      # the seal is the label's paper carried on up: in each column, the print of the label's top margin this far down it
+# The lid's lugs: its skirt's foot pressed in at DENTS places evenly round. The shop's photographs show one across the face of each lid and
+# never two, where with five a second would stand in plain view in two of them (the 130 g Soothing Berry and Grounding Rest); in the four
+# that show one it stands from 19 degrees one side of the label's middle to 27 the other, and LUG is their mean. Each is DENT[0] across,
+# its ends sloping over DENT[1] (radians); its foot is lifted DENT[2] and pressed in DENT[3], the press dying out DENT[4] up the skirt (radii).
+# All read off those photographs (the four, and two of the lid alone, 2026-12-07) but how far in, which none shows face on: that is by eye
+DENTS, LUG, DENT = 4, .1, (radians(20), radians(4), .012, .02, .05)
 WALL = .07                        # the glass's thickness
 if KIND == '130':
     HT, LID = 1.573, 1.073            # the jar's height; where the lid ends above the base
@@ -68,17 +95,15 @@ if KIND == '130':
     FLOOR, DRAW = .085, .8            # the hollow's floor; where it draws in to the neck
     CAPR, ROUND = 1.002, .04          # the lid: how far out it stands, and the round its top and its foot are turned over on (the photographs show no bead at the foot)
     HW, HH = 1.08, 1.0                # the picture of the jar reaches this far from its middle, in radii at its axis
-    TIPS, TW, TH, TPX = (.26, .42), 1.12, 1.3, 440   # the higher eyes; how far their pictures reach (a jar seen from above stands taller in its frame); their pixels to a radius
-    TIP_PROOFS = (.18, .34)           # eyes halfway between two the bake stands at: the first is near where a page rests the jar
+    TW, TH, TPX = 1.12, 1.3, 440      # how far the higher eyes' pictures reach (a jar seen from above stands taller in its frame); their pixels to a radius
     SW, SH = 2.7, 1.6                 # the picture of its shadow reaches this far
     PX = 606                          # pixels to a radius: the jar comes out 1100 high
 else:
-    # height, the lid's foot, the label, where the wall turns into the shoulder; then the eyes and the pictures, as above. A taller jar's
-    # higher eyes stand as far over its lid as the 130 g jar's do over its own, and the tallest has one eye more, so that no two of its eyes
-    # are farther apart than the 130 g jar's; a page draws it narrower, so it needs fewer pixels to a radius
-    HT, LID, LABEL, TURN, HH, TIPS, TW, TH, TIP_PROOFS, SW, SH, PX, TPX = {
-        '260': (2.275, 1.79, (1.52, .181), 1.575, 1.42, (.32, .48), 1.12, 1.54, (.21, .4), 3.05, 1.96, 480, 400),
-        '500': (3.4, 2.944, (2.335, 1.008), 2.7, 2.08, (.25, .4, .56), 1.18, 2.06, (.175, .325, .48), 3.6, 2.52, 400, 340),
+    # height, the lid's foot, the label, where the wall turns into the shoulder; then the pictures, as above (a page draws a taller jar
+    # narrower, so it needs fewer pixels to a radius)
+    HT, LID, LABEL, TURN, HH, TW, TH, SW, SH, PX, TPX = {
+        '260': (2.275, 1.79, (1.52, .181), 1.575, 1.42, 1.12, 1.54, 3.05, 1.96, 480, 400),
+        '500': (3.4, 2.944, (2.335, 1.008), 2.7, 2.08, 1.18, 2.06, 3.6, 2.52, 400, 340),
     }[KIND]
     LEVEL = FULL = TURN + .1          # these are filled to the neck
     FOOT = [(0, .03), (.72, .03), (.76, .01), *arc(.85, .15, .15, -90, 0, 10)]
@@ -87,6 +112,10 @@ else:
     FLOOR, DRAW = .1, TURN - .02
     CAPR, ROUND = .99, .05
     HW = 1.08
+# Every jar is seen from the 130 g jar's eyes, in the same studio about its middle: side by side at one eye they are one photograph of
+# three jars. From those eyes a taller jar shows less of its lid's top, as a camera there would see it
+TIPS = (.22, .42)                 # the higher eyes: the first where a page rests every jar (assets/shot.js, KINDS rest), so that at rest one eye's pictures stand alone
+TIP_PROOFS = (.16, .32)           # eyes halfway between two the bake stands at
 MOUTH = HT - .055                 # the rim of the glass, under the lid
 ABOVE = .34                       # the eye of the stills taken from above
 SCREW = (1.4, .19, 1.25, .038, .026)   # the neck's thread, which the lid hides: where it starts, how far it falls in a turn, its turns, how far it stands out, half its width. No photograph shows it: a twist lid's glass, by eye
@@ -103,14 +132,44 @@ SHEET = .012                      # the lid's tin
 FLAT = CAPR - ROUND               # its top is flat this far out; its top and its foot are both turned over on the same round
 CAP = [(0, HT - .012), (FLAT - .162, HT - .012), (FLAT - .112, HT), (FLAT, HT), *arc(FLAT, HT - ROUND, ROUND, 90, 0), *arc(FLAT, LID + ROUND, ROUND, 0, -90),
        *arc(FLAT, LID + ROUND, ROUND - SHEET, -90, 0), *arc(FLAT, HT - ROUND, ROUND - SHEET, 0, 90), (FLAT - .112, HT - SHEET), (FLAT - .162, HT - 2 * SHEET), (0, HT - 2 * SHEET)]
-BAND = [(1.0008, LABEL[1]), (1.004, LABEL[1]), (1.004, LABEL[0]), (1.0008, LABEL[0])]
+BAND = [(1.0008, LABEL[1]), (WIDE, LABEL[1]), (WIDE, LABEL[0]), (1.0008, LABEL[0])]
+# the seal goes over the lid's edge on the edge's own round, as paper stuck on it does; SLEEVE is all it could cover: up from the label, round
+# the edge and on across the top, a hair over the lid
+OVER = [(WIDE - ROUND + ROUND * cos(radians(a)), HT + .002 - ROUND + ROUND * sin(radians(a))) for a in range(0, 91, 10)]
+SLEEVE = [(WIDE, LABEL[0]), *OVER, (WIDE - TAB, HT + .002)]
 
-# honey: what a radius of it takes from red, green and blue; how much light it scatters back, and in what colour
+# The look of each blend's honey as the owner photographed the jars (2026-12-07, the three 500 g jars side by side on white; not in the repo):
+# the median sRGB of the honey just over the label, where the page shows it, for Sunshine (a clear orange amber) and Soothing Berry (paler,
+# yellower, creamed); for Grounding Rest, very dark brown, of the honey under the label, as over it the glass mirrors the room. The shop's
+# own photographs show other batches: the 130 g jars darker (Sunshine (68, 29, 3)), the 500 g ones lighter and redder
+LOOK = {'sunshine': (90, 43, 13), 'soothing-berry': (136, 113, 55), 'grounding-rest': (47, 33, 19)}
+MURK = 20                         # the most a radius of honey may scatter back: past this it reads as paint
+# what the 130 g jar's honey comes to, as `fit` leaves it there: a larger jar's is made to come to the same (through its own glass), so that
+# the page shows one honey
+SAME = {'sunshine': (90, 43, 20), 'soothing-berry': (124, 96, 55), 'grounding-rest': (47, 33, 14)}
+# honey: what a radius of it takes from red, green and blue; how much light it scatters back, and in what colour. Each blend's own, as
+# `fit` makes it (python tools/bake.py [260|500] fit, 2026-12-07), at rest: in the 130 g jar its honey just over the label comes out at
+# Sunshine (90, 43, 20) and Grounding Rest (47, 33, 14), the photograph's (LOOK) within a few of 255, and Soothing Berry (124, 96, 55),
+# as light and as yellow as this studio lets it come (it scatters all MURK allows); in the larger jars at the same (SAME). Not physical:
+# in a dark room a honey shows its colour only by what it sends back, so these scatter more than clear honey does, and a honey that
+# scatters is lighter the more of it there is, so each size has its own numbers for one look
 HONEYS = {
-    'sunshine':       ((.9, 2.5, 7.5), .35, (1, .6, .2)),
-    'soothing-berry': ((1, 2.9, 8), .32, (1, .52, .18)),
-    'grounding-rest': ((2.8, 5, 9.5), .25, (1, .5, .2)),
-}
+    '130': {
+        'sunshine':       ((.689, 4.826, 30), 2.324, (1, 1, 1)),
+        'soothing-berry': ((2.99, 7.886, 30), 20, (1, 1, 1)),
+        'grounding-rest': ((2.212, 4.808, 20.7), 1.396, (1, 1, 1)),
+    },
+    '260': {
+        'sunshine':       ((1.066, 5.507, 26.03), 1.976, (1, 1, 1)),
+        'soothing-berry': ((2.408, 6.727, 25.32), 12.377, (1, 1, 1)),
+        'grounding-rest': ((2.466, 4.61, 24.37), 1.061, (1, 1, 1)),
+    },
+    '500': {
+        'sunshine':       ((1.601, 5.429, 24.18), 2.333, (1, 1, 1)),
+        'soothing-berry': ((2.547, 6.976, 26.17), 16.038, (1, 1, 1)),
+        'grounding-rest': ((2.793, 4.438, 21.57), 1.127, (1, 1, 1)),
+    },
+}[KIND]
 GOLD = (.8, .6, .27)
 
 # ─── colours ───
@@ -247,11 +306,18 @@ def build(level=LEVEL, threaded=False):
     sheet = new('BsdfPrincipled', Roughness=.38)
     art = new('TexImage'); art.extension = 'REPEAT'
     link(sheet.outputs[0], out.inputs['Surface'])
+    strip, new, link, out = material('seal')       # the same paper, printed as the label's top margin (ink)
+    link(new('BsdfPrincipled', Roughness=.38).outputs[0], out.inputs['Surface'])
+    margin = new('TexImage'); margin.extension = 'REPEAT'
 
     ground, new, link, out = material('ground')
     link(new('BsdfPrincipled', Roughness=.7).outputs[0], out.inputs['Surface'])
 
-    jar = [lathe('glass', fine(GLASS(level), RIM) if threaded else GLASS(level), glass), lathe('honey', HONEY(level), honey), lathe('lid', CAP, gold), lathe('label', BAND, paper, closed=True)]
+    jar = [lathe('glass', fine(GLASS(level), RIM) if threaded else GLASS(level), glass), lathe('honey', HONEY(level), honey), lathe('lid', fine(CAP, CAPR, .01), gold, n=1024), lathe('label', BAND, paper, closed=True)]
+    # the lid's lugs are a shape it takes (press, seen), pressed in unless asked otherwise, so that every picture of this jar has them: its
+    # skirt in short steps and fine round, for a press that stays at the foot
+    jar[2].shape_key_add(name='plain'); jar[2].shape_key_add(name='lugs').value = 1
+    press(jar[2], FACE)
     if threaded: screw(jar[0])
     me = jar[3].data
     uv = me.uv_layers.new(name='round')
@@ -260,6 +326,11 @@ def build(level=LEVEL, threaded=False):
         angs = [atan2(v.x, -v.y) for v in at]
         seam = max(angs) - min(angs) > pi
         for l, v, a in zip(p.loop_indices, at, angs): uv.data[l].uv = ((a + 2 * pi * (seam and a < 0)) / (2 * pi) + .5, (v.z - LABEL[1]) / (LABEL[0] - LABEL[1]))
+
+    seal, sleeve = sealing(strip), lathe('sleeve', SLEEVE, strip)
+    seal.hide_render = sleeve.hide_render = True                 # shown only where they are asked for (seen, passes)
+    # the sleeve is for the eye alone: it shades nothing and stops no light, so the honey glows under the label as it does without it
+    sleeve.visible_diffuse = sleeve.visible_glossy = sleeve.visible_transmission = sleeve.visible_volume_scatter = sleeve.visible_shadow = False
 
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=60)
@@ -271,8 +342,8 @@ def build(level=LEVEL, threaded=False):
     lamp('key', (-4.6, -4.4, 4.6), (3.4, 4.6), 1000)
     lamp('strip', (4.4, -1.6, 1.6), (.7, 5.5), 300, (.96, .98, 1))
     back = lamp('back', (1.6, 5.2, 3.4), (4, 3), 700, (1, .97, .92))
-    lamp('card', (.6, -6.5, .9), (6, 2.6), 100)
-    # a pale card behind, for mirrors only: what the lid's top shows an eye that looks down on it (see aim)
+    front = lamp('card', (.6, -6.5, .9), (6, 2.6), 100)
+    # a pale card behind, for mirrors only: what the lid's top shows an eye that looks down on it
     sky, new, link, out = material('sky')
     link(new('Emission', Strength=float(os.environ.get('BAKE_SKY', SKY))).outputs[0], out.inputs['Surface'])
     bm = bmesh.new()
@@ -281,62 +352,104 @@ def build(level=LEVEL, threaded=False):
     card = bpy.data.objects.new('sky', me)
     card.location, card.rotation_euler = (0, 9, 4 + RISE), (radians(90), 0, 0)
     card.visible_camera = card.visible_diffuse = card.visible_transmission = card.visible_volume_scatter = card.visible_shadow = False
+    # From above, the lid's flat top is a mirror, and what it showed was the back lamp, burnt out to white: that lamp is kept out of every
+    # mirror (it still shines through the honey) and the card stands there in its place, for every eye
+    back.visible_glossy = False
     s.collection.objects.link(card)
     s.world = bpy.data.worlds.new('room')
     with warnings.catch_warnings(): warnings.simplefilter('ignore'); s.world.use_nodes = True
+
+    # the card in front lights the jar but is not seen in its glass: there it lay over the honey of the tall jar as a grey veil, 54 of 255
+    lit = bpy.data.collections.new('lit by the card')
+    for ob in s.collection.objects:
+        if ob.type == 'MESH' and ob is not jar[0]: lit.objects.link(ob)
+    front.light_linking.receiver_collection = lit
 
     eye = bpy.data.objects.new('eye', bpy.data.cameras.new('eye'))
     eye.data.sensor_fit = 'VERTICAL'
     s.collection.objects.link(eye); s.camera = eye
     tmp = tempfile.mkdtemp()
     atexit.register(shutil.rmtree, tmp, True)
-    return aim(dict(s=s, jar=jar, floor=floor, honey=honey, sheet=sheet, art=art, paper=paper, ground=ground, eye=eye, back=back, card=card, tmp=tmp))
+    return aim(dict(s=s, jar=jar, floor=floor, honey=honey, sheet=sheet, art=art, paper=paper, strip=strip, margin=margin, seal=seal, sleeve=sleeve, ground=ground, eye=eye, back=back, card=card, tmp=tmp))
+
+def sealing(mat, n=24):
+    """The seal at the front: up from the label's top edge on the label's cylinder, round the lid's edge (OVER), then straight on across
+    the top as far as TAB in from the lid's edge. Paper keeps its width, so it is as wide across everywhere as where it leaves the label."""
+    xs = np.linspace(-1, 1, n + 1) * WIDE * sin(STRIP)
+    rows = [[(x, -(r * r - x * x) ** .5, z) for x in xs] for r, z in [(WIDE, LABEL[0]), *OVER]] + [[(x, TAB - WIDE, HT + .002) for x in xs]]
+    bm = bmesh.new()
+    vs = [[bm.verts.new(p) for p in row] for row in rows]
+    for a, b in zip(vs, vs[1:]):
+        for i in range(n): bm.faces.new((a[i], a[i + 1], b[i + 1], b[i])).smooth = True
+    me = bpy.data.meshes.new('seal'); bm.to_mesh(me); bm.free(); me.materials.append(mat); me.uv_layers.new(name='round')
+    ob = bpy.data.objects.new('seal', me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+def press(lid, turn):
+    """The lid's lugs, pressed in where they stand with the label turned to `turn`: a shape it takes (seen). The lid itself never turns,
+    so that the grain of its brushing stays where the body's pictures have it."""
+    key = lid.data.shape_keys.key_blocks
+    co = np.empty(len(key['plain'].data) * 3, np.float32)
+    key['plain'].data.foreach_get('co', co)
+    x, y, z = co.reshape(-1, 3).T
+    off = (np.arctan2(x, -y) - turn - LUG + pi / DENTS) % (2 * pi / DENTS) - pi / DENTS          # from the nearest lug's middle
+    ease = lambda t: t * t * (3 - 2 * t)
+    w = ease(np.clip((DENT[0] / 2 - np.abs(off)) / DENT[1], 0, 1)) * ease(np.clip(1 - (z - LID) / DENT[4], 0, 1))
+    s = 1 - DENT[3] * w / np.maximum(np.hypot(x, y), 1e-6)
+    key['lugs'].data.foreach_set('co', np.stack([x * s, y * s, z + DENT[2] * w], 1).ravel())
 
 def aim(k, tip=TIP):
-    """The eye `tip` radians above level, as far off as ever, looking at the jar's middle. From above, the lid's
-    flat top is a mirror, and what it showed was the back lamp, burnt out to white: for a raised eye that lamp
-    is kept out of mirrors (it still shines through the honey) and a pale card stands there in its place. The
-    first eye is level with the lid's top and sees none of it; for that eye the studio is as it always was."""
-    k['back'].visible_glossy, k['card'].hide_render = tip == TIP, tip == TIP
+    """The eye `tip` radians above level, as far off as ever, looking at the jar's middle. The studio is the same at every eye, so that a
+    page moving from one eye's pictures to the next sees one jar in one light (build: the back lamp in no mirror, the pale card in them)."""
     k['eye'].location = (0, -EYE * cos(tip), HT / 2 + EYE * sin(tip))
     k['eye'].rotation_euler = (Vector((0, 0, HT / 2)) - k['eye'].location).to_track_quat('-Z', 'Y').to_euler()
     return k
 
-def stand(k, id, room):
-    """Jar `id` in a room of the colour `room` (linear sRGB): its floor, and the dim air about it."""
-    take, back, hue = HONEYS[id]
+def pour(k, id, honey=None):
+    """Honey `id` in the jar, as HONEYS has it, or as `honey` (what a radius takes, how much it scatters back, in what colour)."""
+    take, back, hue = honey or HONEYS[id]
     n = k['honey'].node_tree.nodes
     ab, sc = n['Volume Absorption'], n['Volume Scatter']
     most = max(take)
     ab.inputs['Color'].default_value, ab.inputs['Density'].default_value = rgba([1 - t / most for t in take]), most
     sc.inputs['Color'].default_value, sc.inputs['Density'].default_value = rgba(hue), back
+
+def stand(k, id, room):
+    """Jar `id`, its honey poured, in a room of the colour `room` (linear sRGB): its floor, and the dim air about it."""
+    pour(k, id)
     k['ground'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = rgba(room)
     bg = k['s'].world.node_tree.nodes['Background']
     bg.inputs['Color'].default_value, bg.inputs['Strength'].default_value = rgba(room), .9
 
-def ink(k, what):
-    """The label's print: 'black', 'white', or a jar's id for its own art, turned to FACE."""
-    base, links = k['sheet'].inputs['Base Color'], k['paper'].node_tree.links
-    for l in list(base.links): links.remove(l)
-    if what in ('black', 'white'): base.default_value = rgba([what == 'white'] * 3); return
-    art = Image.open(f'{ROOT}/assets/jars/label/{DIR}{what}.webp').convert('RGB')
-    w, h = art.size
-    plain = art.getpixel((w - 2, h // 2))                       # past the art the label is its plain colour, as at the art's own end
-    full = round(w * pi / SPAN)                                 # the whole way round, at the art's own scale
-    sheet = Image.new('RGB', (full, h), plain)
-    edge = np.clip(np.minimum(np.arange(w), w - 1 - np.arange(w)) / (.05 / (2 * SPAN) * w), 0, 1)
-    fade = Image.fromarray(np.tile((edge * edge * (3 - 2 * edge) * 255).astype(np.uint8), (h, 1)))
-    sheet.paste(art, (round(full * (.5 + FACE / (2 * pi)) - w / 2), 0), fade)
+def ink(k, what, turn=FACE):
+    """The label's print and its seal's: 'black', 'white', or a jar's id for its own art, turned to `turn`. The seal is the label's paper
+    carried on up: in each column, the print of the label's top margin there (MARGIN)."""
+    sheets = [(k['sheet'].inputs['Base Color'], k['paper'].node_tree.links, k['art']),
+              (k['strip'].node_tree.nodes['Principled BSDF'].inputs['Base Color'], k['strip'].node_tree.links, k['margin'])]
+    for base, links, _ in sheets:
+        for l in list(base.links): links.remove(l)
+        base.default_value = rgba([what == 'white'] * 3)
+    if what in ('black', 'white'): return
+    art = np.asarray(Image.open(f'{ROOT}/assets/jars/label/{DIR}{what}.webp').convert('RGB'))
+    mid = SEAL[KIND][list(IDS).index(what)]
+    k['seal'].rotation_euler = (0, 0, turn + mid)
+    me = k['seal'].data
+    for l in me.loops:      # each column of the seal where the label's art has it: the label's own round, as build gives it
+        v = me.vertices[l.vertex_index].co
+        me.uv_layers['round'].data[l.index].uv = ((atan2(v.x, -v.y) + turn + mid) / (2 * pi) + .5, 1 - MARGIN)
+    press(k['jar'][2], turn)
+    sheet = Image.fromarray(np.roll(art, round(art.shape[1] * turn / (2 * pi)), 1))      # the art goes the whole way round: its middle to `turn`
     path = f"{k['tmp']}/{what}.png"; sheet.save(path)
-    k['art'].image = bpy.data.images.load(path)
-    links.new(k['art'].outputs['Color'], base)
+    k['art'].image = k['margin'].image = bpy.data.images.load(path)
+    for base, links, node in sheets: links.new(node.outputs['Color'], base)
 
 def reach(tip):
     """How far the jar reaches from its middle, across and up, for an eye `tip` above level: on the plane through its middle that faces the eye (assets/shot.js draws on that plane)."""
     e, up = np.array([0, EYE * sin(tip), EYE * cos(tip)]), np.array([0, cos(tip), -sin(tip)])
     a = np.linspace(0, 2 * pi, 181)
     far = [0, 0]
-    for r, z in [*FOOT, *NECK, *CAP, *BAND]:
+    for r, z in [*FOOT, *NECK, *CAP, *BAND, *SLEEVE]:
         p = np.stack([r * np.sin(a), np.full_like(a, z - HT / 2), r * np.cos(a)], 1)
         s = e + (p - e) * (EYE * EYE / ((e - p) @ e))[:, None]
         far = [max(far[0], np.abs(s[:, 0]).max()), max(far[1], np.abs(s @ up).max())]
@@ -357,8 +470,12 @@ def shoot(k, name, half, px, samples, denoise=True, drop=0):
     bpy.data.images.remove(im)
     return a.reshape(s.render.resolution_y, s.render.resolution_x, 4)[::-1]
 
-def seen(k, jar=True, floor=False):
+def seen(k, jar=True, floor=False, seal=False, lugs=True):
+    """What the eye sees: the jar or not, its floor or not; the label's seal on it or not, and its lid's lugs pressed in or not. The passes
+    leave both to the page; every other picture of this jar has its lugs, those tools/trio.py and tools/cup.py trace too."""
     for ob in k['jar']: ob.visible_camera = jar
+    k['seal'].hide_render = not (jar and seal)
+    k['jar'][2].data.shape_keys.key_blocks['lugs'].value = float(lugs)
     k['floor'].visible_camera = k['floor'].is_shadow_catcher = floor
 
 def straight(a):
@@ -389,10 +506,10 @@ def fade(a, edge):
     ramp = lambda n: (lambda t: t * t * (3 - 2 * t))(np.clip((n / 2 - abs(np.arange(n) + .5 - n / 2)) / (edge * n / 2), 0, 1))
     return a * ramp(a.shape[0]).reshape(-1, *[1] * (a.ndim - 1)) * ramp(a.shape[1]).reshape(1, -1, *[1] * (a.ndim - 2))
 
-def whole(k, id, px, samples, half=(HW, HH)):
-    """The jar with its label on, traced in one piece and set before its own ground, as it stands on the page."""
+def whole(k, id, px, samples, half=(HW, HH), turn=FACE):
+    """The jar with its label and seal on, traced in one piece and set before its own ground, as it stands on the page."""
     room = token(f'flood-{IDS[id]}')
-    stand(k, id, room); ink(k, id); seen(k)
+    stand(k, id, room); ink(k, id, turn); seen(k, seal=True)
     a = shoot(k, 'whole', half, px, samples)
     return tone(a[..., :3] * float(os.environ.get('BAKE_GAIN', GAIN))) + np.array(room) * (1 - a[..., 3:])
 
@@ -403,28 +520,38 @@ def proof(px=240, samples=512):
     """What assets/shot.js must come to when it puts the passes together: tools/shot-check.js holds it to these."""
     k = build()
     for id in IDS: save(f'{ROOT}/tools/proof/{DIR}{id}.webp', whole(k, id, px, samples), q=None)
+    for id in IDS: save(f'{ROOT}/tools/proof/{DIR}{id}-back.webp', whole(k, id, px, samples, turn=BACK), q=None)
     first = next(iter(IDS))
     for n, tip in enumerate(TIP_PROOFS, 1): save(f'{ROOT}/tools/proof/{DIR}{first}-tipped-{n}.webp', whole(aim(k, tip), first, px, samples, (TW, TH)), q=None)
 
 def passes(k, half, px, samples, tip=TIP):
-    """From where the eye stands: each jar's body with its label unprinted, and the light that falls on the label."""
+    """From where the eye stands: each jar's body with its label unprinted, the light that falls on the label, and the seal's sheen."""
     assert all(r + .01 < h for r, h in zip(reach(tip), half)), f'from {tip} the jar reaches {reach(tip)}: its picture, {half}, does not hold it'
     bodies = {}
     for id, name in IDS.items():
-        stand(k, id, token(f'flood-{name}')); ink(k, 'black'); seen(k)
+        stand(k, id, token(f'flood-{name}')); ink(k, 'black'); seen(k, lugs=False)
         bodies[id] = shoot(k, id, half, px, samples)
-    # the light on the label: white less black, taken before any smoothing so that all else cancels to the last ray
+    # the light on the label and on the sleeve: white less black, taken before any smoothing so that all else cancels to the last ray
     first = next(iter(IDS))
     stand(k, first, token(f'flood-{IDS[first]}'))
+    k['sleeve'].hide_render = False
     ink(k, 'black'); dark = shoot(k, 'dark', half, px, samples, denoise=False)
+    # the seal's sheen, which the body holds for the label: the black sleeve alone before the eye, all else seen only in its gloss
+    for ob in k['jar']: ob.visible_camera = False
+    sheen = shoot(k, 'sheen', half, px, samples, denoise=False)[..., :3]
+    for ob in k['jar']: ob.visible_camera = True
     ink(k, 'white'); white = shoot(k, 'white', half, px, samples, denoise=False)
-    return bodies, np.maximum(white[..., :3] - dark[..., :3], 0)
+    k['sleeve'].hide_render = True
+    return bodies, np.maximum(white[..., :3] - dark[..., :3], 0), sheen
 
-def keep(bodies, light, tag=''):
+def keep(bodies, light, sheen, tag=''):
     for id, a in bodies.items():
         rgb, al = straight(a)
-        save(f'{ROOT}/assets/jars/bake/{DIR}{id}{tag}.webp', rgb * GAIN / 2, al)
+        # at quality 88 the 130 g jar's first pictures, what a visitor waits for, weigh no more than they did before each blend had its own
+        # honey, which is clearer and shows more; at 90 they weighed 3 % more
+        save(f'{ROOT}/assets/jars/bake/{DIR}{id}{tag}.webp', rgb * GAIN / 2, al, q=88)
     save(f'{ROOT}/assets/jars/bake/{DIR}light{tag}.webp', light * GAIN / 2)
+    save(f'{ROOT}/assets/jars/bake/{DIR}sheen{tag}.webp', sheen * GAIN / 2)
 
 def tips(samples=1536, k=None):
     k = k or build()
@@ -433,34 +560,84 @@ def tips(samples=1536, k=None):
 
 def bake(samples=1536):
     k = build()
-    day = token('color-paper')
-    bodies, light = passes(k, (HW, HH), PX, samples)
+    bodies, light, sheen = passes(k, (HW, HH), PX, samples)
     print(f'a white label in the key\'s light comes out at {np.percentile(light[light.sum(-1) > .05], 97) * GAIN:.3f}')
-    keep(bodies, light)
+    keep(bodies, light, sheen)
     tips(samples, k)
     seen(k, jar=False, floor=True)
     shade = fade(shoot(k, 'shadow', (SW, SH), PX // 4, samples // 4)[..., 3], .35)
     save(f'{ROOT}/assets/jars/bake/{DIR}shadow.webp', decode(np.repeat(shade[..., None], 3, -1)), q=80)     # its numbers as they are: how dark, not a colour
-    if DIR: return
-    # the stills: each jar whole, in a room of daylight, on its shadow
+    for id in IDS: save(f'{ROOT}/assets/jars/bake/{DIR}shadow-{id}.webp', np.clip((1 + fade(cast(k, id, samples // 2) - 1, .35)) / 2, 0, 1), q=85)
+    if not DIR: stills(samples, k)
+
+def cast(k, id, samples, half=None, px=None, honey=None):
+    """What the ground keeps under jar `id` of the light that falls on it, red, green and blue (more than all of it where the honey and the
+    glass gather light into a caustic): the ground lit with the jar on it over the ground lit without it, a white ground in a white room,
+    so that a page can lay it on a ground of any colour. In the frame of shadow.webp, or `half` at `px`, from where the eye stands."""
+    half, px = half or (SW, SH), px or PX // 4
+    ground, room = k['ground'].node_tree.nodes['Principled BSDF'].inputs['Base Color'], k['s'].world.node_tree.nodes['Background'].inputs['Color']
+    pour(k, id, honey); ground.default_value = room.default_value = rgba((1, 1, 1))
+    seen(k, jar=False); k['floor'].visible_camera = True
+    lit = shoot(k, 'cast', half, px, samples)[..., :3]
+    was = [ob.hide_render for ob in k['jar']]
+    for ob in k['jar']: ob.hide_render = True
+    bare = shoot(k, 'bare', half, px, samples)[..., :3]
+    for ob, w in zip(k['jar'], was): ob.hide_render = w
+    seen(k)
+    return np.where(bare.sum(-1, keepdims=True) > 1e-3, lit / np.maximum(bare, 1e-4), 1)     # past the ground's far edge, over the horizon, nothing is taken
+
+def stills(samples=1536, k=None):
+    """Each 130 g jar whole, in a room of daylight, on its shadow."""
+    assert not DIR, 'the stills are of the 130 g jar'
+    k, day = k or build(), token('color-paper')
     for id in IDS:
-        stand(k, id, day); ink(k, id); seen(k)
-        a = shoot(k, 'still-' + id, STILL, 480, samples, drop=DROP)
+        stand(k, id, day); ink(k, id); seen(k, seal=True)
+        a = shoot(k, 'still-' + id, STILL, 480, int(samples), drop=DROP)
         seen(k, jar=False, floor=True)
-        sh = fade(shoot(k, 'still-shadow', STILL, 480, samples // 4, drop=DROP)[..., 3:], .14)
-        seen(k)
+        sh = fade(shoot(k, 'still-shadow', STILL, 480, int(samples) // 4, drop=DROP)[..., 3:], .14)
         a = over(np.concatenate([tone(a[..., :3] * GAIN), a[..., 3:]], -1), np.concatenate([np.zeros_like(a[..., :3]), sh], -1))
         rgb, al = straight(a)
         save(f'{ROOT}/assets/jars/photo/{id}.webp', rgb, al)
 
+def fit(rounds=10, px=100, samples=64):
+    """Each blend's honey made to look as the shop photographed it (LOOK) in the 130 g jar, and in a larger jar as it then looks in the
+    130 g jar (SAME), in this studio, on its own ground: the honey just over the label, as the page draws it at rest. Physical truth is let go where it must be: in a dark room a honey shows its
+    colour only by the light it sends back, so it scatters as much as that takes (white light, at most MURK), and takes from red, green and
+    blue what gives the hue; and a honey that scatters looks lighter the more of it there is, so each size has its own. Each round corrects
+    the hue by what a radius takes (Beer and Lambert, through about a radius) and the lightness by how much it scatters. Prints this size's
+    HONEYS."""
+    tip = TIPS[0]                     # the eye a page rests a jar at stands on this one (assets/shot.js, KINDS rest)
+    k = aim(build(), tip)
+    e, up = np.array([0, EYE * sin(tip), EYE * cos(tip)]), np.array([0, cos(tip), -sin(tip)])
+    row = lambda z: round((TH - (e + (np.array([0, z - HT / 2, 1]) - e) * (EYE * EYE / ((e - np.array([0, z - HT / 2, 1])) @ e))) @ up) * int(px))
+    band = (slice(row(LABEL[0] + .12), row(LABEL[0] + .03)), slice(round((TW - .4) * int(px)), round((TW + .4) * int(px))))    # the jar's front, just over the label
+    Y = np.array([.2126, .7152, .0722])
+    patch = lambda: np.maximum(np.median(tone(shoot(k, 'fit', (TW, TH), int(px), int(samples))[band][..., :3].reshape(-1, 3) * GAIN), 0), 1e-5)
+    for id, name in IDS.items():
+        take, back = np.array(HONEYS[id][0], float), HONEYS[id][1]
+        stand(k, id, token(f'flood-{name}')); ink(k, 'black'); seen(k, lugs=False)
+        want = decode(np.array(LOOK[id]) / 255)
+        if KIND != '130':     # the 130 g jar's honey seen through this jar's own glass, which there mirrors the pale card: what the glass gives with the honey black
+            HONEYS[id] = ((30, 30, 30), 0, (1, 1, 1)); pour(k, id)
+            want = decode(np.array(SAME[id]) / 255) + patch()
+        want = np.maximum(want, .002)
+        for n in range(int(rounds) + 1):
+            HONEYS[id] = (tuple(take), back, (1, 1, 1)); pour(k, id)
+            got = patch()
+            print(f'{KIND} g {id} round {n}: drawn {np.round(encode(got) * 255).astype(int)}, wanted {np.round(encode(want) * 255).astype(int)}; taking {np.round(take, 2)}, scattering {back:.3f}', flush=True)
+            if n == int(rounds): break
+            back = float(np.clip(back * (want @ Y / (got @ Y)) ** .8, .01, MURK))
+            take = np.clip(take + np.log(got / (got @ Y) / (want / (want @ Y))), .02, 30)
+    print(f"    '{KIND}': {{\n" + ''.join(f"        '{id}': {(tuple(np.round(t, 3).tolist()), round(b, 3), h)},\n" for id, (t, b, h) in HONEYS.items()) + '    },')
+
 def above(id='sunshine', samples=1536):
     """One jar from above, in a room of daylight, cut close and with no ground under it."""
     k = aim(build(), ABOVE)
-    stand(k, id, token('color-paper')); ink(k, id); seen(k)
+    stand(k, id, token('color-paper')); ink(k, id); seen(k, seal=True)
     a = shoot(k, 'above', (TW, TH), 480, int(samples))
     ys, xs = np.nonzero(a[..., 3] > .004)
     a = a[max(ys.min() - 2, 0):ys.max() + 3, max(xs.min() - 2, 0):xs.max() + 3]
     save(f'{ROOT}/assets/jars/photo/{id}-above.webp', *straight(np.concatenate([tone(a[..., :3] * GAIN), a[..., 3:]], -1)))
 
 if __name__ == '__main__':
-    dict(look=look, proof=proof, tips=tips, above=above).get(sys.argv[1] if sys.argv[1:] else '', bake)(*sys.argv[2:])
+    dict(look=look, proof=proof, tips=tips, stills=stills, above=above, fit=fit).get(sys.argv[1] if sys.argv[1:] else '', bake)(*sys.argv[2:])
