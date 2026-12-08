@@ -39,7 +39,7 @@
 //   at rest, a blend's label ground (its top margin, at the front) is within GROUND of the 130 g jar's: 1.0, 3.8, 1.2 at 260 g and 1.5,
 //   4.7, 2.4 at 500 g (before the labels were aligned, tools/labels.py align, 4.3 to 9.2);
 //   at rest, a blend's honey just over the label is within SIZES of the 130 g jar's, the 50 g jar's too: 1.9, 2.7, 2.0 at 260 g, 2.1,
-//   2.4, 2.3 at 500 g, and 0.5, 0.0, 0.0 at 50 g (./hex.js's HONEY is fitted to this very reading); and in each jar the three blends'
+//   2.4, 2.3 at 500 g, and 0.1, 0.0, 0.0 at 50 g (./hex.js's HONEY is fitted to this very reading); and in each jar the three blends'
 //   honeys are at least HONEY apart (10.2 to 25.1). SIZES is HONEY: a size's honey is nearer its own blend's than two blends may come;
 //   tipped from TIP to past its last eye, at nine tilts, a jar's honey and the middle of its label step by no more than TILT from one
 //   tilt to the next and drift by no more than DRIFT in all (each kind's Sunshine jar): steps at most 0.4 and 0.4 at 130 g, 0.7 and

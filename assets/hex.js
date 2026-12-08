@@ -8,8 +8,8 @@
 // camera 17.6 radii off and 3.2 above the base, every point within 2.5 pixels): across the flats 1.73 (41.2 mm, where sellers give 42.5
 // to 44.5); corners rounded to .06; the shoulder a cone 33° from level that cuts the corners at 1.434 and meets the neck at 1.565; the
 // neck .795, its bead .85 from 1.71 to 1.78; the lid .917 in radius (43.6 mm across), from 1.845 to 2.207, the step on its top at .72 of
-// its radius (assets/jars-all.webp, the lids seen from above); the label from .257 to 1.374, round all six faces from the left corner of
-// the front-left face, its ends .04 apart there; the honey's floor, seen through the glass, at .19.
+// its radius (assets/jars-all.webp, the lids seen from above); the label from .257 to 1.374, round all six faces, its ends meeting at
+// the corner straight behind (no photograph shows where); the honey's floor, seen through the glass, at .19.
 //
 // The glass is shaded by following the line of sight in: it is bent at the face it meets, crosses the honey (which takes light by how much
 // of it is crossed, Beer and Lambert, and glows with the lamps' light it scatters, as tools/bake.py's honeys do) and leaves by the face it
@@ -20,7 +20,8 @@
 //
 // The labels (jars/hex/) are the 130 g labels' art (jars/label/) laid as the photographs show the 50 g ones, across the two front faces:
 // the lettering where photograph 3 has Sunshine's, Sunshine's molecule and light band where it has them, Grounding Rest's cells where
-// assets/jars-all.webp has them. The other four faces no photograph shows: they are the label's plain colour.
+// assets/jars-all.webp has them. The other four faces no photograph shows: the two to the left carry on the art's first column (its plain
+// colour, and Sunshine's light band), the two to the right its plain colour, so that the label reads as one sheet round the jar.
 //
 //   const hex = await (await import('./hex.js')).default(gl)    // on a WebGL2 context it does not own
 //   hex.draw({ id, x, y, h, turn, tip, roll, a, shadow }, W, H) // as assets/shot.js has every field; W, H: the canvas in CSS pixels
@@ -39,18 +40,24 @@ export const HEX = {
 const IDS = ['sunshine', 'soothing-berry', 'grounding-rest']
 const HT = HEX.ht, MID = HT / 2, F = cos(PI / 6)                       // F: the hexagon's flats, from the axis
 const ROUND = .06, HEEL = .06, WALL = .085, FLOOR = .19, LEVEL = 1.8   // the corners' round, the foot's; the glass; the honey's floor and top
+const SHALLOW = .3                                                    // how much honey a line in the foot must cross before it may leave the jar (inside, below)
 const SLOPE = 1.565, CUT = 1.434, NECK = 1.565                        // the shoulder: how far it draws in for its rise, where it meets the corners, the neck
-const [TOP, FOOT] = HEX.label, GAP = .04                              // the label, and how far apart its ends are
+const [TOP, FOOT] = HEX.label, SEAM = 4                               // the label, and where its ends meet: the corner behind
 // the room each blend stands in: its ground (tokens.css, --flood-*), as linear sRGB
 const ROOM = { sunshine: [0, .04716, .17524], 'soothing-berry': [.06252, .00593, .078], 'grounding-rest': [.00071, .05315, .01295] }
 // each honey: what a radius of it takes from red, green and blue, and how much of each it scatters back (white). Fitted so that, at rest,
 // the honey just over the label (its median, as tools/shot-check.js reads it) comes out as the 130 g jar's does on the page (assets/shot.js;
-// tools/bake.py, HONEYS), within a few of 255: Sunshine (87, 39, 11) to the 130 g jar's (87, 39, 16), Soothing Berry (114, 92, 51) to
+// tools/bake.py, HONEYS), within a few of 255: Sunshine (87, 39, 15) to the 130 g jar's (87, 39, 16), Soothing Berry (114, 92, 51) to
 // (114, 92, 51), Grounding Rest (43, 30, 14) to (43, 30, 14). This jar is drawn another way than the round jars are traced, so the same
 // numbers would not give the same honey (they gave it twice as bright)
-const HONEY = { sunshine: [[1.33, 3.118, 7.126], [.455, .455, .455]], 'soothing-berry': [[2.96, 3.49, 5.046], [3.454, 3.454, 3.454]], 'grounding-rest': [[3.457, 4.284, 5.733], [.731, .731, .731]] }
+const HONEY = { sunshine: [[1.354, 3.121, 5.474], [.473, .473, .473]], 'soothing-berry': [[2.99, 3.476, 5.021], [3.818, 3.818, 3.818]], 'grounding-rest': [[3.443, 4.289, 5.761], [.802, .802, .802]] }
 const SCATTER = 1, PER = 23.8 / 31.2
 const GOLD = [.8, .6, .27]                                            // the lid's tin, as tools/bake.py has it
+// the lid's brushing (tools/bake.py's lid: rough .25 to .41 in streaks, its shine drawn out across them, a clear coat of .15) as this
+// studio draws it: how far its roughness spreads what it mirrors, from streak to streak (radians); how far a groove tilts it across the
+// brush; the sight lines taken across it; its lacquer; the streaks' relief; and how much of the studio it gives back, fitted so that its
+// skirt at rest comes out as light as the 130 g lid's on the page (Oklab L .63, the round lid's .62)
+const BRUSH = [.8, 1.3], SPREAD = .3, TAPS = 3, COAT = .1, BUMP = .3, SHINE = .65
 // the studio of tools/bake.py about the jar's middle (x right, y up, z toward the eye; a taller jar's studio stands higher by as much,
 // so these hold for any jar), in its radii: where each lamp stands, its size, its radiance (Blender's P / πA, with the bake's exposure,
 // GAIN .488: a white label facing the key comes out at .92), its colour. A raised eye sees the pale card behind in its mirrors, not the
@@ -83,16 +90,12 @@ const side = (a, d) => {
 }
 const heel = h => h < HEEL ? HEEL - sqrt(HEEL * HEEL - (HEEL - h) ** 2) : 0
 const reach = (phi, h) => { const a = ((phi / (PI / 3) % 1) + 1.5) % 1 - .5; return min(side(a * PI / 3, heel(h)), around(h)) }
-// the polar angles the glass is cut at: dense over each corner's round, and the ends of the label
+// the polar angles the glass is cut at: dense over each corner's round
 const ANGLES = (() => {
   const off = [0, .6, 1.2, 1.8, 2.6, 4, 7, 11, 16, 22, 30].map(d => d * PI / 180), out = []
   for (let k = 0; k < 6; k++) for (const o of [...off.slice(1).reverse().map(o => -o), ...off.slice(0, -1)]) out.push(k * PI / 3 + o)
-  out.push(3 * PI / 2 + atan2(.5 - GAP, F))                              // u = -GAP: on the face before the label's left corner
   return [...new Set(out.map(a => +(((a % (2 * PI)) + 2 * PI) % (2 * PI)).toFixed(7)))].sort((a, b) => a - b)
 })()
-// how far along the faces a polar angle is, from the left corner of the front-left face (each face a radius long), as PLACE has it below
-const along = phi => { const k = floor(phi / (PI / 3)), u = 1 + k + .5 + F * Math.tan(phi - (k + .5) * PI / 3); return ((u + GAP) % 6 + 6) % 6 - GAP }
-const labelled = phi => along(phi) >= 0
 const arc = (cx, cy, r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => { const t = (a + (b - a) * i / n) * PI / 180; return [cx + r * cos(t), cy + r * sin(t)] })
 // an outline with no stretch longer than .03, and a point a hair from each end of a long one: a normal is taken from the points either side
 const fine = pts => pts.flatMap((p, i) => {
@@ -128,13 +131,13 @@ const sheet = (rows, pos, nor) => {
 const quads = (at, i0, i1, js, idx) => { for (let i = i0; i < i1; i++) for (const j of js) idx.push(at(i, j), at(i, j + 1), at(i + 1, j + 1), at(i, j), at(i + 1, j + 1), at(i + 1, j)) }
 const mesh = () => {
   const pos = [], nor = [], glass = [], paper = [], cap = []
-  // the glass: up the foot's round, the faces with the label's edges in them, the shoulder, the neck
+  // the glass: up the foot's round, the faces (the label over them, round the jar), the shoulder, the neck
   const hs = [...Array.from({ length: 7 }, (_, i) => HEEL * (1 - cos(i / 6 * PI / 2))), FOOT, TOP, ...Array.from({ length: 15 }, (_, i) => CUT - .04 + i * (NECK + .02 - CUT + .04) / 14),
     ...Array.from({ length: 26 }, (_, i) => NECK + .03 + i * (1.8 - NECK - .03) / 25), 1.95].sort((a, b) => a - b)
   const at = sheet(hs.map(h => ANGLES.map(phi => { const r = reach(phi, h); return [r * sin(phi), h - MID, r * cos(phi)] })), pos, nor)
-  const all = ANGLES.map((_, j) => j), on = all.filter(j => labelled((ANGLES[j] + ANGLES[(j + 1) % ANGLES.length] + (j + 1 === ANGLES.length ? 2 * PI : 0)) / 2))
+  const all = ANGLES.map((_, j) => j)
   const f = hs.indexOf(FOOT), t = hs.indexOf(TOP)
-  quads(at, 0, f, all, glass); quads(at, t, hs.length - 1, all, glass); quads(at, f, t, all.filter(j => !on.includes(j)), glass); quads(at, f, t, on, paper)
+  quads(at, 0, f, all, glass); quads(at, t, hs.length - 1, all, glass); quads(at, f, t, all, paper)
   // the lid, turned
   const N = 192, lid = sheet(LID.map(([r, h]) => Array.from({ length: N }, (_, j) => { const phi = 2 * PI * j / N, w = dent(phi, h), d = r - DENT[3] * w; return [d * sin(phi), h + DENT[2] * w - MID, d * cos(phi)] })), pos, nor)
   quads(lid, 0, LID.length - 1, Array.from({ length: N }, (_, j) => j), cap)
@@ -146,7 +149,8 @@ const f = v => v.toFixed(5)
 const COMMON = `#version 300 es
 precision highp float;
 const float PI = 3.14159265, HT = ${f(HT)}, Y0 = ${f(-MID)}, F = ${f(F)}, WALL = ${f(WALL)}, FLOOR = ${f(FLOOR - MID)}, LEVEL = ${f(LEVEL - MID)},
-  NECK = ${f(NECK - MID)}, SLOPE = ${f(SLOPE)}, CONE = ${f(1 + SLOPE * (CUT - MID))}, TOP = ${f(TOP - MID)}, FOOT = ${f(FOOT - MID)}, GAP = ${f(GAP)};
+  NECK = ${f(NECK - MID)}, SLOPE = ${f(SLOPE)}, CONE = ${f(1 + SLOPE * (CUT - MID))}, TOP = ${f(TOP - MID)}, FOOT = ${f(FOOT - MID)}, SEAM = ${f(SEAM)},
+  SHALLOW = ${f(SHALLOW)};
 uniform vec3 eye, room, take, hue;           // hue: how much of each colour a radius of the honey scatters
 uniform vec3 lc[5], ln[5], li[5], ll[5];      // the lamps in the jar's own turn: where, which way they shine, their light (radiance by area), radiance
 uniform vec4 lx[5], ly[5];                    // their sides: which way, and half their size
@@ -186,13 +190,16 @@ void main() {
   gl_Position = vec4(dot(w, mx), dot(w, my), w.z * ${f((2 * EYE + 2) / 14)} - ${f(2 * (EYE + 8) * (EYE - 6) / 14)}, w.z);
 }`
 const STUDIO = `
+// a lamp seen along d from o by a surface that spreads what it mirrors over rough (radians): its rectangle, its edges blurred by the
+// spread, and where the spread is wider than the lamp, its light spread as thin (each way: the blurred edge's area over the lamp's)
 vec4 lamp(int i, vec3 o, vec3 d, float rough) {
   float dn = dot(d, ln[i]);
   if (dn >= 0.) return vec4(0., 0., 0., 1e9);
   float t = dot(lc[i] - o, ln[i]) / dn;
   vec3 h = o + d * t - lc[i];
   vec2 half_ = vec2(lx[i].w, ly[i].w), uv = vec2(dot(h, lx[i].xyz), dot(h, ly[i].xyz)) / half_, s = (.05 + rough * t) / half_;
-  vec2 w = smoothstep(1. + s, 1. - s, abs(uv));
+  vec2 a = (1. + s) / (2. * s), keep = mix(vec2(1.), 1. / (2. * s * a * a * a * (1. - a / 2.)), step(1., s));
+  vec2 w = smoothstep(1. + s, 1. - s, abs(uv)) * keep;
   return t > 0. ? vec4(ll[i] * w.x * w.y, t) : vec4(0., 0., 0., 1e9);
 }
 // the light a lamp gives a surface at q facing m: its light over the square of the way
@@ -213,20 +220,22 @@ vec3 env(vec3 o, vec3 d, float rough, bool mirror) {
   }
   return c;
 }`
-// the label: where on it a point of the jar's side is (across the faces from the left corner of the front-left face, radii; down it)
+// the label: where on it a point of the jar's side is (across the faces from the left corner of the front-left face, radii, SEAM - 6 to
+// SEAM; down it)
 const PLACE = `
 vec2 onLabel(vec3 q) {
   float phi = atan(q.x, q.z), k = floor(phi / (PI / 3.)), a = (k + .5) * PI / 3.;
   float u = 1. + k + .5 + q.x * cos(a) - q.z * sin(a);
-  return vec2(mod(u + GAP, 6.) - GAP, (TOP - q.y) / (TOP - FOOT));
+  return vec2(mod(u - SEAM, 6.) + SEAM - 6., (TOP - q.y) / (TOP - FOOT));
 }
-bool paper(vec3 q) { vec2 l = onLabel(q); return l.x >= 0. && l.y >= 0. && l.y <= 1.; }
+bool paper(vec3 q) { float v = (TOP - q.y) / (TOP - FOOT); return v >= 0. && v <= 1.; }
 uniform sampler2D art;
-// the label's print at l, as blurred as lod asks: the art across the two front faces, and past them its plain colour (the art's last
-// column as it is: a coarser level of it would bring in what is printed beside it)
+// the label's print at l, as blurred as lod asks: the art across the two front faces; to their left its first column carried on, to their
+// right its plain colour (one texel as it is: a coarser level of the art would bring in what is printed beside it)
 vec3 ink(vec2 l, float lod) {
-  vec3 a = lod > 0. ? textureLod(art, l / vec2(2., 1.), lod).rgb : texture(art, l / vec2(2., 1.)).rgb;
-  return l.x > 2. ? textureLod(art, vec2(1., .5), 0.).rgb : a;
+  if (l.x < 0.) return textureLod(art, vec2(0., l.y), 0.).rgb;
+  if (l.x > 2.) return textureLod(art, vec2(1., .5), 0.).rgb;
+  return lod > 0. ? textureLod(art, l / vec2(2., 1.), lod).rgb : texture(art, l / vec2(2., 1.)).rgb;
 }`
 const OUT = `
 vec4 tone(vec3 c) {
@@ -256,13 +265,15 @@ vec2 through(vec3 o, vec3 d, float inset, float lo, float hi, out vec3 m) {
 }
 float fresnel(float c) { return .04 + .96 * pow(1. - clamp(c, 0., 1.), 5.); }
 // what the honey scatters toward the eye along len of the line of sight from x, after before of honey: each lamp's light, reaching x
-// through the honey between (the glass does not bar it, as in tools/bake.py), turned mostly onward (Henyey and Greenstein, g .5)
+// through the honey between (the glass does not bar it, as in tools/bake.py; the label lets by what its paper does, as there), turned
+// mostly onward (Henyey and Greenstein, g .5)
 vec3 glow(vec3 x, vec3 d, float before, float len) {
   vec3 s = vec3(0.), m;
   for (int i = 0; i < 4; i++) {
     vec3 l = lc[i] - x; float d2 = dot(l, l); l *= inversesqrt(d2);
     float far = through(x, l, WALL, FLOOR, LEVEL, m).y;
-    s += li[i] * max(dot(-l, ln[i]), 0.) / d2 * .75 / (4. * PI * pow(1.25 - dot(l, d), 1.5)) * exp(-take * max(far, 0.));
+    vec3 q = x + l * far, by = m.y == 0. && paper(q) ? .2 * ink(onLabel(q), 4.) : vec3(1.);
+    s += li[i] * max(dot(-l, ln[i]), 0.) / d2 * .75 / (4. * PI * pow(1.25 - dot(l, d), 1.5)) * exp(-take * max(far, 0.)) * by;
   }
   return hue * s * exp(-take * before) * (1. - exp(-take * len)) / take;
 }
@@ -273,18 +284,23 @@ vec3 back(vec3 q, vec3 m) {
 }
 vec3 inside(vec3 o, vec3 d) {
   float path = 0.; vec3 got = vec3(0.), lit = vec3(0.);
-  for (int b = 0; b < 4; b++) {
+  for (int b = 0; b < 6; b++) {
     vec3 m, mh;
     vec2 s = through(o, d, 0., Y0, NECK, m), h = through(o, d, WALL, FLOOR, min(LEVEL, NECK), mh);
     float a = max(h.x, 0.), len = max(0., min(h.y, s.y) - a);
-    if (len > 0.) lit += glow(o + d * (a + len / 2.), d, path, len);
+    if (len > 0.) lit += glow(o + d * (a + len / 4.), d, path, len / 2.) + glow(o + d * (a + len * .75), d, path + len / 2., len / 2.);   // each half lit as its middle is
     path += len;
     vec3 q = o + d * s.y;
     if (m.y > .9) { got = env(q, d, .3, false); path += .6; break; }                 // up into the neck, under the lid
-    if (paper(q) && m.y == 0.) { got = back(q, m); break; }
+    // a line that has crossed hardly any honey yet, under the label's top, runs in the glass: in the thick foot, along the wall, or
+    // across the honey's bottom edge. It is turned back by every side till it has crossed some, as the foot's slant faces mirror the
+    // honey over them: no line runs the glass to a lamp or to the label's back unshaded (in the photographs the foot is the honey's
+    // colour, and dark under it)
+    bool clear = path < SHALLOW && q.y < TOP;
+    if (paper(q) && m.y == 0. && !clear) { got = back(q, m); break; }
     vec3 e = refract(d, -m, 1.5);
-    if (dot(e, e) < .01) { d = reflect(d, m); o = q; continue; }                     // turned back by the side's own mirror
-    got = env(q, e, .02, false) * (1. - fresnel(dot(e, m))); break;
+    if (dot(e, e) < .01 || clear && m.y > -.5) { d = reflect(d, m); o = q; continue; }   // turned back by the side's own mirror
+    got = env(q, e, q.y < FOOT ? .3 : .02, false) * (1. - fresnel(dot(e, m))); break;   // the moulded foot's glass is not clear enough to show a lamp's edge
   }
   return got * exp(-take * path) + lit;
 }
@@ -301,7 +317,8 @@ void main() {
   if (dot(nn, v) < 0.) nn = normalize(nn - v * dot(nn, v) * 1.01);
   float fr = fresnel(dot(nn, v));
   vec3 d = refract(-v, nn, 1. / 1.5), c = fr * env(p, reflect(-v, nn), .02, true);
-  c += (1. - fr) * (p.y > NECK ? neck(p, d) : inside(p + d * 1e-4, d));
+  float heel = smoothstep(Y0 + ${f(HEEL + .02)}, Y0 + ${f(HEEL - .02)}, p.y);          // the foot's round sends what enters it down into the jar's own shadow
+  c += (1. - fr) * (1. - heel) * (p.y > NECK ? neck(p, d) : inside(p + d * 1e-4, d));
   float lid = smoothstep(.12, 0., ${f(1.845 - MID)} - p.y);                       // the lid's shade on the glass under it
   o = tone(c * (1. - .7 * lid));
 }`
@@ -316,20 +333,31 @@ void main() {
   float fr = .02 + .98 * pow(1. - max(dot(nn, v), 0.), 5.);
   o = tone(c * (e / PI + .44 * room) + fr * .6 * env(p, reflect(-v, nn), .5, true));
 }`
-// the lid: lacquered tin, brushed round, so its shine is drawn out round it in fine streaks
+// the lid: lacquered tin brushed round, as tools/bake.py has the round jars' lid: gold metal, its roughness in streaks that run round it
+// (BRUSH), its shine drawn out across the brushing (each streak a groove that tilts the surface across it, SPREAD), and a thin clear coat.
+// The studio is gathered over that spread, TAPS sight lines across the brush, each softened by the roughness
 const TIN = COMMON + STUDIO + OUT + `
 in vec3 p, n;
 out vec4 o;
 float hash(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 q) { vec2 i = floor(q), f = fract(q); f *= f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + 1.), f.x), f.y); }
 void main() {
-  vec3 v = normalize(eye - p), nn = normalize(n), r = reflect(-v, nn);
-  // the brushing's grain, each fineness of it let go where it would be finer than a pixel
-  float along = length(p.xz) + p.y, phi = atan(p.x, p.z), px = fwidth(along);
-  float grain = .5 + .6 * (noise(vec2(along * 900., phi * 3.)) - .5) * clamp(1. / (px * 1800.) - .5, 0., 1.) + .4 * (noise(vec2(along * 240., phi * 1.5)) - .5) * clamp(1. / (px * 480.) - .5, 0., 1.);
-  vec3 gold = vec3(${GOLD.map(f)}), fr = gold + (1. - gold) * pow(1. - max(dot(nn, v), 0.), 5.);
-  vec3 c = fr * env(p, r, .5 + .2 * grain, true) * (.75 + .5 * grain);
-  c += .15 * (.04 + .96 * pow(1. - max(dot(nn, v), 0.), 5.)) * env(p, r, .04, true);   // its lacquer
+  vec3 v = normalize(eye - p), nn = normalize(n);
+  vec3 t = normalize(vec3(p.z, 0., -p.x) + vec3(1e-6, 0., 0.)), b = normalize(cross(nn, t));      // along the brush, round the lid; across it
+  // the brushing's streaks, three finenesses of them (streaks to a radius), each let go where it would be finer than a pixel
+  float along = length(p.xz) + p.y, phi = atan(p.x, p.z), px = fwidth(along), grain = .5;
+  for (int k = 0; k < 3; k++) { float fq = 60. * pow(2.7, float(k)); grain += .45 * (noise(vec2(along * fq, phi * (1. + float(k)))) - .5) * clamp(1. / (px * fq * 2.) - .5, 0., 1.); }
+  float rough = ${f(BRUSH[0])} + ${f(BRUSH[1] - BRUSH[0])} * grain;
+  nn = normalize(nn + b * ${f(BUMP)} * (grain - .5));                                // each streak tilts the surface a little across the brush
+  vec3 gold = vec3(${GOLD.map(f)}), c = vec3(0.);
+  for (int k = 0; k < ${TAPS}; k++) {
+    vec3 m = normalize(nn + b * ${f(SPREAD)} * ((float(k) + .5) / ${TAPS}. * 2. - 1.)), r = reflect(-v, m);
+    float cv = max(dot(m, v), 0.);
+    c += (gold + (1. - gold) * pow(1. - cv, 5.)) * env(p, r, rough, true);
+  }
+  c *= ${f(SHINE)} / ${TAPS}.;
+  vec3 r = reflect(-v, nn);
+  c += ${f(COAT)} * (.04 + .96 * pow(1. - max(dot(nn, v), 0.), 5.)) * env(p, r, .06, true);   // its lacquer
   o = tone(c);
 }`
 // the jar's picture in its buffer, whose corner is at jar.xy on the page and which is jar.zw large: how much of it covers a pixel of the page

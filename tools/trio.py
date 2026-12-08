@@ -12,13 +12,14 @@ The lid's pictures are one view of it turning as it is screwed on (clockwise fro
 make a quarter turn come round to where it began. Each is in lid.webp's frame, so a page can show them in turn in its place.
 
 The jar pictures carry no shadow. Each jar's is traced apart, in a frame as high as the jar's and twice as wide (the jar's frame its middle
-half), black with the shadow in its alpha, so a page can lay all three under all three jars: the key's shadow, falling to the right and back
-and softer the farther it falls, and the dark where the foot meets the ground. <id>-open-cast.webp is the shadow as the honey casts it
-in the same frame: how much of the light the ground keeps under the jar, red, green and blue, halved (bake.py, cast): warm and bright
-where the light that went through the honey falls, dark at the foot. A page lays it on its ground by multiplying the ground by twice it.
+half), so a page can lay all three under all three jars: the key's shadow, falling to the right and back and softer the farther it falls,
+and the dark where the foot meets the ground, both coloured by the honey as it casts its shadow (bake.py, cast: what of the light the
+ground keeps, red, green and blue, as the shut jars' is). It is made for the one ground the jars stand on (FIELD): the colour and opacity
+which, laid over that ground with ordinary alpha, turn it into the shadowed ground. A page lays it as it lays any picture, with no blend;
+on another ground it would be a little off.
 
   python tools/trio.py                        <id>-open.webp, lid.webp (and lid-1 to lid-11.webp: the lid turned on, a quarter turn in TWIST),
-                                              <id>-open-shadow.webp and <id>-open-cast.webp, into assets/jars/photo/
+                                              <id>-open-shadow.webp, into assets/jars/photo/
   python tools/trio.py look [px] [samples]    the same, small and quick, into $TRIO_OUT (or here), to judge by eye
   python tools/trio.py fit [rounds]           each blend's honey fitted (prints HONEYS)
 
@@ -27,7 +28,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bake as B                  # bpy first, as bake.py has it
 import bpy, numpy as np
-from scipy.ndimage import gaussian_filter
+from scipy.ndimage import gaussian_filter, zoom
 
 OUT = f'{B.ROOT}/assets/jars/photo'
 PX, SAMPLES = 480, 1024           # pixels to a radius (the page's clip of the rim was measured at this), paths per pixel
@@ -44,8 +45,12 @@ HONEYS = {
     'grounding-rest': ((2.654, 4.679, 16.925), .92, (1, 1, 1)),
 }
 TWIST = 12                        # pictures of the lid in a quarter turn
-# the shadow: how dark the key's shadow is printed, and the contact's; how far from the jar the contact reaches; the faint reach let go
-CAST, CONTACT, REACH, KNEE = .45, .9, .3, .01
+# the ground the jars stand on, which their shadows are made for: the field's last step on the page (prototypes/v6.html, `honey.ground`),
+# this token of tokens.css, oklch(85% .125 84), sRGB (244, 199, 103) on 2026-12-07. Run this again if the token moves
+FIELD = 'field-honey'
+# the shadow: how dark the key's shadow is printed, and the contact's; how far from the jar the contact reaches; the faint reach let go;
+# the trace's grain let go, of 1
+CAST, CONTACT, REACH, KNEE, GRAIN = .45, .9, .3, .01, .025
 
 def build():
     return B.aim(B.build(B.FULL, True), B.ABOVE)    # honey to the neck, the thread on the glass, the eye from above
@@ -107,6 +112,28 @@ def shade(key, near, px):
     a = np.where(a < 2 * KNEE, a * a / (4 * KNEE), a - KNEE)
     return B.fade(np.clip(a, 0, 1), .1)
 
+def laid(kept, dark, ground):
+    """A shadow as a picture laid over `ground` (linear sRGB) with ordinary alpha, as a page composites it (in sRGB): the colour and
+    opacity that turn the ground into the ground times what the honey's shadow keeps of it, red, green and blue (as light), and that
+    darkened as the key's shadow and the contact were printed before, black at their strength (dark) over the page's colours. In a white
+    room the honey's own shadow is faint (it would darken this ground by 1 in Oklab lightness, ×100, where the key's darkens it by 13), so
+    it gives the colour and the printed shadow the weight. Where the honey gathers light the ground is left as it is (a picture laid over
+    can only darken); the trace's grain is let go (GRAIN), and the shadow before the frame's edge. The opacity is the least that reaches
+    all three, as assets/shot.js lays the shut jars' honey shadow."""
+    keep = 1 - B.fade(np.maximum(1 - kept - GRAIN, 0), .1)
+    g, t = B.encode(np.array(ground)), B.encode(np.array(ground) * keep) * (1 - dark[..., None])
+    a = np.clip((1 - t / g).max(-1), 0, 1)
+    return B.decode(np.clip((t - g * (1 - a[..., None])) / np.maximum(a[..., None], 1e-4), 0, 1)), a
+
+def shadows(k, px, samples, out, q):
+    """Each jar's shadow, with its lid off (the cast traced at half the pixels: it has no fine edge)."""
+    near, ground = contact(k, px, samples), B.token(FIELD)
+    k['jar'][2].hide_render = True
+    for id in B.IDS:
+        dark = shade(cast(k, id, px, samples), near, px)
+        kept = zoom(B.cast(k, id, samples * 2, WIDE, px // 2, HONEYS[id]), (2, 2, 1), order=1)[:near.shape[0], :near.shape[1]]
+        B.save(f'{out}/{id}-open-shadow.webp', *laid(kept, dark, ground), q=q)
+
 def trio(px=PX, samples=SAMPLES, out=OUT, q=90):
     """The jars, the lid, and each jar's shadow (traced with a quarter of the paths: a shadow has no fine edge for grain to hide in)."""
     px, samples = int(px), int(samples)
@@ -117,11 +144,7 @@ def trio(px=PX, samples=SAMPLES, out=OUT, q=90):
         lid.rotation_euler.z = -n * np.pi / 2 / TWIST              # clockwise from above, the way a lid is screwed on: its brushing and its lugs with it
         B.save(f'{out}/lid{f"-{n}" if n else ""}.webp', *cap(k, px, samples), q=q)
     lid.rotation_euler.z = 0
-    few = max(samples // 4, 16)
-    near = contact(k, px, few)
-    for id in B.IDS: B.save(f'{out}/{id}-open-shadow.webp', np.zeros((*near.shape, 3)), shade(cast(k, id, px, few), near, px), q=q)
-    k['jar'][2].hide_render = True                    # the jars open, their lid off
-    for id in B.IDS: B.save(f'{out}/{id}-open-cast.webp', np.clip((1 + B.fade(B.cast(k, id, few * 2, WIDE, px // 2, HONEYS[id]) - 1, .1)) / 2, 0, 1), q=q)
+    shadows(k, px, max(samples // 4, 16), out, q)
 
 def fit(rounds=10, px=100, samples=64):
     """Each blend's honey made to come out in the open jar as the page's shut jars show it (B.SAME), the way bake.py's fit makes a larger
