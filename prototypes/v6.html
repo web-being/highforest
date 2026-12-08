@@ -1583,7 +1583,11 @@ const live = async () => {
   const stand = (P, g = kind) => { const z = SIZE[g], q = smooth(part(P, .08, .9)), mix = (a, b) => a + (b - a) * q; return { q, x: mix(z.jar.x, z.ring.x), y: mix(z.jar.y, z.ring.y), h: mix(z.jar.h, z.ring.h), tip: mix(z.rest, z.high), roll: mix(0, LAID) } }
 
   measure(); kind = from = fit()
-  paint = await jars($('.jars'), kind)                                    // throws where there is no WebGL2: the page then stays a document, and nothing below is done
+  // The round jars are a model drawn live where there is graphics hardware (assets/glass.js: it can be tipped and turned as far as one
+  // likes, and its lights move over it); elsewhere they are laid together from pictures taken at a few heights (assets/shot.js), which
+  // bear only a little tipping. Either is called the same way
+  const real = await import('../assets/glass.js').then(m => m.default($('.jars'), kind)).catch(() => null)
+  paint = real || await jars($('.jars'), kind)                            // throws where there is no WebGL2: the page then stays a document, and nothing below is done
 
   // The blend on the stage: the scroll does not change it (it once did, and three windows of it stood between a reader and the rest of
   // the page). The round keys do, a swipe, a wheel turned sideways, the arrow keys: slide.v goes from one blend's number to another's
@@ -1664,18 +1668,18 @@ const live = async () => {
   // the jar: it turns once while the honey passes, the way the honey pushes it, and comes round as the next blend. It stands a little under
   // the eye, the top of its lid in sight. A hand can take it and turn it; let go, it runs on a little. A pointer near it draws its face
   // that way and tips it by the pointer's height; a mouse's drag up or down tips it too, and it rises as a blend changes. A blend that
-  // changes takes the jar back as it was. It is drawn from pictures taken from a few heights: tipped on a slide it keeps the pictures of
-  // where it stands (`eye`), bent to the tip, since a jar between two heights was two pictures faded into one. Only on its way to the
-  // ring, seen from above, do its pictures change
+  // changes takes the jar back as it was. Where it is drawn from pictures taken from a few heights, tipped on a slide it keeps the
+  // pictures of where it stands (`eye`), bent a little to the tip, since a jar between two heights was two pictures faded into one;
+  // only on its way to the ring, seen from above, do its pictures change
   const fine = matchMedia('(hover: hover) and (pointer: fine)')
-  const LIFT = .16, LEAN = .08, TURN = 2 * PI                             // how far a jar tips up on its way to the next blend; how far from where it stands its one set of pictures can be bent before it shows (the foot doubles, the lid's top smears)
+  const LIFT = .16, LEAN = .08, LOW = .1, TURN = 2 * PI                   // how far a jar tips up on its way to the next blend; how far from where it stands its one set of pictures can be bent before it shows (the foot doubles, the lid's top smears); the lowest eye the model is shown from
   let was = 0, then = 0, spin = 0, nod = 0, pace = 0, held, want = [0, 0], look = [0, 0]
   grab.onpointerdown = e => { held = e; pace = 0; grab.setPointerCapture(e.pointerId); stage.classList.add('held') }
   grab.onpointermove = e => {
     if (!held) return
     const r = grab.offsetWidth / 2, d = (e.clientX - held.clientX) / r    // the glass under the hand goes as far as the hand
     spin += d; pace = clamp(d / max(e.timeStamp - held.timeStamp, 1) * 1000, -12, 12)
-    if (e.pointerType === 'mouse') nod = clamp(nod + (e.clientY - held.clientY) / (r * 2.5), -LEAN, LEAN)
+    if (e.pointerType === 'mouse') nod = clamp(nod + (e.clientY - held.clientY) / (r * 2.5), ...(real ? [LOW - SIZE[kind].rest, SIZE[kind].top - SIZE[kind].rest] : [-LEAN, LEAN]))
     held = e
   }
   grab.onpointerup = grab.onpointercancel = () => { held = null; stage.classList.remove('held') }
@@ -1693,7 +1697,7 @@ const live = async () => {
     if (abs(P - round(P)) > .01 || abs(p - round(p)) > .01) { spin += (round(spin / TURN) * TURN - spin) * ease; nod -= nod * ease; pace = 0 }
     look = look.map((v, i) => v + (want[i] - v) * ease)
     const s = smooth(part(w, .08, .92)), up = sin(PI * s), turn = -(s + q) * TURN + (1 - up) * sin(t * .5) * .09 + spin + look[0] * .6        // from the face it shows at rest; on its way to the ring it turns once more
-    const pose = g => { const at = stand(P, g), z = SIZE[g]; return { kind: g, x: at.x, y: at.y + look[1] * at.h * .04, h: at.h * (1 + .04 * up), turn: z.face + turn, tip: at.tip + clamp(LIFT * up + nod + look[1] * .16, -LEAN, LEAN), eye: at.tip, roll: at.roll, swept: (turn - was) * .6, shadow: 1 - q } }
+    const pose = g => { const at = stand(P, g), z = SIZE[g]; return { kind: g, x: at.x, y: at.y + look[1] * at.h * .04, h: at.h * (1 + .04 * up), turn: z.face + turn, tip: real ? clamp(at.tip + LIFT * up + nod + look[1] * .16, LOW, max(z.top, at.tip)) : at.tip + clamp(LIFT * up + nod + look[1] * .16, -LEAN, LEAN), eye: at.tip, roll: at.roll, swept: (turn - was) * .6, shadow: 1 - q } }
     const blend = s < .58 ? [{ id: IDS[k] }, { id: IDS[k + 1], a: part(s, .42, .58), shadow: 0 }] : [{ id: IDS[k + 1] }]
     // a jar that changes size: the one goes as the other comes, each where it stands
     const both = swap.v < 1 ? [[from, 1 - smooth(part(swap.v, 0, .7))], [kind, smooth(part(swap.v, .3, 1))]] : [[kind, 1]]
