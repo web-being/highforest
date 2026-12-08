@@ -204,15 +204,23 @@ const CAP = [[0, HT - .012], [FLAT - .162, HT - .012], [FLAT - .112, HT], [FLAT,
 // the lid's lugs, as tools/bake.py presses them (DENTS, LUG, DENT; assets/shot.js and assets/hex.js the same): its skirt's foot pressed in at
 // four places evenly round, each 20° across with ends sloping over 4°, its foot lifted .012 and pressed in .02, dying out .05 up the skirt
 const DENTS = 4, LUG = .1, DENT = [20 * RAD, 4 * RAD, .012, .02, .05]
-// Sunshine's honey. The hero's 130 g jar (assets/shot.js) shows it as tools/bake.py baked it, in a dark room, where honey shows only by what
-// it sends back: so the bake makes it scatter as paint does (HONEYS['130']['sunshine'], fitted 2026-12-07; its honey over the label comes out
-// sRGB (126, 62, 28)). Before the page's paper honey shows by what it lets through, as clear honey does. Here it takes, from red, green and
-// blue, what makes the paper seen across the open jar's neck (1.6 radii of honey) come out the hero's hue, the lighter for being lit from
-// behind, about (236, 120, 17); and it scatters a little, white, so that it glows where the lamps shine through it. By eye, beside the hero
-const TAKE = [.06, 1, 3.2], BACK = .2
-// in the mug, cup.py's arithmetic: a heaping teaspoon in 280 ml, a fortieth of the honey's colour per radius. TINT times that reads on a page
-// as the warm gold of the cup it makes; real honey water is paler (cup.py's film, frame 120)
-const TINT = 8, HAZE = .2
+// Sunshine's honey: what a radius of it takes from red, green and blue, and how much it scatters, white. Fitted 2026-12-07 to the hero as the
+// page draws it (prototypes/v6.html, the 130 g Sunshine, assets/shot.js and tools/bake.py's bake): over its label its honey's body comes out
+// sRGB (82, 33, 13), the lit part of it (93, 45, 21), its thin edge (96, 44, 25), and the open jar here on the page's sky ground comes to
+// within 3 Oklab units of each (on paper, lighter behind, its body and lit part 5 to 6 lighter; see the jar's draw for its mirror). Blue is
+// gone within a few millimetres of it, green within about a centimetre, red over a few: so the jar's honey is a dark red-brown, a spoonful
+// of it amber, a thread gold, and the cup it makes yellow
+const TAKE = [1.2, 2.7, 12], BACK = .06
+// thin honey: a spoonful, a thread, the honey dissolved in the cup. Red, green and blue each stand for a band of colours, and where a band's
+// colours are taken unevenly a thin layer takes more of it per radius than a thick one, whose most-taken colours are gone first: so honey
+// thin takes green more than TAKE (fitted to the jar's thickness) says, by eye 1.6 times, and stays gold before a blue ground
+const THIN = [TAKE[0], TAKE[1] * 1.6, TAKE[2]]
+// in the mug, cup.py's arithmetic: a heaping teaspoon in 280 ml, a fortieth of the honey's colour per radius; TINT times that. Honey water is
+// a little turbid: it scatters (TURBID a radius, all of it dissolved) the lamps' light that has crossed some of it (TEA_DIM radii) and so
+// turned gold, the more for scattering many times over (GLOW, by eye). So the cup gives its own gold back and does not only filter what is
+// behind it, which on a blue ground would make it olive: on the page's sky, a pale gold (Oklab hue 85°)
+const TINT = 2, TURBID = .3, TEA_DIM = 1.5, GLOW = 3
+const tea = fill => add(mul(WATER_TAKE, max(1 - 40 * fill, 0)), mul(THIN, TINT * fill))   // what a radius of the cup's water takes
 // what a radius of clear glass and of water takes: soda-lime glass is green-blue in its thickness (iron), water faintly blue (its red
 // overtones). Both far more than true, so that over a mug's width they show as they do in a photograph, where a white room tints them;
 // in the cup the honey's colour stands in for the water's, which would grey its gold
@@ -496,8 +504,10 @@ const PAPER = oklch(.974, .006, 165)
 const untone = c => c <= .8 ? c : .8 - .2 * log(1 - (min(c, .999) - .8) / .2)   // the tone curve undone (tools/cup.py, sweep)
 const show = c => c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055   // a linear value as sRGB codes it, and back
 const unshow = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4
-// the studio beyond the lit sweep and ground, against them: what clear water finds where it turns a line of sight far aside (see ahead)
-const BEYOND = .3
+// the studio beyond the lit sweep and ground, against them: what clear water finds where it turns a line of sight far aside (see ahead); for
+// the jug's water, a body of it rather than a thread, lighter and over a wider turn, so that its grey comes as soft and as small as the film's
+// (frames 8, 11, 14), by eye
+const BEYOND = .3, JUG_BEYOND = [.55, 30 * RAD, 60 * RAD], STREAM_TURN = [25 * RAD, 40 * RAD]
 const ROOMK = .9 * GAIN * dot(PAPER, [.2126, .7152, .0722]) / dot(PAPER.map(untone), [.2126, .7152, .0722])   // the room's light against the ground's (tools/cup.py: the world the paper at .9)
 
 // ─── the shaders ───
@@ -506,7 +516,7 @@ const COMMON = `#version 300 es
 precision highp float;
 precision highp int;
 const float PI = 3.14159265, CH = ${f(CH)}, CF = ${f(CF)}, SCATTER = ${f(BACK)};
-const vec3 GT = vec3(${f(GLASS_TAKE[0])}, ${f(GLASS_TAKE[1])}, ${f(GLASS_TAKE[2])}), TAKE = vec3(${f(TAKE[0])}, ${f(TAKE[1])}, ${f(TAKE[2])});
+const vec3 GT = vec3(${f(GLASS_TAKE[0])}, ${f(GLASS_TAKE[1])}, ${f(GLASS_TAKE[2])}), TAKE = vec3(${f(TAKE[0])}, ${f(TAKE[1])}, ${f(TAKE[2])}), THIN = vec3(${f(THIN[0])}, ${f(THIN[1])}, ${f(THIN[2])});
 const int ROWS = ${ROWS};
 uniform vec3 eye, room;             // room: the dim air's light, the page's ground at .9 of the studio's exposure
 uniform vec3 pageTop, pageFoot;     // the page's ground as it shows, sRGB, at the canvas's top and at its foot (a straight blend between)
@@ -589,11 +599,12 @@ float lamped(vec2 g) {
 // seeLamps false: what water lets through (a stream, the jug's water), whose fanning would spread a softbox over its whole width: there
 // the lamps are left to its outer face's mirror, a narrow line down it, as a photograph of poured water shows them
 bool seeLamps = true;
+float unlit = 1.;                    // how bright what is not a lamp shows: 1, but in the jar's mirror (see VESSEL)
 // how much of the light ahead a line of sight v finds when clear water has turned it to e: all of it near its own way, where the lit sweep
-// and the ground lie; turned more than 25° to 40° aside it finds the studio beyond them, at BEYOND of that light. So clear water on a pale
-// ground shows as a photograph shows it, dark where it bends the light far: the line down each edge of a stream, the jug's water where the
-// glass and the water's top turn it (the film's grey there)
-float ahead(vec3 e, vec3 v) { return smoothstep(.766, .906, dot(e, v)); }
+// and the ground lie; turned aside further than between near and far (the cosines of those turns) it finds the studio beyond them (BEYOND).
+// So clear water on a pale ground shows as a photograph shows it, dark where it bends the light far: the line down each edge of a stream,
+// the jug's water where the glass and the water's top turn it (the film's grey there)
+float ahead(vec3 e, vec3 v, float near, float far) { return smoothstep(far, near, dot(e, v)); }
 vec3 env(vec3 o, vec3 d, float rough) {
   float far = 1e9; vec3 c, lit;
   float tg = d.z < -1e-5 ? -o.z / d.z : 1e9, ts = d.y > 1e-5 ? (${f(SWEEP)} - o.y) / d.y : 1e9;   // the ground, or the paper behind first
@@ -611,6 +622,7 @@ vec3 env(vec3 o, vec3 d, float rough) {
     c *= 1. - black;
     if (black > .5) far = t;
   }
+  c *= unlit;
   if (seeLamps) for (int i = 0; i < 3; i++) { vec4 l = lamp(i, o, d, rough); if (l.w < far || rough > .2 && d.z < 0.) c += l.rgb; }   // a rough mirror sees a lamp over the floor's edge (assets/hex.js)
   return c;
 }
@@ -653,6 +665,7 @@ uniform float top, flo, ior, low, dim;   // its mouth, its hollow's floor, its l
 uniform vec4 liq;                    // the liquid: where dot(liq.xyz, q) < liq.w in the vessel's frame
 uniform vec3 take, sct, backc;       // what a radius of the liquid takes and scatters, at its floor; the label's back, seen from within
 uniform float steep;                 // how far toward its grey the ground is taken that is seen through tea (see brew's draw of the mug)
+uniform float glow;                  // how many times over the liquid scatters the lamps' light (see GLOW)
 uniform int clear;                   // 1: what this vessel lets through is clear water's: no lamp (see seeLamps), the studio's dark turned aside (see ahead)
 uniform vec2 band;                   // the label's foot and top (none: 0, 0)
 uniform mat4 vp; uniform sampler2D seen; uniform vec4 box; uniform vec2 boxk;   // the layer of what stands in the mug, and where it lies on the page
@@ -662,7 +675,7 @@ vec3 W(vec3 q) { return q * inv; }
 vec3 envL(vec3 q, vec3 d, float r) { return env(W(q) + org, W(d), r); }
 bool steeped = false;                // this line has crossed the tea
 vec3 look;                           // the line of sight, in the world
-vec3 through_(vec3 q, vec3 d) { seeLamps = clear == 0; vec3 e = envL(q, d, .02) * (clear == 1 ? mix(${f(BEYOND)}, 1., ahead(W(d), look)) : 1.); seeLamps = true; return steeped ? mix(e, vec3(dot(e, vec3(.2126, .7152, .0722))), steep) : e; }
+vec3 through_(vec3 q, vec3 d) { seeLamps = clear == 0; vec3 e = envL(q, d, .02) * (clear == 1 ? mix(${f(JUG_BEYOND[0])}, 1., ahead(W(d), look, ${f(cos(JUG_BEYOND[1]))}, ${f(cos(JUG_BEYOND[2]))})) : 1.); seeLamps = true; return steeped ? mix(e, vec3(dot(e, vec3(.2126, .7152, .0722))), steep) : e; }
 vec4 R(float z) { return rim(row, z, top); }
 vec3 radial(vec3 q, int k) { vec4 s = R(q.z); return normalize(vec3(q.xy / max(length(q.xy), 1e-5), -(k == 0 ? s.z : s.w))); }
 // where a line from o along d meets the surface of radius by height, the outside's (k 0) or the inside's (k 1): the nearer crossing going in
@@ -765,7 +778,7 @@ vec3 trace(vec3 o, vec3 d, int m) {
       q = o + d * t;
       if (wet) {                                                          // what the liquid takes and scatters on the way, and what it sends on
         vec3 x = W((o + q) * .5) + org, T = exp(-(take + sct) * dens(o.z, q.z) * t);
-        c += w * (1. - T) * sct / max(take + sct, vec3(1e-5)) * light(x, W(d)) * exp(-take * dim);
+        c += w * (1. - T) * sct / max(take + sct, vec3(1e-5)) * light(x, W(d)) * exp(-take * dim) * glow;
         w *= T; steeped = steep > 0.;
         // a bubble on the way: air in water, a mirror all round past the critical angle (48.6°), clear through its middle
         if (waves == 1) for (int i = 0; i < 3; i++) {
@@ -808,7 +821,9 @@ void main() {
     if (dot(N, dw) > 0.) N = -N;
     float F = fres(-dot(dw, N), 1. / ${f(GLASS)});
     vec3 nl = inv * N;
-    c = F * env(p, reflect(dw, N), .02) + (1. - F) * trace(l - nl * 2e-3, refract(d, nl, 1. / ${f(GLASS)}), 0);
+    unlit = row == 2 ? ${f(BEYOND)} : 1.;                                     // the jar mirrors the studio as the hero's bake has it: dark but
+    c = F * env(p, reflect(dw, N), .02); unlit = 1.;                          // for its lamps, so that no lit ground greys its honey
+    c += (1. - F) * trace(l - nl * 2e-3, refract(d, nl, 1. / ${f(GLASS)}), 0);
   }
   put(c);
 }`
@@ -834,7 +849,7 @@ void main() {
     float Fo = fres(dot(d, m), ior);
     if (Fo < 1.) {
       vec3 e = refract(d, -m, ior);
-      if (clear == 1) { float k = ahead(e, v), tw = dot(w * (1. - Fo), vec3(1. / 3.)); T += tw * k; c += tw * (1. - k) * ${f(BEYOND)} * G; }
+      if (clear == 1) { float k = ahead(e, v, ${f(cos(STREAM_TURN[0]))}, ${f(cos(STREAM_TURN[1]))}), tw = dot(w * (1. - Fo), vec3(1. / 3.)); T += tw * k; c += tw * (1. - k) * ${f(BEYOND)} * G; }
       else c += w * (1. - Fo) * env(q, e, .02);
     }
     w *= Fo; d = reflect(d, m); o_ = q; ctr = o_ - m * r;
@@ -901,8 +916,8 @@ void main() {
   vec3 v = normalize(p - eye), N = normalize(n);
   if (dot(N, v) > 0.) N = -N;
   float ci = max(-dot(v, N), 0.), r = x.w > 0. ? x.w : hr, F = fres(ci, 1. / ${f(HONEY)});
-  vec3 k = TAKE + SCATTER, T = exp(-k * (2. * r * max(ci, .2) + .02));
-  put(F * env(p, reflect(v, N), .02) + (1. - F) * (env(p, refract(v, N, 1. / ${f(HONEY)}), .1) * T + SCATTER / k * light(p, v) * exp(-TAKE * r) * (1. - T)));
+  vec3 k = THIN + SCATTER, T = exp(-k * (2. * r * max(ci, .2) + .02));
+  put(F * env(p, reflect(v, N), .02) + (1. - F) * (env(p, refract(v, N, 1. / ${f(HONEY)}), .1) * T + SCATTER / k * light(p, v) * exp(-THIN * r) * (1. - T)));
 }`
 // the ground: the page's ground made as light or as dark, and as coloured, as the light pass found it: darkened where the canvas covers
 // the page, lightened (added to it) where light gathered
@@ -1601,7 +1616,7 @@ export default async function brew(cv, { step = () => {} } = {}) {
     gl.bindVertexArray(vao.v); gl.useProgram(progs.light.p)
     set(progs.light, { ...common, vp: ID4, model: ID4, prior: 4, keep, seed: set_ * 1.618,
       mugI: mug.I, mugO: mug.O, jarI: jar.I, jarO: jar.O, lidI: lid.I, lidO: lid.O, spoonI: spoon.I, spoonO: spoon.O, spoonOn: spoon.on, jugI: jug.I, jugO: jug.O, jugOn: jug.on, ketI: ket.I, ketO: ket.O, ketOn: ket.on,
-      mugLiq: [0, 0, 1, max(st.lv, CF + 1e-3)], mugTake: add(mul(WATER_TAKE, max(1 - 40 * st.fill, 0)), mul(TAKE, TINT * st.fill)), jugLiq: st.jug?.liq || [0, 0, 1, -1] })
+      mugLiq: [0, 0, 1, max(st.lv, CF + 1e-3)], mugTake: tea(st.fill), jugLiq: st.jug?.liq || [0, 0, 1, -1] })
     const [a, b] = shapes.parts.quad; gl.drawElements(gl.TRIANGLES, b - a, gl.UNSIGNED_INT, a * 4)
     floorI = 1 - floorI
     // the caustics: what was there kept as the light pass keeps it, the new photons added at the share it takes
@@ -1610,7 +1625,7 @@ export default async function brew(cv, { step = () => {} } = {}) {
     gl.useProgram(progs.blank.p); set(progs.blank, { vp: ID4, model: ID4 }); gl.drawElements(gl.TRIANGLES, b - a, gl.UNSIGNED_INT, a * 4)
     gl.blendFunc(gl.ONE, gl.ONE); gl.bindVertexArray(points); gl.useProgram(progs.photon.p)
     set(progs.photon, { ...common, form: 0, seed: set_ * .7731 + .5, spot: SPOT, share: 1, count: PHOTONS, spread: keep / ((FLOOR_BOX[2] / FLOOR) ** 2 * .358 * SPOT * SPOT), cap: keep * 2.5,
-      mugI: mug.I, mugO: mug.O, jarI: jar.I, jarO: jar.O, mugLiq: [0, 0, 1, max(st.lv, CF + 1e-3)], mugTake: add(mul(WATER_TAKE, max(1 - 40 * st.fill, 0)), mul(TAKE, TINT * st.fill)), honeyTake: add(TAKE, [BACK, BACK, BACK]) })
+      mugI: mug.I, mugO: mug.O, jarI: jar.I, jarO: jar.O, mugLiq: [0, 0, 1, max(st.lv, CF + 1e-3)], mugTake: tea(st.fill), honeyTake: add(TAKE, [BACK, BACK, BACK]) })
     gl.drawArrays(gl.POINTS, 0, PHOTONS)
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.BLEND); gl.bindVertexArray(vao.v)
     // the two added and smoothed, into what the ground and the glass read
@@ -1636,7 +1651,7 @@ export default async function brew(cv, { step = () => {} } = {}) {
     // most light through); the jar's and the lid's whole once they are down
     const kinds = [[.55, 1, 0, 0], [st.jar.a * ease(st.jar.land * 1.4 - .4), 0, 0, 0], [st.lid.a * ease(st.lid.land * 1.4 - .4), 0, 0, 0]]
     const common = { eye: v.e, vp, seenY: rows[1], seenW: rows[3], ...LIT, ...backdrop, casts: casts.flat(), kinds: kinds.flat(), form: 0, art: 1, seen: 2,
-      mug: [MT[0], MT[1], st.lv, 0], floorT: 3, floorBox: [...FLOOR_BOX, 0], loops: 1, steep: 0, clear: 0, clip: 0, layer: 0, alpha: 1, cards: 1, paper: 1, rod: 0, nmat: m3(I3), model: m4(frame(I3, [0, 0, 0])) }
+      mug: [MT[0], MT[1], st.lv, 0], floorT: 3, floorBox: [...FLOOR_BOX, 0], loops: 1, steep: 0, glow: 1, clear: 0, clip: 0, layer: 0, alpha: 1, cards: 1, paper: 1, rod: 0, nmat: m3(I3), model: m4(frame(I3, [0, 0, 0])) }
     const draws = (prog, part, vals) => {
       if (only && !only.has(prog)) return
       const [a, b] = shapes.parts[part]
@@ -1718,7 +1733,7 @@ export default async function brew(cv, { step = () => {} } = {}) {
     // the mug, its water, and what stands in it, seen through them
     // seen through the tea, the page's ground is taken toward its grey as the honey dissolves, so that the tea keeps its gold on a blue ground
     // (a gold liquid before blue comes out olive; on paper, grey already, it changes nothing)
-    draws(progs.vessel, 'mug', { ...jarU(st.mug), steep: .7 * min(40 * st.fill, 1), row: 0, top: CH, flo: CF, ior: WATER, low: st.low, dim: 0, liq: [0, 0, 1, max(st.lv, CF + 1e-3)], take: add(mul(WATER_TAKE, max(1 - 40 * st.fill, 0)), mul(TAKE, TINT * st.fill)), sct: [1, 1, 1].map(() => BACK * TINT * HAZE * st.fill),
+    draws(progs.vessel, 'mug', { ...jarU(st.mug), steep: .7 * min(40 * st.fill, 1), row: 0, top: CH, flo: CF, ior: WATER, low: st.low, dim: TEA_DIM, glow: GLOW, liq: [0, 0, 1, max(st.lv, CF + 1e-3)], take: tea(st.fill), sct: [1, 1, 1].map(() => TURBID * min(40 * st.fill, 1)),
       backc: [0, 0, 0], band: [0, 0], sees, box, boxk, waves: 1, src: st.waves.src.flat(), bub: st.waves.bub.flat(), live: st.waves.live, wav: st.waves.wav, sl: st.waves.sl, kk: st.waves.kk, men: MEN })
     draws(progs.rod, 'handle', { ...placedU(st.mug), ior: GLASS, tk: GLASS_TAKE, clear: 0, rod: 1 })
     // the jug and the kettle, which come and go
