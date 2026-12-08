@@ -261,8 +261,8 @@ const arrange = upright => {
   const jugWay = mul([-1.2, 1, 2.6], AWAY), kettleWay = mul([-1.6, 1, 2.8], AWAY)   // cup.py's ways in, more from above
   const jar = upright ? [1.95, -1.8] : JAR, lid = upright ? [3.6, -.4] : LIDP   // upright, closer in: the stage is narrow. The lid clear of the jar by .16 either way (5 mm of ground)
   const pours = [
-    { go: [.12 * cos(jugFace), .12 * sin(jugFace), -.3], r: .2, on: OUT + 23, off: OUT + 63, sway: .03, chain: .2, at: [-.05, .05] },
-    { go: mul(mv(tipped(KETTLE_TIP, kettleFace), norm(sub(NECK_TIP, NECK(76 / 79)))), .3), r: .1, on: R1 + OUT + 23, off: R1 + OUT + 83, sway: .02, chain: 0, at: [0, 0] },
+    { go: [.12 * cos(jugFace), .12 * sin(jugFace), -.3], r: .2, on: OUT + 23, off: OUT + 63, sway: .03, chain: .2, sheet: .5, at: [-.05, .05] },
+    { go: mul(mv(tipped(KETTLE_TIP, kettleFace), norm(sub(NECK_TIP, NECK(76 / 79)))), .3), r: .1, on: R1 + OUT + 23, off: R1 + OUT + 83, sway: .02, chain: 0, sheet: 0, at: [0, 0] },
   ]
   pours.forEach((p, i) => {
     const lv = i ? (HALF + FULL) / 2 : CF + .5 * (HALF - CF)
@@ -335,22 +335,23 @@ const sheet = (g, rows, ring = true, tag) => {
 }
 const ring = (r, z, a) => [r * sin(a), -r * cos(a), z]   // tools/bake.py's lathe: the outline turned about the upright, from the eye's side round to the right
 const lathe = (outline, n, push = ring) => outline.map(([r, z]) => Array.from({ length: n }, (_, j) => push(r, z, 2 * PI * j / n)))
-// a closed tube through centres at, of radii r (flattened across by e): cup.py's tube, its rings square to its run and half a ball at each
-// end. Its normals point out from the line; the fourth numbers are the run and the radius, for the rod's shading
-const tube = (g, at_, r, k = 16, e = null) => {
+// a closed tube through centres at, of radii r (flattened by e, wide along side where given): cup.py's tube, its rings square to its run and
+// half a ball at each end (none at its start where flat: where it leaves a spout). Its normals point out from the line; the fourth numbers
+// are the run and the radius, for the rod's shading
+const tube = (g, at_, r, k = 16, e = null, side = null, flat = false) => {
   const m = at_.length, run = at_.map((_, i) => norm(sub(at_[min(i + 1, m - 1)], at_[max(i - 1, 0)])))
-  const n1 = run.map(t => norm(cross(t, abs(t[1]) < .9 ? [0, 1, 0] : [1, 0, 0]))), n2 = run.map((t, i) => cross(t, n1[i]))
+  const n1 = run.map(t => norm(side ? sub(side, mul(t, dot(side, t))) : cross(t, abs(t[1]) < .9 ? [0, 1, 0] : [1, 0, 0]))), n2 = run.map((t, i) => cross(t, n1[i]))
   const ph = Array.from({ length: k }, (_, j) => 2 * PI * j / k)
   const rows = [], dirs = [], aux = []
   const put = (c, rr, i, d) => { rows.push(ph.map(a => add(c, mul(add(mul(n1[i], cos(a)), mul(n2[i], sin(a))), rr(a))))); dirs.push(ph.map(a => d(a))); aux.push([...run[i], r[i]]) }
   const radial = i => a => add(mul(n1[i], cos(a)), mul(n2[i], sin(a)))
   const cap = (i, sg, x) => put(add(at_[i], mul(run[i], sg * r[i] * sin(x))), () => r[i] * cos(x), i, a => add(mul(radial(i)(a), cos(x)), mul(run[i], sg * sin(x))))
-  cap(0, -1, PI / 3); cap(0, -1, PI / 6)
+  if (!flat) { cap(0, -1, PI / 3); cap(0, -1, PI / 6) }
   at_.forEach((c, i) => put(c, a => r[i] * (1 + (e ? e[i] : 0) * cos(2 * a)), i, radial(i)))
   cap(m - 1, 1, PI / 6); cap(m - 1, 1, PI / 3)
   const base = g.pos.length / 3, from = g.idx.length, n = rows.length
   rows.forEach((row, i) => row.forEach((p, j) => { g.pos.push(...p); g.nor.push(...dirs[i][j]); g.aux.push(...aux[i]) }))
-  const ends = [[add(at_[0], mul(run[0], -r[0])), mul(run[0], -1), aux[0]], [add(at_[m - 1], mul(run[m - 1], r[m - 1])), run[m - 1], aux.at(-1)]]
+  const ends = [[add(at_[0], mul(run[0], flat ? 0 : -r[0])), mul(run[0], -1), aux[0]], [add(at_[m - 1], mul(run[m - 1], r[m - 1])), run[m - 1], aux.at(-1)]]
   for (const [p, d, a] of ends) { g.pos.push(...p); g.nor.push(...d); g.aux.push(...a) }
   const q = (i, j) => base + i * k + (j % k)
   for (let i = 0; i < n - 1; i++) for (let j = 0; j < k; j++) g.idx.push(q(i, j), q(i, j + 1), q(i + 1, j + 1), q(i, j), q(i + 1, j + 1), q(i + 1, j))
@@ -495,6 +496,8 @@ const PAPER = oklch(.974, .006, 165)
 const untone = c => c <= .8 ? c : .8 - .2 * log(1 - (min(c, .999) - .8) / .2)   // the tone curve undone (tools/cup.py, sweep)
 const show = c => c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055   // a linear value as sRGB codes it, and back
 const unshow = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4
+// the studio beyond the lit sweep and ground, against them: what clear water finds where it turns a line of sight far aside (see ahead)
+const BEYOND = .3
 const ROOMK = .9 * GAIN * dot(PAPER, [.2126, .7152, .0722]) / dot(PAPER.map(untone), [.2126, .7152, .0722])   // the room's light against the ground's (tools/cup.py: the world the paper at .9)
 
 // ─── the shaders ───
@@ -586,6 +589,11 @@ float lamped(vec2 g) {
 // seeLamps false: what water lets through (a stream, the jug's water), whose fanning would spread a softbox over its whole width: there
 // the lamps are left to its outer face's mirror, a narrow line down it, as a photograph of poured water shows them
 bool seeLamps = true;
+// how much of the light ahead a line of sight v finds when clear water has turned it to e: all of it near its own way, where the lit sweep
+// and the ground lie; turned more than 25° to 40° aside it finds the studio beyond them, at BEYOND of that light. So clear water on a pale
+// ground shows as a photograph shows it, dark where it bends the light far: the line down each edge of a stream, the jug's water where the
+// glass and the water's top turn it (the film's grey there)
+float ahead(vec3 e, vec3 v) { return smoothstep(.766, .906, dot(e, v)); }
 vec3 env(vec3 o, vec3 d, float rough) {
   float far = 1e9; vec3 c, lit;
   float tg = d.z < -1e-5 ? -o.z / d.z : 1e9, ts = d.y > 1e-5 ? (${f(SWEEP)} - o.y) / d.y : 1e9;   // the ground, or the paper behind first
@@ -645,14 +653,16 @@ uniform float top, flo, ior, low, dim;   // its mouth, its hollow's floor, its l
 uniform vec4 liq;                    // the liquid: where dot(liq.xyz, q) < liq.w in the vessel's frame
 uniform vec3 take, sct, backc;       // what a radius of the liquid takes and scatters, at its floor; the label's back, seen from within
 uniform float steep;                 // how far toward its grey the ground is taken that is seen through tea (see brew's draw of the mug)
-uniform int clear;                   // 1: what this vessel lets through shows no lamp (see seeLamps): the jug's water as it pours
+uniform int clear;                   // 1: what this vessel lets through is clear water's: no lamp (see seeLamps), the studio's dark turned aside (see ahead)
 uniform vec2 band;                   // the label's foot and top (none: 0, 0)
 uniform mat4 vp; uniform sampler2D seen; uniform vec4 box; uniform vec2 boxk;   // the layer of what stands in the mug, and where it lies on the page
 uniform vec4 src[3]; uniform vec3 live, wav; uniform vec4 sl; uniform vec3 kk; uniform vec4 men[4];   // the water's top (see rise)
+uniform vec4 bub[3];                 // the mug's bubbles: their middles and radii (none: radius 0)
 vec3 W(vec3 q) { return q * inv; }
 vec3 envL(vec3 q, vec3 d, float r) { return env(W(q) + org, W(d), r); }
 bool steeped = false;                // this line has crossed the tea
-vec3 through_(vec3 q, vec3 d) { seeLamps = clear == 0; vec3 e = envL(q, d, .02); seeLamps = true; return steeped ? mix(e, vec3(dot(e, vec3(.2126, .7152, .0722))), steep) : e; }
+vec3 look;                           // the line of sight, in the world
+vec3 through_(vec3 q, vec3 d) { seeLamps = clear == 0; vec3 e = envL(q, d, .02) * (clear == 1 ? mix(${f(BEYOND)}, 1., ahead(W(d), look)) : 1.); seeLamps = true; return steeped ? mix(e, vec3(dot(e, vec3(.2126, .7152, .0722))), steep) : e; }
 vec4 R(float z) { return rim(row, z, top); }
 vec3 radial(vec3 q, int k) { vec4 s = R(q.z); return normalize(vec3(q.xy / max(length(q.xy), 1e-5), -(k == 0 ? s.z : s.w))); }
 // where a line from o along d meets the surface of radius by height, the outside's (k 0) or the inside's (k 1): the nearer crossing going in
@@ -757,6 +767,14 @@ vec3 trace(vec3 o, vec3 d, int m) {
         vec3 x = W((o + q) * .5) + org, T = exp(-(take + sct) * dens(o.z, q.z) * t);
         c += w * (1. - T) * sct / max(take + sct, vec3(1e-5)) * light(x, W(d)) * exp(-take * dim);
         w *= T; steeped = steep > 0.;
+        // a bubble on the way: air in water, a mirror all round past the critical angle (48.6°), clear through its middle
+        if (waves == 1) for (int i = 0; i < 3; i++) {
+          vec4 s = bub[i]; vec3 oc = o - s.xyz; float B = dot(oc, d), D = B * B - dot(oc, oc) + s.w * s.w;
+          if (s.w <= 0. || D < 0.) continue;
+          float tb = -B - sqrt(D); if (tb < 0. || tb > t) continue;
+          vec3 nb = normalize(oc + d * tb); float Fb = fres(-dot(d, nb), ior);
+          c += w * Fb * envL(o + d * tb, reflect(d, nb), .02); w *= 1. - Fb;
+        }
       }
       if (sees == 1 && looked < 2) { vec4 s = inside((o + q) * .5); c += w * s.rgb * 2.; w *= 1. - s.a; looked++; }
       if (t == tm) return c + w * through_(q, d);
@@ -781,6 +799,7 @@ vec3 trace(vec3 o, vec3 d, int m) {
 }
 void main() {
   vec3 dw = normalize(p - eye), N = normalize(n), o_ = inv * (eye - org), d = inv * dw, c;
+  look = dw;
   if (x.x > .5) {                                                          // the inside, seen only over the rim: from where the line comes in
     float t = (top - o_.z) / d.z; vec3 q = o_ + d * t; float r = R(top).y;
     if (d.z < 0. && dot(q.xy, q.xy) < r * r) c = trace(q + d * 1e-3, d, 1);
@@ -793,26 +812,37 @@ void main() {
   }
   put(c);
 }`
-// a glass handle, or a falling stream of water: a rod, crossed as the cylinder it is where the line meets it
+// a glass handle, or a falling stream of water: a rod, crossed as the cylinder it is where the line meets it. The glass shows what each line
+// leaving it goes on to see. Water (clear 1) is drawn over what is already on the page, and lets it through as far as the lines that leave
+// it keep near their own way; a line turned further aside, as a cylinder of water turns those that meet it near its edge (up to 83°), finds
+// the studio's dark (see ahead): so a stream shows by the dark line down each edge, the ground through its middle and the lamps' line in its
+// mirror (see seeLamps)
 const ROD = COMMON + IN_ + `
-uniform float ior; uniform vec3 tk; uniform int clear;   // its index; what a radius of it takes; 1: water (see seeLamps)
+uniform float ior; uniform vec3 tk; uniform int clear;   // its index; what a radius of it takes; 1: water
 void main() {
   clipping(p);
+  if (clear == 1 && !gl_FrontFacing) discard;                                   // water over what is behind it: its near face only
   vec3 v = normalize(p - eye), N = normalize(n), a = normalize(x.xyz);
   if (dot(N, v) > 0.) N = -N;
-  float r = x.w, F = fres(-dot(v, N), 1. / ior);
-  vec3 c = F * env(p, reflect(v, N), .02), w = vec3(1. - F), ctr = p - N * r, o_ = p, d = refract(v, N, 1. / ior);
-  seeLamps = clear == 0;
+  float r = x.w, F = fres(-dot(v, N), 1. / ior), T = 0., y = heightOf(p);
+  vec3 c = F * env(p, reflect(v, N), .02), w = vec3(1. - F), ctr = p - N * r, o_ = p, d = refract(v, N, 1. / ior), G = mix(lightTop, lightFoot, y);
   for (int k = 0; k < 4; k++) {
     vec3 oc = o_ - ctr, dp = d - a * dot(d, a), op = oc - a * dot(oc, a);
     float A = max(dot(dp, dp), 1e-6), B = dot(op, dp), C = dot(op, op) - r * r, t = (-B + sqrt(max(B * B - A * C, 0.))) / A;
     vec3 q = o_ + d * t, m = q - ctr; m = normalize(m - a * dot(m, a));
     w *= exp(-tk * t);
     float Fo = fres(dot(d, m), ior);
-    if (Fo < 1.) c += w * (1. - Fo) * env(q, refract(d, -m, ior), .02);
+    if (Fo < 1.) {
+      vec3 e = refract(d, -m, ior);
+      if (clear == 1) { float k = ahead(e, v), tw = dot(w * (1. - Fo), vec3(1. / 3.)); T += tw * k; c += tw * (1. - k) * ${f(BEYOND)} * G; }
+      else c += w * (1. - Fo) * env(q, e, .02);
+    }
     w *= Fo; d = reflect(d, m); o_ = q; ctr = o_ - m * r;
   }
-  put(c + w * env(o_, d, .02));
+  if (clear == 0) { put(c + w * env(o_, d, .02)); return; }
+  if (layer == 1) { o = vec4(c * .5, 1. - T) * alpha; return; }               // into the layer as light is, what is behind it to come
+  vec3 D = tone(c + T * G);                                                   // as it shows on the page's ground, and over anything else by
+  o = vec4(max(D - T * pageAt(y), 0.), 1. - T) * alpha;                       // as much more or less as that shows than the ground
 }`
 // steel, which mirrors the studio (f0 its colour, rough how much it blurs it), or black plastic (a dielectric's mirror and a black body)
 const METAL = COMMON + IN_ + `
@@ -1197,14 +1227,18 @@ const honeyAt = (h, pose, lv, at_ = JAR) => {
   }
   return { balls, threads }
 }
-// a pour's stream at moment f: rings of the water still in the air, each a parcel that left the lip at its own time (cup.py, stream)
+// a pour's stream at moment f: rings of the water still in the air, each a parcel that left the lip at its own time (cup.py, stream). Over
+// a spout (sheet) the water leaves as a sheet as wide as the spout and thin, which draws itself round into the stream as it speeds up,
+// over about the first moment of its fall (as the film's frames 8 to 19 show it); while it pours, its start is flat: the water going over
+// the lip
 const streamAt = (p, f, lv, k = 14, m = 36) => {
   const th = fall(p, lv), a = max(f - p.off, 0), b = min(f - p.on, th + .06)
   if (b <= a + .05) return null
   const tau = lin(a, b, m), t = tau.map(x => f - x)
   const at_ = tau.map((x, i) => add(add(lip(p, t[i]), mul(p.go, x)), [0, 0, -G * x * x / 2]))
   const sp0 = hypot(...p.go), r = tau.map((x, i) => p.r * sqrt(max(flow(p, t[i]), .1)) * sqrt(sp0 / hypot(p.go[0], p.go[1], p.go[2] - G * x)) * (1 + .05 * min(x / 2, 1) * sin(2 * PI * t[i] / .55)))
-  return [at_, r, k, tau.map(x => p.chain * cos(2 * PI * x / 1.1) * exp(-x / 2.5))]
+  const e = tau.map(x => p.chain * cos(2 * PI * x / 1.1) * exp(-x / 2.5) + p.sheet * exp(-x / .5)), side = p.sheet ? norm([-p.go[1], p.go[0], 0]) : null
+  return [at_, r, k, e, side, !!p.sheet && a === 0]
 }
 const streamHit = (p, f, lv) => { const th = fall(p, lv); if (!(p.on <= f - th && f - th <= p.off)) return null; return add(lip(p, f - th), mul(p.go, th)).slice(0, 2) }
 const plunge = (p, f) => [flow(p, f - p.land), ease((f - p.on - p.land) / 4) * exp(-max(f - p.off - p.land, 0) / 9)]
@@ -1267,7 +1301,18 @@ const scene = (S, A, E = 0, th = 0) => {
   src.push([...own(...ENTRY), 0, 0]); live.push(HONEY_IN - 1 < h && h < 96 ? .5 * exp(-max(h - HONEY_IN, 0) / 4) * (h > HONEY_IN) : 0)
   const a = inner(lv + MENISCUS), depth = max(lv - CF, .05), stir = span(h, STIR[0], STIR[0] + 2) * (1 - span(h, STIR[1] - 1, STIR[1] + 3))
   const k0 = 3.832 / a, k1 = 1.841 / a
-  st.waves = { src, live, wav: [6.5, 10, 15].map(k => wave(k, depth) * S), sl: [slosh, cos(wave(k0, depth) * S), cos(wave(k1, depth) * S + 1), stir], kk: [k0, k1, a] }
+  // the bubbles a landing stream drives under where it strikes, each rising from below its plunge and gone at the top: the film has a cloud
+  // of them (frames 11, 14, 45); three are kept, a millimetre or two across, rising about as fast as such bubbles do (.25 m/s: .3 a moment)
+  const bub = [0, 1, 2].map(() => [0, 0, 0, 0]), by = P.find(p => streamHit(p, S, lv))
+  if (by) {
+    const [x, y] = own(...streamHit(by, S, lv)), [now, alive] = plunge(by, S), d0 = min(.55, .7 * (lv - CF))
+    bub.forEach((b, k) => {
+      const L = 1.4 + .3 * k, u = S / L + .37 * k, ph = u - floor(u), q = 2.4 * k + 1.7 * floor(u), rho = (.06 + .1 * (q * .61 - floor(q * .61))) * (.5 + ph)
+      const r = (.018 + .008 * k) * min(2 * alive * now, 1) * (1 - span(ph, .85, 1))
+      b.splice(0, 4, x + rho * cos(q), y + rho * sin(q), lv - d0 * (1 - ph) - 1.5 * r, r)
+    })
+  }
+  st.waves = { src, live, wav: [6.5, 10, 15].map(k => wave(k, depth) * S), sl: [slosh, cos(wave(k0, depth) * S), cos(wave(k1, depth) * S + 1), stir], kk: [k0, k1, a], bub }
   // the honey in the water: as much as a heaping teaspoon in what the cup holds colours it (Beer and Lambert), at first a layer on the
   // bottom, stirred up through all of it (cup.py, pose: the tint)
   const gone = melt(h), low = .35 + 40 * blend(h) ** 3, deep = max(lv - CF, 1e-3)
@@ -1292,7 +1337,7 @@ const steamAt = S => span(S, R1 + OUT + 23, R1 + OUT + 73) * mix(1, .45, span(S,
 const settle = (a, b, k) => {
   const st = { ...b, lv: mix(a.lv, b.lv, k), fill: mix(a.fill, b.fill, k), low: mix(a.low, b.low, k) }
   const r = inner(st.lv + MENISCUS)
-  st.waves = { ...a.waves, live: a.waves.live.map(v => v * (1 - k)), src: a.waves.src.map(s => [s[0], s[1], s[2], s[3] * (1 - k)]), sl: [a.waves.sl[0] * (1 - k), a.waves.sl[1], a.waves.sl[2], a.waves.sl[3] * (1 - k)], kk: [3.832 / r, 1.841 / r, r] }
+  st.waves = { ...a.waves, bub: a.waves.bub.map(b => [b[0], b[1], b[2], b[3] * (1 - k)]), live: a.waves.live.map(v => v * (1 - k)), src: a.waves.src.map(s => [s[0], s[1], s[2], s[3] * (1 - k)]), sl: [a.waves.sl[0] * (1 - k), a.waves.sl[1], a.waves.sl[2], a.waves.sl[3] * (1 - k)], kk: [3.832 / r, 1.841 / r, r] }
   const fade = (x, w) => x && { ...x, a: x.a * w }
   st.jug = fade(a.jug, 1 - k); st.kettle = fade(a.kettle, 1 - k)
   st.streams = a.streams; st.streamA = (a.streamA ?? 1) * (1 - k)                // a settle begun from another carries its fades on
@@ -1601,7 +1646,7 @@ export default async function brew(cv, { step = () => {} } = {}) {
     const placedU = (fr, s) => ({ model: m4(fr, s), nmat: m3(fr.R, s) })
     // what is drawn each moment in the buffers that change: the streams and the honey's threads
     const tubes = geo(), streamParts = [], threadParts = []
-    for (const s of st.streams) streamParts.push(tube(tubes, s[0], s[1], s[2], s[3]))
+    for (const s of st.streams) streamParts.push(tube(tubes, ...s))
     for (const [c, r] of st.honey.threads) threadParts.push(tube(tubes, c, r, 10))
     if (tubes.idx.length) {
       gl.bindVertexArray(dynVao.v)
@@ -1617,9 +1662,11 @@ export default async function brew(cv, { step = () => {} } = {}) {
       for (const s of spoons) draws(progs.steel, 'spoon', { ...placedU(s.fr), f0: [.78, .77, .75], base: [0, 0, 0], rough: .12, clip, layer: lay, alpha: s.a })
       for (const [fr, s] of st.honey.balls) draws(progs.honey, 'ball', { ...placedU(fr, s), ...honeyU, hr: (s[0] + s[1] + s[2]) / 3, clip, layer: lay })
       threadParts.forEach(r => dynDraw(progs.honey, r, { ...honeyU, rod: 1, clip, layer: lay }))
-      streamParts.forEach(r => dynDraw(progs.rod, r, { ior: WATER, tk: WATER_TAKE, clear: 1, rod: 1, clip: clip | (lay ? 1 : 0), layer: lay, alpha: st.streamA ?? 1 }))
+      if (lay) streams(clip, lay)
       gl.enable(gl.CULL_FACE)
     }
+    // the streams, over what is behind them (see ROD): on the page after all else, but in the layer with what stands in the mug
+    const streams = (clip, lay) => streamParts.forEach(r => dynDraw(progs.rod, r, { ior: WATER, tk: WATER_TAKE, clear: 1, rod: 1, clip: clip | (lay ? 1 : 0), layer: lay, alpha: st.streamA ?? 1 }))
     gl.disable(gl.SCISSOR_TEST); gl.colorMask(true, true, true, true); gl.depthMask(true)
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex.form)
@@ -1666,13 +1713,13 @@ export default async function brew(cv, { step = () => {} } = {}) {
       const vessel = { ...jarU(st.jar.fr), row: 2, top: MOUTH, flo: FLOORJ, ior: HONEY, low: 1e4, dim: 1, liq: [0, 0, 1, FULLJ], take: TAKE, sct: [BACK, BACK, BACK], backc: [.02, .035, .08], band: LABEL.slice().reverse(), sees: 0, waves: 0, alpha: st.jar.a }
       draws(progs.vessel, 'jarFoot', vessel); draws(progs.vessel, 'jarNeck', vessel)
     }
-    // the spoon, the honey, the streams, less what is under the water
+    // the spoon and the honey, less what is under the water
     things(1, 0)
     // the mug, its water, and what stands in it, seen through them
     // seen through the tea, the page's ground is taken toward its grey as the honey dissolves, so that the tea keeps its gold on a blue ground
     // (a gold liquid before blue comes out olive; on paper, grey already, it changes nothing)
     draws(progs.vessel, 'mug', { ...jarU(st.mug), steep: .7 * min(40 * st.fill, 1), row: 0, top: CH, flo: CF, ior: WATER, low: st.low, dim: 0, liq: [0, 0, 1, max(st.lv, CF + 1e-3)], take: add(mul(WATER_TAKE, max(1 - 40 * st.fill, 0)), mul(TAKE, TINT * st.fill)), sct: [1, 1, 1].map(() => BACK * TINT * HAZE * st.fill),
-      backc: [0, 0, 0], band: [0, 0], sees, box, boxk, waves: 1, src: st.waves.src.flat(), live: st.waves.live, wav: st.waves.wav, sl: st.waves.sl, kk: st.waves.kk, men: MEN })
+      backc: [0, 0, 0], band: [0, 0], sees, box, boxk, waves: 1, src: st.waves.src.flat(), bub: st.waves.bub.flat(), live: st.waves.live, wav: st.waves.wav, sl: st.waves.sl, kk: st.waves.kk, men: MEN })
     draws(progs.rod, 'handle', { ...placedU(st.mug), ior: GLASS, tk: GLASS_TAKE, clear: 0, rod: 1 })
     // the jug and the kettle, which come and go
     if (st.kettle?.a > 0) {
@@ -1687,6 +1734,7 @@ export default async function brew(cv, { step = () => {} } = {}) {
       draws(progs.vessel, 'jug', { ...jarU(st.jug.fr), row: 1, top: h, flo: base, ior: WATER, low: 1e4, dim: 0, liq: st.jug.liq, take: WATER_TAKE, sct: [0, 0, 0], clear: 1, backc: [0, 0, 0], band: [0, 0], sees: 0, waves: 2, kk: [0, 0, ri], men: MEN, alpha: st.jug.a })
       draws(progs.rod, 'jugGrip', { ...placedU(st.jug.fr), ior: GLASS, tk: GLASS_TAKE, clear: 0, rod: 1, alpha: st.jug.a })
     }
+    streams(1, 0)
     // the steam, on a sheet facing the eye over the mug's mouth
     const steam = steamAt(st.S)
     if (steam > .005) {
