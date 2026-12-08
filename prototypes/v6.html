@@ -1663,17 +1663,19 @@ const live = async () => {
 
   // the jar: it turns once while the honey passes, the way the honey pushes it, and comes round as the next blend. It stands a little under
   // the eye, the top of its lid in sight. A hand can take it and turn it; let go, it runs on a little. A pointer near it draws its face
-  // that way. A blend that changes takes the jar back as it was. On a slide it is never tipped: it is drawn from pictures taken from a
-  // few heights, and a jar tipped between two of them was two pictures faded into one (it leaned with the pointer's height, with a
-  // mouse's drag, and rose as a blend changed). Only on its way to the ring, seen from above, does the eye go up
+  // that way and tips it by the pointer's height; a mouse's drag up or down tips it too, and it rises as a blend changes. A blend that
+  // changes takes the jar back as it was. It is drawn from pictures taken from a few heights: tipped on a slide it keeps the pictures of
+  // where it stands (`eye`), bent to the tip, since a jar between two heights was two pictures faded into one. Only on its way to the
+  // ring, seen from above, do its pictures change
   const fine = matchMedia('(hover: hover) and (pointer: fine)')
-  const TURN = 2 * PI
-  let was = 0, then = 0, spin = 0, pace = 0, held, want = [0, 0], look = [0, 0]
+  const LIFT = .16, TURN = 2 * PI                                         // how far a jar tips up on its way to the next blend
+  let was = 0, then = 0, spin = 0, nod = 0, pace = 0, held, want = [0, 0], look = [0, 0]
   grab.onpointerdown = e => { held = e; pace = 0; grab.setPointerCapture(e.pointerId); stage.classList.add('held') }
   grab.onpointermove = e => {
     if (!held) return
     const r = grab.offsetWidth / 2, d = (e.clientX - held.clientX) / r    // the glass under the hand goes as far as the hand
     spin += d; pace = clamp(d / max(e.timeStamp - held.timeStamp, 1) * 1000, -12, 12)
+    if (e.pointerType === 'mouse') nod = clamp(nod + (e.clientY - held.clientY) / (r * 2.5), .06 - SIZE[kind].rest, SIZE[kind].top - SIZE[kind].rest)
     held = e
   }
   grab.onpointerup = grab.onpointercancel = () => { held = null; stage.classList.remove('held') }
@@ -1688,10 +1690,10 @@ const live = async () => {
     const P = min(blends.at.v, 1), p = slide.v, k = min(floor(p), last - 1), w = p - k, q = stand(P).q, dt = min(t - then, .1), ease = 1 - exp(-dt * 6)
     then = t
     if (!held) { spin += pace * dt; pace *= exp(-dt * 3) }
-    if (abs(P - round(P)) > .01 || abs(p - round(p)) > .01) { spin += (round(spin / TURN) * TURN - spin) * ease; pace = 0 }
+    if (abs(P - round(P)) > .01 || abs(p - round(p)) > .01) { spin += (round(spin / TURN) * TURN - spin) * ease; nod -= nod * ease; pace = 0 }
     look = look.map((v, i) => v + (want[i] - v) * ease)
     const s = smooth(part(w, .08, .92)), up = sin(PI * s), turn = -(s + q) * TURN + (1 - up) * sin(t * .5) * .09 + spin + look[0] * .6        // from the face it shows at rest; on its way to the ring it turns once more
-    const pose = g => { const at = stand(P, g), z = SIZE[g]; return { kind: g, x: at.x, y: at.y + look[1] * at.h * .04, h: at.h * (1 + .04 * up), turn: z.face + turn, tip: at.tip, roll: at.roll, swept: (turn - was) * .6, shadow: 1 - q } }
+    const pose = g => { const at = stand(P, g), z = SIZE[g]; return { kind: g, x: at.x, y: at.y + look[1] * at.h * .04, h: at.h * (1 + .04 * up), turn: z.face + turn, tip: clamp(at.tip + LIFT * up + nod + look[1] * .16, .06, z.top), eye: at.tip, roll: at.roll, swept: (turn - was) * .6, shadow: 1 - q } }
     const blend = s < .58 ? [{ id: IDS[k] }, { id: IDS[k + 1], a: part(s, .42, .58), shadow: 0 }] : [{ id: IDS[k + 1] }]
     // a jar that changes size: the one goes as the other comes, each where it stands
     const both = swap.v < 1 ? [[from, 1 - smooth(part(swap.v, 0, .7))], [kind, smooth(part(swap.v, .3, 1))]] : [[kind, 1]]
@@ -1743,7 +1745,7 @@ const live = async () => {
     from = kind; kind = g
     for (const o of Object.keys(SIZE)) +o === kind || +o === from || paint.drop(+o)
     gsap.fromTo(swap, { v: 0 }, { v: 1, duration: .35, ease: 'none', overwrite: true, onComplete: () => paint.drop(from) })
-    tell(g); lay(blends.at.v)
+    tell(g); nod = 0; lay(blends.at.v)
   }
 
   // ─── the terpenes: every one's plants in one field that fills the stage, each kind in a part of its own. The field comes up over the jar

@@ -35,12 +35,14 @@
 //
 //   const draw = await jars(canvas, kind)                 // one WebGL2 context; throws where there is none. kind: the jar whose pictures come first, 130 unless given
 //   draw.size(width, height, pixelRatio)                  // the canvas in CSS pixels
-//   draw([{ id, kind, x, y, h, turn, tip, swept, roll, a, shadow, ground }])
+//   draw([{ id, kind, x, y, h, turn, tip, eye, swept, roll, a, shadow, ground }])
 //     id      'sunshine' | 'soothing-berry' | 'grounding-rest'
 //     kind    50 | 130 | 260 | 500, the grams it holds: 130 unless given. One whose pictures have not come is not drawn
 //     x, y, h centre and height on the canvas, CSS pixels (the height it has from the first eye)
 //     turn    about its own axis (radians); swept, how far it turns while the picture is taken: the label blurs by it
 //     tip     how high the eye stands above level (radians): TIP to .06 past the kind's last eye
+//     eye     the tip its pictures are taken at: the tip itself unless given. Given, the jar is tipped as `tip` says while its pictures
+//             stay those of `eye`, so a jar that nods about where it stands is one picture bent, not two run together
 //     roll    clockwise on the page (radians)
 //     a       opacity; shadow, the strength of its shadow on the ground (both 0..1)
 //     ground  the colour of the page under the jar, [r, g, b] 0..255: given, the shadow is the honey's, the ground as the jar leaves it, warm
@@ -263,14 +265,14 @@ export default async function jars(cv, first = 130) {
     if (gl.isContextLost()) return
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
     // the shadows first, then the jars: a jar's shadow lies under its neighbours (the 50 g jar lays its own as it is drawn)
-    for (const body of [false, true]) for (const { id, kind = 130, x, y, h, turn = 0, tip = TIP, swept = 0, roll = 0, a = 1, shadow = 0, ground } of list) {
+    for (const body of [false, true]) for (const { id, kind = 130, x, y, h, turn = 0, tip = TIP, eye = tip, swept = 0, roll = 0, a = 1, shadow = 0, ground } of list) {
       if (kind == 50) { body && hex?.draw({ id, x, y, h, turn, tip, roll, a, shadow }, W, H); continue }
       const k = sets[kind], eyes = k?.seen
       if (!(a > 0) || !(h > 0) || !eyes?.length) continue
       const s = h / k.ht * (EYE - 1) / EYE    // pixels to a radius at the axis: the jar is h high on the page
-      // the two eyes the tip lies between, and how far it has gone over to the second: near either eye its pictures stand alone
-      const t = min(max(tip, TIP - REACH), eyes.length > 1 ? eyes.at(-1).tip + REACH : TIP), i = max(0, eyes.findLastIndex(e => e.tip <= t)), lo = eyes[i], hi = eyes[i + 1] || lo
-      const fade = hi === lo ? 0 : smooth(((t - lo.tip) / (hi.tip - lo.tip) - .3) / .4)
+      // the two eyes its pictures' tip lies between, and how far it has gone over to the second: near either eye its pictures stand alone
+      const [t, v] = [tip, eye].map(v => min(max(v, TIP - REACH), eyes.length > 1 ? eyes.at(-1).tip + REACH : TIP)), i = max(0, eyes.findLastIndex(e => e.tip <= v)), lo = eyes[i], hi = eyes[i + 1] || lo
+      const fade = hi === lo ? 0 : smooth(((v - lo.tip) / (hi.tip - lo.tip) - .3) / .4)
       if (!body) {
         if (!(shadow > 0)) continue
         gl.useProgram(dark.p)
