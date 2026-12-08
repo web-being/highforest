@@ -748,7 +748,7 @@ async page => {
     return { left: Math.round(r.left), right: Math.round(document.documentElement.clientWidth - r.right), run: +getComputedStyle(el).getPropertyValue('--p'), rows: [...document.querySelectorAll('.deal .sizes > div')].map(d => [...d.children].map(text).join(', ')).join('; ') }
   })
   check(offer.left <= 0 && offer.right <= 0 && offer.run === 1, `the band of honey behind the three jars: it begins ${offer.left}px from the window's left edge and ends ${offer.right}px from its right, and ${offer.run} of it has run in`)
-  check(offer.rows === '3 × 50 g, sold only as a trio, CA$20; 3 × 130 g, CA$45 bought one by one, CA$35; 3 × 260 g, CA$66 bought one by one, CA$55', `the trio's prices read "${offer.rows}"`)
+  check(offer.rows === '3 × 50 g, to taste them: about 6 cups of each, CA$20; 3 × 130 g, CA$10 less than three bought singly, CA$35; 3 × 260 g, CA$11 less than three bought singly, CA$55', `the trio's prices read "${offer.rows}"`)
 
   // 6. The field fills the stage of every window under its sentence, and its links are large enough there; what is true of the jar
   //    stands about the ring whole and apart (the jar is taken for the ring less a tenth all round); a small phone shows nothing wider
