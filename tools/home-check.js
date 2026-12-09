@@ -202,11 +202,11 @@ async page => {
   check(await keys() === '4,0', `the keys for the jar's size at 1440: ${await keys()} can be seen under the jar and beside the price`)
   await page.mouse.move(720, 450); await page.waitForTimeout(1200)
   const first = await told(), small = await pick(130)
-  check(await told() === '130 g, CA$15; About 15 cups; pressed 130,130,130,130', `the 130 g jar asked for: the page says "${await told()}"`)
+  check(await told() === '130 g, CA$15; ~15 cups; pressed 130,130,130,130', `the 130 g jar asked for: the page says "${await told()}"`)
   const more = await pick(260)
-  check(await told() === '260 g, CA$22; About 30 cups; pressed 260,260,260,260', `the 260 g jar asked for: the page says "${await told()}"`)
+  check(await told() === '260 g, CA$22; ~30 cups; pressed 260,260,260,260', `the 260 g jar asked for: the page says "${await told()}"`)
   const big = await pick(500)
-  check(await told() === '500 g, CA$35; About 60 cups; pressed 500,500,500,500', `the 500 g jar asked for: the page says "${await told()}"`)
+  check(await told() === '500 g, CA$35; ~60 cups; pressed 500,500,500,500', `the 500 g jar asked for: the page says "${await told()}"`)
   // each stands with its middle at the same height of the stage (they once stood on one ground, and the small ones sat low in it)
   const centre = j => (j.top + j.foot) / 2
   check(more.top < small.top - 10 && big.top < more.top - 10 && Math.max(Math.abs(centre(more) - centre(small)), Math.abs(centre(big) - centre(small))) < 16, `the three jars: their tops stand at ${small.top}, ${more.top}, ${big.top} down the stage (each should be higher), their feet at ${small.foot}, ${more.foot}, ${big.foot} (their middles at one height: ${[small, more, big].map(centre).join(', ')})`)
@@ -226,13 +226,13 @@ async page => {
   // 2026-12-07: three for CA$20), so the page says that, and while it stands each blend's way to the shop leads to the trio
   const hexes = () => fetched.filter(u => u.endsWith('/assets/hex.js')).length, leads = () => page.evaluate(() => [...document.querySelectorAll('.slide .act a.btn')].map(a => a.href.split('/').pop()).join())
   const unasked = hexes(), least = await pick(50)
-  check(await told() === '50 g, CA$20 for the trio; About 6 cups; pressed 50,50,50,50', `the 50 g jar asked for: the page says "${await told()}"`)
+  check(await told() === '50 g, CA$20 for the trio; ~6 cups; pressed 50,50,50,50', `the 50 g jar asked for: the page says "${await told()}"`)
   const rise = (least.foot - least.top) / (small.foot - small.top)
   check(hexes() >= 1 && hexes() - unasked <= 1 && rise > 1 && rise < 1.25 && Math.abs(centre(least) - centre(small)) < 16, `the 50 g jar: what draws it had been asked for ${unasked} times before its key was pressed (a desk's page reads the other sizes ahead once it is idle) and ${hexes()} after (at most one more); it stands from ${least.top} to ${least.foot} down the stage, ${rise.toFixed(2)} times as high as the 130 g jar (${small.top} to ${small.foot})`)
   check(await leads() === 'bundle-of-3-fr,bundle-of-3-fr,bundle-of-3-fr', `with the 50 g jar standing, the blends' ways to the shop lead to ${await leads()}`)
   const back = await pick(130)
   check(await leads() === 'sunshine-tea,soothing-berry-fr,grounding-rest-fr', `with the 130 g jar standing again, the blends' ways to the shop lead to ${await leads()}`)
-  check(await told() === '130 g, CA$15; About 15 cups; pressed 130,130,130,130' && Math.abs(back.top - small.top) < 3, `the first jar asked for again: the page says "${await told()}", its top stands at ${back.top} (it stood at ${small.top})`)
+  check(await told() === '130 g, CA$15; ~15 cups; pressed 130,130,130,130' && Math.abs(back.top - small.top) < 3, `the first jar asked for again: the page says "${await told()}", its top stands at ${back.top} (it stood at ${small.top})`)
   // the jar stands a little under the eye: above where a jar seen level ends (0.8 of a radius over its middle) there is lid, the top of it,
   // as far as 0.89 with the pointer level with the jar (measured 0.887; a pointer under the jar tips it a little further). It is looked for between the two.
   // A radius is 0.551 of the jar's height on the page (assets/shot.js), and the box that takes the hand is as wide as that height
@@ -300,14 +300,17 @@ async page => {
   check(await open() === 'in-sunshine', `a tip open and the page moved 5px: the tips open are "${await open()}"`)
   await flick()
   check(await open() === '' && (await at()).y === 900, `a scroll with a tip open: the tips open are "${await open()}", the page rests at ${(await at()).y} (in the wood, at 900)`)
-  // The blend's words begin at mid-height of a wide stage, or higher where they need more than its lower half, and end over the bar at its
-  // foot (they began under the first line, at the top, and the jar's name behind them was hidden); the page's first line stands over them
+  // The blend's words begin under the page's first line, near the top of a wide stage (21 % of its height down, and the first line's
+  // room), and the two figures, the reviews' score and the shops, stand at the stage's foot over the bar. (The words stood at mid-height
+  // for a while, to leave the jar's name behind them in sight, and were asked back up.) A stage too low for all of it lets go of the
+  // blend's notes first and of the figures after: the words are never set over the figures or the bar.
   for (const [w, h] of [[1440, 900], [1100, 700]]) {
     await fresh(w, h)
     for (const n of [0, 1, 2]) {
       if (n) { await page.locator('.bar .turn button').last().click(); await shifted() }
-      const low = await page.evaluate(n => { const c = document.querySelectorAll('.slide .copy')[n].getBoundingClientRect(), h2 = document.querySelectorAll('.slide .copy h2')[n].getBoundingClientRect(), h1 = document.querySelector('.blends h1').getBoundingClientRect(), bar = document.querySelector('.bar').getBoundingClientRect(); return { head: Math.round(h2.top - innerHeight / 2), gap: Math.round(bar.top - c.bottom), first: Math.round(h2.top - h1.bottom) } }, n)
-      check(low.head <= 4 && low.gap >= 8 && low.first >= 4 && low.first <= 40, `slide ${n + 1} at ${w}×${h}: its heading begins ${low.head}px under mid-height (at it, or over it), its words end ${low.gap}px above the bar, and the page's first line ends ${low.first}px over the heading (just over it: it stood far up the stage)`)
+      const up = await page.evaluate(n => { const c = document.querySelectorAll('.slide .copy')[n], r = e => e.getBoundingClientRect(), h2 = r(c.querySelector('h2')), h1 = r(document.querySelector('.blends h1')), bar = r(document.querySelector('.bar')), proof = c.querySelector('.proof'), shown = !!proof.offsetParent, act = r(c.querySelector('.act'))
+        return { head: Math.round(h2.top - (innerHeight * .21 + 36)), first: Math.round(h2.top - h1.bottom), shown, room: shown ? Math.round(r(proof).top - act.bottom) : 99, foot: Math.round(bar.top - (shown ? r(proof) : act).bottom), notes: !!c.querySelector('.chips').offsetParent } }, n)
+      check(Math.abs(up.head) <= 6 && up.first >= 4 && up.first <= 40 && up.room >= 12 && up.foot >= 8 && (up.shown ? up.foot <= 60 : !up.notes) && (h < 900 || up.shown && up.notes), `slide ${n + 1} at ${w}×${h}: its heading begins ${up.head}px from where the top of a wide stage sets it, the page's first line ends ${up.first}px over it; the two figures are ${up.shown ? `shown, ${up.room}px under the button and ${up.foot}px over the bar` : `let go of (the notes ${up.notes ? 'are still shown: they go first' : 'too'}), and the words end ${up.foot}px over the bar`} (at 1440×900 all of it has room)`)
     }
   }
   // a wide stage, however large, opens with the 260 g jar (the 500 g jar once opened a large one, and was too much to open with); a
@@ -697,8 +700,8 @@ async page => {
   const said6 = await page.evaluate(() => [...document.querySelectorAll('.cards li')].map(li => { const a = li.querySelector('footer a'), name = li.querySelector('b')?.textContent ?? '', face = li.querySelector('.face'), r = li.getBoundingClientRect()
     return { ok: [face?.tagName === 'I' && face.textContent === name[0]?.toUpperCase(), li.querySelector('.stars')?.getAttribute('aria-label') === '5 out of 5 stars', (li.querySelector('blockquote p')?.textContent.length ?? 0) > 20, a?.target === '_blank' && a.rel.includes('noopener') && /^https:\/\/(share\.google|www\.google\.com\/maps)\//.test(a.href)].every(Boolean), left: Math.round(r.left), top: Math.round(r.top), high: Math.round(r.height), words: li.querySelector('blockquote p')?.textContent.length ?? 0 } }))
   const tall6 = said6.reduce((a, b) => b.words > a.words ? b : a), short6 = said6.reduce((a, b) => b.words < a.words ? b : a)
-  const all6 = await page.evaluate(() => { const a = document.querySelector('.voices header a'); return !!a && a.target === '_blank' && /^https:\/\/www\.google\.com\/maps\//.test(a.href) })
-  check(said6.length === 4 && said6.every(c => c.ok) && new Set(said6.map(c => c.left)).size === 4 && new Set(said6.map(c => c.top)).size === 1 && tall6.high > short6.high * 1.5 && all6, `the reviews: ${said6.length} cards (4), of which ${said6.filter(c => c.ok).length} carry a letter for a face, five stars in words, the review's words and a way to Google in a new tab; they stand at ${said6.map(c => c.left).join(', ')}px across (four places, one row); the card of the longest review is ${tall6.high}px high, that of the shortest ${short6.high}px (a card is as tall as its words); the way to all the reviews is ${all6 ? 'there' : 'not there'}`)
+  const all6 = await page.evaluate(() => { const a = document.querySelector('.voices .cards + .act a.btn'); return !!a && a.target === '_blank' && /^https:\/\/www\.google\.com\/maps\//.test(a.href) })
+  check(said6.length === 4 && said6.every(c => c.ok) && new Set(said6.map(c => c.left)).size === 4 && new Set(said6.map(c => c.top)).size === 1 && tall6.high > short6.high * 1.5 && all6, `the reviews: ${said6.length} cards (4), of which ${said6.filter(c => c.ok).length} carry a letter for a face, five stars in words, the review's words and a way to Google in a new tab; they stand at ${said6.map(c => c.left).join(', ')}px across (four places, one row); the card of the longest review is ${tall6.high}px high, that of the shortest ${short6.high}px (a card is as tall as its words); the button to all the reviews, under the cards, is ${all6 ? 'there' : 'not there'}`)
   // each note of a blend carries a picture of its plant, and the picture has come
   const pills6 = await page.evaluate(() => [...document.querySelectorAll('.chips li')].map(li => { const i = li.querySelector('img'); return !!i && i.complete && i.naturalWidth > 0 }))
   check(pills6.length === 9 && pills6.every(Boolean), `the blends' notes: ${pills6.filter(Boolean).length} of ${pills6.length} carry a picture that has loaded (9 of 9)`)
@@ -779,7 +782,7 @@ async page => {
   check(await keys() === '0,4', `the keys for the jar's size at 390: ${await keys()} can be seen in the bar and beside the price`)
   await page.waitForTimeout(1200)
   const slim = await pick(130, '.slide[data-on] .act'), tall = await pick(500, '.slide[data-on] .act')
-  check(await told() === '500 g, CA$35; About 60 cups; pressed 500,500,500,500' && tall.top < slim.top - 4 && Math.abs((tall.top + tall.foot) / 2 - (slim.top + slim.foot) / 2) < 12, `the 500 g jar asked for at 390: the page says "${await told()}"; it stands from ${tall.top} to ${tall.foot} (the 130 g jar from ${slim.top} to ${slim.foot}: about the same middle)`)
+  check(await told() === '500 g, CA$35; ~60 cups; pressed 500,500,500,500' && tall.top < slim.top - 4 && Math.abs((tall.top + tall.foot) / 2 - (slim.top + slim.foot) / 2) < 12, `the 500 g jar asked for at 390: the page says "${await told()}"; it stands from ${tall.top} to ${tall.foot} (the 130 g jar from ${slim.top} to ${slim.foot}: about the same middle)`)
   await fresh(320, 568)
   const wide = await page.evaluate(() => ({ page: document.documentElement.scrollWidth - innerWidth, key: Math.round(document.querySelector('.mast .btn').getBoundingClientRect().right - innerWidth), count: (() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.count p')); return new Set([...r.getClientRects()].map(q => Math.round(q.top / 8))).size })() }))
   check(wide.page <= 0 && wide.key <= 0, `at 320: the page is ${wide.page}px wider than the window, the key in the bar ends ${wide.key}px past it`)
@@ -982,7 +985,7 @@ async page => {
     const trio = Object.fromEntries([...document.querySelectorAll('.deal .sizes > div')].map(d => [d.dataset.kind, text(d.querySelector('dd:last-child'))]))
     const due = {
       'the 50 g key': [own[50].price, `${trio[50]} for the trio`],
-      'jars.cups.50g': [key('jars.cups.50g'), `About ${own[50].cups} cups`], 'jars.price.50g': [key('jars.price.50g'), `In the trio: three for ${trio[50]}`],
+      'jars.cups.50g': [key('jars.cups.50g'), `~${own[50].cups} cups`], 'jars.price.50g': [key('jars.price.50g'), `In the trio: three for ${trio[50]}`],
       'jars.price.130g': [key('jars.price.130g'), `${own[130].price} · three for ${trio[130]}`], 'jars.price.260g': [key('jars.price.260g'), `${own[260].price} · three for ${trio[260]}`],
       'the 500 g row': [text(document.querySelector('.range .sizes > div:last-child dd:last-child')), own[500].price],
       'trio.note.130g': [key('trio.note.130g'), `CA$${3 * n(own[130].price) - n(trio[130])} less than three bought singly`], 'trio.note.260g': [key('trio.note.260g'), `CA$${3 * n(own[260].price) - n(trio[260])} less than three bought singly`],
@@ -990,7 +993,7 @@ async page => {
     }
     for (const [name, [is, should]] of Object.entries(due)) if (is !== should) out.push(`${name} reads "${is}" ("${should}" is due)`)
     const holds = {
-      'jars.cups.130g': [key('jars.cups.130g'), `About ${own[130].cups} cups`], 'jars.cups.260g': [key('jars.cups.260g'), `About ${own[260].cups} cups`], 'jars.cups.500g': [key('jars.cups.500g'), `About ${own[500].cups} cups`],
+      'jars.cups.130g': [key('jars.cups.130g'), `~${own[130].cups} cups`], 'jars.cups.260g': [key('jars.cups.260g'), `~${own[260].cups} cups`], 'jars.cups.500g': [key('jars.cups.500g'), `~${own[500].cups} cups`],
       'trio.note.50g': [key('trio.note.50g'), `about ${own[50].cups} cups of each`], 'cup.also': [key('cup.also'), `A 130 g jar makes about ${own[130].cups} cups`],
       'ask.cups.a, 130 g': [key('ask.cups.a'), `About ${own[130].cups} in a 130 g jar`], 'ask.cups.a, 260 g': [key('ask.cups.a'), `About ${own[260].cups} in a 260 g jar`], 'ask.cups.a, 500 g': [key('ask.cups.a'), `about ${own[500].cups} in a 500 g jar`],
       'nav.try': [key('nav.try'), trio[50]], 'ways.try': [key('ways.try'), trio[50]],
@@ -999,6 +1002,12 @@ async page => {
     return out.join('; ')
   })
   check(!money, `prices, sizes and cups across the page: ${money}`)
+  //     Each blend's facts begin with the mood of its cup, a word said of the cup and its hour as of a room or a tune (the words that
+  //     named an effect stay out), and the trio's row says the hour and that word. The shops are counted from their list wherever the
+  //     page says how many: the figure in each blend's foot and in the trio's, the list's heading, the answer among the questions.
+  const mood = await page.evaluate(() => { const text = el => el?.textContent.replace(/\s+/g, ' ').trim() ?? ''; return { facts: [...document.querySelectorAll('.slide .spec dl > div:first-child')].map(text).join(' | '), trio: [...document.querySelectorAll('.three .row span')].map(text).join(' | '), shops: document.querySelectorAll('.shops li[data-at]').length, said: [...[...document.querySelectorAll('.proof a[href="#shops"] b, [data-t="ask.shops.a"] b')].map(text), text(document.querySelector('#shops-h')).match(/\d+/)?.[0]].join(), left: document.querySelectorAll('[\\:text]').length } })
+  check(mood.facts === 'MoodLively | MoodGentle | MoodQuiet' && mood.trio === 'Morning · lively | Afternoon · gentle | Evening · quiet', `the mood of each cup: the facts begin "${mood.facts}", the trio's row reads "${mood.trio}"`)
+  check(mood.shops > 0 && mood.said === Array(6).fill(mood.shops).join() && !mood.left, `the shops counted from their list: ${mood.shops} in the list, and the page says ${mood.said} (six places); ${mood.left} places still wait for the count`)
 
   // 12. The other ways, headed as what they are (the heading was once the four names in a row, which said nothing): four of them, each
   //    named and said. The picture that follows has almost this part's colour for its sky, and begins in it: a ground of this colour lies

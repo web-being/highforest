@@ -96,11 +96,15 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
 .act [data-sold], figcaption, .fine, blockquote footer { color: var(--color-muted); font-size: var(--text-s); }
 /* what buyers have said of it, in one line beside a way to buy: it leads to their words */
-.proof { display: grid; justify-items: start; font-size: var(--text-s); }      /* the stars, and under them the shops that carry it: a way to their list */
-.slide .proof a { min-height: 2rem; }      /* two lines beside a jar, where a pointer reads them (a narrow stage does not show them) */
-.three .proof { justify-items: center; }
-.proof a { display: inline-flex; align-items: baseline; gap: 0.5em; min-height: var(--tap); align-items: center; text-decoration: none; }
-.proof a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+/* two figures side by side: the score of the shop's Google reviews, and the shops that carry the jars; each a way to its part */
+.proof { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.proof a { display: flex; align-items: center; gap: 0.6rem; min-height: var(--tap); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+.proof b { font: 700 2.5rem/0.85 var(--font-display); letter-spacing: 0.01em; }
+.proof a > span { display: grid; max-width: 7.5em; }      /* what the figure counts, on two lines beside it */
+.proof .stars { letter-spacing: 0.08em; }
+.proof a:hover > span { text-decoration: underline; text-underline-offset: 0.25em; }
+.three .proof { justify-content: center; }
+.n { color: var(--color-ink); font-weight: 500; }      /* a number the page counts, in a sentence */
 .more { display: inline-flex; align-items: center; min-height: var(--tap); white-space: nowrap; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 .more:hover, p a:hover { text-decoration-thickness: 2px; }
 /* a mark drawn in line; one that says no is struck through, and what the stroke crosses is cut away either side of it, so the ground
@@ -178,7 +182,8 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .spec dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid color-mix(in oklab, currentColor 22%, transparent); }
 .spec dt { color: var(--color-muted); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
 .spec dd { text-align: right; text-wrap: balance; }
-.spec dl div[hidden] { display: none; }      /* how long a jar lasts is not said of the 50 g one */
+.spec small { display: block; color: var(--color-muted); font-size: var(--text-xs); }      /* what a jar's cups come to in time, under them (not said of the 50 g jar, which is for tasting) */
+.spec small[hidden] { display: none; }
 .jars, .pour, .spot, .grab, .bar { display: none; }
 @media (min-width: 861px) and (min-aspect-ratio: 1/1) {
   .slide { grid-template: "jar copy" auto "jar spec" auto / minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
@@ -210,7 +215,10 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 /* the jar can be taken hold of and turned; a finger that goes up or down scrolls the page as ever */
 .live .grab { display: block; position: absolute; z-index: 2; cursor: grab; touch-action: pan-y; }
 .live .held .grab { cursor: grabbing; }
-.live .slide .copy { position: absolute; z-index: 3; left: var(--gutter); bottom: 6.5rem; min-height: calc(50svh - 6.5rem); align-content: start; width: min(24rem, 28vw); pointer-events: auto; }      /* the lower half of the stage, over the bar at its foot: the heading begins at mid-height, or higher where the words need more */
+.live .slide .copy { position: absolute; z-index: 3; left: var(--gutter); top: calc(var(--top) + 2.25rem); bottom: 6.5rem; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; width: min(24rem, 28vw); pointer-events: none; }      /* from under the page's first line to over the bar at the stage's foot: the words begin at the top, and the two figures (the reviews, the shops) stand at the foot */
+.live .slide .copy > * { pointer-events: auto; }      /* the room between the words and the figures is the stage's own: a hand there turns the jar or passes the slide */
+.live .slide .proof { margin-top: auto; }
+.live .copy.tight .chips, .live .copy.bare .proof { display: none; }      /* a stage too low for all of it (the script measures): the notes go first, then the figures; the words are never set over them */
 .live .spec { position: absolute; z-index: 3; right: var(--gutter); top: var(--top); display: grid; grid-auto-flow: row; justify-items: end; width: min(13rem, 17vw); pointer-events: auto; }
 /* a slide's words go with the slide: the honey's edge that takes a blend's ground takes its words, and leaves the next blend's behind it.
    The script shows them and cuts them along the edge */
@@ -419,8 +427,9 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .jarful a:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
 .jarful a:hover img { scale: 1.15; }
 /* on the live stage the jars stand at the right, at about mid-height, each over its list; the step's words stand to the left of them */
-.live .trio { position: absolute; z-index: 0; left: auto; right: var(--gutter); top: 45%; translate: 0 -50%; width: min(62vw, 104svh); }
-.live .step .fills { left: auto; right: var(--gutter); bottom: auto; top: calc(45svh + min(62vw, 104svh) * 0.165 + 0.25rem); width: min(62vw, 104svh); margin: 0; container-type: inline-size; }
+.live .field { --row: min(62vw, 104svh); --side: min(23rem, 27vw); --row-right: max(var(--gutter), (100vw - var(--side) - var(--row)) / 2); }      /* the row of jars, as wide as the stage allows, in the middle of the room beside the words (which are --side wide, at the left): in a wide window it stood against the right edge */
+.live .trio { position: absolute; z-index: 0; left: auto; right: var(--row-right); top: 45%; translate: 0 -50%; width: var(--row); }
+.live .step .fills { left: auto; right: var(--row-right); bottom: auto; top: calc(45svh + var(--row) * 0.165 + 0.25rem); width: var(--row); margin: 0; container-type: inline-size; }
 .live .jarful { justify-self: stretch; }      /* a third of the row to each jar, however narrow its list (as wide as their lists only, the three stood to the left of their jars) */
 .live .jarful > li { justify-items: center; text-align: center; }
 .live .jarful ul { justify-self: stretch; flex-flow: column; align-items: center; gap: 0.25rem; }      /* one under another, under the jar: two side by side were too much */
@@ -428,7 +437,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .live .jarful a img { width: clamp(1.125rem, 2.6cqi, 1.5rem); height: clamp(1.125rem, 2.6cqi, 1.5rem); }
 .live .jarful b { margin-bottom: 0.25rem; font-size: clamp(0.9375rem, 2.2cqi, var(--text-l)); }
 .live .step:last-of-type .copy { z-index: 6; will-change: opacity; }      /* the jars' words stand before the plants that have yet to go in. A layer of their own: the plants are layers (will-change), and Chromium painted them over words that were not, whatever their z-index */
-.live .step:last-of-type .copy:not(.fills) { top: 45svh; bottom: auto; translate: 0 -50%; width: min(23rem, 27vw); }      /* its words to the left of the jars and level with them: the middle of the two on the jars' middle; the sentence under the heading */
+.live .step:last-of-type .copy:not(.fills) { top: 45svh; bottom: auto; translate: 0 -50%; width: var(--side); }      /* its words to the left of the jars and level with them: the middle of the two on the jars' middle; the sentence under the heading */
 .live .step:last-of-type .copy:not(.fills) h3 { font-size: clamp(2.25rem, 1rem + 3.4vw, 4.5rem); }
 /* the jars a second time, over the plants: of each only what stands in front of its mouth (all that is under the near rim), so a plant that comes down into a jar goes in behind its glass; and the lids */
 .live .trio.fore { display: flex; z-index: 6; pointer-events: none; }
@@ -554,6 +563,8 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .cards li { --color-paper: var(--card); display: grid; padding: var(--space-5); border-radius: var(--round); background: var(--color-paper); }
 @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.voices .act { justify-content: center; padding-inline: var(--inset); }      /* the way to all the reviews, under the four */
+.voices .btn svg { width: 0.625em; height: 0.625em; stroke-width: 1.25; }
 .voice { display: grid; gap: var(--space-3); }
 .voice header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-3); padding: 0; }
 .face { grid-row: span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; object-fit: cover; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-l)/1 var(--font-display); font-style: normal; }
@@ -570,7 +581,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .not li { display: grid; align-content: start; justify-items: start; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--color-rule); }
 .not b { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
 .not p { max-width: 30rem; color: var(--color-muted); }
-@media (min-width: 861px) { .not ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 861px) { .not ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } .not li { padding-bottom: var(--space-5); border-bottom: 1px solid var(--color-rule); } }      /* side by side the three are one height, a rule over and under each, however long each one's words */
 
 /* ─── what is in the jar: each blend's honey and terpenes under the shop's photograph of it, and the shop's table of what a teaspoon holds ─── */
 .inside { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7) var(--space-6); padding: var(--space-9) var(--inset) var(--space-8); }
@@ -795,11 +806,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
         <p class="lede" data-t="blends.sunshine.lede"><b>Rayon de Soleil.</b> Écorce d’agrumes, romarin et pin sur un miel d’été léger de trèfle, de pissenlit et de fleurs de pommier.</p>
         <ul class="chips"><li data-t-text="blends.sunshine.plants.citrus"><img src="assets/plants/s/lemon-peel.webp" width="538" height="640" alt="">Écorce d’agrumes</li><li data-t-text="blends.sunshine.plants.rosemary"><img src="assets/plants/s/rosemary-sprig.webp" width="427" height="640" alt="">Romarin</li><li data-t-text="blends.sunshine.plants.pine"><img src="assets/plants/s/pine-cone.webp" width="568" height="640" alt="">Pin</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/rayon-de-soleil-miel-aromatique-bien-etre" data-t="blends.sunshine.shop" data-t-href="url.sunshine">Acheter Rayon de Soleil <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span data-t="blends.price.130g">15&nbsp;$</span></span> <span class="pick" role="group" aria-label="Format du pot" data-t-aria-label="blends.size"><button type="button" aria-pressed="false" data-kind="50" data-price="20&nbsp;$ le trio" data-cups="6" data-shop="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes" data-t-data-price="blends.price.50g" data-t-data-shop="url.trio">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-t-data-price="blends.price.130g" data-price="15&nbsp;$" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-t-data-price="blends.price.260g" data-price="22&nbsp;$" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-t-data-price="blends.price.500g" data-price="35&nbsp;$" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-sunshine" data-t="blends.sunshine.terpenes">8 terpènes</button></p>
-        <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 selon 15 avis Google</a><a href="#shops" data-t="blends.shops">Dans 14 magasins au Québec</a></p>
+        <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins au Québec</span></a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-sunshine"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288" data-t="blends.seal.eight.ring">Huit terpènes · découvrez lesquels ·</textPath></text></svg><b aria-hidden="true">8</b><span class="vh" data-t="blends.seal.eight.label">Huit terpènes&nbsp;: découvrez lesquels</span></button>
-        <dl><div><dt data-t="blends.spec.taste">Goût</dt><dd data-t="blends.sunshine.taste">Vif, frais</dd></div><div><dt data-t="blends.spec.time">Moment</dt><dd data-t="blends.sunshine.time">Matin</dd></div><div><dt data-t="blends.spec.honey">Miel</dt><dd data-t="blends.sunshine.honey">Fleurs sauvages d’été</dd></div><div><dt data-t="blends.spec.makes">Donne</dt><dd data-makes data-t="blends.cups.130g">Environ 15 tasses</dd></div><div><dt data-t="blends.spec.lasts">Dure</dt><dd data-lasts data-t="blends.lasts.130g">Deux semaines à une tasse par jour</dd></div></dl>
+        <dl><div><dt data-t="blends.spec.mood">Ambiance</dt><dd data-t="blends.sunshine.mood">Entraînante</dd></div><div><dt data-t="blends.spec.taste">Goût</dt><dd data-t="blends.sunshine.taste">Vif, frais</dd></div><div><dt data-t="blends.spec.time">Moment</dt><dd data-t="blends.sunshine.time">Matin</dd></div><div><dt data-t="blends.spec.honey">Miel</dt><dd data-t="blends.sunshine.honey">Fleurs sauvages d’été</dd></div><div><dt data-t="blends.spec.makes">Donne</dt><dd><span data-makes data-t="blends.cups.130g">~15 tasses</span><small data-lasts data-t="blends.lasts.130g">2 semaines à 1 tasse/jour</small></dd></div></dl>
       </div>
     </article>
 
@@ -817,11 +828,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
         <p class="lede" data-t="blends.berry.lede"><b>Baie Apaisante.</b> Rose, géranium et verveine sur un miel de fleurs de bleuets sauvages du Saguenay.</p>
         <ul class="chips"><li data-t-text="blends.berry.plants.rose"><img src="assets/plants/s/rosebud.webp" width="577" height="640" alt="">Rose</li><li data-t-text="blends.berry.plants.geranium"><img src="assets/plants/s/geranium.webp" width="613" height="640" alt="">Géranium</li><li data-t-text="blends.berry.plants.verbena"><img src="assets/plants/s/verbena.webp" width="456" height="640" alt="">Verveine</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre" data-t="blends.berry.shop" data-t-href="url.berry">Acheter Baie Apaisante <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span data-t="blends.price.130g">15&nbsp;$</span></span> <span class="pick" role="group" aria-label="Format du pot" data-t-aria-label="blends.size"><button type="button" aria-pressed="false" data-kind="50" data-price="20&nbsp;$ le trio" data-cups="6" data-shop="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes" data-t-data-price="blends.price.50g" data-t-data-shop="url.trio">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-t-data-price="blends.price.130g" data-price="15&nbsp;$" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-t-data-price="blends.price.260g" data-price="22&nbsp;$" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-t-data-price="blends.price.500g" data-price="35&nbsp;$" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-berry" data-t="blends.berry.terpenes">7 terpènes</button></p>
-        <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 selon 15 avis Google</a><a href="#shops" data-t="blends.shops">Dans 14 magasins au Québec</a></p>
+        <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins au Québec</span></a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-berry"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288" data-t="blends.seal.seven.ring">Sept terpènes · découvrez lesquels ·</textPath></text></svg><b aria-hidden="true">7</b><span class="vh" data-t="blends.seal.seven.label">Sept terpènes&nbsp;: découvrez lesquels</span></button>
-        <dl><div><dt data-t="blends.spec.taste">Goût</dt><dd data-t="blends.berry.taste">Doux, floral, fruité</dd></div><div><dt data-t="blends.spec.time">Moment</dt><dd data-t="blends.berry.time">Après-midi</dd></div><div><dt data-t="blends.spec.honey">Miel</dt><dd data-t="blends.berry.honey">Fleurs de bleuets sauvages</dd></div><div><dt data-t="blends.spec.makes">Donne</dt><dd data-makes data-t="blends.cups.130g">Environ 15 tasses</dd></div><div><dt data-t="blends.spec.lasts">Dure</dt><dd data-lasts data-t="blends.lasts.130g">Deux semaines à une tasse par jour</dd></div></dl>
+        <dl><div><dt data-t="blends.spec.mood">Ambiance</dt><dd data-t="blends.berry.mood">Délicate</dd></div><div><dt data-t="blends.spec.taste">Goût</dt><dd data-t="blends.berry.taste">Doux, floral, fruité</dd></div><div><dt data-t="blends.spec.time">Moment</dt><dd data-t="blends.berry.time">Après-midi</dd></div><div><dt data-t="blends.spec.honey">Miel</dt><dd data-t="blends.berry.honey">Fleurs de bleuets sauvages</dd></div><div><dt data-t="blends.spec.makes">Donne</dt><dd><span data-makes data-t="blends.cups.130g">~15 tasses</span><small data-lasts data-t="blends.lasts.130g">2 semaines à 1 tasse/jour</small></dd></div></dl>
       </div>
     </article>
 
@@ -839,11 +850,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
         <p class="lede" data-t="blends.rest.lede"><b>Repos Enraciné.</b> Sapin baumier, houblon et lavande sur un miel de sarrasin foncé.</p>
         <ul class="chips"><li data-t-text="blends.rest.plants.fir"><img src="assets/plants/s/beta-pinene.webp" width="624" height="640" alt="">Sapin baumier</li><li data-t-text="blends.rest.plants.hops"><img src="assets/plants/s/hop-pair.webp" width="613" height="640" alt="">Houblon</li><li data-t-text="blends.rest.plants.lavender"><img src="assets/plants/s/lavender-spike.webp" width="333" height="640" alt="">Lavande</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/repos-enracine" data-t="blends.rest.shop" data-t-href="url.rest">Acheter Repos Enraciné <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span data-t="blends.price.130g">15&nbsp;$</span></span> <span class="pick" role="group" aria-label="Format du pot" data-t-aria-label="blends.size"><button type="button" aria-pressed="false" data-kind="50" data-price="20&nbsp;$ le trio" data-cups="6" data-shop="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes" data-t-data-price="blends.price.50g" data-t-data-shop="url.trio">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-t-data-price="blends.price.130g" data-price="15&nbsp;$" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-t-data-price="blends.price.260g" data-price="22&nbsp;$" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-t-data-price="blends.price.500g" data-price="35&nbsp;$" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-rest" data-t="blends.rest.terpenes">7 terpènes</button></p>
-        <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 selon 15 avis Google</a><a href="#shops" data-t="blends.shops">Dans 14 magasins au Québec</a></p>
+        <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins au Québec</span></a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-rest"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288" data-t="blends.seal.seven.ring">Sept terpènes · découvrez lesquels ·</textPath></text></svg><b aria-hidden="true">7</b><span class="vh" data-t="blends.seal.seven.label">Sept terpènes&nbsp;: découvrez lesquels</span></button>
-        <dl><div><dt data-t="blends.spec.taste">Goût</dt><dd data-t="blends.rest.taste">Foncé, corsé, malté</dd></div><div><dt data-t="blends.spec.time">Moment</dt><dd data-t="blends.rest.time">Soir</dd></div><div><dt data-t="blends.spec.honey">Miel</dt><dd data-t="blends.rest.honey">Sarrasin</dd></div><div><dt data-t="blends.spec.makes">Donne</dt><dd data-makes data-t="blends.cups.130g">Environ 15 tasses</dd></div><div><dt data-t="blends.spec.lasts">Dure</dt><dd data-lasts data-t="blends.lasts.130g">Deux semaines à une tasse par jour</dd></div></dl>
+        <dl><div><dt data-t="blends.spec.mood">Ambiance</dt><dd data-t="blends.rest.mood">Paisible</dd></div><div><dt data-t="blends.spec.taste">Goût</dt><dd data-t="blends.rest.taste">Foncé, corsé, malté</dd></div><div><dt data-t="blends.spec.time">Moment</dt><dd data-t="blends.rest.time">Soir</dd></div><div><dt data-t="blends.spec.honey">Miel</dt><dd data-t="blends.rest.honey">Sarrasin</dd></div><div><dt data-t="blends.spec.makes">Donne</dt><dd><span data-makes data-t="blends.cups.130g">~15 tasses</span><small data-lasts data-t="blends.lasts.130g">2 semaines à 1 tasse/jour</small></dd></div></dl>
       </div>
     </article>
 
@@ -1088,13 +1099,14 @@ a.pot:hover img { translate: 0 -0.25rem; }
 
 <section class="voices" id="voices" data-mast="day">
   <div class="stage">
-    <header><h2 class="rise" data-t="voices.title">Ce qu’on en dit</h2><p class="fine" data-t="voices.intro">Les 15 avis Google de la boutique ont une moyenne de 5,0. Quatre sont cités ici&nbsp;: trois tels que Google les affichait le 7 décembre 2026, un tel que le site de la boutique le cite. <a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener">Tous les avis sur Google</a></p></header>
+    <header><h2 class="rise" data-t="voices.title">Ce qu’on en dit</h2><p class="fine" data-t="voices.intro">Les 15 avis Google de la boutique ont une moyenne de 5,0. Quatre sont cités ici&nbsp;: trois tels que Google les affichait le 7 décembre 2026, un tel que le site de la boutique le cite.</p></header>
     <ul class="cards">
       <li style="--card: var(--field-hops)"><article class="voice"><header><i class="face" aria-hidden="true">Z</i><b>Zaché Hall</b><p><span class="stars" role="img" aria-label="5 étoiles sur 5" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">il y a un an</span></p></header><blockquote lang="en"><p>This is a high quality product. Purchased and tried all three flavours. I have them with green tea. The base honeys taste delicious and of high quality. The terpenes add to the natural flavour of the honeys without being overbearing or out of place.</p></blockquote><footer><a href="https://share.google/E8MCotH976yIQSajv" target="_blank" rel="noopener" data-t="voices.source">Avis Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
       <li style="--card: var(--field-lemon)"><article class="voice"><header><i class="face" aria-hidden="true">J</i><b>Jeen Kirwen</b><p><span class="stars" role="img" aria-label="5 étoiles sur 5" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">il y a un an</span></p></header><blockquote lang="en"><p>I love these products! Original and well done. I like the variety and am able to choose in the moment. The taste is marvellous.</p></blockquote><footer><a href="https://share.google/sVGPTjC1zPgEMN6HH" target="_blank" rel="noopener" data-t="voices.source">Avis Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
       <li style="--card: var(--field-spice)"><article class="voice"><header><i class="face" aria-hidden="true">P</i><b>Paul Weldon</b><p><span class="stars" role="img" aria-label="5 étoiles sur 5" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">il y a un an</span></p></header><blockquote lang="en"><p>Great product I highly recommend it thx high forest</p></blockquote><footer><a href="https://share.google/joWk21vIVCfpk4vGG" target="_blank" rel="noopener" data-t="voices.source">Avis Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
       <li style="--card: var(--field-lavender)" lang="fr"><article class="voice"><header><i class="face" aria-hidden="true">H</i><b>Hélène</b><p><span class="stars" role="img" aria-label="5 étoiles sur 5" data-t-aria-label="voices.stars">★★★★★</span></p></header><blockquote><p>Des produits authentiques exceptionnels je recommande les 3 pour tous 😊</p></blockquote><footer><a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener">Avis Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
     </ul>
+    <p class="act"><a class="btn line" href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener" data-t="voices.all">Les 15 avis sur Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></p>
   </div>
 </section>
 
@@ -1103,7 +1115,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <ul>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#strike)"><path d="M12 16c-1.5-3.6-1.5-8 0-11.5 1.5 3.5 1.5 7.9 0 11.5zM12 16c-3-1.6-5.4-4.6-6.4-8 3.3 1.3 5.7 4.3 6.4 8zM12 16c3-1.6 5.4-4.6 6.4-8-3.3 1.3-5.7 4.3-6.4 8zM12 16c-2.6.9-5.4.6-7.6-.8 2.5-1.2 5.4-.9 7.6.8zM12 16c2.6.9 5.4.6 7.6-.8-2.5-1.2-5.4-.9-7.6.8zM12 16v4.5"/></g><path d="M4.5 3.5l15 17"/></svg><b data-t="not.cannabis.title">Pas du cannabis</b><p data-t="not.cannabis.text">Ni cannabis, ni THC, ni CBD, et rien d’intoxicant. Les terpènes sont présents dans l’ensemble du monde végétal.</p></li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#strike)"><g transform="rotate(-45 12 12)"><rect x="3.4" y="8.2" width="17.2" height="7.6" rx="3.8"/><path d="M12 8.2v7.6"/></g></g><path d="M4.5 3.5l15 17"/></svg><b data-t="not.supplement.title">Pas un supplément</b><p data-t="not.supplement.text">Un aliment&nbsp;: du miel pour la tasse, pris pour son goût. Ni un remède ni une aide au sommeil.</p></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#strike)"><path d="M10.5 6.4c0-1.8.5-3 1.5-3s1.5 1.2 1.5 3M8.5 6.4h7v2.2h-7zM9.2 8.6l-.9 2.4v7.2a2.3 2.3 0 0 0 2.3 2.3h2.8a2.3 2.3 0 0 0 2.3-2.3V11l-.9-2.4M10.7 13.2h2.6M10.7 16.4h2.6"/></g><path d="M4.5 3.5l15 17"/></svg><b data-t="not.infants.title">Pas pour les bébés</b><p data-t="not.infants.text">Ne donnez jamais de miel à un enfant de moins de 12 mois. Si vous êtes enceinte, consultez votre professionnel de la santé avant de consommer du miel non pasteurisé. Si vous êtes allergique au miel, aux produits de la ruche ou à une plante indiquée sur l’étiquette, lisez d’abord la liste des ingrédients.</p></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#strike)"><path d="M10.5 6.4c0-1.8.5-3 1.5-3s1.5 1.2 1.5 3M8.5 6.4h7v2.2h-7zM9.2 8.6l-.9 2.4v7.2a2.3 2.3 0 0 0 2.3 2.3h2.8a2.3 2.3 0 0 0 2.3-2.3V11l-.9-2.4M10.7 13.2h2.6M10.7 16.4h2.6"/></g><path d="M4.5 3.5l15 17"/></svg><b data-t="not.infants.title">Pas pour les bébés</b><p data-t="not.infants.text">Jamais avant 12 mois. Enceinte&nbsp;: consultez votre professionnel de la santé au sujet du miel non pasteurisé. Allergique au miel, aux produits de la ruche ou à une plante indiquée sur l’étiquette&nbsp;: lisez d’abord les ingrédients.</p></li>
   </ul>
 </section>
 
@@ -1159,10 +1171,10 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="copy">
     <h2 class="rise" id="jars-h" data-t="jars.title">Trois mélanges, quatre pots</h2>
     <dl class="sizes">
-      <div><dt>50&nbsp;g</dt><dd data-t="jars.cups.50g">Environ 6 tasses</dd><dd data-t="jars.price.50g">En trio&nbsp;: trois pour 20&nbsp;$</dd></div>
-      <div><dt>130&nbsp;g</dt><dd data-t="jars.cups.130g">Environ 15 tasses&nbsp;: deux semaines à une tasse par jour</dd><dd data-t="jars.price.130g">15&nbsp;$ · trois pour 35&nbsp;$</dd></div>
-      <div><dt>260&nbsp;g</dt><dd data-t="jars.cups.260g">Environ 30 tasses&nbsp;: un mois</dd><dd data-t="jars.price.260g">22&nbsp;$ · trois pour 55&nbsp;$</dd></div>
-      <div><dt>500&nbsp;g</dt><dd data-t="jars.cups.500g">Environ 60 tasses&nbsp;: deux mois</dd><dd data-t="blends.price.500g">35&nbsp;$</dd></div>
+      <div><dt>50&nbsp;g</dt><dd data-t="jars.cups.50g">~6 tasses</dd><dd data-t="jars.price.50g">En trio&nbsp;: trois pour 20&nbsp;$</dd></div>
+      <div><dt>130&nbsp;g</dt><dd data-t="jars.cups.130g">~15 tasses · 2 semaines à 1 tasse/jour</dd><dd data-t="jars.price.130g">15&nbsp;$ · trois pour 35&nbsp;$</dd></div>
+      <div><dt>260&nbsp;g</dt><dd data-t="jars.cups.260g">~30 tasses · 1 mois</dd><dd data-t="jars.price.260g">22&nbsp;$ · trois pour 55&nbsp;$</dd></div>
+      <div><dt>500&nbsp;g</dt><dd data-t="jars.cups.500g">~60 tasses · 2 mois</dd><dd data-t="blends.price.500g">35&nbsp;$</dd></div>
     </dl>
     <p class="act"><a class="btn" href="https://highforest.ca/fr/boutique-miel-infuse-aux-terpenes" data-t="jars.choose" data-t-href="url.store">Choisir un pot <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
   </div>
@@ -1170,9 +1182,9 @@ a.pot:hover img { translate: 0 -0.25rem; }
 </section>
 
 <section class="shops" id="shops" aria-labelledby="shops-h" data-mast="day">
-  <figure class="map"><div class="land" role="region" aria-label="Carte des 14 magasins" data-t-aria-label="shops.map.label"></div></figure>
+  <figure class="map"><div class="land" role="region" aria-label="Carte des magasins" data-t-aria-label="shops.map.label"></div></figure>
   <div class="list">
-  <h2 class="rise" id="shops-h" data-t="shops.title">14 magasins au Québec</h2>
+  <h2 class="rise" id="shops-h" data-t="shops.title"><span class="w"><span :text="shops">14</span></span> magasins au Québec</h2>
   <p data-t="shops.intro">La liste de la boutique, lue le 7 décembre 2026. Un nom montre le magasin sur la carte&nbsp;; la boutique tient aussi <a href="https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg" target="_blank" rel="noopener">sa propre carte</a>.</p>
   <div class="regions">
     <div class="region">
@@ -1221,7 +1233,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
     <details name="q"><summary data-t="ask.cups.q">Combien de tasses par pot&nbsp;?</summary><p data-t="ask.cups.a">Environ 15 dans un pot de 130&nbsp;g, à une cuillère à thé comble par tasse&nbsp;: deux semaines à une tasse par jour. Environ 30 dans un pot de 260&nbsp;g, un mois&nbsp;; environ 60 dans un pot de 500&nbsp;g, deux mois. Le tableau de la valeur nutritive compte une cuillère à thé pour 7&nbsp;g&nbsp;: 20 Calories, 6&nbsp;g de sucres.</p></details>
     <details name="q"><summary data-t="ask.keep.q">Comment le conserver&nbsp;?</summary><p data-t="ask.keep.a">Dans une armoire, couvercle fermé, pas au réfrigérateur. Un miel cristallisé n’est pas gâté&nbsp;: déposez le pot fermé dans de l’eau chaude, à environ 40&nbsp;°C (104&nbsp;°F) et jamais plus de 50&nbsp;°C (122&nbsp;°F), jusqu’à ce qu’il redevienne liquide. Il est meilleur avant trois ans après sa fabrication.</p></details>
     <details name="q"><summary data-t="ask.shipping.q">Livraison et retours&nbsp;?</summary><p data-t="ask.shipping.a">La livraison se fait au Canada et elle est gratuite pour les commandes de 100&nbsp;$ et plus&nbsp;; en deçà, ses frais et le délai de livraison sont indiqués au moment du paiement. Les pots non ouverts peuvent être retournés dans les 30 jours pour un remboursement. Une commande qui arrive endommagée ou incorrecte est corrigée si vous nous écrivez dans les 30 jours.</p></details>
-    <details name="q"><summary data-t="ask.shops.q">Puis-je l’acheter en magasin&nbsp;?</summary><p data-t="ask.shops.a">Oui, dans 14 magasins au Québec&nbsp;: à Montréal, dans les Cantons-de-l’Est, à Sherbrooke et dans les Laurentides. <a href="#shops">En voici la liste</a>.</p></details>
+    <details name="q"><summary data-t="ask.shops.q">Puis-je l’acheter en magasin&nbsp;?</summary><p data-t="ask.shops.a">Oui, dans <b class="n" :text="shops">14</b> magasins au Québec&nbsp;: à Montréal, dans les Cantons-de-l’Est, à Sherbrooke et dans les Laurentides. <a href="#shops">En voici la liste</a>.</p></details>
   </div>
 </section>
 
@@ -1241,9 +1253,9 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="shelf">
   <svg class="ribbon" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 190C150 60 330 290 600 170S1010 60 1240 170"/></svg>
   <ul class="row">
-    <li><a href="https://highforest.ca/rayon-de-soleil-miel-aromatique-bien-etre" data-t-href="url.sunshine"><img src="assets/jars/photo/sunshine.webp" width="1200" height="989" data-jar="sunshine" alt="Pot de miel Rayon de Soleil" data-t-alt="blends.sunshine.jar" loading="lazy"><b data-t="names.sunshine">Rayon de Soleil</b><span data-t="trio.row.sunshine">Matin</span></a></li>
-    <li><a href="https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre" data-t-href="url.berry"><img src="assets/jars/photo/soothing-berry.webp" width="1200" height="989" data-jar="soothing-berry" alt="Pot de miel Baie Apaisante" data-t-alt="blends.berry.jar" loading="lazy"><b data-t="names.berry">Baie Apaisante</b><span data-t="trio.row.berry">Après-midi</span></a></li>
-    <li><a href="https://highforest.ca/repos-enracine" data-t-href="url.rest"><img src="assets/jars/photo/grounding-rest.webp" width="1200" height="989" data-jar="grounding-rest" alt="Pot de miel Repos Enraciné" data-t-alt="blends.rest.jar" loading="lazy"><b data-t="names.rest">Repos Enraciné</b><span data-t="trio.row.rest">Soir</span></a></li>
+    <li><a href="https://highforest.ca/rayon-de-soleil-miel-aromatique-bien-etre" data-t-href="url.sunshine"><img src="assets/jars/photo/sunshine.webp" width="1200" height="989" data-jar="sunshine" alt="Pot de miel Rayon de Soleil" data-t-alt="blends.sunshine.jar" loading="lazy"><b data-t="names.sunshine">Rayon de Soleil</b><span data-t="trio.row.sunshine">Matin · entraînant</span></a></li>
+    <li><a href="https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre" data-t-href="url.berry"><img src="assets/jars/photo/soothing-berry.webp" width="1200" height="989" data-jar="soothing-berry" alt="Pot de miel Baie Apaisante" data-t-alt="blends.berry.jar" loading="lazy"><b data-t="names.berry">Baie Apaisante</b><span data-t="trio.row.berry">Après-midi · délicat</span></a></li>
+    <li><a href="https://highforest.ca/repos-enracine" data-t-href="url.rest"><img src="assets/jars/photo/grounding-rest.webp" width="1200" height="989" data-jar="grounding-rest" alt="Pot de miel Repos Enraciné" data-t-alt="blends.rest.jar" loading="lazy"><b data-t="names.rest">Repos Enraciné</b><span data-t="trio.row.rest">Soir · paisible</span></a></li>
   </ul>
   </div>
   <div class="deal">
@@ -1254,7 +1266,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <div data-kind="260"><dt>3 × 260&nbsp;g</dt><dd data-t="trio.note.260g">11&nbsp;$ de moins que trois pots à l’unité</dd><dd data-t="trio.price.260g">55&nbsp;$</dd></div>
     </dl>
   </div>
-  <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 selon 15 avis Google</a><a href="#shops" data-t="blends.shops">Dans 14 magasins au Québec</a></p>
+  <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins au Québec</span></a></p>
   <p class="act"><a class="btn" href="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes" data-t="trio.get" data-t-href="url.trio">Prendre les trois <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
   <p class="fine" data-t="trio.fine">Livraison au Canada&nbsp;: gratuite pour les commandes de 100&nbsp;$ et plus&nbsp;; en deçà, ses frais sont indiqués au moment du paiement. Les pots non ouverts peuvent être retournés dans les 30 jours.</p>
 </section>
@@ -1274,11 +1286,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <script type="application/json" id="words">
 {
   "blends": {
-    "makes": "Environ {n} tasses",
+    "makes": "~{n} tasses",
     "lasts": {
-      "130g": "Deux semaines à une tasse par jour",
-      "260g": "Un mois à une tasse par jour",
-      "500g": "Deux mois à une tasse par jour"
+      "130g": "2 semaines à 1 tasse/jour",
+      "260g": "1 mois à 1 tasse/jour",
+      "500g": "2 mois à 1 tasse/jour"
     },
     "weight": "{g}\u00a0g,"
   },
@@ -1304,6 +1316,14 @@ a.pot:hover img { translate: 0 -0.25rem; }
     "subject": "Depuis le site\u00a0: {name}"
   }
 }
+</script>
+<script type="module">
+// The shops are counted from their list, the one place a shop is added: where the page's text names the count (:text="shops") the
+// number is written from the list as it is (sprae, assets/vendor/sprae.js). The number stands in the text already, written there
+// from the same list by `python3 tools/lang.py count`, so the page reads right where this script does not run.
+import sprae from './assets/vendor/sprae.js'
+const counted = { shops: document.querySelectorAll('.shops li[data-at]').length }
+for (const el of document.querySelectorAll('[\\:text]')) sprae(el, counted)
 </script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
@@ -1492,7 +1512,7 @@ const live = async () => {
   // a heading's words, each in a slot of its own to rise out of; `lines` counts which line a word has landed on
   for (const el of $$('.rise')) for (const node of [...el.childNodes]) if (node.nodeType === 3 && node.data.trim()) {
     const words = node.data.trim().split(/\s+/).map(w => Object.assign(document.createElement('span'), { className: 'w', innerHTML: `<span>${w}</span>` }))
-    node.replaceWith(...words.flatMap((w, i) => i ? [' ', w] : [w]))
+    node.replaceWith(...(/^\s/.test(node.data) ? [' '] : []), ...words.flatMap((w, i) => i ? [' ', w] : [w]), ...(/\s$/.test(node.data) ? [' '] : []))      // the space between these words and an element beside them is kept (a number the page counts stands in a slot of its own)
   }
   const lines = () => { for (const el of $$('.rise')) { let top, l = -1; for (const w of $$('.w', el)) { if (w.offsetTop !== top) { top = w.offsetTop; l++ } w.style.setProperty('--l', l) } } }
 
@@ -1555,7 +1575,9 @@ const live = async () => {
 
   // where a blend's things stand on the stage: where the page's first line ends, over this blend's heading; and what stands before the
   // jar (the plants in front of it and the words), each where it is, for the honey's edge and the wood's circle to cut it by
-  const footing = s => { s.lead = $('.copy', s.el).offsetTop - 10; s.fore = [s.front, ...$$('.copy, .spec', s.el)].map(el => ({ el, x: el.offsetLeft, y: el.offsetTop })) }
+  // a stage too low for all of a blend's words lets go of its notes, and if that is not enough of the two figures at its foot
+  const trim = c => { const proof = $('.proof', c), over = () => proof.offsetParent && proof.getBoundingClientRect().bottom > c.getBoundingClientRect().bottom + 1; c.classList.remove('tight', 'bare'); for (const k of ['tight', 'bare']) if (over()) c.classList.add(k) }
+  const footing = s => { trim($('.copy', s.el)); s.lead = $('.copy', s.el).offsetTop - 10; s.fore = [s.front, ...$$('.copy, .spec', s.el)].map(el => ({ el, x: el.offsetLeft, y: el.offsetTop })) }
   const measure = () => {
     W = stage.clientWidth; H = stage.clientHeight
     paint?.size(W, H, min(devicePixelRatio, 2))
@@ -1751,8 +1773,9 @@ const live = async () => {
     press(g)
     for (const el of sold) { el.firstChild.textContent = spell(T.blends.weight, { g }) + ' '; el.lastChild.textContent = b.dataset.price }
     for (const el of makes) el.textContent = spell(T.blends.makes, { n: b.dataset.cups })
-    for (const el of lasts) { const t = T.blends.lasts[g + 'g']; el.parentNode.hidden = !t; if (t) el.textContent = t }
+    for (const el of lasts) { const t = T.blends.lasts[g + 'g']; el.hidden = !t; if (t) el.textContent = t }
     for (const [a, own] of shops) a.href = b.dataset.shop ?? own
+    for (const c of $$('.slide .copy')) trim(c)                           // a price that runs to another line may take the room the notes had
   }
   tell(kind)
   // the other sizes' pictures are fetched and read as a hand comes to the size keys (a pointer over them, a finger down, the Tab key):

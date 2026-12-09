@@ -16,6 +16,9 @@ A key may stand on several elements whose text is the same: it is translated onc
                                         (an older en.json) and en.json; a page with no older file there is pushed whole
   python3 tools/lang.py build           page + content/fr.json -> fr.html
   python3 tools/lang.py check           text a reader meets that has no key; keys fr.json lacks, or has and the page has not
+  python3 tools/lang.py count           the numbers the page counts from itself, written where its text names them (:text="shops"),
+                                        in the page and in fr.json: the list of shops is the one place a shop is added. Run it
+                                        before pull; the page's own script counts the same again in the browser (sprae)
 
 A value in the JSON files is written as the page has it: HTML for an element's content (its tags kept), the raw value of an attribute,
 &nbsp; for a non-breaking space everywhere (in the words block too), and {name} where the script puts a number or a name.
@@ -366,6 +369,37 @@ def french(page, wrong):
     return fr, [k for k in en if k not in fr], [k for k in fr if k not in en], errors, warnings
 
 
+# ─── what a page counts from itself ───
+
+COUNTED = re.compile(r'(:text="(\w+)"[^<>]*>)[^<]*')      # within one tag: the page's script names the attribute too, in a comment
+
+
+def counts(src):
+    """The numbers a page's text asks for by name, counted from the page: the shops are the entries of its list"""
+    return {'shops': len(re.findall(r'<li\s[^>]*\bdata-at=', src))}
+
+
+def counted(text, n):
+    """`text` with each number it names (`<b :text="shops">14</b>`) as `n` has it; a name `n` has nothing for is left as it stands"""
+    return COUNTED.sub(lambda m: m.group(1) + str(n[m.group(2)]) if n.get(m.group(2)) else m.group(0), text)
+
+
+def count():
+    n, wrong = {}, []
+
+    def change(src):
+        n.update(counts(src))
+        return counted(src, n)
+
+    wrote = write_page(change)
+    fr = load(FR, wrong) if FR.exists() else {}
+    new = {k: counted(v, n) for k, v in fr.items()}
+    if new != fr and not wrong:
+        write(FR, dump(new))
+    say('Files that cannot be read', wrong)
+    print(f'{name(PAGE)}: {", ".join(f"{v} {k}" for k, v in n.items() if v) or "nothing counted"}' + ('' if wrote or new != fr else ', as written'))
+
+
 # ─── text the page shows without a key ───
 
 def fits(n, simple):
@@ -499,6 +533,8 @@ def check():
     bad += say('Keys fr.json lacks', missing)
     bad += say('Keys in fr.json the page does not have', unknown)
     bad += say('French that would break the page', errors)
+    n = counts(PAGE.read_text('utf-8'))
+    bad += say('Numbers that are not what the page counts (run count)', [k for k, v in list(have.items()) + [(f'{k} in {FR.name}', v) for k, v in fr.items()] if counted(v, n) != v])
     bad += say('Files that cannot be read', wrong)
     say('To look at', warnings)
     print(f'{name(PAGE)}: {len(have)} keys' + ('' if bad else ': nothing to report'))
@@ -508,7 +544,7 @@ def check():
 if __name__ == '__main__':
     args = sys.argv[1:]
     base = args[args.index('--base') + 1] if '--base' in args else None
-    run = {'pull': pull, 'push': lambda: push(base), 'build': build, 'check': check}.get(args[0] if args else '') or sys.exit(__doc__)
+    run = {'pull': pull, 'push': lambda: push(base), 'build': build, 'check': check, 'count': count}.get(args[0] if args else '') or sys.exit(__doc__)
     bad = 0
     for names in SITE:
         PAGE, FRENCH, EN, FR = (ROOT / n for n in names)

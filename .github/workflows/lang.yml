@@ -32,6 +32,7 @@ jobs:
             base="--base $was"
           fi
           python3 tools/lang.py push $base
+          python3 tools/lang.py count              # the shops counted from their list, written where the text names the count
           python3 tools/lang.py pull
           python3 tools/lang.py build || true      # a key fr.json lacks keeps its English on the French page; the last step says so
       - name: Commit what changed, in the name of whoever pushed the edit
@@ -39,7 +40,7 @@ jobs:
           WHO: ${{ github.event.pusher.name }}
           MAIL: ${{ github.event.pusher.email }}
         run: |
-          git add index.html fr.html content/en.json
+          git add index.html fr.html content/en.json content/fr.json
           [ -f recipes/index.html ] && git add recipes/index.html recipes/fr.html content/recipes.en.json
           git diff --cached --quiet && exit 0
           git -c user.name="$WHO" -c user.email="$MAIL" commit -q -m 'The pages from their words: the English pages, their words in content/, and the French pages built from them'

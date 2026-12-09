@@ -54,7 +54,8 @@
       "terpenes": "8 terpènes",
       "taste": "Vif, frais",
       "time": "Matin",
-      "honey": "Fleurs sauvages d’été"
+      "honey": "Fleurs sauvages d’été",
+      "mood": "Entraînante"
     },
     "price": {
       "130g": "15&nbsp;$",
@@ -63,7 +64,7 @@
       "500g": "35&nbsp;$"
     },
     "size": "Format du pot",
-    "proof": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> 5,0 selon 15 avis Google",
+    "proof": "<b>5,0</b><span><span class=\"stars\" aria-hidden=\"true\">★★★★★</span> 15 avis Google</span>",
     "seal": {
       "eight": {
         "ring": "Huit terpènes · découvrez lesquels ·",
@@ -79,10 +80,10 @@
       "time": "Moment",
       "honey": "Miel",
       "makes": "Donne",
-      "lasts": "Dure"
+      "mood": "Ambiance"
     },
     "cups": {
-      "130g": "Environ 15 tasses"
+      "130g": "~15 tasses"
     },
     "berry": {
       "nameSize": "--n: 9",
@@ -99,7 +100,8 @@
       "terpenes": "7 terpènes",
       "taste": "Doux, floral, fruité",
       "time": "Après-midi",
-      "honey": "Fleurs de bleuets sauvages"
+      "honey": "Fleurs de bleuets sauvages",
+      "mood": "Délicate"
     },
     "rest": {
       "nameSize": "--n: 8",
@@ -116,7 +118,8 @@
       "terpenes": "7 terpènes",
       "taste": "Foncé, corsé, malté",
       "time": "Soir",
-      "honey": "Sarrasin"
+      "honey": "Sarrasin",
+      "mood": "Paisible"
     },
     "intro": {
       "title": "Miel infusé aux terpènes",
@@ -132,14 +135,14 @@
     },
     "prev": "Mélange précédent",
     "next": "Mélange suivant",
-    "makes": "Environ {n} tasses",
+    "makes": "~{n} tasses",
     "weight": "{g}&nbsp;g,",
     "lasts": {
-      "130g": "Deux semaines à une tasse par jour",
-      "260g": "Un mois à une tasse par jour",
-      "500g": "Deux mois à une tasse par jour"
+      "130g": "2 semaines à 1 tasse/jour",
+      "260g": "1 mois à 1 tasse/jour",
+      "500g": "2 mois à 1 tasse/jour"
     },
-    "shops": "Dans 14 magasins au Québec"
+    "shops": "<b :text=\"shops\">14</b><span>magasins au Québec</span>"
   },
   "sheets": {
     "sunshine": {
@@ -305,12 +308,13 @@
   },
   "voices": {
     "title": "Ce qu’on en dit",
-    "intro": "Les 15 avis Google de la boutique ont une moyenne de 5,0. Quatre sont cités ici&nbsp;: trois tels que Google les affichait le 7 décembre 2026, un tel que le site de la boutique le cite. <a href=\"https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1\" target=\"_blank\" rel=\"noopener\">Tous les avis sur Google</a>",
+    "intro": "Les 15 avis Google de la boutique ont une moyenne de 5,0. Quatre sont cités ici&nbsp;: trois tels que Google les affichait le 7 décembre 2026, un tel que le site de la boutique le cite.",
     "stars": "5 étoiles sur 5",
     "ago": {
       "year": "il y a un an"
     },
-    "source": "Avis Google <svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M3 1h6v6M9 1 1 9\"/></svg>"
+    "source": "Avis Google <svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M3 1h6v6M9 1 1 9\"/></svg>",
+    "all": "Les 15 avis sur Google <svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M3 1h6v6M9 1 1 9\"/></svg>"
   },
   "not": {
     "title": "Ce qu’il n’est pas",
@@ -324,7 +328,7 @@
     },
     "infants": {
       "title": "Pas pour les bébés",
-      "text": "Ne donnez jamais de miel à un enfant de moins de 12 mois. Si vous êtes enceinte, consultez votre professionnel de la santé avant de consommer du miel non pasteurisé. Si vous êtes allergique au miel, aux produits de la ruche ou à une plante indiquée sur l’étiquette, lisez d’abord la liste des ingrédients."
+      "text": "Jamais avant 12 mois. Enceinte&nbsp;: consultez votre professionnel de la santé au sujet du miel non pasteurisé. Allergique au miel, aux produits de la ruche ou à une plante indiquée sur l’étiquette&nbsp;: lisez d’abord les ingrédients."
     }
   },
   "inside": {
@@ -367,21 +371,21 @@
     "choose": "Choisir un pot <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
     "photo": "Douze pots de miel High Forest&nbsp;: chacun des trois mélanges en pots de 50&nbsp;g, 130&nbsp;g, 260&nbsp;g et 500&nbsp;g",
     "cups": {
-      "50g": "Environ 6 tasses",
-      "130g": "Environ 15 tasses&nbsp;: deux semaines à une tasse par jour",
-      "260g": "Environ 30 tasses&nbsp;: un mois",
-      "500g": "Environ 60 tasses&nbsp;: deux mois"
+      "50g": "~6 tasses",
+      "130g": "~15 tasses · 2 semaines à 1 tasse/jour",
+      "260g": "~30 tasses · 1 mois",
+      "500g": "~60 tasses · 2 mois"
     }
   },
   "shops": {
     "map": {
-      "label": "Carte des 14 magasins",
+      "label": "Carte des magasins",
       "zoomIn": "Zoom avant",
       "zoomOut": "Zoom arrière",
       "close": "Fermer",
       "credit": "© les contributeurs d’<a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
     },
-    "title": "14 magasins au Québec",
+    "title": "<span class=\"w\"><span :text=\"shops\">14</span></span> magasins au Québec",
     "intro": "La liste de la boutique, lue le 7 décembre 2026. Un nom montre le magasin sur la carte&nbsp;; la boutique tient aussi <a href=\"https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg\" target=\"_blank\" rel=\"noopener\">sa propre carte</a>.",
     "site": "Site web",
     "phoneExt": "450-534-1671, poste 800",
@@ -414,7 +418,7 @@
     },
     "shops": {
       "q": "Puis-je l’acheter en magasin&nbsp;?",
-      "a": "Oui, dans 14 magasins au Québec&nbsp;: à Montréal, dans les Cantons-de-l’Est, à Sherbrooke et dans les Laurentides. <a href=\"#shops\">En voici la liste</a>."
+      "a": "Oui, dans <b class=\"n\" :text=\"shops\">14</b> magasins au Québec&nbsp;: à Montréal, dans les Cantons-de-l’Est, à Sherbrooke et dans les Laurentides. <a href=\"#shops\">En voici la liste</a>."
     }
   },
   "write": {
@@ -430,9 +434,9 @@
   "trio": {
     "title": "Prenez les trois",
     "row": {
-      "sunshine": "Matin",
-      "berry": "Après-midi",
-      "rest": "Soir"
+      "sunshine": "Matin · entraînant",
+      "berry": "Après-midi · délicat",
+      "rest": "Soir · paisible"
     },
     "label": "Le trio&nbsp;: un pot de chaque mélange",
     "note": {

@@ -52,6 +52,7 @@
       },
       "shop": "Shop Sunshine <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
       "terpenes": "8 terpenes",
+      "mood": "Lively",
       "taste": "Bright, fresh",
       "time": "Morning",
       "honey": "Summer wildflower"
@@ -63,8 +64,8 @@
       "500g": "CA$35"
     },
     "size": "Jar size",
-    "proof": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> 5.0 from 15 Google reviews",
-    "shops": "In 14 Quebec shops",
+    "proof": "<b>5.0</b><span><span class=\"stars\" aria-hidden=\"true\">★★★★★</span> 15 Google reviews</span>",
+    "shops": "<b :text=\"shops\">14</b><span>Quebec shops</span>",
     "seal": {
       "eight": {
         "ring": "Eight terpenes · see which they are ·",
@@ -76,19 +77,19 @@
       }
     },
     "spec": {
+      "mood": "Mood",
       "taste": "Taste",
       "time": "Time",
       "honey": "Honey",
-      "makes": "Makes",
-      "lasts": "Lasts"
+      "makes": "Makes"
     },
     "cups": {
-      "130g": "About 15 cups"
+      "130g": "~15 cups"
     },
     "lasts": {
-      "130g": "Two weeks at a cup a day",
-      "260g": "A month at a cup a day",
-      "500g": "Two months at a cup a day"
+      "130g": "2 weeks at 1 cup/day",
+      "260g": "1 month at 1 cup/day",
+      "500g": "2 months at 1 cup/day"
     },
     "berry": {
       "nameSize": "--n: 8",
@@ -103,6 +104,7 @@
       },
       "shop": "Shop Soothing Berry <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
       "terpenes": "7 terpenes",
+      "mood": "Gentle",
       "taste": "Soft, floral, fruity",
       "time": "Afternoon",
       "honey": "Wild blueberry blossom"
@@ -120,6 +122,7 @@
       },
       "shop": "Shop Grounding Rest <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
       "terpenes": "7 terpenes",
+      "mood": "Quiet",
       "taste": "Dark, robust, malty",
       "time": "Evening",
       "honey": "Buckwheat"
@@ -138,7 +141,7 @@
     },
     "prev": "Previous blend",
     "next": "Next blend",
-    "makes": "About {n} cups",
+    "makes": "~{n} cups",
     "weight": "{g}&nbsp;g,"
   },
   "sheets": {
@@ -325,12 +328,13 @@
   },
   "voices": {
     "title": "What people say",
-    "intro": "The shop’s 15 Google reviews average 5.0. Four are quoted here: three as Google showed them on 7 December 2026, one as the shop’s own site quotes it. <a href=\"https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1\" target=\"_blank\" rel=\"noopener\">All of them on Google</a>",
+    "intro": "The shop’s 15 Google reviews average 5.0. Four are quoted here: three as Google showed them on 7 December 2026, one as the shop’s own site quotes it.",
     "stars": "5 out of 5 stars",
     "ago": {
       "year": "a year ago"
     },
-    "source": "Google review <svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M3 1h6v6M9 1 1 9\"/></svg>"
+    "source": "Google review <svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M3 1h6v6M9 1 1 9\"/></svg>",
+    "all": "All 15 reviews on Google <svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M3 1h6v6M9 1 1 9\"/></svg>"
   },
   "not": {
     "title": "What it is not",
@@ -344,7 +348,7 @@
     },
     "infants": {
       "title": "Not for infants",
-      "text": "Never give honey to a child under 12 months. If you are pregnant, ask your healthcare provider before taking unpasteurized honey. If you are allergic to honey, bee products or a botanical on the label, read the ingredient list first."
+      "text": "Never under 12 months. Pregnant: ask your healthcare provider about unpasteurized honey. Allergic to honey, bee products or a botanical on the label: read the ingredients first."
     }
   },
   "inside": {
@@ -380,10 +384,10 @@
   "jars": {
     "title": "Three blends, four jars",
     "cups": {
-      "50g": "About 6 cups",
-      "130g": "About 15 cups: two weeks at a cup a day",
-      "260g": "About 30 cups: a month",
-      "500g": "About 60 cups: two months"
+      "50g": "~6 cups",
+      "130g": "~15 cups · 2 weeks at 1 cup/day",
+      "260g": "~30 cups · 1 month",
+      "500g": "~60 cups · 2 months"
     },
     "price": {
       "50g": "In the trio: three for CA$20",
@@ -395,13 +399,13 @@
   },
   "shops": {
     "map": {
-      "label": "Map of the 14 shops",
+      "label": "Map of the shops",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
       "close": "Close popup",
       "credit": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"
     },
-    "title": "In 14 shops in Quebec",
+    "title": "In <span class=\"w\"><span :text=\"shops\">14</span></span> shops in Quebec",
     "intro": "The shop's own list, read on 7 December 2026. A name shows the shop on the map; the shop keeps <a href=\"https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg\" target=\"_blank\" rel=\"noopener\">a map of its own</a>.",
     "site": "Website",
     "phoneExt": "450-534-1671 ext. 800",
@@ -434,7 +438,7 @@
     },
     "shops": {
       "q": "Can I buy it in a shop?",
-      "a": "Yes, in 14 shops in Quebec: in Montréal, the Eastern Townships, Sherbrooke and the Laurentians. <a href=\"#shops\">The list of them</a>."
+      "a": "Yes, in <b class=\"n\" :text=\"shops\">14</b> shops in Quebec: in Montréal, the Eastern Townships, Sherbrooke and the Laurentians. <a href=\"#shops\">The list of them</a>."
     }
   },
   "write": {
@@ -450,9 +454,9 @@
   "trio": {
     "title": "Get all three",
     "row": {
-      "sunshine": "Morning",
-      "berry": "Afternoon",
-      "rest": "Evening"
+      "sunshine": "Morning · lively",
+      "berry": "Afternoon · gentle",
+      "rest": "Evening · quiet"
     },
     "label": "The trio: one jar of each blend",
     "note": {
