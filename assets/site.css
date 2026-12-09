@@ -46,7 +46,7 @@ p a:hover, dd a:hover { text-decoration-thickness: 2px; }
 .lang::before { content: ""; align-self: center; width: 1px; height: 1.1em; margin-right: 1.5rem; background: currentColor; opacity: 0.4; }
 .word { justify-self: start; gap: 0.5em; margin-left: -0.75rem; font: 500 var(--text-l)/1 var(--font-display); letter-spacing: 0.08em; }
 .word b { font-weight: 700; }
-.mark { flex: none; width: 2.4em; height: 1.4em; fill: currentColor; stroke: currentColor; }
+.mark { flex: none; width: 2.364em; height: 1.227em; fill: currentColor; }      /* the maker's mark, drawn for this width from his own drawing (logo.html; assets/logo/mark-bar.svg is the symbol each page carries): 52 by 27 px beside the name */
 .mast .btn { justify-self: end; }
 @media (min-width: 861px) and (max-width: 1279px) {      /* the six pages and the language do not fit between the name and the button: the links take a row of their own under both */
   .mast { grid-template-columns: 1fr auto; row-gap: 0; }
@@ -60,7 +60,7 @@ p a:hover, dd a:hover { text-decoration-thickness: 2px; }
 /* ─── the end, as the home page's: honey drips from the page above, the mark across the foot, the name set across the page ─── */
 .end { position: relative; display: grid; gap: var(--space-6); padding: clamp(7rem, 15vw, 13rem) var(--inset) var(--space-5); overflow: clip; background: var(--color-paper); }
 .drips { position: absolute; inset: 0 0 auto; width: 100%; height: clamp(5rem, 11vw, 10rem); fill: var(--field-honey); }
-.crest { position: absolute; inset: 0; background: currentColor; opacity: 0.07; -webkit-mask: url(mark-wide.webp) 50% 100% / 100% auto no-repeat; mask: url(mark-wide.webp) 50% 100% / 100% auto no-repeat; pointer-events: none; }
+.crest { position: absolute; inset: 0; background: currentColor; opacity: 0.07; -webkit-mask: url(logo/mark-full.svg) 50% 100% / 100% auto no-repeat; mask: url(logo/mark-full.svg) 50% 100% / 100% auto no-repeat; pointer-events: none; }
 .giant, .end footer { position: relative; }
 .giant { display: grid; margin-inline: -0.03em; font: 700 clamp(4.5rem, 24vw, 25rem)/0.78 var(--font-display); letter-spacing: -0.01em; text-transform: uppercase; }
 .giant span { overflow: clip; padding-bottom: 0.04em; }

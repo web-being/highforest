@@ -118,6 +118,11 @@ input:disabled, select:disabled { opacity: 0.45; }
 .foot p { position: absolute; left: 1rem; bottom: 0.6rem; font: 700 clamp(2.5rem, 9vw, 7rem)/0.8 var(--font-display); text-transform: uppercase; }
 @media (min-width: 900px) { .uses { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
+.mag { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-5) var(--space-6); }
+.mag figure { display: grid; gap: var(--space-2); max-width: 100%; }
+.mag canvas { max-width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; border: 1px solid var(--color-rule); }
+.mag figcaption { max-width: 26rem; }
+.mag2 { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4); }
 .how { display: grid; gap: var(--space-4); max-width: var(--measure); }
 .how dt { font: 600 var(--text-s)/1.3 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; }
 .how dd + dt { margin-top: var(--space-4); }
@@ -137,7 +142,7 @@ input:disabled, select:disabled { opacity: 0.45; }
 <section aria-labelledby="top-h">
   <h1 id="top-h">The mark</h1>
   <p class="lede">The mountain over the spruces, from the maker’s logo sheet, drawn as vector at any width, each of his spruces a shape of its own.</p>
-  <p>His 13 spruces are cut out of his drawing one by one; where a neighbour hides part of a spruce, that part is completed from the spruce’s own visible side. All 13 at his places make his drawing again. Fewer, and they are his tallest, at his places. Under 256&nbsp;px each spruce is his, simplified for the width; under 48&nbsp;px the mountain is his ridge drawn as a line.</p>
+  <p>His 13 spruces are cut out of his drawing one by one; where a neighbour hides part of a spruce, that part is completed from the spruce’s own visible side. All 13 at his places make his drawing again. Fewer, and they stand along his forest’s envelope: from his first spruce’s place to his last’s, each as tall as his forest is there, so the row spans his forest and falls away to the sides as his does. Under 256&nbsp;px each spruce is his, simplified for the width; under 48&nbsp;px the mountain is his ridge drawn as a line.</p>
 </section>
 
 <section class="live" aria-label="Live view">
@@ -147,7 +152,7 @@ input:disabled, select:disabled { opacity: 0.45; }
       <span class="row"><input type="range" id="size-r" min="0" max="1000" step="1" aria-label="Width, on a scale from 16 to 1600 px"><input type="number" id="size" min="8" max="3200" step="1" aria-label="Width in px"></span></label>
     <label class="check"><input type="checkbox" id="auto" checked> <span>Auto: spruces, mountain, ground between spruces and thinnest line from the width</span></label>
     <label class="field"><span class="label">Spruces <output id="o-trees"></output></span>
-      <input type="range" id="trees" min="1" max="13" step="1" aria-describedby="o-trees"></label>
+      <input type="range" id="trees" min="1" max="13" step="2" aria-describedby="o-trees"></label>
     <label class="field"><span class="label">Mountain <output id="o-mount"></output></span>
       <input type="range" id="mount" min="1" max="4" step="1" aria-describedby="o-mount"></label>
     <label class="field"><span class="label">Ground between spruces <output id="o-gap"></output></span>
@@ -177,6 +182,8 @@ input:disabled, select:disabled { opacity: 0.45; }
   <h2 id="ladder-h">Every width</h2>
   <p class="fine">Each drawn at its own width in CSS pixels, as Auto draws it, with the rule as set above. Wider than the column, it is shown smaller and says so.</p>
   <div class="ladder" id="ladder"></div>
+  <h3 class="label" id="mag-h">16 to 128 px, magnified: the pixels a screen at 1× draws, and whether the row falls away to the sides as his does</h3>
+  <div class="ladder mag" id="mag"></div>
   <h3 class="label" id="pair-h">64 to 128 px: his forest closed, and a pixel of ground between neighbours</h3>
   <div class="ladder" id="pairs"></div>
 </section>
@@ -188,19 +195,20 @@ input:disabled, select:disabled { opacity: 0.45; }
       <h3>Favicon: 16&nbsp;px</h3>
       <p id="fav-say"></p>
       <div class="scene"><span class="tab" id="tab-light"></span><span class="tab dark" id="tab-dark"></span></div>
-      <div class="acts"><button class="btn small" type="button" data-fav="16">favicon.svg, 16</button><button class="btn small line" type="button" data-fav="32">32 px</button></div>
+      <div class="scene mag2" id="fav-mag"></div>
+      <div class="acts"><button class="btn small" type="button" id="file-fav">assets/favicon.svg</button></div>
     </article>
     <article class="use">
       <h3>The bar: <span id="bar-w"></span>&nbsp;px</h3>
       <p id="bar-say"></p>
       <div class="scene"><div class="bar" id="bar-light"></div><div class="bar" data-ground="wood" id="bar-dark"></div></div>
-      <div class="acts"><button class="btn small" type="button" data-use="bar">Download</button><button class="btn small line" type="button" data-copy="bar">Copy</button></div>
+      <div class="acts"><button class="btn small" type="button" id="file-bar">assets/logo/mark-bar.svg</button></div>
     </article>
     <article class="use">
       <h3>The footer: his drawing</h3>
       <p id="foot-say"></p>
       <div class="foot" id="foot"></div>
-      <div class="acts"><button class="btn small" type="button" data-use="foot">Download</button><button class="btn small line" type="button" data-copy="foot">Copy</button></div>
+      <div class="acts"><button class="btn small" type="button" id="file-full">assets/logo/mark-full.svg</button></div>
     </article>
   </div>
 </section>
@@ -212,11 +220,12 @@ input:disabled, select:disabled { opacity: 0.45; }
     <dd id="how-trace"></dd>
     <dt>His spruces, one by one</dt>
     <dd>Each piece of his forest’s ink goes to the spruce whose trunk is nearest for its reach. A spruce is his, exactly, where it stands free: from its tip down to the bottom of the notch between it and each neighbour. Below that a neighbour hides it, and we complete it: from its other side mirrored about the trunk while that side is still free, then from his lowest boughs again, grown about the tip as a spruce grows. A completed part keeps only his ink, so his white cuts in the forest stay in it as light between boughs. What no whole spruce holds, the ink between them low in the forest, is the forest floor, drawn only with all 13.</dd>
+    <dd>With fewer than 13 they stand at even steps of his own order, from his first spruce to his last, each at the place and the height his forest has there: the spruce of his nearest in place, scaled to that height. With 7 they are his own spruces 1, 3, 5 … 13 at his places; with 5, his 1, 4, 7, 10, 13; with 3, his 1, 7, 13; with 1, his tallest. Only odd counts: they keep a middle spruce, his tallest. From 5 down his spruces, scaled to their heights, are too narrow to meet at those steps, and they stand apart, the ground between them; we do not widen them.</dd>
     <dd id="how-trees"></dd>
     <dt>His mountain</dt>
-    <dd>Everything of his that is not forest: outline, ridges, shaded faces, snow lines. One line of it, the foot of the main peak’s shade, runs on behind the tallest spruce; it is followed through and given back to the mountain, so the mountain is whole behind the trees. Under 256&nbsp;px its long strokes thinner than a pixel are thickened to a pixel. Under 48&nbsp;px it is his ridge drawn as one even line, with his shaded faces from 24&nbsp;px, and under 32&nbsp;px the line is set on whole pixels.</dd>
+    <dd>Everything of his that is not forest: outline, ridges, shaded faces, snow lines. One line of it, the foot of the main peak’s shade, runs on behind the tallest spruce; it is followed through and given back to the mountain, so the mountain is whole behind the trees. Under 256&nbsp;px its long strokes thinner than a pixel are thickened to a pixel. Under 48&nbsp;px it is his ridge drawn as one even line, with his shaded faces from 24&nbsp;px, and up to 32&nbsp;px the line is set on whole pixels.</dd>
     <dt>Small widths</dt>
-    <dd>Under 256&nbsp;px each spruce is his, simplified: boughs closer than a pixel merge, white cuts and specks smaller than a pixel square go, and the outline is traced to a quarter pixel of that width. Under 32&nbsp;px his spruces are set on whole pixels. Where a spruce would touch the ridge line it stands lower, so a pixel of ground shows between them. Ground between neighbours, when asked for, is cut round a simpler silhouette of the taller spruce, which stands in front; it lightens the forest at 64 to 128&nbsp;px but speckles where the boughs are smaller than a pixel, so Auto keeps his forest closed.</dd>
+    <dd>Under 256&nbsp;px each spruce is his, simplified: boughs closer than a pixel merge, white cuts and specks smaller than a pixel square go, and the outline is traced to a quarter pixel of that width. Up to 32&nbsp;px his spruces are set on whole pixels, each row at least as wide as the one above, so boughs that fall under a pixel merge. Where a spruce would touch the ridge line it stands lower, so a pixel of ground shows between them. Ground between neighbours, when asked for, is cut round a simpler silhouette of the taller spruce, which stands in front; it lightens the forest at 64 to 128&nbsp;px but speckles where the boughs are smaller than a pixel, so Auto keeps his forest closed.</dd>
     <dd id="how-small"></dd>
     <dt>The rule</dt>
     <dd>On the sheet it runs the logo’s width, 3019&nbsp;px against the drawing’s 2435, and stands 1.75&nbsp;px higher right of the spruces than left of them. Here it is one rectangle, its top half a pixel above the higher of the two, so left of the spruces it stands 2.25&nbsp;px taller than on the sheet (1.2&nbsp;px at 1600 wide). By default it runs under the drawing only.</dd>
@@ -237,13 +246,26 @@ const MOUNT = ['', 'his ridge line', 'his ridge and shaded faces', 'his mountain
 const LADDER = [16, 24, 32, 48, 64, 96, 128, 256, 512, 0]
 const N = T.trees.length
 const RANK = [...T.trees.keys()].sort((a, b) => T.trees[a].tip - T.trees[b].tip)   // his spruces, the tallest first
-const tallest = n => RANK.slice(0, n).sort((a, b) => a - b)
 const r2 = v => Math.round(v * 100) / 100
 const n2 = v => String(r2(v))
+const HT = T.trees.map(t => T.rule.top - t.tip)                  // his spruces' heights, left to right
+const lerp = (a, t) => { const i = Math.min(Math.floor(t), a.length - 2), f = t - i; return a[i] * (1 - f) + a[i + 1] * f }
+// his forest's envelope at any count: n spruces at even steps of his own order (0 to 12), each at the place and the height his
+// forest has there, each the spruce of his nearest in place, scaled to that height. With 13 it is his forest; with 7, his
+// spruces 1, 3, 5 … 13; with 5, his 1, 4, 7, 10, 13; with 3, his 1, 7, 13; with 1, his tallest. Odd counts only: they keep a middle.
+function forest(n) {
+  const mid = (N - 1) / 2
+  return Array.from({ length: n }, (_, j) => {
+    const t = n === 1 ? mid : j * (N - 1) / (n - 1)
+    const k = t <= mid ? Math.floor(t + 0.5) : N - 1 - Math.floor(N - 1 - t + 0.5)   // nearest, ties alike on both sides
+    const h = lerp(HT, t)
+    return { j, k, x: lerp(T.trees.map(t => t.x), t), s: h / HT[k], h }
+  })
+}
 
 // ─── what Auto picks from the width ───
 const auto = w => ({
-  trees: w < 20 ? 3 : w < 40 ? 5 : w < 56 ? 7 : w < 80 ? 9 : w < 112 ? 11 : 13,
+  trees: w < 40 ? 5 : w < 56 ? 7 : w < 80 ? 9 : w < 112 ? 11 : 13,
   mount: w < 24 ? 1 : w < 48 ? 2 : w < 256 ? 3 : 4,
   gap: 0,                                               // his forest closed: ground between neighbours lightens it, but speckles
   floor: 1 })
@@ -296,7 +318,8 @@ function line(P) {
 function cover(W, H, k, x0, items) {
   const c = new OffscreenCanvas(Math.max(1, W), Math.max(1, H)), g = c.getContext('2d')
   for (const it of items) {
-    g.setTransform(k, 0, 0, k, ((it.tx || 0) - x0) * k, (it.ty || 0) * k)
+    const s = it.s || 1
+    g.setTransform(k * s, 0, 0, k * s, ((it.tx || 0) - x0) * k, (it.ty || 0) * k)
     const p = new Path2D(it.d)
     if (it.sw) { g.lineWidth = it.sw; g.lineJoin = 'round'; g.stroke(p) } else g.fill(p)
   }
@@ -329,7 +352,7 @@ function design(w, o) {
     const faces = o.mount === 2 ? T.shade.map(p => p.map(([x, y]) => [x * k - Lp, y * k])).filter(p => area(p) >= 1.5).map(p => rdpLoop(p, tol)) : []
     const toU = P => P.map(([x, y]) => [L + x * u, y * u])
     const fd = faces.map(p => poly(toU(p))).join('')
-    m.crisp = sw === 1 && w < 32
+    m.crisp = sw === 1 && w <= 32
     if (m.crisp) m.parts.push({ id: 'mountain', d: runs(line(P), u, L) + fd })
     else {
       m.parts.push({ id: 'mountain', d: 'M' + toU(P).map(([x, y]) => n2(x) + ' ' + n2(y)).join('L'), sw: r2(sw * u) })
@@ -339,12 +362,14 @@ function design(w, o) {
     m.mountSay = `his ridge as a line ${r2(sw)} px wide${m.crisp ? ' on whole pixels' : ''}${faces.length ? `, ${faces.length} of his shaded faces` : ''}`
   }
 
-  // his spruces: the tallest, at his places; with all 13 and no ground between them, the floor of his forest too
+  // his spruces along his forest's envelope; with all 13 and no ground between them, the floor of his forest too
   const li = treeLevel(w, o.floor)
   m.level = T.floor[li].w
   if (o.trees === N && !o.gap) m.parts.push({ id: 'forest-floor', d: T.floor[li].d })
-  const coarse = Math.min(li + 2, T.floor.length - 1)    // the silhouette the ground between neighbours is cut round: two levels simpler
-  m.trees = tallest(o.trees).map(i => ({ i, id: `spruce-${i + 1}`, d: T.trees[i].levels[li].d, halo: T.trees[i].levels[coarse].d, tx: T.trees[i].x, ty: T.rule.top, h: T.rule.top - T.trees[i].tip }))
+  m.trees = forest(o.trees).map(({ j, k, x, s, h }) => {
+    const l = treeLevel(w * s, o.floor), coarse = Math.min(l + 2, T.floor.length - 1)   // the ground between is cut round a simpler one
+    return { i: j, his: k, id: `spruce-${j + 1}`, d: T.trees[k].levels[l].d, halo: T.trees[k].levels[coarse].d, tx: x, ty: T.rule.top, s, h }
+  })
   if (o.mount <= 2) {                                    // under his ridge drawn as a line: a thinnest line of ground between them
     const W = m.Wp, a = cover(W, H, k, L, ridge), bad = new Uint8Array(W * H), r = Math.ceil(o.floor)
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (a[y * W + x] > 76)
@@ -354,22 +379,28 @@ function design(w, o) {
       for (let i = 0; i < c.length; i++) if (c[i] > 76) pts.push(i)
       let push = 0
       while (push < t.h * k * 0.6 && pts.some(i => { const y = Math.floor(i / W) + push; return y < H && bad[y * W + (i % W)] })) push++
+      if (push >= t.h * k * 0.6) push = 0                 // a spruce that cannot clear the line stays where his forest has it
       t.ty += push * u; t.push = push
     }
   }
-  if (w < 32) for (const t of m.trees) {                 // so small, his spruces are set on whole pixels
-    const c = cover(m.Wp, H, k, L, [t]), rows = new Map()
-    for (let i = 0; i < c.length; i++) if (c[i] >= 128) { const y = Math.floor(i / m.Wp); rows.set(y, (rows.get(y) || new Set()).add(i % m.Wp)) }
+  if (w <= 32) for (const t of m.trees) {                // so small, his spruces are set on whole pixels, each row at least as wide as the
+    const c = cover(m.Wp, H, k, L, [t]), rows = new Map()  // row above it: boughs that fall under a pixel merge, and a spruce widens downward
+    let lo = Infinity, hi = -Infinity
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < m.Wp; x++) if (c[y * m.Wp + x] >= 128) { lo = Math.min(lo, x); hi = Math.max(hi, x) }
+      if (hi >= lo) { const set = new Set(); for (let x = lo; x <= hi; x++) set.add(x); rows.set(y, set) }
+    }
     t.d = runs(rows, u, L); t.abs = true
   }
-  m.say = `his ${o.trees === N ? 'thirteen spruces' : o.trees === 1 ? 'tallest spruce' : `${o.trees} tallest spruces`}${o.trees < N ? ' of 13' : ''}, `
-    + (m.level >= 256 ? `his own, traced for ${m.level} px` : `simplified for ${m.level} px${w < 32 ? ', on whole pixels' : ''}`)
+  m.say = (o.trees === N ? 'his thirteen spruces, ' : o.trees === 1 ? 'his tallest spruce, ' : `${o.trees} of his spruces across his forest, each as tall as his forest is there, `)
+    + (m.level >= 256 ? `his own, traced for ${m.level} px` : `simplified for ${m.level} px${w <= 32 ? ', on whole pixels' : ''}`)
     + (o.gap ? `, ${o.gap} px of ground between neighbours` : '') + `; ${m.mountSay}`
   return m
 }
 
 // one SVG: every spruce a path of its own; ink and ground written out (a file cannot read tokens.css), or currentColor and none
 let uid = 0
+const place = t => t.abs ? '' : ` transform="translate(${n2(t.tx)} ${n2(t.ty)})${Math.abs(t.s - 1) > 1e-4 ? ` scale(${Math.round(t.s * 1e4) / 1e4})` : ''}"`
 function svg(m, { ink = 'currentColor', ground = '', fluid = false, pre = '' } = {}) {
   const [x, y, vw, vh] = m.vb, id = s => pre + s, g = m.o.gap ? r2(2 * m.o.gap * m.u) : 0
   const order = m.trees.slice().sort((a, b) => a.h - b.h), masks = []
@@ -377,11 +408,11 @@ function svg(m, { ink = 'currentColor', ground = '', fluid = false, pre = '' } =
     const front = order.slice(j + 1), mk = g && front.length ? id(`ground-${t.i + 1}`) : ''
     if (mk) masks.push(`<mask id="${mk}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${vw}" height="${vh}"><rect x="${x}" y="${y}" width="${vw}" height="${vh}" fill="#fff"/>`
       + front.map(f => `<use href="#${id(f.id + '-halo')}"/>`).join('') + '</mask>')
-    const p = `<path id="${id(t.id)}"${t.abs ? '' : ` transform="translate(${n2(t.tx)} ${n2(t.ty)})"`} d="${t.d}"/>`
+    const p = `<path id="${id(t.id)}"${place(t)} d="${t.d}"/>`
     return mk ? `<g mask="url(#${mk})">${p}</g>` : p                // the mask on a group: in the drawing's units, not the spruce's own
   })
   // each spruce in front, as the ground is cut round it: its simpler silhouette, a gap wider
-  const halos = g ? order.slice(1).map(t => `<path id="${id(t.id + '-halo')}" fill="#000" stroke="#000" stroke-width="${g}" stroke-linejoin="round"${t.abs ? '' : ` transform="translate(${n2(t.tx)} ${n2(t.ty)})"`} d="${t.abs ? t.d : t.halo}"/>`) : []
+  const halos = g ? order.slice(1).map(t => `<path id="${id(t.id + '-halo')}" fill="#000" stroke="#000" stroke-width="${r2(g / (t.abs ? 1 : t.s))}" stroke-linejoin="round"${place(t)} d="${t.abs ? t.d : t.halo}"/>`) : []
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${m.vb.join(' ')}"${fluid ? '' : ` width="${m.width}" height="${m.height}"`}>`
     + (masks.length ? `<defs>${halos.join('')}${masks.join('')}</defs>` : '')
     + (ground ? `<rect x="${x}" y="${y}" width="${vw}" height="${vh}" fill="${ground}"/>` : '')
@@ -400,10 +431,53 @@ const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.ad
 const save = (text, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Saved ' + name) }
 const copy = text => navigator.clipboard.writeText(text).then(() => toast('Copied'), () => toast('Copy was refused'))
 
-// the favicon: a square of the wood, the mark in paper across it, in the middle; the rounded corners stay clear of its rows
-function favicon(n) {
-  const m = design(n, { ...auto(n), rule: 'under' }), y = Math.round((n - m.height) / 2), ink = tok('--paper'), r = r2(n * 12 / 64)
-  return svg(m, { ink }).replace(/^<svg[^>]*>/, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${n}" height="${n}"><rect width="${n}" height="${n}" rx="${r}" fill="${tok('--wood')}"/><svg x="0" y="${y}" width="${m.width}" height="${m.height}" viewBox="${m.vb.join(' ')}">`) + '</svg>'
+// ─── the files the site uses ───
+// a path's numbers mapped by x → a·x + bx, y → a·y + by, set on a grid of q and written relative
+function bake(d, a, bx, by, q = 1) {
+  const tk = d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)/g) || []
+  const g = v => Math.round(v / q) * q, fmt = v => String(+g(v).toFixed(6)).replace(/^(-?)0\./, '$1.')
+  let i = 0, c = '', P = [0, 0], S0 = P, R = [0, 0], RS = R, out = '', last = ''
+  const put = (cmd, vals) => {
+    let str = ''
+    for (const v of vals) { const t = fmt(v); str += (str || cmd === last) && t[0] !== '-' ? ' ' + t : t }
+    out += (cmd === last ? '' : cmd) + str; last = cmd
+  }
+  const at = (x, y, rel) => rel ? [P[0] + a * x, P[1] + a * y] : [a * x + bx, a * y + by]
+  const to = p => [g(p[0]) - R[0], g(p[1]) - R[1]]
+  const go = p => { P = p; R = [g(p[0]), g(p[1])] }
+  const seg = p => { const [x, y] = to(p); if (x || y) y === 0 ? put('h', [x]) : x === 0 ? put('v', [y]) : put('l', [x, y]); go(p) }
+  while (i < tk.length) {
+    if (/[a-zA-Z]/.test(tk[i])) c = tk[i++]
+    const rel = c === c.toLowerCase(), n = () => +tk[i++]
+    switch (c.toLowerCase()) {
+      case 'm': { const p = at(n(), n(), rel && out !== ''), first = out === ''; put(first ? 'M' : 'm', first ? [g(p[0]), g(p[1])] : to(p)); go(p); S0 = P; RS = R; c = rel ? 'l' : 'L'; break }   // each part opens absolute: parts join
+      case 'l': seg(at(n(), n(), rel)); break
+      case 'h': { const v = n(); seg(rel ? [P[0] + a * v, P[1]] : [a * v + bx, P[1]]); break }
+      case 'v': { const v = n(); seg(rel ? [P[0], P[1] + a * v] : [P[0], a * v + by]); break }
+      case 'c': { const p1 = at(n(), n(), rel), p2 = at(n(), n(), rel), p = at(n(), n(), rel), v = [...to(p1), ...to(p2), ...to(p)]; if (v.some(Boolean)) put('c', v); go(p); break }
+      case 'z': put('z', []); P = S0; R = RS; break
+    }
+  }
+  return out
+}
+// the bar's mark: one symbol, one plain filled path, in tenths of a pixel at its width; a page inks it with fill: currentColor
+const BAR = 52, FOOT = 1600
+function barFile(w = BAR) {
+  const m = design(w, { ...auto(w), rule: 'under' }), a = 10 * m.k, bx = -m.L * a
+  const d = m.parts.map(p => bake(p.d, a, bx, 0)).join('')
+    + m.trees.map(t => t.abs ? bake(t.d, a, bx, 0) : bake(t.d, a * t.s, (t.tx - m.L) * a, t.ty * a)).join('')
+  return `<svg xmlns="http://www.w3.org/2000/svg"><symbol id="mark" viewBox="0 0 ${m.width * 10} ${m.height * 10}"><path d="${d}"/></symbol></svg>\n`
+}
+// the footer's mark: his drawing as one black shape, without the rule, its viewBox tight round it
+const fullFile = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${T.w} ${T.rule.top}"><path d="${T.whole}"/></svg>\n`
+// the favicon: the mark drawn for n px, read back pixel by pixel (its every edge is on a whole pixel), on a 64 unit square of the wood
+function favicon(n = 16) {
+  const m = design(n, { ...auto(n), rule: 'under' }), W = m.width, H = m.height, oy = Math.round((n - H) / 2)
+  const c = cover(W, H, m.k, m.L, [...m.parts.map(p => ({ d: p.d, sw: p.sw })), ...m.trees.map(t => t.abs ? { d: t.d } : t)]), rows = new Map()
+  for (let i = 0; i < c.length; i++) if (c[i] >= 128) { const y = Math.floor(i / W) + oy; rows.set(y, (rows.get(y) || new Set()).add(i % W)) }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">\n'
+    + `<!-- High Forest's mark on the wood's ground, drawn for ${n} px by logo.html from the maker's drawing: every edge on a whole pixel at ${n} and at ${2 * n} px. The colours are the wood and the paper of tokens.css, written out: a picture file cannot read them (and an XML comment may not hold two hyphens in a row). -->\n`
+    + `<rect width="64" height="64" rx="12" fill="${tok('--wood')}"/>\n<path fill="${tok('--paper')}" d="${runs(rows, 64 / n, 0)}"/>\n</svg>\n`
 }
 
 // ─── state and controls ───
@@ -456,7 +530,7 @@ $('#size-r').addEventListener('input', e => { S.size = fromR(+e.target.value); s
 $('#size').addEventListener('change', e => { S.size = Math.max(8, Math.min(3200, Math.round(+e.target.value) || 48)); sync() })
 $('#auto').addEventListener('change', e => { Object.assign(S, opts()); S.auto = e.target.checked; sync() })
 for (const id of ['trees', 'mount', 'gap', 'floor']) $('#' + id).addEventListener('input', e => { S[id] = +e.target.value; sync() })
-$('#rule').addEventListener('change', e => { S.rule = e.target.value; sync(); ladder(); uses() })
+$('#rule').addEventListener('change', e => { S.rule = e.target.value; sync(); ladder(); magLadder() })
 $('#ink').addEventListener('change', e => { S.ink = e.target.value; draw() })
 $('#ground').addEventListener('change', e => { S.ground = e.target.value; draw() })
 $('#dl').addEventListener('click', () => save(svg(design(S.size, opts()), { ink: tok(TINT[S.ink]), ground: tok(TINT[S.ground]) }), `high-forest-mark-${S.size}.svg`))
@@ -500,31 +574,72 @@ function ladder() {
 }
 
 // ─── where it goes ───
-const BAR = 52, FOOT = 1600
 function uses() {
-  const bar = design(BAR, { ...auto(BAR), rule: S.rule })
+  const bar = design(BAR, { ...auto(BAR), rule: S.rule }), bf = barFile(), sym = bf.match(/<symbol[\s\S]*<\/symbol>/)[0]
+  const vb = sym.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number)
+  const use = (w, h) => `<svg width="${w}" height="${h}" viewBox="0 0 ${vb[2]} ${vb[3]}" fill="currentColor" aria-hidden="true"><use href="#bar-mark"/></svg>`
   $('#bar-w').textContent = `${bar.width} × ${bar.height}`
-  for (const id of ['bar-light', 'bar-dark']) $('#' + id).innerHTML = inline(bar) + '<span><b>High</b>Forest</span>'
+  for (const id of ['bar-light', 'bar-dark']) $('#' + id).innerHTML = use(52, 27) + '<span><b>High</b>Forest</span>'
   $('#bar-dark').style.color = 'var(--wood-ink)'
-  $('#bar-say').textContent = `The bar’s box for the mark is 2.4 × 1.4 em of the name: 52.8 × 30.8 px, and 43 × 25 px under 360 px wide. Drawn for ${BAR} px and set at its own size in pixels, not in em: ${bar.say}; ${kb(svg(bar))}. Under 360 px, draw it for 43.`
-  $('#fav-say').textContent = `A browser draws a tab’s icon at 16 px, 32 on a sharp screen. Drawn for 16 px across a square of the wood: ${design(16, { ...auto(16), rule: 'under' }).say}. The 32 px file: ${design(32, { ...auto(32), rule: 'under' }).say}. At 16 and 24 px his spruces hold only as spires on a dark base; from 48 px each reads as one of his spruces.`
-  for (const id of ['tab-light', 'tab-dark']) $('#' + id).innerHTML = favicon(16).replace('<svg ', '<svg aria-hidden="true" ') + '<span>High Forest</span>'
-  const foot = design(FOOT, { ...auto(FOOT), rule: 'none' })
-  $('#foot').innerHTML = inline(foot, { fluid: true }).replace('<svg ', '<svg aria-hidden="true" ') + '<p aria-hidden="true">High Forest</p>'
-  $('#foot-say').textContent = `The footer sets the mark across the page, up to 1600 px and more, at 7% of the ink, with no rule. Drawn for ${FOOT} px: ${foot.say}; ${kb(svg(foot))}, against 91 KB for today’s assets/mark-wide.webp, and sharp at any width.`
-  $('#barmark').outerHTML = inline(bar).replace('<svg ', '<svg id="barmark" aria-hidden="true" ')
+  $('#bar-light').insertAdjacentHTML('afterend', `<div class="bar" id="bar-narrow">${use(42.5, 22.1)}<span><b>High</b>Forest</span></div>`)
+  document.body.insertAdjacentHTML('beforeend', `<svg class="vh" aria-hidden="true" style="position:absolute;width:0;height:0"><defs>${sym.replace('id="mark"', 'id="bar-mark"')}</defs></svg>`)
+  $('#bar-say').textContent = `The bar’s box for the mark is 2.4 × 1.4 em of the name: 52.8 × 30.8 px at the bar’s 22 px, 43 × 25 px under 360 px wide. Drawn for ${BAR} px: ${bar.say}. The file is one symbol, id "mark", viewBox "${vb.join(' ')}" (tenths of a pixel), one plain path with no fill, stroke or ids of its own: inline it and ink it with fill: currentColor. Set it at 2.364em × 1.227em: 52 × 27 px at the bar’s 22 px, 42.5 × 22 px at the 18 px under 360 px wide (the second line above). ${kb(bf)}.`
+  sizes($('#bar-say'), bf)
+  const fav = favicon(16)
+  $('#fav-say').textContent = `A browser draws a tab’s icon at 16 px, 32 on a sharp screen. Drawn for 16 px across a 64 unit square of the wood, four units to a pixel: ${design(16, { ...auto(16), rule: 'under' }).say}. Every edge falls on a whole pixel at 16 and at 32. At 16 px his spruces hold only as a fall of small shapes, the middle one a spire; from 24 px each stands, and from 48 px each reads as one of his spruces. ${kb(fav)}.`
+  for (const id of ['tab-light', 'tab-dark']) $('#' + id).innerHTML = fav.replace('<svg ', '<svg aria-hidden="true" width="16" height="16" ') + '<span>High Forest</span>'
+  const box = $('#fav-mag'); box.replaceChildren()
+  for (const n of [16, 32]) magnify(fav, n, n, Math.round(128 / n), box, `favicon.svg drawn at ${n} px, magnified`)
+  const ff = fullFile()
+  $('#foot').innerHTML = ff.replace('<svg ', '<svg aria-hidden="true" ') + '<p aria-hidden="true">High Forest</p>'
+  $('#foot-say').textContent = `The footer masks the page with the mark across its width, up to 2560 px, at 7% of the ink, with no rule. The file is his drawing as one black shape, traced within a quarter pixel at the sheet’s 2435 px, its viewBox tight round it: ${kb(ff)}, against 91 KB for today’s assets/mark-wide.webp, and sharp at any width.`
+  sizes($('#foot-say'), ff)
+  $('#barmark').outerHTML = use(52, 27).replace('<svg ', '<svg id="barmark" ')
 }
-document.querySelectorAll('[data-fav]').forEach(b => b.onclick = () => save(favicon(+b.dataset.fav), b.dataset.fav === '16' ? 'favicon.svg' : `favicon-${b.dataset.fav}.svg`))
-const useOf = k => k === 'bar' ? design(BAR, { ...auto(BAR), rule: S.rule }) : design(FOOT, { ...auto(FOOT), rule: 'none' })
-document.querySelectorAll('[data-use]').forEach(b => b.onclick = () => save(svg(useOf(b.dataset.use), { ink: tok('--wood') }), `high-forest-mark-${b.dataset.use}.svg`))
-document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(svg(useOf(b.dataset.copy))))
+// the gzipped size, as a server sends it, after a file's raw size
+async function sizes(el, text) {
+  const z = await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()
+  el.textContent = el.textContent.replace(/(\d+\.\d KB)\.$/, `$1, ${(z.byteLength / 1024).toFixed(1)} KB gzipped.`)
+}
+// a picture drawn at its pixels on a canvas, shown magnified
+async function magnify(text, w, h, z, box, label, caption = '') {
+  const c = document.createElement('canvas'), img = new Image(), url = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }))
+  c.width = Math.ceil(w); c.height = Math.ceil(h); c.style.width = c.width * z + 'px'
+  c.setAttribute('role', 'img'); c.setAttribute('aria-label', label)
+  const f = document.createElement('figure')
+  f.append(c)
+  if (caption) f.insertAdjacentHTML('beforeend', `<figcaption class="fine">${caption}</figcaption>`)
+  box.append(f)
+  await new Promise(ok => { img.onload = img.onerror = ok; img.src = url })
+  URL.revokeObjectURL(url)
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+}
+const JUDGE = {
+  16: 'Falls away, just: the middle spruce a stepped spire, the two beside it bumps of 2 px, the outer two a pixel each. A fall of small shapes, not yet spruces.',
+  24: 'Falls away as his does: one tall spruce, two of middle height, two small ones at the ends.',
+  32: 'Falls away: five spruces on whole pixels, the tallest in the middle, the outer two small; they stand apart.',
+  48: 'His spruces 1, 3, 5 … 13 at his places: falls away from end to end, tips apart, bases joined.',
+  64: 'Falls away from end to end; low down the forest closes, as his does.',
+  96: 'Falls away; his forest, a little lighter.',
+  128: 'His thirteen spruces: his forest.' }
+function magLadder() {
+  const box = $('#mag'); box.replaceChildren()
+  for (const w of [16, 24, 32, 48, 64, 96, 128]) {
+    const m = design(w, { ...auto(w), rule: S.rule })
+    magnify(svg(m, { ink: tok('--wood'), ground: tok('--paper') }), m.width, m.height, Math.max(3, Math.floor(400 / w)), box, `The mark at ${w} px, magnified`,
+      `<span class="label">${w} px, ${m.o.trees} spruce${m.o.trees > 1 ? 's' : ''}</span><br>${JUDGE[w]}`)
+  }
+}
+$('#file-fav').onclick = () => save(favicon(16), 'favicon.svg')
+$('#file-bar').onclick = () => save(barFile(), 'mark-bar.svg')
+$('#file-full').onclick = () => save(fullFile(), 'mark-full.svg')
 
 const c = T.check
 $('#how-trace').textContent = `All 13 spruces at his places, with the floor, the mountain and the rule, against the sheet at its own scale (3030 px across): IoU ${c.iou}; ${(c.differ * 100).toFixed(2)}% of the ink’s pixels differ, none farther than ${c.far} px from his edge (the rule’s left part among them: see The rule). At 1600 px wide, as the footer sets it, the grey differs by ${c.grey} of 255 on average. Against his drawing traced whole, as one shape: IoU ${c.trace}.`
 $('#how-trees').textContent = 'His share of each spruce, left to right, by area (and by height he shows free on both sides): '
   + T.trees.map((t, i) => `${i + 1}: ${Math.round(t.his * 100)}% (${Math.round(t.free * 100)}%)`).join(', ') + '. The rest of each is completed.'
 
-sync(); ladder(); uses()
+sync(); ladder(); magLadder(); uses()
 </script>
 </body>
 </html>

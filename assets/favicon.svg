@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<!-- The mark of the page's bar on the wood's ground. The colours are tokens.css's --wood and --color-paper, written out: a picture file cannot read them. -->
+<!-- High Forest's mark on the wood's ground, drawn for 16 px by logo.html from the maker's drawing: every edge on a whole pixel at 16 and at 32 px. The colours are the wood and the paper of tokens.css, written out: a picture file cannot read them (and an XML comment may not hold two hyphens in a row). -->
 <rect width="64" height="64" rx="12" fill="oklch(16.5% 0.022 165)"/>
-<g transform="translate(8 18)" fill="oklch(97.4% 0.006 165)" stroke="oklch(97.4% 0.006 165)">
-<path d="M2.5 20.5 12.5 8.6l3.4 3.5L24.4 2.4l5.4 6.9 3.6-2 12.1 13.2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M9.50 15.60L10.80 19.13L10.06 19.13L11.73 22.26L10.49 22.26L12.60 25.40L6.40 25.40L8.51 22.26L7.27 22.26L8.94 19.13L8.20 19.13ZM16.60 12.60L18.15 17.21L17.27 17.21L19.26 21.30L17.78 21.30L20.30 25.40L12.90 25.40L15.42 21.30L13.94 21.30L15.93 17.21L15.05 17.21ZM24.00 10.60L25.76 15.93L24.76 15.93L27.02 20.66L25.34 20.66L28.20 25.40L19.80 25.40L22.66 20.66L20.98 20.66L23.24 15.93L22.24 15.93ZM31.40 12.60L32.95 17.21L32.07 17.21L34.06 21.30L32.58 21.30L35.10 25.40L27.70 25.40L30.22 21.30L28.74 21.30L30.73 17.21L29.85 17.21ZM38.50 15.60L39.80 19.13L39.06 19.13L40.73 22.26L39.49 22.26L41.60 25.40L35.40 25.40L37.51 22.26L36.27 22.26L37.94 19.13L37.20 19.13Z" stroke="none"/>
-<path d="M3 26.6h42" fill="none" stroke-width="1.6" stroke-linecap="round"/>
-</g>
+<path fill="oklch(97.4% 0.006 165)" d="M32 16h4v4h-4zM24 20h8v4h-8zM36 20h8v4h-8zM16 24h8v4h-8zM44 24h4v4h-4zM12 28h4v4h-4zM48 28h4v4h-4zM4 32h8v4h-8zM28 32h8v4h-8zM52 32h8v4h-8zM0 36h4v4h-4zM28 36h8v4h-8zM60 36h4v4h-4zM24 40h16v4h-16zM48 40h4v4h-4zM0 44h4v4h-4zM8 44h8v4h-8zM24 44h16v4h-16zM48 44h4v4h-4zM60 44h4v4h-4zM0 48h64v4h-64z"/>
 </svg>

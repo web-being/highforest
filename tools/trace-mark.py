@@ -14,6 +14,7 @@ Written to assets/logo/trace.js:
   trees     each spruce from the foot of its trunk: his own at 2435 to 256 px; simplified at 128 to 16 px: boughs closer than a
             pixel merged, white cuts under a pixel square filled;
   floor     as the spruces; drawn only with all 13;
+  whole     his drawing as one shape, without the rule, within ¼ px at the sheet's scale: for a page to mask with;
   ridge     the mountain's top edge and the shaded faces of its peaks, for logo.html to draw the mountain as a line under 48 px.
 It prints how closely the 13 at their places, with the floor, the mountain and the rule, cover the sheet's ink, and how they
 differ from the drawing traced whole.
@@ -278,7 +279,7 @@ def fit_loop(P, err, reach):
 
 # ─── writing a path: relative, a line where a curve is straight, numbers on a grid of q ───
 def num(v, q):
-    s = f'{round(v / q) * q:.{max(0, -int(math.floor(math.log10(q) + 1e-9)))}f}'
+    s = f'{round(v / q) * q:.{len(repr(float(q)).split(".")[1].rstrip("0"))}f}'     # as many decimals as the grid has: .25 needs two
     if '.' in s:
         s = s.rstrip('0').rstrip('.')
     if s in ('-0', ''):
@@ -776,6 +777,9 @@ def main():
     groups = [flat(full['mountain']), flat(full['floor'])] + [flat(full[i]) for i in range(len(trees))]
     data['check'], A = check(groups, 'the 13 spruces, floor and mountain at his places')
     one = [fit_loop(P, .25, 3) for P in whole]
+    # his drawing as one shape, without the rule: what a page masks with across its width (the footer)
+    data['whole'] = path([[b - O for b in L] for L in one], .1, .25)
+    print(f'his drawing whole, one shape: {len(data["whole"]) / 1024:.1f} KB, {len(gzip.compress(data["whole"].encode())) / 1024:.1f} KB gzipped')
     _, B = check([flatten(one)], 'round 1\'s single trace')
     data['check']['trace'] = round(float((A & B).sum() / (A | B).sum()), 5)
     print(f'the objects against the single trace: IoU {data["check"]["trace"]:.5f}, {(A ^ B).sum()} px differ')
@@ -795,6 +799,7 @@ def main():
                 "// mountain's top edge; shade: its peaks' shaded faces; stroke: its outline's width. check: the 13 at their places\n"
                 "// with the floor, mountain and rule against the sheet (IoU, share of ink pixels that differ, the farthest of them\n"
                 "// from his edge in px, mean grey difference of 255 at 1600 px wide) and against round 1's single trace (trace).\n"
+                "// whole: his drawing traced as one shape, without the rule, within a quarter pixel at the sheet's scale.\n"
                 'export default ' + json.dumps(data, separators=(',', ':')) + '\n')
     print(f'{os.path.relpath(OUT, ROOT)}  {os.path.getsize(OUT) / 1024:.0f} KB')
 
