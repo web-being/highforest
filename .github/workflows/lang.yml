@@ -36,6 +36,7 @@ jobs:
           python3 tools/lang.py count              # the shops counted from their list, written where the text names the count
           python3 tools/lang.py pull
           python3 tools/lang.py build || true      # a key fr.json lacks keeps its English on the French page; the last step says so
+          node tools/pages-syntax.mjs               # every script the pages carry can still be read: if not, nothing is committed
       - name: Commit what changed, in the name of whoever pushed the edit
         env:
           WHO: ${{ github.event.pusher.name }}

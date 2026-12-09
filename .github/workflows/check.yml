@@ -1,18 +1,29 @@
-# The home page's browser check, run on GitHub after a push so that nobody waits on it: about ten minutes on a desk, longer here.
-# It does not gate the site: GitHub Pages publishes the branch whatever this says. A red run is a note that a behaviour the check
-# knows of has changed. The runner has no graphics hardware, so the cup's live scene is not drawn here (the page shows its still
-# picture, and the check holds it to that); run `GPU=1 node tools/check.mjs` on a Mac to check the scene itself.
+# What a push must not break, checked on GitHub in a few minutes: every script a page carries can be read, the language tool's count
+# writes only where it may, and every page comes up in a browser with nothing missing, nothing thrown, no wider than its window, under
+# the site's one bar, the home page live (tools/smoke-check.js). It does not gate the site: GitHub Pages publishes the branch whatever
+# this says; a red run is a note that a page is broken.
+#
+# The long check of the home page's behaviour (tools/home-check.js, ten minutes on a desk) is not run here on a push. It waits on
+# animations by the clock, and the runner, which draws in software, cannot keep that clock: it failed on every run, each time at another
+# wait, and a check that is always red says nothing on the day a page really breaks. It is run on a desk before a push that touches the
+# stage (`node tools/check.mjs home-check.js`, and with GPU=1 for the live scenes), and can be asked for here by hand: "Run workflow",
+# full.
 name: check
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'assets/**', 'tokens.css', 'tools/home-check.js', 'tools/check.mjs', '.github/workflows/check.yml']
+    paths: ['**.html', 'assets/**', 'content/**', 'tokens.css', 'tools/**', '.github/workflows/check.yml']
   workflow_dispatch:
+    inputs:
+      full:
+        description: The home page's long check too (it has not passed on this runner yet)
+        type: boolean
+        default: false
 concurrency:
   group: check
   cancel-in-progress: true
 jobs:
-  home:
+  pages:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -20,10 +31,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Every script a page carries can be read; the count writes only where it may
+        run: |
+          node tools/pages-syntax.mjs
+          python3 tools/lang.test.py
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - name: The page's check
+      - name: Every page comes up
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /dev/null 2>&1 &
           sleep 2
-          node tools/check.mjs home-check.js
+          node tools/check.mjs smoke-check.js
+      - name: The home page's long check
+        if: ${{ inputs.full }}
+        run: node tools/check.mjs home-check.js
