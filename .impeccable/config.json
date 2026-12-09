@@ -86,6 +86,16 @@
         ],
         "createdAt": "2026-12-09T15:34:00.000Z",
         "reason": "Agent triage, not user-confirmed: the static scan cannot resolve this page's padding (var(--space-*), var(--inset)). Measured in Chromium at 1440x900: the three definition columns 16/24/24/24 px, the heat figure's entries 16/12/24/12 px, the quotation 16 px from its bar, rows under a hairline 12 px below it, the head 160/128/64/128 px."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "guide/index.html",
+          "guide/fr.html"
+        ],
+        "createdAt": "2026-12-09T16:40:30.000Z",
+        "reason": "Agent triage, not user-confirmed: the static scan cannot resolve this page's padding (var(--space-*), var(--inset)). Measured in Chromium at 1440x900: table cells 12 px all round, the cold-water pills 17 px at the sides, the reading's bubble 6/12 px, rows under a hairline 16 to 24 px, the three ground bands 96/128 px."
       }
     ]
   }
