@@ -5,8 +5,8 @@
     "description": "Three unpasteurized Quebec honeys blended with terpenes, the aroma compounds of citrus peel, lavender and balsam fir. A teaspoon in warm water makes the cup."
   },
   "url": {
-    "home": "v6.html",
-    "other": "v6.fr.html",
+    "home": "./",
+    "other": "fr.html",
     "trio": "https://highforest.ca/bundle-of-3-fr",
     "sunshine": "https://highforest.ca/sunshine-tea",
     "berry": "https://highforest.ca/soothing-berry-fr",
@@ -122,7 +122,7 @@
     },
     "intro": {
       "title": "Terpene infused honey",
-      "lede": "Terpenes are the aroma compounds of citrus peel, lavender and balsam fir. <a href=\"../botanical-terpenes/\">The terpene atlas</a> names each one.",
+      "lede": "Terpenes are the aroma compounds of citrus peel, lavender and balsam fir. <a href=\"botanical-terpenes/\">The terpene atlas</a> names each one.",
       "above": "A jar of Grounding Rest honey seen from above: a gold lid, a green label"
     },
     "facts": {
@@ -231,7 +231,7 @@
   "field": {
     "label": "The terpenes and their plants",
     "title": "Terpenes are the aroma compounds of citrus peel, lavender and balsam fir.",
-    "lede": "Eleven go into the jars. Each has a page of its own in <a href=\"../botanical-terpenes/\">the terpene atlas</a>.",
+    "lede": "Eleven go into the jars. Each has a page of its own in <a href=\"botanical-terpenes/\">the terpene atlas</a>.",
     "explore": "Explore the terpenes <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
     "note": "Each terpene, with a plant that makes it and the jars that carry it",
     "tour": {

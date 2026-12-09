@@ -5,8 +5,8 @@
     "description": "Trois miels non pasteurisés du Québec mélangés à des terpènes, les composés aromatiques de l’écorce d’agrumes, de la lavande et du sapin baumier. Une cuillère à thé dans de l’eau chaude donne la tasse."
   },
   "url": {
-    "home": "v6.fr.html",
-    "other": "v6.html",
+    "home": "fr.html",
+    "other": "./",
     "trio": "https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes",
     "sunshine": "https://highforest.ca/rayon-de-soleil-miel-aromatique-bien-etre",
     "berry": "https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre",
@@ -122,7 +122,7 @@
     },
     "intro": {
       "title": "Miel infusé aux terpènes",
-      "lede": "Les terpènes parfument les agrumes, la lavande et le sapin baumier. <a href=\"../botanical-terpenes/\">L’atlas des terpènes</a> les nomme un à un.",
+      "lede": "Les terpènes parfument les agrumes, la lavande et le sapin baumier. <a href=\"botanical-terpenes/\">L’atlas des terpènes</a> les nomme un à un.",
       "above": "Un pot de miel Repos Enraciné vu d’en haut&nbsp;: un couvercle doré, une étiquette verte"
     },
     "facts": {
@@ -231,7 +231,7 @@
   "field": {
     "label": "Les terpènes et leurs plantes",
     "title": "Les terpènes parfument les agrumes, la lavande et le sapin baumier.",
-    "lede": "Onze entrent dans les pots. Chacun a sa page dans <a href=\"../botanical-terpenes/\">l’atlas des terpènes</a>.",
+    "lede": "Onze entrent dans les pots. Chacun a sa page dans <a href=\"botanical-terpenes/\">l’atlas des terpènes</a>.",
     "explore": "Explorer les terpènes <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
     "note": "Chaque terpène, avec une plante qui le produit et les pots qui le contiennent",
     "tour": {

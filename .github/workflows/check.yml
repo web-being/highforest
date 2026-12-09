@@ -6,13 +6,13 @@ name: check
 on:
   push:
     branches: [main]
-    paths: ['prototypes/v6.html', 'assets/**', 'tokens.css', 'tools/v6-check.js', 'tools/check.mjs', '.github/workflows/check.yml']
+    paths: ['index.html', 'assets/**', 'tokens.css', 'tools/home-check.js', 'tools/check.mjs', '.github/workflows/check.yml']
   workflow_dispatch:
 concurrency:
   group: check
   cancel-in-progress: true
 jobs:
-  v6:
+  home:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -26,4 +26,4 @@ jobs:
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 > /dev/null 2>&1 &
           sleep 2
-          node tools/check.mjs v6-check.js
+          node tools/check.mjs home-check.js

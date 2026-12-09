@@ -205,7 +205,7 @@ const CAP = [[0, HT - .012], [FLAT - .162, HT - .012], [FLAT - .112, HT], [FLAT,
 // four places evenly round, each 20° across with ends sloping over 4°, its foot lifted .012 and pressed in .02, dying out .05 up the skirt
 const DENTS = 4, LUG = .1, DENT = [20 * RAD, 4 * RAD, .012, .02, .05]
 // Sunshine's honey: what a radius of it takes from red, green and blue, and how much it scatters, white. Fitted 2026-12-07 to the hero as the
-// page draws it (prototypes/v6.html, the 130 g Sunshine, assets/shot.js and tools/bake.py's bake): over its label its honey's body comes out
+// page draws it (index.html, the 130 g Sunshine, assets/shot.js and tools/bake.py's bake): over its label its honey's body comes out
 // sRGB (82, 33, 13), the lit part of it (93, 45, 21), its thin edge (96, 44, 25), and the open jar here on the page's sky ground comes to
 // within 3 Oklab units of each (on paper, lighter behind, its body and lit part 5 to 6 lighter; see the jar's draw for its mirror). Blue is
 // gone within a few millimetres of it, green within about a centimetre, red over a few: so the jar's honey is a dark red-brown, a spoonful

@@ -1,4 +1,4 @@
-// Checks of prototypes/v6.html that only a browser can make. The page grew from prototypes/v5.html and goes on from it, so this began as
+// Checks of the home page (index.html) that only a browser can make. The page grew from prototypes/v5.html and goes on from it, so this began as
 // that page's check (tools/v5-check.js, kept with the page as it stood) and goes on with this one. It holds: a jar that shows its lid's
 // top, turns in the hand and changes size; a tip of each blend's terpenes beside its seal, and one at each jar that carries a terpene;
 // the wood that opens round the jar after the last blend; a field of plants that comes up over it, rises under its sentence by the
@@ -11,9 +11,9 @@
 // no stage to check), with the repo served at localhost:4173 (python3 -m http.server 4173). It returns the list of failures; an empty
 // list is a pass. Best a headless browser: a window on the desk is scrolled by the hand on the trackpad too, and the check can only say
 // that it was.
-//   const failures = await (eval(readFileSync('tools/v6-check.js', 'utf8')))(page)
+//   const failures = await (eval(readFileSync('tools/home-check.js', 'utf8')))(page)
 async page => {
-  const url = 'http://localhost:4173/prototypes/v6.html', failures = [], said = []
+  const url = 'http://localhost:4173/', failures = [], said = []
   const check = (ok, what) => { if (!ok) failures.push(what) }
   // a browser new to the site asks its root for an icon; this server has none to give, and that is no word of the page's
   const heard = m => m.type() === 'error' && !m.location().url.endsWith('/favicon.ico') && said.push(m.text()), thrown = e => said.push(String(e))
@@ -1125,10 +1125,10 @@ async page => {
   })
   check(letter === 'skipped' || letter === JSON.stringify([0, ['mailto:info@highforest.world?subject=From the site: Anne Tremblay&body=Do you ship to Gaspé?\n\nAnne Tremblay\nanne@example.com']]), `the letter: sent empty and then filled in, the page went to ${letter}`)
 
-  // 16. The bar leads to the French page (prototypes/v6.fr.html, built by tools/lang.py), said in French; the cup's warmth is in
+  // 16. The bar leads to the French page (fr.html, built by tools/lang.py), said in French; the cup's warmth is in
   //    Fahrenheit too (40 to 50 °C is 104 to 122 °F).
   const lang = await page.evaluate(() => { const a = document.querySelector('.mast a.lang'); return `${a?.href} ${a?.lang} ${a?.hreflang}; ${document.querySelector('.cup .sum p')?.textContent.replace(/ /g, ' ')}` })
-  check(lang === new URL('v6.fr.html', url).href + ' fr fr; 104–122 °F in the cup: warm, not boiling', `the bar's way to the French page, and the cup's warmth: ${lang}`)
+  check(lang === new URL('fr.html', url).href + ' fr fr; 104–122 °F in the cup: warm, not boiling', `the bar's way to the French page, and the cup's warmth: ${lang}`)
 
   // 17. Nothing of the added parts is wider than the window, a phone's or a desk's, and a finger can take every way in them
   //    (WCAG 2.2, 2.5.8: 24 by 24 CSS pixels at the least; ways that stand in a sentence are exempt).

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""The home page's words, one file per language, and the French page built from them.
+"""The pages' words, one file per language, and each French page built from them.
 
-prototypes/v6.html is the English page and the source of structure. Each text a reader sees or hears carries a key on its element,
+index.html is the English home page and the source of its structure; SITE below names each page so kept, with its French page and
+its two files of words. A command works on every page of SITE in turn. Each text a reader sees or hears carries a key on its element,
 in an attribute that changes nothing in how the page renders:
   data-t="k"          the element's content is the text, inline markup included (white space at its edges stays in the page)
   data-t-text="k"     the element's own text, beside child elements that are not words (a label before its field, a name after a picture)
@@ -11,8 +12,9 @@ A key may stand on several elements whose text is the same: it is translated onc
 
   python3 tools/lang.py pull            page -> content/en.json: every key with its English as the page has it
   python3 tools/lang.py push            content/en.json -> page: each key whose English differs from the page's is written there
-  python3 tools/lang.py push --base F   the same, for only the keys whose text differs between F (an older en.json) and en.json
-  python3 tools/lang.py build           page + content/fr.json -> prototypes/v6.fr.html
+  python3 tools/lang.py push --base D   the same, for only the keys whose text differs between the file of that name in the folder D
+                                        (an older en.json) and en.json; a page with no older file there is pushed whole
+  python3 tools/lang.py build           page + content/fr.json -> fr.html
   python3 tools/lang.py check           text a reader meets that has no key; keys fr.json lacks, or has and the page has not
 
 A value in the JSON files is written as the page has it: HTML for an element's content (its tags kept), the raw value of an attribute,
@@ -27,11 +29,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGE, FRENCH = ROOT / 'prototypes' / 'v6.html', ROOT / 'prototypes' / 'v6.fr.html'
-EN, FR = ROOT / 'content' / 'en.json', ROOT / 'content' / 'fr.json'
+SITE = [('index.html', 'fr.html', 'content/en.json', 'content/fr.json'),                                    # page, its French, their words
+        ('recipes/index.html', 'recipes/fr.html', 'content/recipes.en.json', 'content/recipes.fr.json')]
+PAGE, FRENCH, EN, FR = (ROOT / n for n in SITE[0])                        # the page a command is at work on
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 NBSP = '\u00a0'
-MADE = ('<!-- Generated: python3 tools/lang.py build writes this page from prototypes/v6.html and content/fr.json. '
+MADE = ('<!-- Generated: python3 tools/lang.py build writes this page from {page} and {fr}. '
         'Do not edit it: edit those two and build it again. -->')
 
 # What `check` lets pass without a key, because it reads the same in French: names (the brand, the shops, the people who wrote),
@@ -423,6 +426,10 @@ def say(title, items):
     return len(items)
 
 
+def name(path):
+    return path.relative_to(ROOT).as_posix()
+
+
 def stop(page):
     if say('The page cannot be read for its words', page.wrong):
         sys.exit(1)
@@ -435,13 +442,13 @@ def pull():
     EN.parent.mkdir(exist_ok=True)
     if dump(texts) != was:
         write(EN, dump(texts))
-    print(f'content/en.json: {len(texts)} keys{"" if dump(texts) != was else ", as it was"}')
+    print(f'{name(EN)}: {len(texts)} keys{"" if dump(texts) != was else ", as it was"}')
 
 
 def push(base):
     wrong = []
     en = load(EN, wrong)
-    old = load(Path(base), wrong) if base else None
+    old = load(Path(base) / EN.name, wrong) if base and (Path(base) / EN.name).exists() else None
     if say('Nothing was written', wrong):
         sys.exit(1)
     asked = {k: v for k, v in en.items() if old is None or old.get(k) != v}       # with a base: what the edit changed
@@ -457,7 +464,7 @@ def push(base):
 
     wrote = write_page(change)
     say('Keys in en.json the page does not have (not written)', report.get('unknown', []))
-    print(f'prototypes/v6.html: {len(report.get("changed", []))} keys written' if wrote else 'prototypes/v6.html: as it was')
+    print(f'{name(PAGE)}: {len(report.get("changed", []))} keys written' if wrote else f'{name(PAGE)}: as it was')
     sys.exit(1 if report.get('unknown') else 0)
 
 
@@ -469,12 +476,13 @@ def build():
     if say('Nothing was built', wrong + errors):
         sys.exit(1)
     out = page.render(fr)
-    out = out.replace('<!doctype html>\n', f'<!doctype html>\n{MADE}\n', 1) if out.startswith('<!doctype html>\n') else f'{MADE}\n{out}'
+    made = MADE.format(page=name(PAGE), fr=name(FR))
+    out = out.replace('<!doctype html>\n', f'<!doctype html>\n{made}\n', 1) if out.startswith('<!doctype html>\n') else f'{made}\n{out}'
     write(FRENCH, out)
     say('Keys fr.json lacks (the French page has the English there)', missing)
     say('Keys in fr.json the page does not have', unknown)
     say('To look at', warnings)
-    print(f'prototypes/v6.fr.html: {len(page.english()) - len(missing)} keys in French, {len(missing)} in English')
+    print(f'{name(FRENCH)}: {len(page.english()) - len(missing)} keys in French, {len(missing)} in English')
     sys.exit(1 if missing or unknown else 0)
 
 
@@ -493,11 +501,21 @@ def check():
     bad += say('French that would break the page', errors)
     bad += say('Files that cannot be read', wrong)
     say('To look at', warnings)
-    print(f'{len(have)} keys' + ('' if bad else ': nothing to report'))
+    print(f'{name(PAGE)}: {len(have)} keys' + ('' if bad else ': nothing to report'))
     sys.exit(1 if bad else 0)
 
 
 if __name__ == '__main__':
     args = sys.argv[1:]
     base = args[args.index('--base') + 1] if '--base' in args else None
-    {'pull': pull, 'push': lambda: push(base), 'build': build, 'check': check}.get(args[0] if args else '', lambda: sys.exit(__doc__))()
+    run = {'pull': pull, 'push': lambda: push(base), 'build': build, 'check': check}.get(args[0] if args else '') or sys.exit(__doc__)
+    bad = 0
+    for names in SITE:
+        PAGE, FRENCH, EN, FR = (ROOT / n for n in names)
+        if not PAGE.exists():
+            continue
+        try:
+            run()
+        except SystemExit as e:                                             # a command ends by its exit code: the last page's is not the run's
+            bad = bad or e.code or 0
+    sys.exit(bad)

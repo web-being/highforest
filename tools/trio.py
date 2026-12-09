@@ -45,7 +45,7 @@ HONEYS = {
     'grounding-rest': ((2.654, 4.679, 16.925), .92, (1, 1, 1)),
 }
 TWIST = 12                        # pictures of the lid in a quarter turn
-# the ground the jars stand on, which their shadows are made for: the field's last step on the page (prototypes/v6.html, `honey.ground`),
+# the ground the jars stand on, which their shadows are made for: the field's last step on the page (index.html, `honey.ground`),
 # this token of tokens.css, oklch(85% .125 84), sRGB (244, 199, 103) on 2026-12-07. Run this again if the token moves
 FIELD = 'field-honey'
 # the shadow: how dark the key's shadow is printed, and the contact's; how far from the jar the contact reaches; the faint reach let go;

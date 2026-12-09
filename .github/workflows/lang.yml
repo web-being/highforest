@@ -1,13 +1,14 @@
-# The French home page is built from the English one and content/fr.json by tools/lang.py. An edit made on GitHub, by hand or in an
-# admin panel, reaches the pages here: English edited in content/en.json is written into prototypes/v6.html (only the keys this push
-# changed in en.json, so that edits made to the page since are kept), the page's English is written back into content/en.json, and
-# prototypes/v6.fr.html is built again; what changed is committed. The commit is pushed with the workflow's own token, and GitHub
+# Each French page is built from its English one and its French words by tools/lang.py (the home page: index.html and content/fr.json
+# make fr.html; the tool's SITE names the others). An edit made on GitHub, by hand or in an admin panel, reaches the pages here:
+# English edited in content/en.json is written into index.html (only the keys this push changed in en.json, so that edits made to
+# the page since are kept), the page's English is written back into content/en.json, and fr.html is built again; what changed is
+# committed. The commit is pushed with the workflow's own token, and GitHub
 # starts no workflow for a push made with it: the run does not start again on its own commit (the `if` below says so too).
 name: lang
 on:
   push:
     branches: [main]
-    paths: ['content/*.json', 'prototypes/v6.html']
+    paths: ['content/*.json', 'index.html', 'recipes/index.html']
 concurrency:
   group: lang
   cancel-in-progress: false
@@ -22,9 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: English from en.json into the page, the page's English into en.json, the French page built
         run: |
-          before='${{ github.event.before }}' base=''
-          if git fetch -q --depth=1 origin "$before" 2>/dev/null && git show "$before:content/en.json" > "$RUNNER_TEMP/en.json" 2>/dev/null; then
-            base="--base $RUNNER_TEMP/en.json"
+          before='${{ github.event.before }}' base='' was="$RUNNER_TEMP/was"
+          if git fetch -q --depth=1 origin "$before" 2>/dev/null; then
+            mkdir -p "$was"
+            for f in content/en.json content/*.en.json; do      # the English as it stood before this push; a file that is new has none
+              [ -f "$f" ] && { git show "$before:$f" > "$was/${f##*/}" 2>/dev/null || rm -f "$was/${f##*/}"; }
+            done
+            base="--base $was"
           fi
           python3 tools/lang.py push $base
           python3 tools/lang.py pull
@@ -34,9 +39,10 @@ jobs:
           WHO: ${{ github.event.pusher.name }}
           MAIL: ${{ github.event.pusher.email }}
         run: |
-          git add prototypes/v6.html prototypes/v6.fr.html content/en.json
+          git add index.html fr.html content/en.json
+          [ -f recipes/index.html ] && git add recipes/index.html recipes/fr.html content/recipes.en.json
           git diff --cached --quiet && exit 0
-          git -c user.name="$WHO" -c user.email="$MAIL" commit -q -m 'The pages from their words: prototypes/v6.html, content/en.json and the French page built from content/fr.json'
+          git -c user.name="$WHO" -c user.email="$MAIL" commit -q -m 'The pages from their words: the English pages, their words in content/, and the French pages built from them'
           git push
       - name: Text without a key, keys fr.json lacks
         run: python3 tools/lang.py check
