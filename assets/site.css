@@ -48,6 +48,10 @@ p a:hover, dd a:hover { text-decoration-thickness: 2px; }
 .word b { font-weight: 700; }
 .mark { flex: none; width: 2.4em; height: 1.4em; fill: currentColor; stroke: currentColor; }
 .mast .btn { justify-self: end; }
+@media (min-width: 861px) and (max-width: 1279px) {      /* the six pages and the language do not fit between the name and the button: the links take a row of their own under both */
+  .mast { grid-template-columns: 1fr auto; row-gap: 0; }
+  .mast nav { grid-row: 2; grid-column: 1 / -1; margin-left: -0.75rem; }
+}
 @media (max-width: 860px) { .mast { grid-template-columns: 1fr auto; } .mast nav { display: none; } }
 @media (max-width: 520px) { .mast .from { display: none; } }
 @media (max-width: 400px) { .mast .btn { padding-inline: 1rem; letter-spacing: 0.06em; } .mast .btn svg { display: none; } }

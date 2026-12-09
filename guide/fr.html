@@ -1,0 +1,399 @@
+<!doctype html>
+<!-- Generated: python3 tools/lang.py build writes this page from guide/index.html and content/guide.fr.json. Do not edit it: edit those two and build it again. -->
+<html lang="fr" data-t-lang="page.lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="page.title">Le guide – miel aromatique du Québec High Forest</title>
+<meta name="description" content="Comment préparer une tasse de miel High Forest&nbsp;: de l’eau entre 40 et 50&nbsp;°C, combien d’eau bouillante demande votre eau froide, une cuillère à thé comble de miel&nbsp;; et comment conserver le pot." data-t-content="page.description">
+<!-- Kept out of search while the page stands on web-being.org: this line goes on the day the page moves to highforest.ca -->
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="fr" href="fr.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Hallmark · macrostructure: a card pinned by the kettle · the cup in three steps beside the made cup, on the cup's own ground; then
+ *   the one figure only this page has, the mix: how cold the cold water is and how much of the cup is boiling, and where the cup lands
+ *   against 40 to 50 °C, on a line of heat like the honey page's; other ways to take it, to the recipes; the jar: cups and time per
+ *   size, where it keeps, how long, a jar that has set; who it is not for, on the wood; one quiet way to the shop; the foot
+ * theme: the home page's (index.html): tokens.css, Barlow Condensed and Barlow; the frame from assets/site.css
+ * A document: without script the mix is a table of nine cups (three cold waters, three shares of boiling water); the script adds the
+ *   two controls and the line they move. Its words are kept in content/guide.en.json and content/guide.fr.json (tools/lang.py builds
+ *   fr.html). It replaces highforest.ca's /highforest-product-guide (read 2026-12-09); its numbers are the shop's */
+
+/* ─── the head: the cup in three steps, and the cup made, under the sky the home page makes it under ─── */
+.top { --color-paper: var(--water); --color-rule: color-mix(in oklab, currentColor 24%, transparent); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-8); padding: clamp(7rem, 14vw, 10rem) var(--inset) var(--space-8); background: linear-gradient(var(--sky), var(--water) 60%); }
+.top h1 { font-size: var(--text-display); line-height: 0.86; }
+.top .lede { max-width: 30rem; margin-top: var(--space-5); font-size: var(--text-l); line-height: 1.35; }
+.steps { counter-reset: step; display: grid; border-bottom: 1px solid var(--color-rule); }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; gap: var(--space-2) 0; padding-block: var(--space-4) var(--space-5); border-top: 1px solid var(--color-rule); }
+.steps li::before { content: counter(step); color: var(--color-accent); font: 700 var(--text-xl)/1 var(--font-display); }
+.steps b { font: 700 clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem)/1 var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; }
+.steps p { grid-column: 2; max-width: 32rem; color: var(--color-muted); }
+.steps a { color: var(--color-ink); }
+.made img { width: min(100%, 32rem); margin-inline: auto; }
+@media (min-width: 960px) {
+  .top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .made { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+}
+
+/* ─── the mix: a line of heat from 0 to 100 °C. The cold water stands at its own place on it, boiling at the far end; the cup
+       lands between the two, as far along from the cold as the share of boiling water (a weighted mean of two temperatures). The
+       handle stands where the cup lands ─── */
+.mix { display: grid; gap: var(--space-7); padding: var(--space-9) var(--inset); }
+.mix header, .jar header { display: grid; gap: var(--space-4); max-width: 44rem; }
+.mix h2, .ways h2, .jar h2, .safe h2 { font-size: var(--text-2xl); line-height: 0.92; }
+.mix header p { max-width: 38rem; color: var(--color-muted); font-size: var(--text-l); line-height: 1.35; }
+.pour { display: grid; gap: var(--space-6) var(--space-8); }
+.live:not([hidden]) { display: grid; gap: var(--space-5); }
+.set { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-7); }
+.colds { min-width: 0; margin: 0; padding: 0; border: 0; }
+.colds legend, .share .label { display: block; margin-bottom: var(--space-3); padding: 0; color: var(--color-muted); }
+@media (min-width: 900px) { .set { grid-template-columns: auto minmax(0, 1fr); } .share { justify-items: end; text-align: right; } }
+.pills { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pills label { position: relative; display: inline-flex; align-items: center; gap: 0.6em; min-height: var(--tap); padding-inline: 1.1rem; border: 1px solid var(--color-rule-strong); border-radius: 3rem; font: 600 var(--text-s)/1 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), scale var(--dur) var(--ease-out); }
+.pills input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }      /* the whole pill is the radio */
+.pills b { color: var(--color-muted); font-weight: 600; transition: color var(--dur) var(--ease-out); }
+.pills label:hover { border-color: var(--color-ink); background: var(--color-paper-2); }
+.pills label:has(:checked) { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-paper); }
+.pills label:has(:checked) b { color: var(--gold); }
+.pills label:has(:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.pills label:active { scale: 0.97; }
+.share { display: grid; align-content: start; }
+.share output { display: flex; align-items: center; min-height: var(--tap); font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.ruler { --at: 46; --cold: 10; position: relative; display: grid; gap: var(--space-3); padding-top: 4.25rem; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }      /* room for the reading over the line; a finger that moves sideways sets, one that moves down scrolls */
+.ticks, .poles { position: relative; height: 2.5rem; }
+.poles { height: 1.25rem; }
+.ticks li, .poles li, .track > *, .reading, .needle { position: absolute; left: calc(var(--t) * 1%); }
+.ticks li, .poles li { translate: calc(var(--t) * -1%) 0; display: grid; justify-items: center; white-space: nowrap; }      /* held by the point of itself as far along as its mark is along the line: never past either end */
+.ticks li { bottom: 0; }
+.ticks b { font: 700 var(--text-l)/1 var(--font-display); letter-spacing: 0.01em; }
+.ticks span, .poles li { color: var(--color-muted); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.08em; }
+.poles li { top: 0; text-transform: uppercase; }
+.poles .from { --t: var(--cold); }
+.track { position: relative; height: 1.5rem; }
+.track > * { top: 50%; translate: 0 -50%; }
+.track .cool { --t: 0; width: 40%; height: 0.75rem; border-radius: 1rem 0 0 1rem; background: linear-gradient(90deg, var(--water), var(--honey-light)); box-shadow: inset 0 0 0 1px var(--color-rule); }
+.track .band { --t: 40; width: 10%; height: 1.5rem; border-radius: 0.25rem; background: var(--gold); box-shadow: inset 0 0 0 1px var(--honey-deep); }
+.track .over { --t: 50; width: 50%; height: 0.75rem; border-radius: 0 1rem 1rem 0; background: repeating-linear-gradient(135deg, var(--color-rule-strong) 0 1px, var(--color-paper-2) 1px 7px); }      /* past 50 °C: too hot for the honey, struck as on the honey page */
+.track .pole { width: 0.75rem; height: 0.75rem; translate: -50% -50%; border: 2px solid var(--color-ink); border-radius: 50%; background: var(--water); transition: left var(--dur-morph) var(--ease-out); }
+.track .pole.boil { --t: 100; background: var(--color-paper); }
+.track .pole.from { --t: var(--cold); }
+.knob { --t: var(--at); width: 1.75rem; height: 1.75rem; translate: -50% -50%; border: 2px solid var(--color-ink); border-radius: 50%; background: var(--color-paper); box-shadow: 0 1px 6px var(--veil); transition: left var(--dur-morph) var(--ease-out), scale var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out); }
+.ruler:hover .knob { scale: 1.12; }
+.ruler.held .knob { scale: 1.25; background: var(--gold); transition: scale var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out); }      /* under a finger it follows at once */
+.ruler:has(input:focus-visible) .knob { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.reading { --t: var(--at); top: 0; translate: calc(var(--t) * -1%) 0; display: grid; justify-items: center; min-width: 7.5rem; padding: 0.4rem 0.75rem; border-radius: var(--radius); background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-xs)/1.25 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: left var(--dur-morph) var(--ease-out), translate var(--dur-morph) var(--ease-out); }
+.reading b { font: 700 var(--text-l)/1 var(--font-display); letter-spacing: 0.01em; }
+.reading b span { color: var(--wood-muted); font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.08em; }
+.needle { --t: var(--at); top: 3.6rem; height: calc(2.5rem + var(--space-3) + 0.75rem + 0.6rem); width: 2px; margin-left: -1px; background: var(--color-ink); pointer-events: none; transition: left var(--dur-morph) var(--ease-out); }
+.ruler.held .reading, .ruler.held .needle, .ruler.held .pole { transition: none; }
+.live .say { min-height: 2.7em; font-size: var(--text-l); line-height: 1.35; }      /* one line or two, the same room: the page does not jump as it changes */
+.live .fine { margin-top: calc(var(--space-4) * -1); }
+/* the nine cups, as a table: the share of boiling water across, the cold water down; a cup in the band filled gold, one past it struck */
+.sums { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sums caption { padding-bottom: var(--space-4); color: var(--color-muted); text-align: left; }
+.sums col:first-child { width: 34%; }
+.sums th, .sums td { padding: var(--space-3); border-top: 1px solid var(--color-rule-strong); text-align: left; vertical-align: top; }
+.sums :is(th, td):first-child { padding-left: 0; }
+.sums thead th { color: var(--color-muted); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; }
+.sums thead tr:first-child > * { padding-block: 0 var(--space-2); border-top: 0; }
+.sums small { display: block; margin-top: 0.2em; color: var(--color-muted); font: 400 var(--text-xs)/1.3 var(--font-text); letter-spacing: 0; text-transform: none; }
+.sums tbody th { font: 600 var(--text-s)/1.2 var(--font-label); letter-spacing: 0.06em; text-transform: uppercase; }
+.sums td { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.01em; white-space: nowrap; transition: box-shadow var(--dur) var(--ease-out); }
+@media (max-width: 479px) {      /* four columns in a phone's width: tighter, a long French word broken where French breaks it */
+  .sums th, .sums td { padding-inline: 0.4rem; }
+  .sums thead th { letter-spacing: 0.04em; hyphens: auto; overflow-wrap: anywhere; }
+  .sums tbody th { font-size: var(--text-xs); hyphens: auto; }
+  .sums td { font-size: var(--text-l); }
+}
+.sums td.band { background: color-mix(in oklab, var(--gold) 70%, var(--color-paper)); }
+.sums td.hot { background: repeating-linear-gradient(135deg, var(--color-rule) 0 1px, var(--color-paper) 1px 7px); color: var(--color-muted); }
+.sums td.cool { color: var(--color-muted); }
+.sums tbody tr.on th { color: var(--color-accent); }
+.sums td.on { box-shadow: inset 0 0 0 2px var(--color-ink); }
+.notes { display: grid; align-content: start; gap: var(--space-4); }
+.notes .hot { font-size: var(--text-l); line-height: 1.35; }
+.notes .hot b { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .knob, .reading, .needle, .track .pole { transition: none; } .pills label:active { scale: none; } }
+@media (max-width: 599px) { .ticks span { display: none; } .ticks { height: 1.5rem; } .ticks b { font-size: var(--text-m); } .needle { height: calc(1.5rem + var(--space-3) + 0.75rem + 0.6rem); } }
+@media (min-width: 1000px) { .pour { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .live { grid-column: 1 / -1; } }
+
+/* ─── other ways to take it, as the home page lists them; the kitchen leads to the recipes ─── */
+.ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-7); padding: var(--space-9) var(--inset); border-top: 1px solid var(--color-rule); }
+.ways header { display: grid; align-content: start; justify-items: start; gap: var(--space-6); }
+.ways img { width: min(60%, 16rem); }
+.ways li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); padding-block: var(--space-4); border-top: 1px solid var(--color-rule-strong); }
+.ways li:last-child { border-bottom: 1px solid var(--color-rule-strong); }
+.ways b { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.ways p { max-width: 34rem; color: var(--color-muted); }
+.ways p a { color: var(--color-ink); }
+@media (min-width: 861px) {
+  .ways { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; }
+  .ways li { grid-template-columns: 12rem minmax(0, 1fr); align-items: baseline; gap: var(--space-5); padding-block: var(--space-5); }
+}
+
+/* ─── the jar: how long each size lasts, where it keeps, how long, and a jar that has set ─── */
+.jar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7) var(--space-8); padding: var(--space-9) var(--inset); background: var(--color-paper-2); }
+.jar header img { width: min(100%, 24rem); margin-top: var(--space-5); }
+.lasts { display: grid; align-content: start; gap: var(--space-3); }
+.lasts .label { color: var(--color-muted); }
+.lasts div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: baseline; gap: var(--space-4); padding-block: var(--space-4); border-top: 1px solid var(--color-rule-strong); }
+.lasts div:last-child { border-bottom: 1px solid var(--color-rule-strong); }
+.lasts dt { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.01em; }
+.lasts dd { font-size: var(--text-m); }
+.lasts small { margin-left: 0.5em; color: var(--color-muted); font-size: var(--text-s); }
+.care { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-6); }
+.care li { display: grid; align-content: start; gap: var(--space-2); padding-block: var(--space-5); border-top: 1px solid var(--color-rule-strong); }
+.care b { font: 700 clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem)/1 var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; }
+.care p { max-width: 30rem; color: var(--color-muted); }
+.care a { color: var(--color-ink); }
+@media (min-width: 700px) { .care { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {      /* the jar beside how long it lasts; how it keeps across under both */
+  .jar { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .care { grid-column: 1 / -1; }
+}
+
+/* ─── who it is not for, on the wood ─── */
+.safe { display: grid; gap: var(--space-7); padding: var(--space-9) var(--inset); background: var(--color-paper); }
+.safe ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-6); }
+.safe li { display: grid; align-content: start; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--color-rule); }
+.safe b { font: 700 var(--text-l)/1.05 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.safe p { max-width: 30rem; color: var(--color-muted); }
+.safe a { color: var(--color-ink); }
+@media (min-width: 700px) { .safe ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .safe ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ─── one way to the shop, quiet ─── */
+.buy { display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-8) var(--inset); }
+.buy h2 { color: var(--color-muted); }
+</style>
+</head>
+
+<body>
+<header class="mast">
+  <a class="word" href="../fr.html" aria-label="High Forest" data-t-href="url.home"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true"><use href="#mark"/></svg><span><b>High</b>Forest</span></a>
+  <nav aria-label="Site" data-t-aria-label="nav.label"><a href="../fr.html#blends" data-t="nav.blends" data-t-href="url.blends">Mélanges</a><a href="../guide/fr.html" aria-current="page" data-t="nav.guide" data-t-href="url.guide">Le guide</a><a href="../recipes/fr.html" data-t="nav.recipes" data-t-href="url.recipes">Recettes</a><a href="../honey/fr.html" data-t="nav.honey" data-t-href="url.honey">Le miel</a><a href="../botanical-terpenes/" data-t="nav.terpenes">Terpènes</a><a href="../fr.html#shops" data-t="nav.shops" data-t-href="url.shops">Magasins</a><a class="lang" href="./" lang="en" hreflang="en" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">English</a></nav>
+  <a class="btn line" href="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes" data-t="nav.try" data-t-href="url.trio">Essayer les trois<span class="from"> · 20&nbsp;$</span> <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
+</header>
+<svg class="vh" aria-hidden="true"><defs><symbol id="mark" viewBox="0 0 48 28"><path d="M2.5 20.5 12.5 8.6l3.4 3.5L24.4 2.4l5.4 6.9 3.6-2 12.1 13.2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.50 15.60L10.80 19.13L10.06 19.13L11.73 22.26L10.49 22.26L12.60 25.40L6.40 25.40L8.51 22.26L7.27 22.26L8.94 19.13L8.20 19.13ZM16.60 12.60L18.15 17.21L17.27 17.21L19.26 21.30L17.78 21.30L20.30 25.40L12.90 25.40L15.42 21.30L13.94 21.30L15.93 17.21L15.05 17.21ZM24.00 10.60L25.76 15.93L24.76 15.93L27.02 20.66L25.34 20.66L28.20 25.40L19.80 25.40L22.66 20.66L20.98 20.66L23.24 15.93L22.24 15.93ZM31.40 12.60L32.95 17.21L32.07 17.21L34.06 21.30L32.58 21.30L35.10 25.40L27.70 25.40L30.22 21.30L28.74 21.30L30.73 17.21L29.85 17.21ZM38.50 15.60L39.80 19.13L39.06 19.13L40.73 22.26L39.49 22.26L41.60 25.40L35.40 25.40L37.51 22.26L36.27 22.26L37.94 19.13L37.20 19.13Z" stroke="none"/><path d="M3 26.6h42" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol></defs></svg>
+
+<main>
+<header class="top">
+  <div>
+    <h1 data-t="top.title">Le guide</h1>
+    <p class="lede" data-t="top.lede">Comment préparer la tasse, et comment conserver le pot.</p>
+  </div>
+  <ol class="steps" aria-label="La tasse en trois étapes" data-t-aria-label="top.steps">
+    <li><b data-t="steps.cold.title">Eau froide</b><p data-t="steps.cold.text">Dans la tasse d’abord&nbsp;: la moitié, ou un peu plus.</p></li>
+    <li><b data-t="steps.boil.title">Eau bouillante</b><p data-t="steps.boil.text">Pour la remplir. La tasse doit arriver entre 40 et 50&nbsp;°C (104 et 122&nbsp;°F)&nbsp;: chaude, sans être brûlante. <a href="#mix">La quantité dépend de votre eau froide</a>.</p></li>
+    <li><b data-t="steps.honey.title">Miel</b><p data-t="steps.honey.text">Une cuillère à thé comble, à mélanger jusqu’à ce que le miel soit dissous. Jamais d’eau bouillante sur le miel.</p></li>
+  </ol>
+  <figure class="made"><img src="../assets/cup/made.webp" width="1000" height="1000" alt="Une tasse en verre d’eau au miel, d’un doré pâle, une cuillère à thé debout dedans, à côté d’un pot ouvert de Rayon de Soleil et de son couvercle" data-t-alt="top.photo"></figure>
+</header>
+
+<section class="mix" id="mix" aria-labelledby="mix-h">
+  <header>
+    <h2 id="mix-h" data-t="mix.title">Combien d’eau bouillante</h2>
+    <p data-t="mix.lede">Tout dépend de la température de l’eau froide. Avec l’eau du robinet, environ deux parts d’eau bouillante pour trois parts d’eau froide&nbsp;: 100&nbsp;ml pour 150&nbsp;ml dans une tasse de 250&nbsp;ml. La règle simple de High Forest, moitié-moitié, donne une tasse plus chaude.</p>
+  </header>
+  <figure class="pour">
+    <div class="live" hidden>
+      <div class="set">
+        <fieldset class="colds">
+          <legend class="label" data-t="mix.cold">Eau froide</legend>
+          <div class="pills">
+            <label><input type="radio" name="cold" value="4"><span data-t="mix.fridge">Du réfrigérateur</span> <b>4&nbsp;°C</b></label>
+            <label><input type="radio" name="cold" value="10" checked><span data-t="mix.tap">Du robinet</span> <b>10&nbsp;°C</b></label>
+            <label><input type="radio" name="cold" value="20"><span data-t="mix.room">À température ambiante</span> <b>20&nbsp;°C</b></label>
+          </div>
+        </fieldset>
+        <p class="share"><span class="label" data-t="mix.boiling">Eau bouillante</span> <output for="mix-share" data-t="share.twoFifths">deux cinquièmes de la tasse</output></p>
+      </div>
+      <div class="ruler">
+        <output class="reading" for="mix-share" aria-hidden="true"><b>46&nbsp;°C <span>115&nbsp;°F</span></b><span data-t="is.band">Comme il faut</span></output>
+        <i class="needle"></i>
+        <ol class="ticks" aria-hidden="true">
+          <li style="--t: 0"><b>0&nbsp;°C</b><span>32&nbsp;°F</span></li>
+          <li style="--t: 40"><b>40</b><span>104</span></li>
+          <li style="--t: 50"><b>50</b><span>122</span></li>
+          <li style="--t: 100"><b>100&nbsp;°C</b><span>212&nbsp;°F</span></li>
+        </ol>
+        <div class="track" aria-hidden="true"><i class="cool"></i><i class="band"></i><i class="over"></i><i class="pole from"></i><i class="pole boil"></i><i class="knob"></i></div>
+        <ol class="poles" aria-hidden="true"><li class="from" data-t="mix.pole.cold">froide</li><li style="--t: 100" data-t="mix.pole.boil">bouillante</li></ol>
+        <input id="mix-share" class="vh" type="range" min="0" max="8" step="1" value="3" aria-label="Eau bouillante, part de la tasse" data-t-aria-label="mix.share">
+      </div>
+      <p class="say" aria-live="polite" data-t="do.band">Entre 40 et 50&nbsp;°C&nbsp;: ajoutez le miel et mélangez.</p>
+      <p class="fine" data-t="mix.hint">Glissez la poignée le long de la ligne, ou utilisez les flèches du clavier.</p>
+    </div>
+    <table class="sums">
+      <caption class="label" data-t="mix.table.caption">Où arrive la tasse</caption>
+      <colgroup><col><col><col><col></colgroup>
+      <thead>
+        <tr><td></td><th scope="colgroup" colspan="3" data-t="mix.table.boiling">Eau bouillante, part de la tasse</th></tr>
+        <tr><th scope="col" data-t="mix.table.cold">Eau froide</th><th scope="col" data-t="mix.table.third">Un tiers <small>1 part pour 2 d’eau froide</small></th><th scope="col" data-t="mix.table.twoFifths">Deux cinquièmes <small>2 parts pour 3</small></th><th scope="col" data-t="mix.table.half">La moitié <small>la règle simple</small></th></tr>
+      </thead>
+      <tbody>
+        <tr data-cold="4"><th scope="row" data-t="mix.table.fridge">Du réfrigérateur <small>environ 4&nbsp;°C</small></th><td class="cool">36&nbsp;°C<span class="vh" data-t="mix.state.cool">, pas assez chaude</span></td><td class="band">42&nbsp;°C<span class="vh" data-t="mix.state.band">, comme il faut</span></td><td class="hot">52&nbsp;°C<span class="vh" data-t="mix.state.hot">, trop chaude</span></td></tr>
+        <tr data-cold="10"><th scope="row" data-t="mix.table.tap">Du robinet <small>environ 10&nbsp;°C</small></th><td class="band">40&nbsp;°C<span class="vh" data-t="mix.state.band">, comme il faut</span></td><td class="band">46&nbsp;°C<span class="vh" data-t="mix.state.band">, comme il faut</span></td><td class="hot">55&nbsp;°C<span class="vh" data-t="mix.state.hot">, trop chaude</span></td></tr>
+        <tr data-cold="20"><th scope="row" data-t="mix.table.room">À température ambiante <small>environ 20&nbsp;°C</small></th><td class="band">47&nbsp;°C<span class="vh" data-t="mix.state.band">, comme il faut</span></td><td class="hot">52&nbsp;°C<span class="vh" data-t="mix.state.hot">, trop chaude</span></td><td class="hot">60&nbsp;°C<span class="vh" data-t="mix.state.hot">, trop chaude</span></td></tr>
+      </tbody>
+    </table>
+    <figcaption class="notes">
+      <p class="hot" data-t="mix.tooHot"><b>Trop chaude&nbsp;?</b> Attendez une minute, ou ajoutez un peu d’eau froide. Puis le miel.</p>
+      <p class="fine" data-t="mix.how">Par simple mélange&nbsp;: la part d’eau bouillante × 100&nbsp;°C, plus la part d’eau froide × la température de l’eau froide. C’est l’eau seule. La tasse elle-même et le fait de verser prennent un peu de chaleur, si bien que la tasse arrive un peu moins chaude&nbsp;: moitié-moitié arrive près du haut de la plage avec de l’eau froide, et au-dessus avec de l’eau à température ambiante.</p>
+      <p class="fine" data-t="mix.rule">40 à 50&nbsp;°C, c’est la règle de High Forest. Pourquoi jamais au-delà de 50&nbsp;°C&nbsp;: <a href="../honey/fr.html#heat">le miel</a>.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="ways" id="ways" aria-labelledby="ways-h">
+  <header>
+    <h2 id="ways-h" data-t="ways.title">Le prendre autrement</h2>
+    <img src="../assets/plants/honey-dipper.webp" width="640" height="584" alt="" loading="lazy">
+  </header>
+  <ul>
+    <li><b data-t="ways.cold.title">Froid</b><p data-t="ways.cold.text">Délayez-le d’abord dans un peu d’eau tiède ou à température ambiante, puis ajoutez l’eau froide et les glaçons&nbsp;: dans l’eau froide, le miel se dissout lentement.</p></li>
+    <li><b data-t="ways.spoon.title">À la cuillère</b><p data-t="ways.spoon.text">Son goût est beaucoup plus prononcé que celui d’un miel ordinaire&nbsp;: il est fait pour la tasse.</p></li>
+    <li><b data-t="ways.tea.title">Dans le thé ou le lait chaud</b><p data-t="ways.tea.text">Une fois qu’il est chaud sans être brûlant.</p></li>
+    <li><b data-t="ways.kitchen.title">En cuisine</b><p data-t="ways.kitchen.text">Seulement après la cuisson, sous 50&nbsp;°C (122&nbsp;°F). <a href="../recipes/fr.html">Neuf boissons et neuf choses à manger</a>.</p></li>
+  </ul>
+</section>
+
+<section class="jar" id="jar" aria-labelledby="jar-h">
+  <header>
+    <h2 id="jar-h" data-t="jar.title">Le pot</h2>
+    <img src="../assets/jars/photo/grounding-rest.webp" width="1200" height="989" alt="Un pot fermé de miel Repos Enraciné, son couvercle doré en place" data-t-alt="jar.photo" loading="lazy">
+  </header>
+  <div class="lasts">
+    <p class="label" data-t="jar.lasts">À une cuillère à thé comble par tasse</p>
+    <dl>
+      <div><dt>50&nbsp;g</dt><dd data-t="jar.50g">environ 6 tasses <small>dans le trio</small></dd></div>
+      <div><dt>130&nbsp;g</dt><dd data-t="jar.130g">environ 15 tasses <small>2 semaines à une tasse par jour</small></dd></div>
+      <div><dt>260&nbsp;g</dt><dd data-t="jar.260g">environ 30 tasses <small>un mois</small></dd></div>
+      <div><dt>500&nbsp;g</dt><dd data-t="jar.500g">environ 60 tasses <small>2 mois</small></dd></div>
+    </dl>
+  </div>
+  <ul class="care">
+    <li><b data-t="jar.cupboard.title">Armoire</b><p data-t="jar.cupboard.text">Couvercle fermé. Pas au réfrigérateur.</p></li>
+    <li><b data-t="jar.best.title">3 ans</b><p data-t="jar.best.text">Meilleur avant trois ans après sa fabrication.</p></li>
+    <li><b data-t="jar.set.title">S’il cristallise</b><p data-t="jar.set.text">Un pot cristallisé n’est pas gâté. Déposez le pot fermé de 15 à 30 minutes dans de l’eau à environ 40&nbsp;°C (104&nbsp;°F), jamais plus de 50&nbsp;°C (122&nbsp;°F), jusqu’à ce qu’il redevienne liquide.</p></li>
+  </ul>
+</section>
+
+<section class="safe" aria-labelledby="safe-h" data-ground="wood">
+  <h2 id="safe-h" data-t="safe.title">Précautions</h2>
+  <ul>
+    <li><b data-t="safe.infants.title">Pas de miel avant un an</b><p data-t="safe.infants.text"><a href="https://www.canada.ca/fr/sante-canada/services/salubrite-aliments-pour-populations-vulnerables/botulisme-infantile.html">Santé Canada</a>&nbsp;: «&nbsp;Ne donnez aucune sorte de miel à un nourrisson (bébé âgé de moins d’un an).&nbsp;»</p></li>
+    <li><b data-t="safe.pregnant.title">Enceinte</b><p data-t="safe.pregnant.text">Consultez votre professionnel de la santé au sujet du miel non pasteurisé.</p></li>
+    <li><b data-t="safe.allergy.title">Allergies</b><p data-t="safe.allergy.text">Allergique au miel, aux produits de la ruche ou à une plante indiquée sur l’étiquette&nbsp;: lisez d’abord les ingrédients.</p></li>
+    <li><b data-t="safe.cannabis.title">Pas du cannabis</b><p data-t="safe.cannabis.text">Ni cannabis, ni THC, ni CBD.</p></li>
+  </ul>
+</section>
+
+<section class="buy" aria-labelledby="buy-h">
+  <h2 class="label" id="buy-h" data-t="buy.title">Les trois mélanges, dans la boutique</h2>
+  <ul class="jump">
+    <li><a href="https://highforest.ca/rayon-de-soleil-miel-aromatique-bien-etre" style="--dot: var(--color-sunshine)" data-t="names.sunshine" data-t-href="url.sunshine">Rayon de Soleil</a></li>
+    <li><a href="https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre" style="--dot: var(--color-berry)" data-t="names.berry" data-t-href="url.berry">Baie Apaisante</a></li>
+    <li><a href="https://highforest.ca/repos-enracine" style="--dot: var(--color-rest)" data-t="names.rest" data-t-href="url.rest">Repos Enraciné</a></li>
+  </ul>
+</section>
+</main>
+
+<div class="end" data-ground="wood">
+  <svg class="drips" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V16H1403Q1391 16 1391 28V45A19 19 0 0 1 1353 45V28Q1353 16 1341 16H1295Q1283 16 1283 28V123A23 23 0 0 1 1237 123V28Q1237 16 1225 16H1173Q1161 16 1161 28V38A11 11 0 0 1 1139 38V28Q1139 16 1127 16H1033Q1021 16 1021 28V71A11 11 0 0 1 999 71V28Q999 16 987 16H953Q941 16 941 28V117A11 11 0 0 1 919 117V28Q919 16 907 16H842Q830 16 830 28V38A15 15 0 0 1 800 38V28Q800 16 788 16H663Q651 16 651 28V93A11 11 0 0 1 629 93V28Q629 16 617 16H595Q583 16 583 28V38A23 23 0 0 1 537 38V28Q537 16 525 16H447Q435 16 435 28V38A15 15 0 0 1 405 38V28Q405 16 393 16H303Q291 16 291 28V38A23 23 0 0 1 245 38V28Q245 16 233 16H213Q201 16 201 28V53A11 11 0 0 1 179 53V28Q179 16 167 16H93Q81 16 81 28V117A11 11 0 0 1 59 117V28Q59 16 47 16H0Z"/></svg>
+  <div class="crest" aria-hidden="true"></div>
+  <p class="giant" aria-hidden="true"><span><i>High</i></span><span><i>Forest</i></span></p>
+  <footer>
+    <nav class="ends" aria-label="Plus" data-t-aria-label="end.more"><a href="../fr.html" data-t="end.home" data-t-href="url.home">Accueil</a><a href="../guide/fr.html" aria-current="page" data-t="nav.guide" data-t-href="url.guide">Le guide</a><a href="../recipes/fr.html" data-t="nav.recipes" data-t-href="url.recipes">Recettes</a><a href="../honey/fr.html" data-t="nav.honey" data-t-href="url.honey">Le miel</a><a href="../botanical-terpenes/" data-t="end.atlas">Atlas des terpènes</a><a href="../fr.html#shops" data-t="end.findShop" data-t-href="url.shops">Trouver un magasin</a><a href="../fr.html#write" data-t="end.contact" data-t-href="url.write">Contact</a><a href="./" lang="en" hreflang="en" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">English</a></nav>
+    <nav class="ends quiet" aria-label="Ailleurs" data-t-aria-label="end.elsewhere"><a href="https://www.instagram.com/highforestea/">Instagram</a><a href="https://www.facebook.com/highforestea">Facebook</a><a href="mailto:info@highforest.world">info@highforest.world</a><a href="https://highforest.ca/fr/politique-de-confidentialite" data-t="end.privacy" data-t-href="url.privacy">Confidentialité</a><a href="https://highforest.ca/fr/conditions-thes-au-miel" data-t="end.terms" data-t-href="url.terms">Conditions</a></nav>
+    <p class="fine" data-t="end.fine">Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="words">
+{
+  "share": {
+    "none": "aucune",
+    "quarter": "un quart de la tasse",
+    "third": "un tiers de la tasse",
+    "twoFifths": "deux cinquièmes de la tasse",
+    "half": "la moitié de la tasse",
+    "threeFifths": "trois cinquièmes de la tasse",
+    "twoThirds": "deux tiers de la tasse",
+    "threeQuarters": "trois quarts de la tasse",
+    "all": "toute la tasse"
+  },
+  "is": {
+    "cool": "Pas assez chaude",
+    "band": "Comme il faut",
+    "hot": "Trop chaude",
+    "boil": "Bouillante"
+  },
+  "do": {
+    "cool": "Sous 40\u00a0°C\u00a0: le miel se dissout plus lentement.",
+    "band": "Entre 40 et 50\u00a0°C\u00a0: ajoutez le miel et mélangez.",
+    "hot": "Au-dessus de 50\u00a0°C, trop chaude pour le miel\u00a0: attendez une minute, ou ajoutez un peu d’eau froide.",
+    "boil": "Jamais d’eau bouillante sur le miel."
+  },
+  "value": "Eau bouillante, {share}\u00a0: {c}\u00a0°C, {f}\u00a0°F. {do}"
+}
+</script>
+<script type="module">
+// The mix: the cup's temperature is the weighted mean of the cold water's and boiling water's, T = s × 100 + (1 − s) × cold, for a share s
+// of boiling water. The share moves by the fractions a kitchen pours (a quarter, a third, two fifths …), from none to all; on the line its
+// handle stands where the cup lands, so the share is set by drawing the handle there with a pointer or a finger, or by the arrow keys
+// on the range input a keyboard and a screen reader use. The cold water is a group of three radio buttons. The table of nine cups
+// lights the row of the cold water chosen, and its cell when the share is one of its three.
+const fig = document.querySelector('.pour'), live = fig.querySelector('.live'), ruler = fig.querySelector('.ruler'), track = ruler.querySelector('.track')
+const range = ruler.querySelector('input'), [deg, verdict] = ruler.querySelector('.reading').children
+const output = fig.querySelector('.share output'), say = fig.querySelector('.say')
+const words = JSON.parse(document.getElementById('words').textContent)
+const stops = [[0, 'none'], [1 / 4, 'quarter'], [1 / 3, 'third'], [2 / 5, 'twoFifths'], [1 / 2, 'half'], [3 / 5, 'threeFifths'], [2 / 3, 'twoThirds'], [3 / 4, 'threeQuarters'], [1, 'all']]
+const columns = { third: 1, twoFifths: 2, half: 3 }
+const rows = [...fig.querySelectorAll('.sums tbody tr')]
+const nb = ' ', fahrenheit = c => Math.round(c * 9 / 5 + 32)
+const at = (s, cold) => s * 100 + (1 - s) * cold
+let cold = +fig.querySelector('.pills :checked').value
+
+function show() {
+  const [s, name] = stops[+range.value], t = at(s, cold), c = Math.round(t)
+  const kind = c >= 100 ? 'boil' : c > 50 ? 'hot' : c >= 40 ? 'band' : 'cool'
+  ruler.style.setProperty('--cold', cold)
+  ruler.style.setProperty('--at', t)
+  deg.firstChild.nodeValue = `${c}${nb}°C `
+  deg.lastChild.textContent = `${fahrenheit(c)}${nb}°F`
+  verdict.textContent = words.is[kind]
+  output.textContent = words.share[name]
+  say.textContent = words.do[kind]
+  range.setAttribute('aria-valuetext', words.value.replace('{share}', words.share[name]).replace('{c}', c).replace('{f}', fahrenheit(c)).replace('{do}', words.do[kind]))
+  for (const tr of rows) {
+    tr.classList.toggle('on', +tr.dataset.cold === cold)
+    tr.querySelectorAll('td').forEach((td, i) => td.classList.toggle('on', +tr.dataset.cold === cold && columns[name] === i + 1))
+  }
+}
+
+function read(e) {      // the share whose cup lands nearest the place touched
+  const r = track.getBoundingClientRect(), t = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) * 100
+  const i = stops.reduce((best, [s], k) => Math.abs(at(s, cold) - t) < Math.abs(at(stops[best][0], cold) - t) ? k : best, 0)
+  if (i !== +range.value) { range.value = i; show() }
+}
+
+live.hidden = false
+range.addEventListener('input', show)
+for (const radio of fig.querySelectorAll('.pills input')) radio.addEventListener('change', () => { cold = +radio.value; show() })
+ruler.addEventListener('pointerdown', e => {      // the press keeps the handle in focus for the arrow keys after it, and selects no text
+  e.preventDefault(); ruler.classList.add('held'); ruler.setPointerCapture(e.pointerId); range.focus({ preventScroll: true }); read(e)
+})
+ruler.addEventListener('pointermove', e => { if (ruler.classList.contains('held')) read(e) })
+for (const end of ['pointerup', 'pointercancel']) ruler.addEventListener(end, () => ruler.classList.remove('held'))
+show()
+</script>
+</body>
+</html>

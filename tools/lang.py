@@ -34,7 +34,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = [('index.html', 'fr.html', 'content/en.json', 'content/fr.json'),                                    # page, its French, their words
         ('recipes/index.html', 'recipes/fr.html', 'content/recipes.en.json', 'content/recipes.fr.json'),
-        ('honey/index.html', 'honey/fr.html', 'content/honey.en.json', 'content/honey.fr.json')]
+        ('honey/index.html', 'honey/fr.html', 'content/honey.en.json', 'content/honey.fr.json'),
+        ('guide/index.html', 'guide/fr.html', 'content/guide.en.json', 'content/guide.fr.json')]
 PAGE, FRENCH, EN, FR = (ROOT / n for n in SITE[0])                        # the page a command is at work on
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 NBSP = '\u00a0'

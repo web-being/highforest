@@ -7,14 +7,15 @@
   "url": {
     "home": "../",
     "blends": "../#blends",
-    "cup": "../#cup",
+    "guide": "../guide/",
+    "recipes": "../recipes/",
+    "honey": "../honey/",
     "shops": "../#shops",
     "other": "fr.html",
     "trio": "https://highforest.ca/bundle-of-3-fr",
     "sunshine": "https://highforest.ca/sunshine-tea",
     "berry": "https://highforest.ca/soothing-berry-fr",
     "rest": "https://highforest.ca/grounding-rest-fr",
-    "unpasteurized": "https://highforest.ca/unpasteurized-honey",
     "write": "../#write",
     "privacy": "https://highforest.ca/privacy-policy-highforest",
     "terms": "https://highforest.ca/terms-of-service-highforest-terms-of-service"
@@ -22,8 +23,10 @@
   "nav": {
     "label": "Site",
     "blends": "Blends",
-    "cup": "The cup",
+    "guide": "The guide",
     "recipes": "Recipes",
+    "honey": "The honey",
+    "terpenes": "Terpenes",
     "shops": "Shops",
     "lang": {
       "code": "fr",
@@ -169,8 +172,6 @@
     "more": "More",
     "home": "Home",
     "atlas": "Terpene atlas",
-    "honey": "The honey",
-    "guide": "Product guide",
     "findShop": "Find a shop",
     "contact": "Contact",
     "elsewhere": "Elsewhere",

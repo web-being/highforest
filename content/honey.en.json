@@ -7,8 +7,9 @@
   "url": {
     "home": "../",
     "blends": "../#blends",
-    "cup": "../#cup",
+    "guide": "../guide/",
     "recipes": "../recipes/",
+    "honey": "../honey/",
     "shops": "../#shops",
     "other": "fr.html",
     "trio": "https://highforest.ca/bundle-of-3-fr",
@@ -22,8 +23,10 @@
   "nav": {
     "label": "Site",
     "blends": "Blends",
-    "cup": "The cup",
+    "guide": "The guide",
     "recipes": "Recipes",
+    "honey": "The honey",
+    "terpenes": "Terpenes",
     "shops": "Shops",
     "lang": {
       "code": "fr",
@@ -149,7 +152,6 @@
     "more": "More",
     "home": "Home",
     "atlas": "Terpene atlas",
-    "guide": "Product guide",
     "findShop": "Find a shop",
     "contact": "Contact",
     "elsewhere": "Elsewhere",

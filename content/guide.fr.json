@@ -1,0 +1,193 @@
+{
+  "page": {
+    "lang": "fr",
+    "title": "Le guide – miel aromatique du Québec High Forest",
+    "description": "Comment préparer une tasse de miel High Forest&nbsp;: de l’eau entre 40 et 50&nbsp;°C, combien d’eau bouillante demande votre eau froide, une cuillère à thé comble de miel&nbsp;; et comment conserver le pot."
+  },
+  "url": {
+    "home": "../fr.html",
+    "blends": "../fr.html#blends",
+    "guide": "../guide/fr.html",
+    "recipes": "../recipes/fr.html",
+    "honey": "../honey/fr.html",
+    "shops": "../fr.html#shops",
+    "other": "./",
+    "trio": "https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes",
+    "sunshine": "https://highforest.ca/rayon-de-soleil-miel-aromatique-bien-etre",
+    "berry": "https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre",
+    "rest": "https://highforest.ca/repos-enracine",
+    "write": "../fr.html#write",
+    "privacy": "https://highforest.ca/fr/politique-de-confidentialite",
+    "terms": "https://highforest.ca/fr/conditions-thes-au-miel"
+  },
+  "nav": {
+    "label": "Site",
+    "blends": "Mélanges",
+    "guide": "Le guide",
+    "recipes": "Recettes",
+    "honey": "Le miel",
+    "terpenes": "Terpènes",
+    "shops": "Magasins",
+    "lang": {
+      "code": "en",
+      "label": "English"
+    },
+    "try": "Essayer les trois<span class=\"from\"> · 20&nbsp;$</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+  },
+  "top": {
+    "title": "Le guide",
+    "lede": "Comment préparer la tasse, et comment conserver le pot.",
+    "steps": "La tasse en trois étapes",
+    "photo": "Une tasse en verre d’eau au miel, d’un doré pâle, une cuillère à thé debout dedans, à côté d’un pot ouvert de Rayon de Soleil et de son couvercle"
+  },
+  "steps": {
+    "cold": {
+      "title": "Eau froide",
+      "text": "Dans la tasse d’abord&nbsp;: la moitié, ou un peu plus."
+    },
+    "boil": {
+      "title": "Eau bouillante",
+      "text": "Pour la remplir. La tasse doit arriver entre 40 et 50&nbsp;°C (104 et 122&nbsp;°F)&nbsp;: chaude, sans être brûlante. <a href=\"#mix\">La quantité dépend de votre eau froide</a>."
+    },
+    "honey": {
+      "title": "Miel",
+      "text": "Une cuillère à thé comble, à mélanger jusqu’à ce que le miel soit dissous. Jamais d’eau bouillante sur le miel."
+    }
+  },
+  "mix": {
+    "title": "Combien d’eau bouillante",
+    "lede": "Tout dépend de la température de l’eau froide. Avec l’eau du robinet, environ deux parts d’eau bouillante pour trois parts d’eau froide&nbsp;: 100&nbsp;ml pour 150&nbsp;ml dans une tasse de 250&nbsp;ml. La règle simple de High Forest, moitié-moitié, donne une tasse plus chaude.",
+    "cold": "Eau froide",
+    "fridge": "Du réfrigérateur",
+    "tap": "Du robinet",
+    "room": "À température ambiante",
+    "boiling": "Eau bouillante",
+    "pole": {
+      "cold": "froide",
+      "boil": "bouillante"
+    },
+    "share": "Eau bouillante, part de la tasse",
+    "hint": "Glissez la poignée le long de la ligne, ou utilisez les flèches du clavier.",
+    "table": {
+      "caption": "Où arrive la tasse",
+      "boiling": "Eau bouillante, part de la tasse",
+      "cold": "Eau froide",
+      "third": "Un tiers <small>1 part pour 2 d’eau froide</small>",
+      "twoFifths": "Deux cinquièmes <small>2 parts pour 3</small>",
+      "half": "La moitié <small>la règle simple</small>",
+      "fridge": "Du réfrigérateur <small>environ 4&nbsp;°C</small>",
+      "tap": "Du robinet <small>environ 10&nbsp;°C</small>",
+      "room": "À température ambiante <small>environ 20&nbsp;°C</small>"
+    },
+    "state": {
+      "cool": ", pas assez chaude",
+      "band": ", comme il faut",
+      "hot": ", trop chaude"
+    },
+    "tooHot": "<b>Trop chaude&nbsp;?</b> Attendez une minute, ou ajoutez un peu d’eau froide. Puis le miel.",
+    "how": "Par simple mélange&nbsp;: la part d’eau bouillante × 100&nbsp;°C, plus la part d’eau froide × la température de l’eau froide. C’est l’eau seule. La tasse elle-même et le fait de verser prennent un peu de chaleur, si bien que la tasse arrive un peu moins chaude&nbsp;: moitié-moitié arrive près du haut de la plage avec de l’eau froide, et au-dessus avec de l’eau à température ambiante.",
+    "rule": "40 à 50&nbsp;°C, c’est la règle de High Forest. Pourquoi jamais au-delà de 50&nbsp;°C&nbsp;: <a href=\"../honey/fr.html#heat\">le miel</a>."
+  },
+  "share": {
+    "none": "aucune",
+    "quarter": "un quart de la tasse",
+    "third": "un tiers de la tasse",
+    "twoFifths": "deux cinquièmes de la tasse",
+    "half": "la moitié de la tasse",
+    "threeFifths": "trois cinquièmes de la tasse",
+    "twoThirds": "deux tiers de la tasse",
+    "threeQuarters": "trois quarts de la tasse",
+    "all": "toute la tasse"
+  },
+  "is": {
+    "cool": "Pas assez chaude",
+    "band": "Comme il faut",
+    "hot": "Trop chaude",
+    "boil": "Bouillante"
+  },
+  "do": {
+    "cool": "Sous 40&nbsp;°C&nbsp;: le miel se dissout plus lentement.",
+    "band": "Entre 40 et 50&nbsp;°C&nbsp;: ajoutez le miel et mélangez.",
+    "hot": "Au-dessus de 50&nbsp;°C, trop chaude pour le miel&nbsp;: attendez une minute, ou ajoutez un peu d’eau froide.",
+    "boil": "Jamais d’eau bouillante sur le miel."
+  },
+  "value": "Eau bouillante, {share}&nbsp;: {c}&nbsp;°C, {f}&nbsp;°F. {do}",
+  "ways": {
+    "title": "Le prendre autrement",
+    "cold": {
+      "title": "Froid",
+      "text": "Délayez-le d’abord dans un peu d’eau tiède ou à température ambiante, puis ajoutez l’eau froide et les glaçons&nbsp;: dans l’eau froide, le miel se dissout lentement."
+    },
+    "spoon": {
+      "title": "À la cuillère",
+      "text": "Son goût est beaucoup plus prononcé que celui d’un miel ordinaire&nbsp;: il est fait pour la tasse."
+    },
+    "tea": {
+      "title": "Dans le thé ou le lait chaud",
+      "text": "Une fois qu’il est chaud sans être brûlant."
+    },
+    "kitchen": {
+      "title": "En cuisine",
+      "text": "Seulement après la cuisson, sous 50&nbsp;°C (122&nbsp;°F). <a href=\"../recipes/fr.html\">Neuf boissons et neuf choses à manger</a>."
+    }
+  },
+  "jar": {
+    "title": "Le pot",
+    "photo": "Un pot fermé de miel Repos Enraciné, son couvercle doré en place",
+    "lasts": "À une cuillère à thé comble par tasse",
+    "50g": "environ 6 tasses <small>dans le trio</small>",
+    "130g": "environ 15 tasses <small>2 semaines à une tasse par jour</small>",
+    "260g": "environ 30 tasses <small>un mois</small>",
+    "500g": "environ 60 tasses <small>2 mois</small>",
+    "cupboard": {
+      "title": "Armoire",
+      "text": "Couvercle fermé. Pas au réfrigérateur."
+    },
+    "best": {
+      "title": "3 ans",
+      "text": "Meilleur avant trois ans après sa fabrication."
+    },
+    "set": {
+      "title": "S’il cristallise",
+      "text": "Un pot cristallisé n’est pas gâté. Déposez le pot fermé de 15 à 30 minutes dans de l’eau à environ 40&nbsp;°C (104&nbsp;°F), jamais plus de 50&nbsp;°C (122&nbsp;°F), jusqu’à ce qu’il redevienne liquide."
+    }
+  },
+  "safe": {
+    "title": "Précautions",
+    "infants": {
+      "title": "Pas de miel avant un an",
+      "text": "<a href=\"https://www.canada.ca/fr/sante-canada/services/salubrite-aliments-pour-populations-vulnerables/botulisme-infantile.html\">Santé Canada</a>&nbsp;: «&nbsp;Ne donnez aucune sorte de miel à un nourrisson (bébé âgé de moins d’un an).&nbsp;»"
+    },
+    "pregnant": {
+      "title": "Enceinte",
+      "text": "Consultez votre professionnel de la santé au sujet du miel non pasteurisé."
+    },
+    "allergy": {
+      "title": "Allergies",
+      "text": "Allergique au miel, aux produits de la ruche ou à une plante indiquée sur l’étiquette&nbsp;: lisez d’abord les ingrédients."
+    },
+    "cannabis": {
+      "title": "Pas du cannabis",
+      "text": "Ni cannabis, ni THC, ni CBD."
+    }
+  },
+  "buy": {
+    "title": "Les trois mélanges, dans la boutique"
+  },
+  "names": {
+    "sunshine": "Rayon de Soleil",
+    "berry": "Baie Apaisante",
+    "rest": "Repos Enraciné"
+  },
+  "end": {
+    "more": "Plus",
+    "home": "Accueil",
+    "atlas": "Atlas des terpènes",
+    "findShop": "Trouver un magasin",
+    "contact": "Contact",
+    "elsewhere": "Ailleurs",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "fine": "Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois."
+  }
+}

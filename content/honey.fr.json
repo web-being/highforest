@@ -7,7 +7,7 @@
   "url": {
     "home": "../fr.html",
     "blends": "../fr.html#blends",
-    "cup": "../fr.html#cup",
+    "guide": "../guide/fr.html",
     "recipes": "../recipes/fr.html",
     "shops": "../fr.html#shops",
     "other": "./",
@@ -17,13 +17,16 @@
     "rest": "https://highforest.ca/repos-enracine",
     "write": "../fr.html#write",
     "privacy": "https://highforest.ca/fr/politique-de-confidentialite",
-    "terms": "https://highforest.ca/fr/conditions-thes-au-miel"
+    "terms": "https://highforest.ca/fr/conditions-thes-au-miel",
+    "honey": "../honey/fr.html"
   },
   "nav": {
     "label": "Site",
     "blends": "Mélanges",
-    "cup": "La tasse",
+    "guide": "Le guide",
     "recipes": "Recettes",
+    "honey": "Le miel",
+    "terpenes": "Terpènes",
     "shops": "Magasins",
     "lang": {
       "code": "en",
@@ -149,7 +152,6 @@
     "more": "Plus",
     "home": "Accueil",
     "atlas": "Atlas des terpènes",
-    "guide": "Guide des produits",
     "findShop": "Trouver un magasin",
     "contact": "Contact",
     "elsewhere": "Ailleurs",

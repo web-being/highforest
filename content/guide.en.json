@@ -1,0 +1,193 @@
+{
+  "page": {
+    "lang": "en",
+    "title": "The guide – High Forest aromatic Quebec honey",
+    "description": "How to make a cup of High Forest honey: water at 40 to 50 °C, how much boiling water your cold water needs, a heaping teaspoon of honey; and how to keep the jar."
+  },
+  "url": {
+    "home": "../",
+    "blends": "../#blends",
+    "guide": "../guide/",
+    "recipes": "../recipes/",
+    "honey": "../honey/",
+    "shops": "../#shops",
+    "other": "fr.html",
+    "trio": "https://highforest.ca/bundle-of-3-fr",
+    "sunshine": "https://highforest.ca/sunshine-tea",
+    "berry": "https://highforest.ca/soothing-berry-fr",
+    "rest": "https://highforest.ca/grounding-rest-fr",
+    "write": "../#write",
+    "privacy": "https://highforest.ca/privacy-policy-highforest",
+    "terms": "https://highforest.ca/terms-of-service-highforest-terms-of-service"
+  },
+  "nav": {
+    "label": "Site",
+    "blends": "Blends",
+    "guide": "The guide",
+    "recipes": "Recipes",
+    "honey": "The honey",
+    "terpenes": "Terpenes",
+    "shops": "Shops",
+    "lang": {
+      "code": "fr",
+      "label": "Français"
+    },
+    "try": "Try all three<span class=\"from\"> · CA$20</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+  },
+  "top": {
+    "title": "The guide",
+    "lede": "How to make the cup, and how to keep the jar.",
+    "steps": "The cup in three steps",
+    "photo": "A glass mug of pale golden honey water with a teaspoon standing in it, beside an open jar of Sunshine honey and its lid"
+  },
+  "steps": {
+    "cold": {
+      "title": "Cold water",
+      "text": "In the cup first: half of it, or a little more."
+    },
+    "boil": {
+      "title": "Boiling water",
+      "text": "To fill it. The cup should come to 40 to 50&nbsp;°C (104 to 122&nbsp;°F): warm, not hot. <a href=\"#mix\">How much depends on your cold water</a>."
+    },
+    "honey": {
+      "title": "Honey",
+      "text": "A heaping teaspoon, stirred in until it dissolves. Never boiling water on the honey."
+    }
+  },
+  "mix": {
+    "title": "How much boiling water",
+    "lede": "It depends on how cold the cold water is. From the tap, about two parts boiling to three parts cold: 100&nbsp;ml to 150&nbsp;ml in a 250&nbsp;ml cup. High Forest’s rule of thumb, half and half, runs warmer.",
+    "cold": "Cold water",
+    "fridge": "From the fridge",
+    "tap": "From the tap",
+    "room": "At room temperature",
+    "boiling": "Boiling water",
+    "pole": {
+      "cold": "cold",
+      "boil": "boiling"
+    },
+    "share": "Boiling water, share of the cup",
+    "hint": "Slide the handle along the line, or use the arrow keys.",
+    "table": {
+      "caption": "Where the cup lands",
+      "boiling": "Boiling water, share of the cup",
+      "cold": "Cold water",
+      "third": "A third <small>1 part to 2 of cold</small>",
+      "twoFifths": "Two fifths <small>2 parts to 3</small>",
+      "half": "Half <small>the rule of thumb</small>",
+      "fridge": "From the fridge <small>about 4&nbsp;°C</small>",
+      "tap": "From the tap <small>about 10&nbsp;°C</small>",
+      "room": "At room temperature <small>about 20&nbsp;°C</small>"
+    },
+    "state": {
+      "cool": ", not warm enough",
+      "band": ", right",
+      "hot": ", too hot"
+    },
+    "tooHot": "<b>Too hot?</b> Wait a minute, or add a little cold water. Then the honey.",
+    "how": "By plain mixing: the boiling share × 100&nbsp;°C, plus the cold share × the cold water’s temperature. That is the water alone. The cup and the pouring take some of the heat, so the cup itself comes out a little cooler: half and half lands near the top of the band with cold water, and over it with water at room temperature.",
+    "rule": "40 to 50&nbsp;°C is High Forest’s own rule. Why never past 50&nbsp;°C: <a href=\"../honey/#heat\">the honey</a>."
+  },
+  "share": {
+    "twoFifths": "two fifths of the cup",
+    "none": "none",
+    "quarter": "a quarter of the cup",
+    "third": "a third of the cup",
+    "half": "half the cup",
+    "threeFifths": "three fifths of the cup",
+    "twoThirds": "two thirds of the cup",
+    "threeQuarters": "three quarters of the cup",
+    "all": "all of the cup"
+  },
+  "is": {
+    "band": "Right",
+    "cool": "Not warm enough",
+    "hot": "Too hot",
+    "boil": "Boiling"
+  },
+  "do": {
+    "band": "Between 40 and 50&nbsp;°C: stir in the honey.",
+    "cool": "Under 40&nbsp;°C: the honey dissolves more slowly.",
+    "hot": "Over 50&nbsp;°C, too hot for the honey: wait a minute, or add a little cold water.",
+    "boil": "Never boiling water on the honey."
+  },
+  "ways": {
+    "title": "Other ways",
+    "cold": {
+      "title": "Cold",
+      "text": "Dissolve it in a little warm or room-temperature water first, then add cold water and ice: in cold water honey dissolves slowly."
+    },
+    "spoon": {
+      "title": "From the spoon",
+      "text": "It tastes much stronger than plain honey: it is made for the cup."
+    },
+    "tea": {
+      "title": "In tea or warm milk",
+      "text": "Once it is warm and no longer hot."
+    },
+    "kitchen": {
+      "title": "In the kitchen",
+      "text": "Only after cooking, under 50&nbsp;°C (122&nbsp;°F). <a href=\"../recipes/\">Nine drinks and nine things to eat</a>."
+    }
+  },
+  "jar": {
+    "title": "The jar",
+    "photo": "A closed jar of Grounding Rest honey, its gold lid on",
+    "lasts": "At a heaping teaspoon a cup",
+    "50g": "about 6 cups <small>in the trio</small>",
+    "130g": "about 15 cups <small>2 weeks at a cup a day</small>",
+    "260g": "about 30 cups <small>a month</small>",
+    "500g": "about 60 cups <small>2 months</small>",
+    "cupboard": {
+      "title": "Cupboard",
+      "text": "Lid closed. Not in the fridge."
+    },
+    "best": {
+      "title": "3 years",
+      "text": "Best before three years from the day it was made."
+    },
+    "set": {
+      "title": "If it sets",
+      "text": "A jar that has set (crystallized) has not spoiled. Stand the closed jar 15 to 30 minutes in water at about 40&nbsp;°C (104&nbsp;°F), never above 50&nbsp;°C (122&nbsp;°F), until it runs again."
+    }
+  },
+  "safe": {
+    "title": "Precautions",
+    "infants": {
+      "title": "No honey before one year old",
+      "text": "<a href=\"https://www.canada.ca/en/health-canada/services/food-safety-vulnerable-populations/infant-botulism.html\">Health Canada</a>: “Do not give any type of honey to infants (babies who are less than one year old).”"
+    },
+    "pregnant": {
+      "title": "Pregnant",
+      "text": "Ask your healthcare provider about unpasteurized honey."
+    },
+    "allergy": {
+      "title": "Allergies",
+      "text": "Allergic to honey, bee products or a botanical on the label: read the ingredients first."
+    },
+    "cannabis": {
+      "title": "Not cannabis",
+      "text": "No cannabis, THC or CBD."
+    }
+  },
+  "buy": {
+    "title": "The three blends, in the shop"
+  },
+  "names": {
+    "sunshine": "Sunshine",
+    "berry": "Soothing Berry",
+    "rest": "Grounding Rest"
+  },
+  "end": {
+    "more": "More",
+    "home": "Home",
+    "atlas": "Terpene atlas",
+    "findShop": "Find a shop",
+    "contact": "Contact",
+    "elsewhere": "Elsewhere",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "fine": "A food, not a supplement. Not for infants under 12 months."
+  },
+  "value": "Boiling water, {share}: {c}&nbsp;°C, {f}&nbsp;°F. {do}"
+}
