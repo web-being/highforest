@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
-"""trace-mark – the shop's mountain and spruces traced from its logo sheet into vector paths, for logo.html to draw at any size.
+"""trace-mark – the shop's mountain and spruces traced from its logo sheet into vector objects, for logo.html to draw at any size.
 
 The sheet (assets/jars/src/header…highforest-logo…png, 3030 px wide, black on white, kept on this machine only) holds the
 mark, a rule, the name and a motto; the mark is its first band of ink from the top, down to the rule's foot (as in tools/mark.py).
-Its grey is contoured at half ink with marching squares, to a tenth of a pixel; the loops are cut at the rule's top, split at
-their corners and fitted with cubic Béziers (Schneider, Graphics Gems 1990) within a tolerance. The rule becomes a rectangle, so a
-page can set it under the drawing, across the sheet's width, or leave it out. Written to assets/logo/trace.js:
-  full     the drawing within ¼ px at the sheet's own scale (2435 px wide), and at 1024, 512 and 256 px wide;
-  reduced  the drawing as it should stand at 192, 128, 96, 64 and 48 px wide: its long strokes under a pixel (the outline,
-           the ridges) thickened along their middle to a pixel, holes and specks under a pixel square dropped, narrow white
-           gaps kept (they keep one spruce from the next); then traced within ¼ px;
-  ridge    the mountain's top edge from foot to foot, the shaded faces of its peaks (snow lines closed, outline opened away)
-           and the tips of the spruces, for logo.html to redraw the mark under 64 px.
-It prints how closely the full trace covers the sheet's ink: pixels that differ, and grey levels at 1600 px wide.
+His ink is parted into objects (see separate): his 13 spruces, each whole, completed where a neighbour hides it; the forest
+floor, the ink between them no whole spruce holds; the mountain, its one line that runs behind a spruce followed through it.
+Each object's grey is contoured at half ink with marching squares, to a tenth of a pixel; the loops are cut at the rule's top,
+split at their corners and fitted with cubic Béziers (Schneider, Graphics Gems 1990) within a quarter pixel of the width they
+are for. The rule becomes a rectangle, so a page can set it under the drawing, across the sheet's width, or leave it out.
+Written to assets/logo/trace.js:
+  mountain  his own at 2435 (the sheet's scale), 1024, 512 and 256 px wide; reduced at 192 to 48 px: its long strokes under a
+            pixel thickened along their middle to a pixel, holes and specks under a pixel square dropped;
+  trees     each spruce from the foot of its trunk: his own at 2435 to 256 px; simplified at 128 to 16 px: boughs closer than a
+            pixel merged, white cuts under a pixel square filled;
+  floor     as the spruces; drawn only with all 13;
+  ridge     the mountain's top edge and the shaded faces of its peaks, for logo.html to draw the mountain as a line under 48 px.
+It prints how closely the 13 at their places, with the floor, the mountain and the rule, cover the sheet's ink, and how they
+differ from the drawing traced whole.
 
   python tools/trace-mark.py
 
 Needs numpy, scipy and Pillow."""
 import glob, gzip, json, math, os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 from scipy.signal import find_peaks
+from scipy.spatial import ConvexHull
 
 sys.setrecursionlimit(20000)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -350,29 +355,37 @@ def rect(x0, x1, y0, y1):
     return np.array([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], float)
 
 
-def check(loops):
-    """how closely the full trace, with the rule across the sheet, covers the band's ink"""
+def fill(groups, W, H):
+    """the union of several fills, each a list of polygons filled even–odd (one object each)"""
+    out = np.zeros((H, W), bool)
+    for polys in groups:
+        if polys:
+            out |= raster(polys, W, H)
+    return out
+
+
+def check(groups, name):
+    """how closely objects, with the rule across the sheet, cover the band's ink"""
     H, W = band.shape
-    polys = flatten(loops)
     rule = rect(*RULE_X, RULE_TOP, RULE_FOOT)
-    A = raster(polys, W, H) | raster([rule], W, H)
+    A = fill(groups + [[rule]], W, H)
     B = band > .5
     inter, union, xor = (A & B).sum(), (A | B).sum(), (A ^ B).sum()
     far = np.maximum(ndi.distance_transform_edt(B), ndi.distance_transform_edt(~B))[A ^ B]
-    print(f'check at the sheet\'s scale: ink {B.sum()} px, IoU {inter / union:.5f}, {xor} px differ = {xor / B.sum() * 100:.3f}% of the ink; '
+    print(f'check, {name}, at the sheet\'s scale: ink {B.sum()} px, IoU {inter / union:.5f}, {xor} px differ = {xor / B.sum() * 100:.3f}% of the ink; '
           f'of those, 99.9% lie within {np.percentile(far, 99.9):.1f} px of the sheet\'s own edge, the farthest {far.max():.1f} px')
     k, Wt = 4, 1600                                      # as the footer sets it: both averaged onto a 1600 px wide grid
     s = Wt * k / W
     Hs = int(H * s) // k * k
-    T = raster([P * s for P in polys], Wt * k, Hs) | raster([rule * s], Wt * k, Hs)
+    T = fill([[P * s for P in polys] for polys in groups] + [[rule * s]], Wt * k, Hs)
     t = np.asarray(Image.fromarray((T * 255).astype(np.uint8)).resize((Wt, Hs // k), Image.BOX), np.int16)
     o = np.asarray(Image.fromarray((np.clip(band, 0, 1) * 255).round().astype(np.uint8)).resize((Wt, Hs // k), Image.BOX,
                                                                                                box=(0, 0, W, Hs / s)), np.int16)
     g = np.abs(t - o)
-    print(f'check at {Wt} px wide: grey differs by {g.mean():.2f} of 255 on average; 99.9% of pixels within {np.percentile(g, 99.9):.0f}, '
+    print(f'check, {name}, at {Wt} px wide: grey differs by {g.mean():.2f} of 255 on average; 99.9% of pixels within {np.percentile(g, 99.9):.0f}, '
           f'{(g > 32).mean() * 100:.2f}% by more than 32')
     return {'iou': round(float(inter / union), 5), 'differ': round(float(xor / B.sum()), 5), 'far': round(float(far.max()), 1),
-            'grey': round(float(g.mean()), 2)}
+            'grey': round(float(g.mean()), 2)}, A
 
 
 # ─── the drawing as it should stand at a smaller width ───
@@ -451,57 +464,337 @@ def rdp(P, eps):
     return np.vstack([rdp(P[:i + 1], eps)[:-1], rdp(P[i:], eps)])
 
 
+# ─── the drawing as objects: thirteen spruces, the forest floor, the mountain ───
+CUT = int(math.ceil(RULE_TOP))                                  # the rows above the rule
+REACH_A, REACH_S = 8.0, 0.62                                    # how far a spruce's boughs can reach: at its tip, and per px below
+
+
+def mirror(M, c):
+    """a mask mirrored about the vertical line x = c"""
+    cols = np.arange(M.shape[1])
+    mir = np.round(2 * c - cols - 1).astype(int)
+    ok = (mir >= 0) & (mir < M.shape[1])
+    out = np.zeros_like(M)
+    out[:, cols[ok]] = M[:, mir[ok]]
+    return out
+
+
+def separate(tips):
+    """His ink as objects. Each forest pixel goes to the spruce whose trunk is nearest for its reach; ink outside every
+    spruce's reach is the mountain's, and a mountain line that runs on behind a spruce is followed through it. A spruce is his
+    where it stands free, down to the bottom of the notch on each side; below, where a neighbour hides it, it is completed:
+    from its other side mirrored about the trunk while that side is free, then from his lowest boughs again, grown about the
+    tip as a spruce grows. A completion keeps only his ink, so his white cuts stay in it as light between boughs, and the 13
+    at their places are his drawing again. Ink no whole spruce holds is the forest floor."""
+    D = band[:CUT] > .5
+    Hh, W = D.shape
+    cols = np.arange(W)
+    yy, xx = np.mgrid[0:Hh, 0:W]
+    best = np.full(D.shape, np.inf, np.float32)
+    who = np.full(D.shape, -1, np.int16)
+    for i, (x, y) in enumerate(tips):
+        rel = np.where(yy >= y - 4, np.abs(xx + .5 - x) / (REACH_A + REACH_S * np.maximum(yy - y, 0)), np.inf).astype(np.float32)
+        m = rel < best
+        best[m], who[m] = rel[m], i
+    forest = D & (best <= 1)
+    mountain = D & ~forest
+
+    # a mountain line that meets the forest: on along its own direction, as far as his ink goes, at its own width
+    behind = np.zeros_like(D)
+    lab, n = ndi.label(mountain & ndi.binary_dilation(forest, iterations=2), structure=np.ones((3, 3)))
+    for k in range(1, n + 1):
+        py, px = np.nonzero(lab == k)
+        if len(py) < 10:
+            continue
+        cy, cx = py.mean(), px.mean()
+        my, mx = np.nonzero(mountain & ((yy - cy) ** 2 + (xx - cx) ** 2 < 45 ** 2))
+        a0 = math.atan2(cy - my.mean(), cx - mx.mean())
+
+        def reach(a):
+            dx, dy, t_end = math.cos(a), math.sin(a), 0
+            for t in range(400):
+                x_, y_ = int(cx + dx * t), int(cy + dy * t)
+                if not (0 <= x_ < W and 0 <= y_ < Hh) or not D[y_, x_]:
+                    if t - t_end > 4:
+                        break
+                    continue
+                t_end = t
+            return t_end
+        t_end, _, a = max((reach(a0 + da), -abs(da), a0 + da) for da in np.radians(np.arange(-20, 20.5, .5)))
+        dx, dy = math.cos(a), math.sin(a)
+        runs = []
+        for t in range(max(0, t_end - 50), max(1, t_end - 8), 2):
+            w_ = 1
+            for sgn in (1, -1):
+                for u in range(1, 30):
+                    x_, y_ = int(cx + dx * t - sgn * dy * u), int(cy + dy * t + sgn * dx * u)
+                    if not (0 <= x_ < W and 0 <= y_ < Hh) or not D[y_, x_]:
+                        break
+                    w_ += 1
+            runs.append(w_)
+        hw = (max(np.ptp(px), np.ptp(py)) + 2 if not runs else max(np.ptp(px) + 2, float(np.median(runs)))) / 2 + 2
+        along = (xx - cx) * dx + (yy - cy) * dy
+        across = np.abs(-(xx - cx) * dy + (yy - cy) * dx)
+        # the line where it meets the forest and where it ends, and all between: their hull (it narrows on its way)
+        ends = (mountain & (along >= -45) & (along <= 0) & (across <= 35)) | (D & (along >= t_end - 45) & (along <= t_end + 3) & (across <= hw + 2))
+        ey, ex = np.nonzero(ends)
+        hull = ConvexHull(np.column_stack([ex, ey]))
+        img = Image.new('1', (W, Hh), 0)
+        ImageDraw.Draw(img).polygon([(float(ex[v]), float(ey[v])) for v in hull.vertices], fill=1, outline=1)
+        behind |= np.asarray(img, bool) & D
+        print(f'a mountain line runs on behind a spruce from ({cx:.0f}, {cy:.0f}) for {t_end} px, {2 * hw:.0f} px wide at its end')
+
+    def axis(i):
+        """a spruce's trunk: the line about which the top third of it mirrors best"""
+        x, y = tips[i]
+        V = forest & (who == i) & ~behind
+        sub = V[int(y):int(y + .3 * (CUT - y))]
+        score = lambda c: (sub & mirror(sub, c)).sum() / max(1, (sub | mirror(sub, c)).sum())
+        return max(np.arange(x - 6, x + 6.5, .5), key=score)
+    axes = [axis(i) for i in range(len(tips))]
+    for i in range(len(tips)):                            # in the line's way a spruce keeps its leader, and what its mirror holds
+        c, V = axes[i], forest & (who == i)
+        inb = V & behind
+        if not inb.any():
+            continue
+        y0 = int(tips[i][1])
+        widths = []
+        for r in range(y0 + 3, y0 + 40):
+            on = V[r] & ~behind[r]
+            k0 = int(c)
+            if on[k0]:
+                a_ = b_ = k0
+                while a_ > 0 and on[a_ - 1]: a_ -= 1
+                while b_ < W - 1 and on[b_ + 1]: b_ += 1
+                widths.append(b_ - a_ + 1)
+        lw = (np.median(widths) if widths else 10) / 2 + 1
+        keep = ndi.binary_opening(inb & mirror(V & ~behind, c), iterations=3) | (inb & (np.abs(cols + .5 - c) <= lw)[None, :])
+        take = inb & ~keep
+        forest &= ~take
+        mountain |= take
+        print(f'spruce {i + 1}: {take.sum()} px of the line given back to the mountain; its leader, {2 * lw:.0f} px wide, kept')
+    mountain |= behind
+
+    # the notch between two neighbours: the lowest paper between their trunks that is open to the sky
+    lab, n = ndi.label(~D)
+    sz = ndi.sum(np.ones_like(lab), lab, range(1, n + 1))
+    open_ = np.isin(lab, [k + 1 for k in range(n) if sz[k] > 20000])
+    low = np.array([np.flatnonzero(open_[:, c]).max() + 1 if open_[:, c].any() else 0 for c in cols])
+    notch = [int(low[int(axes[i]) + 1:int(axes[i + 1])].max()) for i in range(len(tips) - 1)]
+
+    trees = []
+    for i, (x, y) in enumerate(tips):
+        c, ya = axes[i], int(y)
+        yL = notch[i - 1] if i > 0 else Hh
+        yR = notch[i] if i < len(tips) - 1 else Hh
+        V = forest & (who == i)
+        U = np.zeros_like(V)                               # his: where it stands free
+        U[:yL] |= V[:yL] & (cols + .5 <= c)[None, :]
+        U[:yR] |= V[:yR] & (cols + .5 >= c)[None, :]
+        right = yR >= yL                                   # the side he shows deeper is the source of what is hidden
+        yd = yR if right else yL
+        half = lambda r, rt: U[r, int(math.floor(c)):] if rt else U[r, :int(math.ceil(c))][::-1]
+        place = lambda t, rt: math.floor(c) + t if rt else math.ceil(c) - 1 - t
+        # above the notch, a row whose end runs into a neighbour's ink takes its other side, mirrored, where that side is free
+        other = forest & (who != i) & (who >= 0)
+        def outer(r, rt):
+            on = np.flatnonzero(half(r, rt))
+            if not len(on):
+                return None
+            x_ = place(on[-1] + 1, rt)
+            return x_ if 0 <= x_ < W else None
+        for r in range(ya, max(yL, yR)):
+            for rt in (True, False):
+                if r >= (yR if rt else yL) or r >= (yL if rt else yR):
+                    continue
+                xo, xo2 = outer(r, rt), outer(r, not rt)
+                if xo is None or xo2 is None or not other[r, xo] or D[r, xo2]:
+                    continue
+                src = half(r, not rt).copy()
+                t = np.arange(len(src))
+                xs_ = place(t, rt)
+                ok = (xs_ >= 0) & (xs_ < W)
+                row = np.zeros(W, bool)
+                row[xs_[ok]] = src[ok]
+                side = (cols + .5 >= c) if rt else (cols + .5 <= c)
+                U[r] = np.where(side, row & forest[r], U[r])
+        ext = np.array([np.flatnonzero(half(r, right))[-1] + 1 if half(r, right).any() else 0 for r in range(Hh)], float)
+        pk, _ = find_peaks(np.where(np.arange(Hh) < yd, ext, 0), distance=max(8, int(.03 * (CUT - ya))), prominence=5)
+        P = int(np.median(np.diff(pk))) if len(pk) > 2 else max(16, int(.08 * (CUT - ya)))
+        freeo = np.zeros(Hh, bool)                         # rows whose outer end meets the paper, not a neighbour
+        for r in range(ya, yd):
+            on = np.flatnonzero(half(r, right))
+            if len(on):
+                xo = math.floor(c) + on[-1] + 1 if right else math.ceil(c) - on[-1] - 2
+                freeo[r] = 0 <= xo < W and not D[r, xo]
+        bot = yd
+        while bot - P > ya + P and freeo[bot - P:bot].mean() < .9:
+            bot -= max(2, P // 6)
+        g = max(1.3, (bot - ya) / max(1, bot - P - ya))     # each band below grows from the band above by g, about the tip
+        top = int(ya + (bot - ya) / g)
+        syn = np.zeros_like(V)
+        for r in range(ya, Hh):
+            if r < Hh and ((right and yL <= r < yR) or (not right and yR <= r < yL)):
+                rt = not right                             # the shallow side, his deeper side mirrored
+                src = half(r, right)
+                t = np.arange(len(src))
+                xs_ = math.floor(c) + t if rt else math.ceil(c) - 1 - t
+                ok = (xs_ >= 0) & (xs_ < W)
+                syn[r, xs_[ok]] |= src[ok]
+        # below: his band [top, bot) again and again, each time grown by g about the tip, sampled smoothly
+        Wd = int(max(c, W - c)) + 2
+        Hs = np.zeros((Hh, Wd), np.float32)
+        for r in range(top, bot):
+            src = half(r, right)[:Wd]
+            Hs[r, :len(src)] = src
+        rows_b = np.arange(bot, Hh)
+        if len(rows_b):
+            d = (rows_b - ya).astype(float)
+            sc = g ** np.maximum(1, np.ceil(np.log(d / (bot - ya)) / math.log(g) + 1e-9))
+            q = np.clip(ya + d / sc, top, bot - 1)
+            reach_ = (np.flatnonzero(Hs[top:bot].any(0)).max() + 2) if Hs[top:bot].any() else 2
+            t = np.arange(int(reach_ * sc.max()) + 2)
+            vals = ndi.map_coordinates(Hs, [np.repeat(q[:, None], len(t), 1).ravel(), (t[None, :] / sc[:, None]).ravel()],
+                                       order=1, cval=0).reshape(len(rows_b), len(t)) >= .5
+            for rt in (True, False):
+                xs_ = place(t, rt)
+                ok = (xs_ >= 0) & (xs_ < W)
+                syn[rows_b[:, None], xs_[ok][None, :]] |= vals[:, ok]
+        C = (U | syn) & forest
+        trees.append(dict(c=c, tip=y, U=U, C=C, free=((yL - y) + (yR - y)) / 2 / (CUT - y)))
+
+    # a spruce keeps what hangs together with it, and the holes in it that are his ink (made by the cut, not drawn by him)
+    for t in trees:
+        lab, n = ndi.label(t['C'], structure=np.ones((3, 3)))
+        if n > 1:
+            sz = ndi.sum(np.ones_like(lab), lab, range(1, n + 1))
+            t['C'] = lab == int(np.argmax(sz)) + 1
+        holes = ndi.binary_fill_holes(t['C']) & ~t['C']
+        lab, n = ndi.label(holes)
+        if n:
+            inked = ndi.minimum(D, lab, range(1, n + 1))
+            t['C'] |= np.isin(lab, [k + 1 for k in range(n) if inked[k]])
+        t['his'] = t['U'].sum() / t['C'].sum()
+    cover = np.zeros_like(D)
+    for t in trees:
+        cover |= t['C']
+    floor = forest & ~cover
+    union = mountain | floor | cover
+    assert (union == D).all(), 'the objects must be his ink again'
+    print(f'objects: 13 spruces, the forest floor ({floor.sum() / forest.sum() * 100:.1f}% of the forest\'s ink), the mountain; '
+          f'together they are his ink exactly')
+    return trees, floor, mountain
+
+
+def simplify(M, s):
+    """an object as it should stand where s sheet px make a pixel: boughs closer than a pixel merged, holes and white cuts
+    under a pixel square filled, specks under a pixel square dropped"""
+    edt = ndi.distance_transform_edt
+    r = s / 2
+    if r >= 1:
+        M = edt(edt(~M) <= r) > r
+    for ink in (False, True):
+        lab, n = ndi.label(M == ink, structure=np.ones((3, 3)) if ink else None)
+        if n > 1:
+            sz = ndi.sum(np.ones_like(lab), lab, range(1, n + 1))
+            edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]).tolist()))
+            drop = [k + 1 for k in range(n) if sz[k] < s * s and (ink or k + 1 not in edge)]
+            M = np.where(np.isin(lab, drop), not ink, M)
+    return ndi.gaussian_filter(M.astype(np.float64), .7)
+
+
+def exact(M):
+    """an object's field at full detail: his grey along every edge he drew, the object's own bounds (a pixel over) elsewhere"""
+    return np.minimum(band[:CUT], ndi.gaussian_filter(ndi.binary_dilation(M).astype(np.float64), .7))
+
+
+def traced(field, s, q, shift, speck=30):
+    err = .25 * s
+    fitted = [fit_loop(P, err, max(3, 1.5 * s)) for P in drawing(field, speck)]
+    return path([[b - shift for b in L] for L in fitted], q, err), fitted
+
+
+TREE_LEVELS = (2435, 1024, 512, 256, 128, 96, 64, 48, 32, 24, 16)     # at 256 px and wider his own; under, simplified
+MOUNTAIN_LEVELS = (2435, 1024, 512, 256, 192, 128, 96, 64, 48)        # at 256 px and wider his own; under, reduced
+
+
 def main():
-    loops = drawing(band, 30)
-    pts = np.vstack(loops)
+    whole = drawing(band, 30)
+    pts = np.vstack(whole)
     ox, oy = pts[:, 0].min(), pts[:, 1].min()
     W = pts[:, 0].max() - ox
-    shift = lambda L: [P - (ox, oy) for P in L]
+    O = np.array([ox, oy])
     print(f'band: sheet rows {TOP}–{END}; drawing {W:.1f} × {RULE_TOP - oy:.1f} px; rule {RULE_TOP:.2f}–{RULE_FOOT:.2f} '
           f'(its top {np.mean(tops[0]):.2f} left of the drawing, {np.mean(tops[1]):.2f} right), x {RULE_X[0]:.1f}–{RULE_X[1]:.1f}')
+    ridge, stroke, tips, slope, shades = ridge_and_trees()
+    trees, floor, mountain = separate(tips)
     data = {'w': round(W, 1), 'h': round(RULE_FOOT - oy, 1),
             'rule': {'top': round(RULE_TOP - oy, 1), 'sheet': [round(RULE_X[0] - ox, 1), round(RULE_X[1] - ox, 1)]},
-            'full': [], 'reduced': []}
+            'mountain': [], 'floor': [], 'trees': []}
+    full = {}                                                          # the objects at full detail, for the check
 
-    for width, q in ((round(W), .1), (1024, .1), (512, .5), (256, 1)):
-        s = W / width
-        err = .25 * s
-        fitted = [fit_loop(P, err, max(3, 1.5 * s)) for P in shift(loops)]
-        d = path(fitted, q, err)
-        data['full'].append({'w': width, 'd': d})
-        print(f'full    {width:5d} px  within {err:5.2f} sheet px  {sum(len(L) for L in fitted):6d} curves  {len(d) / 1024:6.1f} KB, {len(gzip.compress(d.encode())) / 1024:5.1f} KB gzipped')
-        if width == round(W):
-            data['check'] = check([[b + (ox, oy) for b in L] for L in fitted])
+    def level(w):
+        return W / w, (.1 if w >= 2435 else .5 if w >= 512 else 1)
 
-    B = band > .5
-    for width in (192, 128, 96, 64, 48):
-        s = W / width
-        err = .25 * s
-        fitted = [fit_loop(P, err, max(3, 1.5 * s)) for P in shift(drawing(reduce(B, s), (s / 2) ** 2))]
-        d = path(fitted, 1, err)
-        data['reduced'].append({'w': width, 'd': d})
-        print(f'reduced {width:5d} px  within {err:5.2f} sheet px  {sum(len(L) for L in fitted):6d} curves  {len(d) / 1024:6.1f} KB, {len(gzip.compress(d.encode())) / 1024:5.1f} KB gzipped')
+    for w in MOUNTAIN_LEVELS:
+        s, q = level(w)
+        f = exact(mountain) if w >= 256 else reduce(mountain, s)
+        d, fitted = traced(f, s, q, O, 30 if w >= 256 else (s / 2) ** 2)
+        data['mountain'].append({'w': w, 'd': d})
+        if w == TREE_LEVELS[0]:
+            full['mountain'] = fitted
+    for w in TREE_LEVELS:
+        s, q = level(w)
+        d, fitted = traced(exact(floor) if w >= 256 else simplify(floor, s), s, q, O, 30 if w >= 256 else (s / 2) ** 2)
+        data['floor'].append({'w': w, 'd': d})
+        if w == TREE_LEVELS[0]:
+            full['floor'] = fitted
+    sizes = {w: 0 for w in TREE_LEVELS}
+    for i, t in enumerate(trees):
+        foot = np.array([t['c'], RULE_TOP])
+        ys, xs_ = np.nonzero(t['C'])
+        entry = {'x': round(t['c'] - ox, 1), 'tip': round(t['tip'] - oy, 1), 'his': round(float(t['his']), 3),
+                 'free': round(float(t['free']), 3), 'box': [int(xs_.min() - t['c'] - 2), int(ys.min() - RULE_TOP - 2), int(xs_.max() + 3 - t['c'])],
+                 'levels': []}
+        for w in TREE_LEVELS:
+            s, q = level(w)
+            d, fitted = traced(exact(t['C']) if w >= 256 else simplify(t['C'], s), s, q, foot, 30 if w >= 256 else (s / 2) ** 2)
+            entry['levels'].append({'w': w, 'd': d})
+            sizes[w] += len(d)
+            if w == TREE_LEVELS[0]:
+                full[i] = fitted
+        data['trees'].append(entry)
+        print(f'spruce {i + 1:2d}: trunk at {t["c"] - ox:6.1f}, {RULE_TOP - t["tip"]:5.0f} px tall; his where it stands free, '
+              f'{t["free"] * 100:3.0f}% of its height, {t["his"] * 100:3.0f}% of its area; the rest completed')
+    for w in TREE_LEVELS:
+        print(f'  13 spruces at {w:4d} px: {sizes[w] / 1024:5.1f} KB')
+    for k in ('mountain', 'floor'):
+        print(f'  {k}: ' + ', '.join(f"{e['w']} px {len(e['d']) / 1024:.1f} KB" for e in data[k]))
 
-    ridge, stroke, trees, slope, shades = ridge_and_trees()
+    # the check: the 13 at their places, the floor, the mountain and the rule, against the sheet, and against the whole trace
+    flat = lambda fitted: flatten(fitted)
+    groups = [flat(full['mountain']), flat(full['floor'])] + [flat(full[i]) for i in range(len(trees))]
+    data['check'], A = check(groups, 'the 13 spruces, floor and mountain at his places')
+    one = [fit_loop(P, .25, 3) for P in whole]
+    _, B = check([flatten(one)], 'round 1\'s single trace')
+    data['check']['trace'] = round(float((A & B).sum() / (A | B).sum()), 5)
+    print(f'the objects against the single trace: IoU {data["check"]["trace"]:.5f}, {(A ^ B).sum()} px differ')
+
     data['stroke'] = round(stroke, 1)
     data['ridge'] = [[round(x - ox, 1), round(y - oy, 1)] for x, y in rdp(ridge, .75)]
-    data['trees'] = [[round(x - ox, 1), round(y - oy, 1)] for x, y in trees]
-    data['slope'] = round(slope, 3)
     data['shade'] = [[[round(x - ox), round(y - oy)] for x, y in rdp(np.vstack([P, P[:1]]), 2)[:-1]] for P in shades]
-    print(f'ridge: {len(ridge)} columns, {len(data["ridge"])} points within ¾ px; outline {stroke:.1f} px wide; '
-          f'{len(trees)} spruces, half-width {slope:.3f} of the height under the tip; '
-          f'{len(shades)} shaded faces, {sum(len(P) for P in data["shade"])} points within 2 px')
-    print('tips', data['trees'])
-
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w') as f:
         f.write("// The shop's mark, the mountain over the spruces, traced from its logo sheet by tools/trace-mark.py: do not edit by hand.\n"
-                "// Units: the sheet's pixels (3030 across), from the drawing's left and top. w, h: the box down to the rule's foot.\n"
-                "// full: the drawing within a quarter pixel at width w; reduced: as it should stand at width w (paths fill nonzero).\n"
-                "// rule: its top, and its ends on the sheet. ridge: the mountain's top edge, foot to foot. trees: the spruces' tips.\n"
-                "// slope: a spruce's half-width per unit of height under its tip. stroke: the outline's width. shade: the peaks' shaded faces.\n"
-                "// check: the full trace against the sheet: IoU, share of the ink's pixels that differ, the farthest of them from his edge\n"
-                "// (px), and the mean grey difference of 255 at 1600 px wide.\n"
+                "// Units: the sheet's pixels (3030 across), from the drawing's left and top; paths fill nonzero. w, h: the box down to\n"
+                "// the rule's foot. rule: its top, and its ends on the sheet. mountain, floor: paths at width w (his own at 256 and up,\n"
+                "// reduced under). trees: his 13 spruces, left to right: x, the trunk; tip, its top; his, the share of its area he shows\n"
+                "// (the rest is completed where a neighbour hides it); free, the share of its height he shows on both sides; box: its left,\n"
+                "// top and right from the foot of its trunk; levels,\n"
+                "// paths at width w from the foot of its trunk on the rule (his own at 256 and up, simplified under). ridge: the\n"
+                "// mountain's top edge; shade: its peaks' shaded faces; stroke: its outline's width. check: the 13 at their places\n"
+                "// with the floor, mountain and rule against the sheet (IoU, share of ink pixels that differ, the farthest of them\n"
+                "// from his edge in px, mean grey difference of 255 at 1600 px wide) and against round 1's single trace (trace).\n"
                 'export default ' + json.dumps(data, separators=(',', ':')) + '\n')
     print(f'{os.path.relpath(OUT, ROOT)}  {os.path.getsize(OUT) / 1024:.0f} KB')
 

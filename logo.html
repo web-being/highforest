@@ -126,7 +126,6 @@ input:disabled, select:disabled { opacity: 0.45; }
 .toast { position: fixed; left: 50%; bottom: var(--space-5); z-index: var(--z-sheet); translate: -50% 0; padding: 0.7rem 1.1rem; border-radius: 3rem; background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: opacity var(--dur-modal) var(--ease-out); pointer-events: none; }
 .toast.on { opacity: 1; }
 </style>
-</head>
 
 <body>
 <header class="mast">
@@ -137,8 +136,8 @@ input:disabled, select:disabled { opacity: 0.45; }
 <main>
 <section aria-labelledby="top-h">
   <h1 id="top-h">The mark</h1>
-  <p class="lede">The mountain over the spruces, from the maker’s logo sheet, drawn as vector at any width.</p>
-  <p>At 256&nbsp;px and wider it is his drawing, traced. From 64&nbsp;px up to that it is the same drawing, its thinnest strokes brought up to a pixel. Under 64&nbsp;px it is redrawn on the pixel grid from his ridge, his shaded faces and his spruces.</p>
+  <p class="lede">The mountain over the spruces, from the maker’s logo sheet, drawn as vector at any width, each of his spruces a shape of its own.</p>
+  <p>His 13 spruces are cut out of his drawing one by one; where a neighbour hides part of a spruce, that part is completed from the spruce’s own visible side. All 13 at his places make his drawing again. Fewer, and they are his tallest, at his places. Under 256&nbsp;px each spruce is his, simplified for the width; under 48&nbsp;px the mountain is his ridge drawn as a line.</p>
 </section>
 
 <section class="live" aria-label="Live view">
@@ -146,11 +145,13 @@ input:disabled, select:disabled { opacity: 0.45; }
     <h2>Draw it</h2>
     <label class="field"><span class="label">Width <output id="o-size"></output></span>
       <span class="row"><input type="range" id="size-r" min="0" max="1000" step="1" aria-label="Width, on a scale from 16 to 1600 px"><input type="number" id="size" min="8" max="3200" step="1" aria-label="Width in px"></span></label>
-    <label class="check"><input type="checkbox" id="auto" checked> <span>Auto: detail, spruces and thinnest line from the width</span></label>
-    <label class="field"><span class="label">Detail <output id="o-detail"></output></span>
-      <input type="range" id="detail" min="1" max="5" step="1" aria-describedby="o-detail"></label>
-    <label class="field"><span class="label">Spruces</span>
-      <select id="trees"><option>3</option><option>5</option><option>7</option><option>9</option><option>11</option><option>13</option></select></label>
+    <label class="check"><input type="checkbox" id="auto" checked> <span>Auto: spruces, mountain, ground between spruces and thinnest line from the width</span></label>
+    <label class="field"><span class="label">Spruces <output id="o-trees"></output></span>
+      <input type="range" id="trees" min="1" max="13" step="1" aria-describedby="o-trees"></label>
+    <label class="field"><span class="label">Mountain <output id="o-mount"></output></span>
+      <input type="range" id="mount" min="1" max="4" step="1" aria-describedby="o-mount"></label>
+    <label class="field"><span class="label">Ground between spruces <output id="o-gap"></output></span>
+      <input type="range" id="gap" min="0" max="2" step="0.5" aria-describedby="o-gap"></label>
     <label class="field"><span class="label">Thinnest line <output id="o-floor"></output></span>
       <input type="range" id="floor" min="0.5" max="2" step="0.25" aria-describedby="o-floor"></label>
     <label class="field"><span class="label">Rule</span>
@@ -160,7 +161,9 @@ input:disabled, select:disabled { opacity: 0.45; }
     <fieldset class="field"><legend class="label">Ground</legend>
       <div class="swatches" id="ground"><label style="--sw: var(--color-paper)"><input type="radio" name="ground" value="paper" checked>Paper</label><label style="--sw: var(--wood)"><input type="radio" name="ground" value="wood">Wood</label><label style="--sw: var(--gold)"><input type="radio" name="ground" value="gold">Gold</label></div></fieldset>
     <div class="acts"><button class="btn" type="button" id="dl">Download SVG</button><button class="btn line" type="button" id="cp">Copy SVG</button></div>
-    <p class="fine">The file carries the ink and the ground. Copy gives the code in <code>currentColor</code> and no ground, for a page to ink.</p>
+    <label class="field"><span class="label">One spruce alone</span>
+      <span class="row"><select id="one" aria-label="Which spruce"></select><button class="btn line" type="button" id="dl-one">Download</button></span></label>
+    <p class="fine">In the file each spruce is a path of its own, <code>spruce-1</code> to <code>spruce-13</code> from the left, beside <code>mountain</code> and <code>rule</code>. The file carries the ink and the ground; Copy gives the code in <code>currentColor</code> with no ground, for a page to ink.</p>
   </form>
 
   <div class="stage">
@@ -174,6 +177,8 @@ input:disabled, select:disabled { opacity: 0.45; }
   <h2 id="ladder-h">Every width</h2>
   <p class="fine">Each drawn at its own width in CSS pixels, as Auto draws it, with the rule as set above. Wider than the column, it is shown smaller and says so.</p>
   <div class="ladder" id="ladder"></div>
+  <h3 class="label" id="pair-h">64 to 128 px: his forest closed, and a pixel of ground between neighbours</h3>
+  <div class="ladder" id="pairs"></div>
 </section>
 
 <section aria-labelledby="uses-h">
@@ -201,14 +206,18 @@ input:disabled, select:disabled { opacity: 0.45; }
 </section>
 
 <section aria-labelledby="how-h">
-  <h2 id="how-h">How it is made</h2>
+  <h2 id="how-h">How it is made: what is his, what is ours</h2>
   <dl class="how" id="how">
-    <dt>His drawing</dt>
+    <dt>His drawing, traced</dt>
     <dd id="how-trace"></dd>
-    <dt>Reduced, 64 to 255 px</dt>
-    <dd>Strokes thinner than a pixel at that width for three pixels’ length or more, the outline and the ridges, are thickened along their middle to one pixel; a branch’s tapering tip is left as he drew it. White holes and black specks smaller than a pixel square go. Narrow white gaps stay: between the spruces a gap under a pixel draws as a lighter seam, and that seam keeps one tree from the next; closed, the forest turns into one block. On the shaded faces the snow lines draw as grey. The Thinnest line control picks the reduction made for the width divided by it.</dd>
-    <dt>Redrawn, under 64 px</dt>
-    <dd>From his drawing: the mountain’s ridge, simplified within 1.2, 0.6 or 0.25&nbsp;px by the Detail control; from Detail 2, the shaded faces of his peaks (his snow lines closed, his outline taken off), each that still covers a pixel and a half; the places and heights of his spruces, the tallest first (3, 5, 7… of his 13), a tree he drew taller kept a pixel taller; the rule’s place and weight. Redrawn: a spruce of his cannot stand in a few pixels, so each is a stack of triangles, his width plus one thinnest line a side; the outline is one even line, his outline’s width or the thinnest line, whichever is more; a spruce that would touch it stands lower, so a thinnest line of ground shows between them; tips, tiers and the rule sit on whole pixels, and under 24&nbsp;px the line and the spruces are drawn in whole pixels.</dd>
+    <dt>His spruces, one by one</dt>
+    <dd>Each piece of his forest’s ink goes to the spruce whose trunk is nearest for its reach. A spruce is his, exactly, where it stands free: from its tip down to the bottom of the notch between it and each neighbour. Below that a neighbour hides it, and we complete it: from its other side mirrored about the trunk while that side is still free, then from his lowest boughs again, grown about the tip as a spruce grows. A completed part keeps only his ink, so his white cuts in the forest stay in it as light between boughs. What no whole spruce holds, the ink between them low in the forest, is the forest floor, drawn only with all 13.</dd>
+    <dd id="how-trees"></dd>
+    <dt>His mountain</dt>
+    <dd>Everything of his that is not forest: outline, ridges, shaded faces, snow lines. One line of it, the foot of the main peak’s shade, runs on behind the tallest spruce; it is followed through and given back to the mountain, so the mountain is whole behind the trees. Under 256&nbsp;px its long strokes thinner than a pixel are thickened to a pixel. Under 48&nbsp;px it is his ridge drawn as one even line, with his shaded faces from 24&nbsp;px, and under 32&nbsp;px the line is set on whole pixels.</dd>
+    <dt>Small widths</dt>
+    <dd>Under 256&nbsp;px each spruce is his, simplified: boughs closer than a pixel merge, white cuts and specks smaller than a pixel square go, and the outline is traced to a quarter pixel of that width. Under 32&nbsp;px his spruces are set on whole pixels. Where a spruce would touch the ridge line it stands lower, so a pixel of ground shows between them. Ground between neighbours, when asked for, is cut round a simpler silhouette of the taller spruce, which stands in front; it lightens the forest at 64 to 128&nbsp;px but speckles where the boughs are smaller than a pixel, so Auto keeps his forest closed.</dd>
+    <dd id="how-small"></dd>
     <dt>The rule</dt>
     <dd>On the sheet it runs the logo’s width, 3019&nbsp;px against the drawing’s 2435, and stands 1.75&nbsp;px higher right of the spruces than left of them. Here it is one rectangle, its top half a pixel above the higher of the two, so left of the spruces it stands 2.25&nbsp;px taller than on the sheet (1.2&nbsp;px at 1600 wide). By default it runs under the drawing only.</dd>
     <dt>Remaking it</dt>
@@ -224,14 +233,25 @@ import T from './assets/logo/trace.js'
 const $ = s => document.querySelector(s)
 const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim()
 const TINT = { wood: '--wood', paper: '--paper', gold: '--gold' }
-const DETAIL = ['', 'his main peaks', 'his peaks and shaded faces', 'his whole ridge and faces', 'his drawing, reduced', 'his drawing']
-const TOL = [0, 1.2, 0.6, 0.25]                         // px: how far the redrawn ridge may stray from his
+const MOUNT = ['', 'his ridge line', 'his ridge and shaded faces', 'his mountain, reduced', 'his mountain']
 const LADDER = [16, 24, 32, 48, 64, 96, 128, 256, 512, 0]
+const N = T.trees.length
+const RANK = [...T.trees.keys()].sort((a, b) => T.trees[a].tip - T.trees[b].tip)   // his spruces, the tallest first
+const tallest = n => RANK.slice(0, n).sort((a, b) => a - b)
 const r2 = v => Math.round(v * 100) / 100
+const n2 = v => String(r2(v))
 
-// ─── what Auto picks: by the width at which one pixel stands for the thinnest line ───
-const auto = w => w >= 256 ? { detail: 5, trees: 13, floor: 1 } : w >= 64 ? { detail: 4, trees: 13, floor: 1 }
-  : { detail: w < 24 ? 1 : w < 40 ? 2 : 3, trees: w < 20 ? 3 : w < 40 ? 5 : 7, floor: 1 }
+// ─── what Auto picks from the width ───
+const auto = w => ({
+  trees: w < 20 ? 3 : w < 40 ? 5 : w < 56 ? 7 : w < 80 ? 9 : w < 112 ? 11 : 13,
+  mount: w < 24 ? 1 : w < 48 ? 2 : w < 256 ? 3 : 4,
+  gap: 0,                                               // his forest closed: ground between neighbours lightens it, but speckles
+  floor: 1 })
+
+// a level of detail: his own (256 px and up) for the width, or the simplified one made for the width over the thinnest line
+const exactOf = (levels, w) => levels.filter(l => l.w >= 256 && l.w >= 0.6 * w).at(-1) || levels[0]
+const simpleOf = (levels, o) => levels.filter(l => l.w < 256).reduce((a, l) => Math.abs(Math.log(l.w / o)) < Math.abs(Math.log(a.w / o)) ? l : a)
+const treeLevel = (w, floor) => { const l = w / floor >= 180 ? exactOf(T.floor, w) : simpleOf(T.floor, w / floor); return T.floor.indexOf(l) }
 
 function rdp(P, e) {
   if (P.length < 3) return P
@@ -240,16 +260,24 @@ function rdp(P, e) {
   for (let i = 1; i < P.length - 1; i++) { const d = Math.abs(dx * (P[i][1] - a[1]) - dy * (P[i][0] - a[0])) / n; if (d > far) far = d, at = i }
   return far <= e ? [a, b] : [...rdp(P.slice(0, at + 1), e).slice(0, -1), ...rdp(P.slice(at), e)]
 }
-const poly = P => 'M' + P.map(([x, y]) => r2(x) + ' ' + r2(y)).join('L') + 'Z'
-// a closed loop simplified: split at the point farthest from its first, each half simplified as a line
 const rdpLoop = (P, e) => {
   const m = P.reduce((b, p, i) => Math.hypot(p[0] - P[0][0], p[1] - P[0][1]) > Math.hypot(P[b][0] - P[0][0], P[b][1] - P[0][1]) ? i : b, 0)
   return [...rdp(P.slice(0, m + 1), e).slice(0, -1), ...rdp([...P.slice(m), P[0]], e).slice(0, -1)]
 }
+const poly = P => 'M' + P.map(([x, y]) => n2(x) + ' ' + n2(y)).join('L') + 'Z'
 const area = P => P.reduce((s, [x, y], i) => { const [u, v] = P[(i + 1) % P.length]; return s + x * v - u * y }, 0) / 2
 
-// the whole pixels a one-pixel line through these points covers (Bresenham), as runs along each row
-function pixels(P) {
+// whole pixels as a path: runs along each row of a set of (x, y), in the drawing's units (u to a pixel, the grid from x0)
+function runs(rows, u, x0) {
+  let d = ''
+  for (const [y, xs] of rows) {
+    const s = [...xs].sort((a, b) => a - b)
+    for (let i = 0; i < s.length; i++) { let j = i; while (s[j + 1] === s[j] + 1) j++; d += `M${n2(x0 + s[i] * u)} ${n2(y * u)}h${n2((j - i + 1) * u)}v${n2(u)}h${n2(-(j - i + 1) * u)}z`; i = j }
+  }
+  return d
+}
+// the pixels a one-pixel line through these points covers (Bresenham)
+function line(P) {
   const on = new Map()
   for (let i = 1; i < P.length; i++) {
     let [x, y] = P[i - 1].map(Math.floor); const [x1, y1] = P[i].map(Math.floor)
@@ -262,92 +290,110 @@ function pixels(P) {
       if (e2 <= dx) err += dx, y += sy
     }
   }
-  let d = ''
-  for (const [y, xs] of on) {
-    const s = [...xs].sort((a, b) => a - b)
-    for (let i = 0; i < s.length; i++) { let j = i; while (s[j + 1] === s[j] + 1) j++; d += `M${s[i]} ${y}h${j - i + 1}v1h${i - j - 1}z`; i = j }
+  return on
+}
+// what a screen draws of some paths at the width: coverage 0–255 per pixel
+function cover(W, H, k, x0, items) {
+  const c = new OffscreenCanvas(Math.max(1, W), Math.max(1, H)), g = c.getContext('2d')
+  for (const it of items) {
+    g.setTransform(k, 0, 0, k, ((it.tx || 0) - x0) * k, (it.ty || 0) * k)
+    const p = new Path2D(it.d)
+    if (it.sw) { g.lineWidth = it.sw; g.lineJoin = 'round'; g.stroke(p) } else g.fill(p)
   }
-  return d
+  const a = g.getImageData(0, 0, c.width, c.height).data, out = new Uint8Array(c.width * c.height)
+  for (let i = 0; i < out.length; i++) out[i] = a[i * 4 + 3]
+  return out
 }
 
-// ─── his drawing, whole or reduced: paths in the sheet's pixels, the rule set on whole pixels of the width ───
-function traced(w, { detail, floor, rule }) {
-  const lv = detail === 5
-    ? T.full.filter(l => l.w >= 0.8 * w).at(-1) || T.full[0]
-    : T.reduced.reduce((a, l) => Math.abs(Math.log(l.w * floor / w)) < Math.abs(Math.log(a.w * floor / w)) ? l : a)
-  const k = w / T.w, foot = T.h - T.rule.top
-  const top = Math.floor(T.rule.top * k + 1e-6), thick = Math.max(Math.ceil(floor - 0.01), Math.round(foot * k))   // the rule: whole pixels
-  const H = rule === 'none' ? Math.ceil(T.rule.top * k - 1e-6) : top + thick
-  const [x0, x1] = rule === 'sheet' ? T.rule.sheet : [0, T.w]
-  const bar = rule === 'none' ? '' : `M${x0} ${r2(top / k)}H${x1}V${r2(H / k)}H${x0}Z`
-  return { vb: [x0, 0, r2(x1 - x0), r2(H / k)], width: r2((x1 - x0) * k), height: H, fill: lv.d + bar,
-    say: detail === 5 ? `His drawing, traced within ¼ px at ${lv.w} px wide` : `His drawing, reduced for ${lv.w} px: its long strokes at least a pixel there`,
-    trees: 13 }
+// ─── the mark at a width ───
+function design(w, o) {
+  const k = w / T.w, u = 1 / k
+  const top = Math.floor(T.rule.top * k + 1e-6)
+  const thick = Math.max(Math.ceil(o.floor - 0.01), Math.round((T.h - T.rule.top) * k))
+  const H = o.rule === 'none' ? Math.ceil(T.rule.top * k - 1e-6) : top + thick
+  const [x0, x1] = o.rule === 'sheet' ? T.rule.sheet : [0, T.w]
+  const Lp = Math.floor(Math.min(0, x0) * k + 1e-6), Rp = Math.ceil(Math.max(T.w, x1) * k - 1e-6), L = Lp * u
+  const m = { w, o, k, u, L, Wp: Rp - Lp, vb: [r2(L), 0, r2((Rp - Lp) * u), r2(H * u)], width: Rp - Lp, height: H, parts: [], trees: [] }
+  if (o.rule !== 'none') m.parts.push({ id: 'rule', d: `M${n2(x0)} ${n2(top * u)}H${n2(x1)}V${n2(H * u)}H${n2(x0)}Z` })
+
+  // the mountain: his, his reduced, or his ridge as a line (with his shaded faces)
+  let ridge = []
+  if (o.mount >= 3) {
+    const lv = o.mount === 4 ? exactOf(T.mountain, w) : simpleOf(T.mountain, w / o.floor)
+    m.parts.push({ id: 'mountain', d: lv.d })
+    m.mountSay = o.mount === 4 ? `his mountain, traced for ${lv.w} px` : `his mountain, reduced for ${lv.w} px`
+  } else {
+    const sw = Math.max(o.floor, T.stroke * k), whole = Math.abs(sw - Math.round(sw)) < 0.01, odd = whole && Math.round(sw) % 2
+    const tol = w < 24 ? 1.2 : w < 40 ? 0.6 : 0.25
+    const P = rdp(T.ridge.map(([x, y]) => [x * k - Lp, y * k]), tol).map(([x, y]) => [odd ? Math.floor(x) + 0.5 : x, (whole ? Math.round(y) : y) + sw / 2])
+    const faces = o.mount === 2 ? T.shade.map(p => p.map(([x, y]) => [x * k - Lp, y * k])).filter(p => area(p) >= 1.5).map(p => rdpLoop(p, tol)) : []
+    const toU = P => P.map(([x, y]) => [L + x * u, y * u])
+    const fd = faces.map(p => poly(toU(p))).join('')
+    m.crisp = sw === 1 && w < 32
+    if (m.crisp) m.parts.push({ id: 'mountain', d: runs(line(P), u, L) + fd })
+    else {
+      m.parts.push({ id: 'mountain', d: 'M' + toU(P).map(([x, y]) => n2(x) + ' ' + n2(y)).join('L'), sw: r2(sw * u) })
+      if (fd) m.parts.push({ id: 'mountain-faces', d: fd })
+    }
+    ridge = m.parts.filter(p => p.id.startsWith('mountain'))
+    m.mountSay = `his ridge as a line ${r2(sw)} px wide${m.crisp ? ' on whole pixels' : ''}${faces.length ? `, ${faces.length} of his shaded faces` : ''}`
+  }
+
+  // his spruces: the tallest, at his places; with all 13 and no ground between them, the floor of his forest too
+  const li = treeLevel(w, o.floor)
+  m.level = T.floor[li].w
+  if (o.trees === N && !o.gap) m.parts.push({ id: 'forest-floor', d: T.floor[li].d })
+  const coarse = Math.min(li + 2, T.floor.length - 1)    // the silhouette the ground between neighbours is cut round: two levels simpler
+  m.trees = tallest(o.trees).map(i => ({ i, id: `spruce-${i + 1}`, d: T.trees[i].levels[li].d, halo: T.trees[i].levels[coarse].d, tx: T.trees[i].x, ty: T.rule.top, h: T.rule.top - T.trees[i].tip }))
+  if (o.mount <= 2) {                                    // under his ridge drawn as a line: a thinnest line of ground between them
+    const W = m.Wp, a = cover(W, H, k, L, ridge), bad = new Uint8Array(W * H), r = Math.ceil(o.floor)
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (a[y * W + x] > 76)
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && X < W && Y >= 0 && Y < H) bad[Y * W + X] = 1 }
+    for (const t of m.trees) {
+      const c = cover(W, H, k, L, [t]), pts = []
+      for (let i = 0; i < c.length; i++) if (c[i] > 76) pts.push(i)
+      let push = 0
+      while (push < t.h * k * 0.6 && pts.some(i => { const y = Math.floor(i / W) + push; return y < H && bad[y * W + (i % W)] })) push++
+      t.ty += push * u; t.push = push
+    }
+  }
+  if (w < 32) for (const t of m.trees) {                 // so small, his spruces are set on whole pixels
+    const c = cover(m.Wp, H, k, L, [t]), rows = new Map()
+    for (let i = 0; i < c.length; i++) if (c[i] >= 128) { const y = Math.floor(i / m.Wp); rows.set(y, (rows.get(y) || new Set()).add(i % m.Wp)) }
+    t.d = runs(rows, u, L); t.abs = true
+  }
+  m.say = `his ${o.trees === N ? 'thirteen spruces' : o.trees === 1 ? 'tallest spruce' : `${o.trees} tallest spruces`}${o.trees < N ? ' of 13' : ''}, `
+    + (m.level >= 256 ? `his own, traced for ${m.level} px` : `simplified for ${m.level} px${w < 32 ? ', on whole pixels' : ''}`)
+    + (o.gap ? `, ${o.gap} px of ground between neighbours` : '') + `; ${m.mountSay}`
+  return m
 }
 
-// ─── redrawn on the pixel grid from his ridge and his spruces ───
-function redrawn(w, { detail, trees, floor, rule }) {
-  const k = w / T.w, D = Math.max(3, Math.round(T.rule.top * k)), ky = D / T.rule.top
-  const thick = Math.max(Math.ceil(floor - 0.01), Math.round((T.h - T.rule.top) * k)), H = rule === 'none' ? D : D + thick
-  const sw = Math.max(floor, T.stroke * k), whole = Math.abs(sw - Math.round(sw)) < 0.01, odd = whole && Math.round(sw) % 2
-  const ridge = rdp(T.ridge.map(([x, y]) => [x * k, y * ky]), TOL[detail])
-    .map(([x, y]) => [odd ? Math.floor(x) + 0.5 : x, (whole ? Math.round(y) : y) + sw / 2])
-  const half = v => Math.max(0.5, Math.round(v - 0.5) + 0.5), halfUp = v => Math.max(0.5, Math.ceil(v - 0.5) + 0.5)   // edges on pixel edges
-  // his tallest first; snapped to whole pixels, a tree he drew taller stays a pixel taller than the shorter ones
-  const pick = T.trees.map(([x, y]) => ({ x, y })).sort((a, b) => a.y - b.y).slice(0, trees)
-  for (let i = pick.length - 1; i >= 0; i--) {
-    const t = pick[i], next = pick.slice(i + 1).find(u => u.y - t.y > 0.01 * T.h)
-    t.ay = Math.max(1, Math.min(Math.round(t.y * ky), next ? next.ay - 1 : Infinity))
-  }
-  const crisp = sw === 1 && w < 24                     // so small, the line and the spruces are set on whole pixels, not smoothed
-  // the line's lower edge over a pixel's column; a spruce stands lower until a thinnest line of ground shows between them
-  const at = x => { for (let i = 1; i < ridge.length; i++) { const [x0, y0] = ridge[i - 1], [x1, y1] = ridge[i]; if (x >= x0 && x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0 || 1) } return -Infinity }
-  const under = x => Math.max(at(x - 0.5), at(x), at(x + 0.5)) + sw / 2
-  const width = th => (crisp ? half : halfUp)(T.slope * th + floor)
-  const clear = (ax, ay) => {
-    const th = D - ay, B = width(th)
-    for (let r = 0; r < th; r++) { const hw = Math.max(0.5, B * (r + 1) / th); for (let c = Math.floor(ax - hw); c < ax + hw; c++) if (under(c + 0.5) + floor > ay + r + 1e-6) return false }
-    return true
-  }
-  const shapes = pick.sort((a, b) => a.x - b.x).map(({ x, ay }) => {
-    const ax = Math.floor(x * k) + 0.5
-    while (D - ay > 2 && !clear(ax, ay)) ay++
-    const th = D - ay, B = width(th), tiers = th < 7 ? 1 : Math.min(Math.round(th / 3.2), 10)
-    const right = []
-    if (crisp) {                                         // a run of whole pixels to each row, a pixel at the tip
-      for (let r = 0; r < th; r++) { const hw = 0.5 + Math.round((B - 0.5) * r / Math.max(1, th - 1)); right.push([ax + hw, ay + r], [ax + hw, ay + r + 1]) }
-      return poly([...right, ...right.slice().reverse().map(([px, py]) => [2 * ax - px, py])])
-    }
-    for (let i = 1; i <= tiers; i++) {
-      const yb = i === tiers ? D : Math.round(ay + th * i / tiers), wb = i === tiers ? B : half(B * i / tiers)
-      right.push([ax + wb, yb])
-      if (i < tiers) { const ws = half(wb * 0.45); if (wb - ws >= floor) right.push([ax + ws, yb]) }
-    }
-    return poly([[ax, ay], ...right, ...right.slice().reverse().map(([px, py]) => [2 * ax - px, py])])
+// one SVG: every spruce a path of its own; ink and ground written out (a file cannot read tokens.css), or currentColor and none
+let uid = 0
+function svg(m, { ink = 'currentColor', ground = '', fluid = false, pre = '' } = {}) {
+  const [x, y, vw, vh] = m.vb, id = s => pre + s, g = m.o.gap ? r2(2 * m.o.gap * m.u) : 0
+  const order = m.trees.slice().sort((a, b) => a.h - b.h), masks = []
+  const trees = order.map((t, j) => {
+    const front = order.slice(j + 1), mk = g && front.length ? id(`ground-${t.i + 1}`) : ''
+    if (mk) masks.push(`<mask id="${mk}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${vw}" height="${vh}"><rect x="${x}" y="${y}" width="${vw}" height="${vh}" fill="#fff"/>`
+      + front.map(f => `<use href="#${id(f.id + '-halo')}"/>`).join('') + '</mask>')
+    const p = `<path id="${id(t.id)}"${t.abs ? '' : ` transform="translate(${n2(t.tx)} ${n2(t.ty)})"`} d="${t.d}"/>`
+    return mk ? `<g mask="url(#${mk})">${p}</g>` : p                // the mask on a group: in the drawing's units, not the spruce's own
   })
-  // the shaded faces of his peaks, from Detail 2, each that still covers a pixel and a half
-  const faces = detail < 2 ? [] : T.shade.map(P => P.map(([x, y]) => [x * k, y * ky])).filter(P => area(P) >= 1.5)
-    .map(P => poly(rdpLoop(P, TOL[detail])))
-  shapes.push(...faces)
-  const [x0, x1] = rule === 'sheet' ? T.rule.sheet.map(v => Math.round(v * k)) : [0, w]
-  if (rule !== 'none') shapes.push(`M${x0} ${D}H${x1}V${H}H${x0}Z`)
-  const l = Math.min(0, x0), r = Math.max(w, x1)
-  return { vb: [l, 0, r - l, H], width: r - l, height: H, fill: shapes.join('') + (crisp ? pixels(ridge) : ''), sw: r2(sw),
-    line: crisp ? '' : 'M' + ridge.map(([x, y]) => r2(x) + ' ' + r2(y)).join('L'),
-    say: `Redrawn: ${trees} of his 13 spruces, his ridge within ${TOL[detail]} px${faces.length ? `, ${faces.length} of his shaded faces` : ''}, `
-      + `lines ${r2(sw)} px${crisp ? ', line and spruces on whole pixels' : ''}`, trees }
-}
-
-const design = (w, o) => (o.detail >= 4 ? traced : redrawn)(w, o)
-
-// one SVG: ink and ground as written colours (a file cannot read tokens.css), or currentColor and no ground
-function svg(m, { ink = 'currentColor', ground = '', fluid = false } = {}) {
-  const [x, y, vw, vh] = m.vb
+  // each spruce in front, as the ground is cut round it: its simpler silhouette, a gap wider
+  const halos = g ? order.slice(1).map(t => `<path id="${id(t.id + '-halo')}" fill="#000" stroke="#000" stroke-width="${g}" stroke-linejoin="round"${t.abs ? '' : ` transform="translate(${n2(t.tx)} ${n2(t.ty)})"`} d="${t.abs ? t.d : t.halo}"/>`) : []
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${m.vb.join(' ')}"${fluid ? '' : ` width="${m.width}" height="${m.height}"`}>`
+    + (masks.length ? `<defs>${halos.join('')}${masks.join('')}</defs>` : '')
     + (ground ? `<rect x="${x}" y="${y}" width="${vw}" height="${vh}" fill="${ground}"/>` : '')
-    + `<path fill="${ink}" d="${m.fill}"/>`
-    + (m.line ? `<path fill="none" stroke="${ink}" stroke-width="${m.sw}" stroke-linejoin="round" d="${m.line}"/>` : '')
-    + '</svg>'
+    + `<g fill="${ink}">`
+    + m.parts.map(p => `<path id="${id(p.id)}"${p.sw ? ` fill="none" stroke="${ink}" stroke-width="${p.sw}" stroke-linejoin="round"` : ''} d="${p.d}"/>`).join('')
+    + trees.join('') + '</g></svg>'
+}
+const inline = (m, opts = {}) => svg(m, { ...opts, pre: `m${++uid}-` })
+// one spruce alone, at the detail of the width
+function spruce(i, w, o, ink) {
+  const t = T.trees[i], d = t.levels[treeLevel(w, o.floor)].d, [l, tp, r] = t.box, k = w / T.w
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${l} ${tp} ${r - l} ${-tp}" width="${r2((r - l) * k)}" height="${r2(-tp * k)}"><path id="spruce-${i + 1}" fill="${ink}" d="${d}"/></svg>`
 }
 const kb = s => (new Blob([s]).size / 1024).toFixed(1) + ' KB'
 const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600) }
@@ -356,110 +402,117 @@ const copy = text => navigator.clipboard.writeText(text).then(() => toast('Copie
 
 // the favicon: a square of the wood, the mark in paper across it, in the middle; the rounded corners stay clear of its rows
 function favicon(n) {
-  const p = 0, w = n, m = design(w, { ...auto(w), rule: 'under' })
-  const y = Math.round((n - m.height) / 2), ink = tok('--paper'), r = r2(n * 12 / 64)
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${n}" height="${n}"><rect width="${n}" height="${n}" rx="${r}" fill="${tok('--wood')}"/>`
-    + `<g transform="translate(${p} ${y})"><path fill="${ink}" d="${m.fill}"/>${m.line ? `<path fill="none" stroke="${ink}" stroke-width="${m.sw}" stroke-linejoin="round" d="${m.line}"/>` : ''}</g></svg>`
+  const m = design(n, { ...auto(n), rule: 'under' }), y = Math.round((n - m.height) / 2), ink = tok('--paper'), r = r2(n * 12 / 64)
+  return svg(m, { ink }).replace(/^<svg[^>]*>/, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${n}" height="${n}"><rect width="${n}" height="${n}" rx="${r}" fill="${tok('--wood')}"/><svg x="0" y="${y}" width="${m.width}" height="${m.height}" viewBox="${m.vb.join(' ')}">`) + '</svg>'
 }
 
 // ─── state and controls ───
 const S = { size: 48, auto: true, ...auto(48), rule: 'under', ink: 'wood', ground: 'paper' }
-const opts = () => S.auto ? { ...auto(S.size), rule: S.rule } : { detail: S.detail, trees: S.trees, floor: S.floor, rule: S.rule }
+const opts = () => S.auto ? { ...auto(S.size), rule: S.rule } : { trees: S.trees, mount: S.mount, gap: S.gap, floor: S.floor, rule: S.rule }
 const toR = s => Math.round(1000 * Math.log(s / 16) / Math.log(100)), fromR = v => Math.round(16 * 100 ** (v / 1000))
+$('#one').innerHTML = T.trees.map((t, i) => `<option value="${i}">Spruce ${i + 1}, ${Math.round((T.rule.top - t.tip) / (T.rule.top) * 100)}% of the drawing’s height</option>`).join('')
+$('#one').value = RANK[0]
 
 function sync() {
   const o = opts()
   $('#size').value = S.size; $('#size-r').value = toR(S.size); $('#o-size').textContent = S.size + ' px'
-  $('#detail').value = o.detail; $('#o-detail').textContent = DETAIL[o.detail]
-  $('#trees').value = o.detail >= 4 ? 13 : o.trees
+  $('#trees').value = o.trees; $('#o-trees').textContent = o.trees === N ? 'all 13' : `${o.trees} of 13`
+  $('#mount').value = o.mount; $('#o-mount').textContent = MOUNT[o.mount]
+  $('#gap').value = o.gap; $('#o-gap').textContent = o.gap ? o.gap + ' px' : 'none, as his'
   $('#floor').value = o.floor; $('#o-floor').textContent = o.floor + ' px'
-  for (const id of ['detail', 'floor']) $('#' + id).disabled = S.auto
-  $('#trees').disabled = S.auto || o.detail >= 4
+  for (const id of ['trees', 'mount', 'gap', 'floor']) $('#' + id).disabled = S.auto
   draw()
 }
 
 async function draw() {
-  const o = opts(), m = design(S.size, o), ink = tok(TINT[S.ink]), ground = tok(TINT[S.ground]), file = svg(m)
+  const turn = draw.turn = (draw.turn || 0) + 1         // a later draw wins: an earlier one still loading its picture gives way
+  const o = opts(), m = design(S.size, o), ink = tok(TINT[S.ink]), ground = tok(TINT[S.ground])
   const board = $('#board'), tr = $('#true')
   for (const el of [board, tr]) { el.style.setProperty('--g', `var(${TINT[S.ground]})`); el.style.setProperty('--i', `var(${TINT[S.ink]})`) }
-  tr.innerHTML = svg(m, { ink: 'currentColor' })
+  tr.innerHTML = inline(m)
   $('#true-cap').textContent = `At its size: ${m.width} × ${m.height} px` + (tr.firstChild.getBoundingClientRect().width < m.width - 0.5 ? ', shown smaller here' : '')
-  $('#said').textContent = `${m.say}. ${kb(svg(m, { ink, ground }))} as a file.`
+  $('#said').textContent = `${m.say[0].toUpperCase() + m.say.slice(1)}. ${kb(svg(m, { ink, ground }))} as a file.`
   // the board: the pixels a screen at 1× draws, magnified, up to 192 px wide; above that, the vector across the board
   const room = board.clientWidth - 48, roomH = Math.max(240, Math.min(560, innerHeight * 0.6))
   if (m.width <= 192) {
     const c = document.createElement('canvas'), z = Math.max(1, Math.floor(Math.min(room / m.width, roomH / m.height)))
-    c.width = Math.ceil(m.width); c.height = Math.ceil(m.height)
+    c.width = m.width; c.height = m.height
     c.style.width = c.width * z + 'px'; c.style.height = c.height * z + 'px'
     const img = new Image(), url = URL.createObjectURL(new Blob([svg(m, { ink })], { type: 'image/svg+xml' }))
     await new Promise(ok => { img.onload = img.onerror = ok; img.src = url })
-    c.getContext('2d').drawImage(img, 0, 0, m.width, m.height); URL.revokeObjectURL(url)
+    URL.revokeObjectURL(url)
+    if (turn !== draw.turn) return
+    c.getContext('2d').drawImage(img, 0, 0, m.width, m.height)
     const grid = document.createElement('div'); grid.className = 'grid'
     Object.assign(grid.style, { width: c.style.width, height: c.style.height, backgroundSize: `${z}px ${z}px` })
     c.setAttribute('aria-label', `The mark at ${m.width} px, as a screen draws it, magnified ${z} times`); c.setAttribute('role', 'img')
     board.replaceChildren(c, ...(z >= 6 ? [grid] : []))
   } else {
-    board.innerHTML = svg(m, { fluid: true }).replace('<svg ', '<svg class="big" role="img" aria-label="The mark, his drawing" ')
+    board.innerHTML = inline(m, { fluid: true }).replace('<svg ', '<svg class="big" role="img" aria-label="The mark" ')
   }
 }
 
 $('#size-r').addEventListener('input', e => { S.size = fromR(+e.target.value); sync() })
-$('#size').addEventListener('change', e => { S.size = Math.max(8, Math.min(3200, Math.round(+e.target.value) || 64)); sync() })
+$('#size').addEventListener('change', e => { S.size = Math.max(8, Math.min(3200, Math.round(+e.target.value) || 48)); sync() })
 $('#auto').addEventListener('change', e => { Object.assign(S, opts()); S.auto = e.target.checked; sync() })
-$('#detail').addEventListener('input', e => { S.detail = +e.target.value; sync() })
-$('#trees').addEventListener('change', e => { S.trees = +e.target.value; sync() })
-$('#floor').addEventListener('input', e => { S.floor = +e.target.value; sync() })
+for (const id of ['trees', 'mount', 'gap', 'floor']) $('#' + id).addEventListener('input', e => { S[id] = +e.target.value; sync() })
 $('#rule').addEventListener('change', e => { S.rule = e.target.value; sync(); ladder(); uses() })
 $('#ink').addEventListener('change', e => { S.ink = e.target.value; draw() })
 $('#ground').addEventListener('change', e => { S.ground = e.target.value; draw() })
 $('#dl').addEventListener('click', () => save(svg(design(S.size, opts()), { ink: tok(TINT[S.ink]), ground: tok(TINT[S.ground]) }), `high-forest-mark-${S.size}.svg`))
 $('#cp').addEventListener('click', () => copy(svg(design(S.size, opts()))))
+$('#dl-one').addEventListener('click', () => { const i = +$('#one').value; save(spruce(i, S.size, opts(), tok(TINT[S.ink])), `high-forest-spruce-${i + 1}-${S.size}.svg`) })
 addEventListener('resize', () => { clearTimeout(draw.t); draw.t = setTimeout(draw, 150) })
 
 // ─── the ladder ───
+function cell(w, o, inkT, groundT, label, wide) {
+  const m = design(w, o), f = document.createElement('figure')
+  if (wide) f.className = 'wide'
+  f.innerHTML = `<div class="art">${inline(m)}</div><figcaption><span class="label">${label}</span><span class="fine">${o.trees === N ? 'all 13' : `${o.trees} of 13`} spruces`
+    + `${o.gap ? `, ${o.gap} px between` : ''} · ${MOUNT[o.mount]} · ${kb(svg(m, { ink: '#000' }))}<span class="small-note"></span></span>`
+    + `<span class="acts"><button class="btn small line" type="button">SVG</button><button class="btn small line" type="button">Copy</button><button class="btn small line" type="button">Open</button></span></figcaption>`
+  const [d, c, open] = f.querySelectorAll('button')
+  d.setAttribute('aria-label', `Download the mark at ${label}`); c.setAttribute('aria-label', `Copy the mark at ${label} as SVG code`); open.setAttribute('aria-label', `Open ${label} in the live view`)
+  d.onclick = () => save(svg(m, { ink: tok(inkT), ground: tok(groundT) }), `high-forest-mark-${w}${o.gap ? '-ground' : ''}.svg`)
+  c.onclick = () => copy(svg(m))
+  open.onclick = () => { Object.assign(S, o, { size: w, auto: !!(!o.gap === !auto(w).gap) }); $('#auto').checked = S.auto; sync(); $('#controls').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+  return f
+}
+function rung(ground, cells) {
+  const r = document.createElement('div'); r.className = 'rung'
+  if (ground === 'wood') r.dataset.ground = 'wood'
+  r.setAttribute('role', 'group'); r.setAttribute('aria-label', ground === 'wood' ? 'On the wood' : 'On paper')
+  r.append(...cells)
+  return r
+}
+const notes = box => requestAnimationFrame(() => box.querySelectorAll('figure:not(.wide)').forEach(f => {
+  const s = f.querySelector('svg'), shown = s.getBoundingClientRect().width
+  f.querySelector('.small-note').textContent = shown < +s.getAttribute('width') - 0.5 ? ` · shown at ${Math.round(shown)} px` : ''
+}))
 function ladder() {
-  const box = $('#ladder')
-  box.replaceChildren(...['paper', 'wood'].map(g => {
-    const rung = document.createElement('div'); rung.className = 'rung'
-    if (g === 'wood') rung.dataset.ground = 'wood'
-    rung.setAttribute('aria-label', g === 'wood' ? 'On the wood' : 'On paper'); rung.setAttribute('role', 'group')
-    const inkT = g === 'wood' ? '--paper' : '--wood', groundT = g === 'wood' ? '--wood' : '--paper'
-    for (const size of LADDER) {
-      const w = size || T.w, o = { ...auto(w), rule: S.rule }, m = design(w, o), f = document.createElement('figure')
-      if (!size) f.className = 'wide'
-      const name = size ? `${size} px` : `Full: ${T.w} px`
-      f.innerHTML = `<div class="art">${svg(m)}</div><figcaption><span class="label">${name}</span><span class="fine">${o.detail >= 4 ? DETAIL[o.detail] : `redrawn, ${o.trees} spruces`} · ${kb(svg(m, { ink: '#000' }))}<span class="small-note"></span></span>`
-        + `<span class="acts"><button class="btn small line" type="button">SVG</button><button class="btn small line" type="button">Copy</button><button class="btn small line" type="button">Open</button></span></figcaption>`
-      const [d, c, open] = f.querySelectorAll('button')
-      d.setAttribute('aria-label', `Download the mark at ${name}, ${g === 'wood' ? 'paper on the wood' : 'wood on paper'}`)
-      c.setAttribute('aria-label', `Copy the mark at ${name} as SVG code`); open.setAttribute('aria-label', `Open ${name} in the live view`)
-      d.onclick = () => save(svg(m, { ink: tok(inkT), ground: tok(groundT) }), `high-forest-mark-${size || 'full'}-${g === 'wood' ? 'on-wood' : 'on-paper'}.svg`)
-      c.onclick = () => copy(svg(m))
-      open.onclick = () => { S.size = w; sync(); $('#controls').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
-      rung.append(f)
-    }
-    return rung
-  }))
-  requestAnimationFrame(() => box.querySelectorAll('figure:not(.wide)').forEach(f => {
-    const s = f.querySelector('svg'), shown = s.getBoundingClientRect().width
-    f.querySelector('.small-note').textContent = shown < +s.getAttribute('width') - 0.5 ? ` · shown at ${Math.round(shown)} px` : ''
-  }))
+  $('#ladder').replaceChildren(...['paper', 'wood'].map(g => rung(g, LADDER.map(size => {
+    const w = size || T.w, o = { ...auto(w), rule: S.rule }
+    return cell(w, o, g === 'wood' ? '--paper' : '--wood', g === 'wood' ? '--wood' : '--paper', size ? `${size} px` : `Full: ${T.w} px`, !size)
+  }))))
+  $('#pairs').replaceChildren(rung('paper', [64, 96, 128].flatMap(w => [0, 1].map(gap =>
+    cell(w, { ...auto(w), gap, rule: S.rule }, '--wood', '--paper', `${w} px, ${gap ? 'ground between' : 'closed, as his'}`)))))
+  notes($('#ladder')); notes($('#pairs'))
 }
 
 // ─── where it goes ───
-const BAR = 52, FOOT = T.w
+const BAR = 52, FOOT = 1600
 function uses() {
-  const bar = design(BAR, { ...auto(BAR), rule: S.rule }), o = auto(BAR)
+  const bar = design(BAR, { ...auto(BAR), rule: S.rule })
   $('#bar-w').textContent = `${bar.width} × ${bar.height}`
-  for (const id of ['bar-light', 'bar-dark']) $('#' + id).innerHTML = svg(bar) + '<span><b>High</b>Forest</span>'
+  for (const id of ['bar-light', 'bar-dark']) $('#' + id).innerHTML = inline(bar) + '<span><b>High</b>Forest</span>'
   $('#bar-dark').style.color = 'var(--wood-ink)'
-  $('#bar-say').textContent = `The bar’s box for the mark is 2.4 × 1.4 em of the name: 52.8 × 30.8 px, and 43 × 25 px under 360 px wide. Drawn for ${BAR} px and set at its own size in pixels, not in em, it fills the box on whole pixels: ${o.detail >= 4 ? DETAIL[o.detail] : `redrawn with ${o.trees} spruces`}, ${kb(svg(bar))}. Under 360 px, draw it for 43.`
-  $('#fav-say').textContent = `A browser draws a tab’s icon at 16 px, 32 on a sharp screen. Drawn for 16 px across a square of the wood: ${auto(16).trees} spruces and the main peaks, every edge on a whole pixel and a pixel of ground between the ridge and the trees, so it is sharp at 16 and at 32. The 32 px file is drawn for 32, with ${auto(32).trees} spruces and his shaded faces, for places that draw the icon larger.`
+  $('#bar-say').textContent = `The bar’s box for the mark is 2.4 × 1.4 em of the name: 52.8 × 30.8 px, and 43 × 25 px under 360 px wide. Drawn for ${BAR} px and set at its own size in pixels, not in em: ${bar.say}; ${kb(svg(bar))}. Under 360 px, draw it for 43.`
+  $('#fav-say').textContent = `A browser draws a tab’s icon at 16 px, 32 on a sharp screen. Drawn for 16 px across a square of the wood: ${design(16, { ...auto(16), rule: 'under' }).say}. The 32 px file: ${design(32, { ...auto(32), rule: 'under' }).say}. At 16 and 24 px his spruces hold only as spires on a dark base; from 48 px each reads as one of his spruces.`
   for (const id of ['tab-light', 'tab-dark']) $('#' + id).innerHTML = favicon(16).replace('<svg ', '<svg aria-hidden="true" ') + '<span>High Forest</span>'
   const foot = design(FOOT, { ...auto(FOOT), rule: 'none' })
-  $('#foot').innerHTML = svg(foot, { fluid: true }).replace('<svg ', '<svg aria-hidden="true" ') + '<p aria-hidden="true">High Forest</p>'
-  $('#foot-say').textContent = `The footer sets the mark across the page, up to 1600 px and more, at 7% of the ink, with no rule. His drawing at full detail: ${kb(svg(foot))}, against 91 KB for today’s assets/mark-wide.webp, and sharp at any width.`
-  $('#barmark').outerHTML = svg(bar).replace('<svg ', '<svg id="barmark" aria-hidden="true" ')
+  $('#foot').innerHTML = inline(foot, { fluid: true }).replace('<svg ', '<svg aria-hidden="true" ') + '<p aria-hidden="true">High Forest</p>'
+  $('#foot-say').textContent = `The footer sets the mark across the page, up to 1600 px and more, at 7% of the ink, with no rule. Drawn for ${FOOT} px: ${foot.say}; ${kb(svg(foot))}, against 91 KB for today’s assets/mark-wide.webp, and sharp at any width.`
+  $('#barmark').outerHTML = inline(bar).replace('<svg ', '<svg id="barmark" aria-hidden="true" ')
 }
 document.querySelectorAll('[data-fav]').forEach(b => b.onclick = () => save(favicon(+b.dataset.fav), b.dataset.fav === '16' ? 'favicon.svg' : `favicon-${b.dataset.fav}.svg`))
 const useOf = k => k === 'bar' ? design(BAR, { ...auto(BAR), rule: S.rule }) : design(FOOT, { ...auto(FOOT), rule: 'none' })
@@ -467,7 +520,9 @@ document.querySelectorAll('[data-use]').forEach(b => b.onclick = () => save(svg(
 document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(svg(useOf(b.dataset.copy))))
 
 const c = T.check
-$('#how-trace').textContent = `The sheet’s grey is contoured at half ink and fitted with Bézier curves within a quarter pixel. Against the sheet at its own scale (3030 px across): IoU ${c.iou}; ${(c.differ * 100).toFixed(2)}% of the ink’s pixels differ, none farther than ${c.far} px from his edge (the rule’s left part among them: see The rule). At 1600 px wide, as the footer sets it, the grey differs by ${c.grey} of 255 on average.`
+$('#how-trace').textContent = `All 13 spruces at his places, with the floor, the mountain and the rule, against the sheet at its own scale (3030 px across): IoU ${c.iou}; ${(c.differ * 100).toFixed(2)}% of the ink’s pixels differ, none farther than ${c.far} px from his edge (the rule’s left part among them: see The rule). At 1600 px wide, as the footer sets it, the grey differs by ${c.grey} of 255 on average. Against his drawing traced whole, as one shape: IoU ${c.trace}.`
+$('#how-trees').textContent = 'His share of each spruce, left to right, by area (and by height he shows free on both sides): '
+  + T.trees.map((t, i) => `${i + 1}: ${Math.round(t.his * 100)}% (${Math.round(t.free * 100)}%)`).join(', ') + '. The rest of each is completed.'
 
 sync(); ladder(); uses()
 </script>
