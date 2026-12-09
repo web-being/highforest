@@ -127,7 +127,9 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .mark { flex: none; width: 2.4em; height: 1.4em; fill: currentColor; stroke: currentColor; }
 @media (max-width: 359px) { .mast { gap: 0.5rem; } .word { font-size: var(--text-m); letter-spacing: 0.04em; } .mast .btn { padding-inline: 1rem; } .mast .btn svg, .live .act .btn svg { display: none; } .live .act { column-gap: 0.75rem; } }      /* the mark, the name and the button, on the narrowest phone */
 .mast .btn { justify-self: end; }
-@media (max-width: 520px) { .mast .from { display: none; } }      /* the price of the trio that costs least, beside the bar's button where there is room */
+@media (max-width: 520px) { .mast .from { display: none; } }
+@media (min-width: 861px) and (max-width: 1180px) { .mast { gap: 0.5rem; } .mast nav a { padding-inline: 0.5rem; letter-spacing: 0.1em; } .lang::before { margin-right: 1rem; } .mast .from, .mast .btn svg { display: none; } }      /* six links, the language and the button on one row of a narrow desk: closer set, the button without its price (it ran off the window, in French first) */
+@media (min-width: 861px) and (max-width: 980px) { .mast { padding-inline: 1.5rem; } .mast nav a { padding-inline: 0.35rem; letter-spacing: 0.05em; } .lang::before { margin-right: 0.7rem; } .mast .btn { padding-inline: 1rem; letter-spacing: 0.06em; } }      /* the price of the trio that costs least, beside the bar's button where there is room */
 .progress { display: none; }
 .live .progress { display: block; position: fixed; inset: 0 0 auto; z-index: calc(var(--z-nav) + 1); height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; }
 @media (max-width: 860px) {
@@ -1082,7 +1084,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <li><b>1</b><p data-t="cup.step.3">heaping teaspoon of honey, stirred in</p></li>
       <li class="sum"><b>40–50&nbsp;°C</b><p data-t="cup.step.4">104–122&nbsp;°F in the cup: warm, not boiling</p></li>
     </ol>
-    <p class="fine also" data-t="cup.also">It also stirs into cold water, or goes straight from the spoon. A 130&nbsp;g jar makes about 15 cups: two weeks at a cup a day. <a class="more" href="https://highforest.ca/highforest-product-guide">Preparation and storage</a></p>
+    <p class="fine also" data-t="cup.also">It also stirs into cold water, or goes straight from the spoon. A 130&nbsp;g jar makes about 15 cups: two weeks at a cup a day. <a class="more" href="guide/">Preparation and storage</a></p>
   </div>
 </section>
 
@@ -1125,7 +1127,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <div><dt data-t="honey.marks.shopWord">All year</dt><dd data-t="honey.marks.shop">its farm shop is open, at 587, 3e&nbsp;Rang&nbsp;Est</dd></div>
     </dl>
     <p class="fine" data-t="honey.marks.source">As Miel Fontaine’s <a href="https://mielfontaine.ca/pages/a-propos" target="_blank" rel="noopener" lang="fr" hreflang="fr">own pages</a> and a <a href="https://entrepreneuriathauteyamaska.ca/2023/09/06/miel-fontaine-entreprendre-en-haute-yamaska/" target="_blank" rel="noopener" lang="fr" hreflang="fr">2023 profile</a> give them.</p>
-    <p class="act"><a class="more" href="https://highforest.ca/celebrating-collaboration-miel-fontaine" data-t="honey.fontaine" data-t-href="url.fontaine">Meet Miel Fontaine</a><a class="more" href="https://highforest.ca/unpasteurized-honey" data-t="honey.why" data-t-href="url.unpasteurized">Why unpasteurized</a></p>
+    <p class="act"><a class="more" href="honey/#fontaine" data-t="honey.fontaine" data-t-href="url.fontaine">Meet Miel Fontaine</a><a class="more" href="honey/#meaning" data-t="honey.why" data-t-href="url.unpasteurized">Why unpasteurized</a></p>
   </div>
 </section>
 
@@ -1308,7 +1310,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="crest" aria-hidden="true"></div>
   <p class="giant" aria-hidden="true"><span><i>High</i></span><span><i>Forest</i></span></p>
   <footer>
-    <nav class="ends" aria-label="More" data-t-aria-label="end.more"><a href="recipes/" data-t="end.recipes" data-t-href="url.recipes">Recipes</a><a href="botanical-terpenes/" data-t="end.atlas">Terpene atlas</a><a href="https://highforest.ca/unpasteurized-honey" data-t="end.honey" data-t-href="url.unpasteurized">The honey</a><a href="https://highforest.ca/celebrating-collaboration-miel-fontaine" data-t-href="url.fontaine">Miel Fontaine</a><a href="https://highforest.ca/highforest-product-guide" data-t="end.guide">Product guide</a><a href="#shops" data-t="end.findShop">Find a shop</a><a href="https://highforest.ca/blog-high-forest-terpene-infused-honey" data-t="end.blog" data-t-href="url.blog">Blog</a><a href="#write" data-t="end.contact">Contact</a><a href="fr.html" lang="fr" hreflang="fr" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">Français</a></nav>
+    <nav class="ends" aria-label="More" data-t-aria-label="end.more"><a href="recipes/" data-t="end.recipes" data-t-href="url.recipes">Recipes</a><a href="guide/" data-t="end.guide" data-t-href="url.guide">The guide</a><a href="honey/" data-t="end.honey" data-t-href="url.honey">The honey</a><a href="botanical-terpenes/" data-t="end.atlas">Terpene atlas</a><a href="#shops" data-t="end.findShop">Find a shop</a><a href="#write" data-t="end.contact">Contact</a><a href="fr.html" lang="fr" hreflang="fr" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">Français</a></nav>
     <nav class="ends quiet" aria-label="Elsewhere" data-t-aria-label="end.elsewhere"><a href="https://www.instagram.com/highforestea/">Instagram</a><a href="https://www.facebook.com/highforestea">Facebook</a><a href="https://www.tiktok.com/@highforesthoneytea">TikTok</a><a href="https://www.youtube.com/@highforestea">YouTube</a><a href="https://www.pinterest.com/highforestea/">Pinterest</a><a href="mailto:info@highforest.world">info@highforest.world</a><a href="https://highforest.ca/privacy-policy-highforest" data-t="end.privacy" data-t-href="url.privacy">Privacy</a><a href="https://highforest.ca/terms-of-service-highforest-terms-of-service" data-t="end.terms" data-t-href="url.terms">Terms</a></nav>
     <p class="fine" data-t="end.fine">A food, not a supplement. Not for infants under 12 months.</p>
   </footer>

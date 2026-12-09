@@ -12,15 +12,16 @@
     "berry": "https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre",
     "rest": "https://highforest.ca/repos-enracine",
     "store": "https://highforest.ca/fr/boutique-miel-infuse-aux-terpenes",
-    "fontaine": "https://highforest.ca/fr/nos-partenaires-miel-fontaine",
-    "unpasteurized": "https://highforest.ca/fr/le-miel-non-pasteurise-avantages-risques-et-informations-importantes-sur-la-sante",
-    "blog": "https://highforest.ca/fr/blog-miel-infuse",
+    "fontaine": "honey/fr.html#fontaine",
+    "unpasteurized": "honey/fr.html#meaning",
     "privacy": "https://highforest.ca/fr/politique-de-confidentialite",
     "terms": "https://highforest.ca/fr/conditions-thes-au-miel",
     "recipes": "recipes/fr.html",
     "soda": "recipes/fr.html#honey-soda",
     "cream": "recipes/fr.html#whipped-cream",
-    "milk": "recipes/fr.html#warm-milk"
+    "milk": "recipes/fr.html#warm-milk",
+    "honey": "honey/fr.html",
+    "guide": "guide/fr.html"
   },
   "nav": {
     "label": "Site",
@@ -276,7 +277,7 @@
       "3": "cuillère à thé comble de miel, mélangée",
       "4": "104–122&nbsp;°F dans la tasse&nbsp;: chaud, sans bouillir"
     },
-    "also": "Il se mélange aussi à l’eau froide, ou se prend directement à la cuillère. Un pot de 130&nbsp;g donne environ 15 tasses&nbsp;: deux semaines à une tasse par jour. <a class=\"more\" href=\"https://highforest.ca/highforest-product-guide\">Préparation et conservation</a>"
+    "also": "Il se mélange aussi à l’eau froide, ou se prend directement à la cuillère. Un pot de 130&nbsp;g donne environ 15 tasses&nbsp;: deux semaines à une tasse par jour. <a class=\"more\" href=\"guide/fr.html\">Préparation et conservation</a>"
   },
   "ways": {
     "title": "Le prendre autrement",
@@ -464,9 +465,8 @@
     "more": "Plus",
     "atlas": "Atlas des terpènes",
     "honey": "Le miel",
-    "guide": "Guide des produits",
+    "guide": "Le guide",
     "findShop": "Trouver un magasin",
-    "blog": "Blog",
     "contact": "Contact",
     "elsewhere": "Ailleurs",
     "privacy": "Confidentialité",

@@ -128,7 +128,9 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .mark { flex: none; width: 2.4em; height: 1.4em; fill: currentColor; stroke: currentColor; }
 @media (max-width: 359px) { .mast { gap: 0.5rem; } .word { font-size: var(--text-m); letter-spacing: 0.04em; } .mast .btn { padding-inline: 1rem; } .mast .btn svg, .live .act .btn svg { display: none; } .live .act { column-gap: 0.75rem; } }      /* the mark, the name and the button, on the narrowest phone */
 .mast .btn { justify-self: end; }
-@media (max-width: 520px) { .mast .from { display: none; } }      /* the price of the trio that costs least, beside the bar's button where there is room */
+@media (max-width: 520px) { .mast .from { display: none; } }
+@media (min-width: 861px) and (max-width: 1180px) { .mast { gap: 0.5rem; } .mast nav a { padding-inline: 0.5rem; letter-spacing: 0.1em; } .lang::before { margin-right: 1rem; } .mast .from, .mast .btn svg { display: none; } }      /* six links, the language and the button on one row of a narrow desk: closer set, the button without its price (it ran off the window, in French first) */
+@media (min-width: 861px) and (max-width: 980px) { .mast { padding-inline: 1.5rem; } .mast nav a { padding-inline: 0.35rem; letter-spacing: 0.05em; } .lang::before { margin-right: 0.7rem; } .mast .btn { padding-inline: 1rem; letter-spacing: 0.06em; } }      /* the price of the trio that costs least, beside the bar's button where there is room */
 .progress { display: none; }
 .live .progress { display: block; position: fixed; inset: 0 0 auto; z-index: calc(var(--z-nav) + 1); height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; }
 @media (max-width: 860px) {
@@ -1083,7 +1085,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <li><b>1</b><p data-t="cup.step.3">cuillère à thé comble de miel, mélangée</p></li>
       <li class="sum"><b>40–50&nbsp;°C</b><p data-t="cup.step.4">104–122&nbsp;°F dans la tasse&nbsp;: chaud, sans bouillir</p></li>
     </ol>
-    <p class="fine also" data-t="cup.also">Il se mélange aussi à l’eau froide, ou se prend directement à la cuillère. Un pot de 130&nbsp;g donne environ 15 tasses&nbsp;: deux semaines à une tasse par jour. <a class="more" href="https://highforest.ca/highforest-product-guide">Préparation et conservation</a></p>
+    <p class="fine also" data-t="cup.also">Il se mélange aussi à l’eau froide, ou se prend directement à la cuillère. Un pot de 130&nbsp;g donne environ 15 tasses&nbsp;: deux semaines à une tasse par jour. <a class="more" href="guide/fr.html">Préparation et conservation</a></p>
   </div>
 </section>
 
@@ -1126,7 +1128,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <div><dt data-t="honey.marks.shopWord">À l’année</dt><dd data-t="honey.marks.shop">sa boutique à la ferme est ouverte, au 587, 3e&nbsp;Rang&nbsp;Est</dd></div>
     </dl>
     <p class="fine" data-t="honey.marks.source">Selon les <a href="https://mielfontaine.ca/pages/a-propos" target="_blank" rel="noopener">pages de Miel Fontaine</a> et un <a href="https://entrepreneuriathauteyamaska.ca/2023/09/06/miel-fontaine-entreprendre-en-haute-yamaska/" target="_blank" rel="noopener">portrait de 2023</a>.</p>
-    <p class="act"><a class="more" href="https://highforest.ca/fr/nos-partenaires-miel-fontaine" data-t="honey.fontaine" data-t-href="url.fontaine">Rencontrez Miel Fontaine</a><a class="more" href="https://highforest.ca/fr/le-miel-non-pasteurise-avantages-risques-et-informations-importantes-sur-la-sante" data-t="honey.why" data-t-href="url.unpasteurized">Pourquoi non pasteurisé</a></p>
+    <p class="act"><a class="more" href="honey/fr.html#fontaine" data-t="honey.fontaine" data-t-href="url.fontaine">Rencontrez Miel Fontaine</a><a class="more" href="honey/fr.html#meaning" data-t="honey.why" data-t-href="url.unpasteurized">Pourquoi non pasteurisé</a></p>
   </div>
 </section>
 
@@ -1309,7 +1311,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="crest" aria-hidden="true"></div>
   <p class="giant" aria-hidden="true"><span><i>High</i></span><span><i>Forest</i></span></p>
   <footer>
-    <nav class="ends" aria-label="Plus" data-t-aria-label="end.more"><a href="recipes/fr.html" data-t="end.recipes" data-t-href="url.recipes">Recettes</a><a href="botanical-terpenes/" data-t="end.atlas">Atlas des terpènes</a><a href="https://highforest.ca/fr/le-miel-non-pasteurise-avantages-risques-et-informations-importantes-sur-la-sante" data-t="end.honey" data-t-href="url.unpasteurized">Le miel</a><a href="https://highforest.ca/fr/nos-partenaires-miel-fontaine" data-t-href="url.fontaine">Miel Fontaine</a><a href="https://highforest.ca/highforest-product-guide" data-t="end.guide">Guide des produits</a><a href="#shops" data-t="end.findShop">Trouver un magasin</a><a href="https://highforest.ca/fr/blog-miel-infuse" data-t="end.blog" data-t-href="url.blog">Blog</a><a href="#write" data-t="end.contact">Contact</a><a href="./" lang="en" hreflang="en" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">English</a></nav>
+    <nav class="ends" aria-label="Plus" data-t-aria-label="end.more"><a href="recipes/fr.html" data-t="end.recipes" data-t-href="url.recipes">Recettes</a><a href="guide/fr.html" data-t="end.guide" data-t-href="url.guide">Le guide</a><a href="honey/fr.html" data-t="end.honey" data-t-href="url.honey">Le miel</a><a href="botanical-terpenes/" data-t="end.atlas">Atlas des terpènes</a><a href="#shops" data-t="end.findShop">Trouver un magasin</a><a href="#write" data-t="end.contact">Contact</a><a href="./" lang="en" hreflang="en" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">English</a></nav>
     <nav class="ends quiet" aria-label="Ailleurs" data-t-aria-label="end.elsewhere"><a href="https://www.instagram.com/highforestea/">Instagram</a><a href="https://www.facebook.com/highforestea">Facebook</a><a href="https://www.tiktok.com/@highforesthoneytea">TikTok</a><a href="https://www.youtube.com/@highforestea">YouTube</a><a href="https://www.pinterest.com/highforestea/">Pinterest</a><a href="mailto:info@highforest.world">info@highforest.world</a><a href="https://highforest.ca/fr/politique-de-confidentialite" data-t="end.privacy" data-t-href="url.privacy">Confidentialité</a><a href="https://highforest.ca/fr/conditions-thes-au-miel" data-t="end.terms" data-t-href="url.terms">Conditions</a></nav>
     <p class="fine" data-t="end.fine">Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois.</p>
   </footer>

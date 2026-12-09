@@ -16,9 +16,10 @@
     "soda": "recipes/#honey-soda",
     "cream": "recipes/#whipped-cream",
     "milk": "recipes/#warm-milk",
-    "fontaine": "https://highforest.ca/celebrating-collaboration-miel-fontaine",
-    "unpasteurized": "https://highforest.ca/unpasteurized-honey",
-    "blog": "https://highforest.ca/blog-high-forest-terpene-infused-honey",
+    "fontaine": "honey/#fontaine",
+    "unpasteurized": "honey/#meaning",
+    "guide": "guide/",
+    "honey": "honey/",
     "privacy": "https://highforest.ca/privacy-policy-highforest",
     "terms": "https://highforest.ca/terms-of-service-highforest-terms-of-service"
   },
@@ -276,7 +277,7 @@
       "3": "heaping teaspoon of honey, stirred in",
       "4": "104–122&nbsp;°F in the cup: warm, not boiling"
     },
-    "also": "It also stirs into cold water, or goes straight from the spoon. A 130&nbsp;g jar makes about 15 cups: two weeks at a cup a day. <a class=\"more\" href=\"https://highforest.ca/highforest-product-guide\">Preparation and storage</a>"
+    "also": "It also stirs into cold water, or goes straight from the spoon. A 130&nbsp;g jar makes about 15 cups: two weeks at a cup a day. <a class=\"more\" href=\"guide/\">Preparation and storage</a>"
   },
   "ways": {
     "title": "Other ways to take it",
@@ -483,11 +484,10 @@
   "end": {
     "more": "More",
     "recipes": "Recipes",
-    "atlas": "Terpene atlas",
+    "guide": "The guide",
     "honey": "The honey",
-    "guide": "Product guide",
+    "atlas": "Terpene atlas",
     "findShop": "Find a shop",
-    "blog": "Blog",
     "contact": "Contact",
     "elsewhere": "Elsewhere",
     "privacy": "Privacy",
