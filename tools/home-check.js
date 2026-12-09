@@ -1,5 +1,5 @@
-// Checks of the home page (index.html) that only a browser can make. The page grew from prototypes/v5.html and goes on from it, so this began as
-// that page's check (tools/v5-check.js, kept with the page as it stood) and goes on with this one. It holds: a jar that shows its lid's
+// Checks of the home page (index.html) that only a browser can make. The page grew from its fifth prototype, so this began as
+// that page's check (prototypes/v5.html and tools/v5-check.js, in the repository's history) and goes on from it. It holds: a jar that shows its lid's
 // top, turns in the hand and changes size; a tip of each blend's terpenes beside its seal, and one at each jar that carries a terpene;
 // the wood that opens round the jar after the last blend; a field of plants that comes up over it, rises under its sentence by the
 // clock, is dived into at a lemon that is in sight and goes from kind to kind, then, by the clock, falls into open jars that lids close
@@ -390,11 +390,14 @@ async page => {
   // 3px off the others' way, and the check failed one run in several). A browser gives back "+ -12.3px" as "- 12.3px"
   // The key under the sentence is pressed and the dive watched frame by frame; the two moments are taken where the first kind's plants,
   // which grow as the eye nears them, have a sixteenth and a third of their growing behind them (the other kinds are gone before it has half)
+  //     The page's clock is slowed while this is measured: the dive takes 0.9 s, which a runner that draws in software passes in five
+  //     frames, the other kinds gone before the second look (so it failed there, with no plants to compare, and passed on a desk)
   await free(); await to(F + 900); await page.waitForTimeout(400)
   const [dive1, dive2] = await page.evaluate(() => new Promise(done => {
+    gsap.globalTimeline.timeScale(.15)
     const spots = () => [...document.querySelectorAll('.field .step:not(:last-of-type)')].map(st => [...st.querySelectorAll('.bit')].map(el => { const at = [...el.style.translate.matchAll(/-50% ([+-]) (-?[\d.]+)px/g)].map(m => (m[1] === '-' ? -1 : 1) * m[2]); return getComputedStyle(el).visibility === 'hidden' || at.length !== 2 ? null : at }))
     const lemon = [...document.querySelectorAll('.field .step:first-of-type .bit')], small = Math.min(...lemon.map(el => +el.style.scale || 1)), near = () => (Math.max(...lemon.map(el => +el.style.scale || 0)) - small) / (1 - small), got = [], t0 = performance.now()
-    const look = () => { if (near() > (got.length ? .3 : .06)) got.push(spots()); got.length === 2 || performance.now() - t0 > 8000 ? done(got.length === 2 ? got : [spots(), spots()]) : requestAnimationFrame(look) }
+    const look = () => { if (near() > (got.length ? .3 : .06)) got.push(spots()); got.length === 2 || performance.now() - t0 > 20000 ? (gsap.globalTimeline.timeScale(1), done(got.length === 2 ? got : [spots(), spots()])) : requestAnimationFrame(look) }
     document.querySelector('.explore').click(); look()
   }))
   const pairs = dive1.slice(1).flatMap((kind, k) => kind.map((a, j) => [a, dive2[k + 1][j]])).filter(([a, b]) => a && b), mean = i => [0, 1].map(d => pairs.reduce((sum, q) => sum + q[i][d], 0) / pairs.length), m1 = mean(0), m2 = mean(1)
@@ -686,20 +689,16 @@ async page => {
   }
   await wheel(700)
   check((await at()).y > await top('.cup') + 4 * 900 + 300, `the cup: past its last frame a scroll of 700px ends at ${(await at()).y}`)
-  // the voices: their cards run sideways as far as they overflow, with the scroll (they once had nowhere to run: the row had grown to hold them all)
-  const travel = await page.evaluate(() => parseFloat(document.querySelector('.voices').style.getPropertyValue('--travel')) || 0)
-  check(travel > 100, `the voices at 1440: their cards have ${travel}px to run`)
-  await to(await top('.voices') + Math.round(travel / 2)); await page.waitForTimeout(500)
-  const run = await page.evaluate(() => -new DOMMatrix(getComputedStyle(document.querySelector('.cards')).transform).e)
-  check(Math.abs(run - travel / 2) < 8, `the voices at 1440: half way through, their cards have run ${Math.round(run)}px of ${travel}px`)
-  // each card is a review set as the comment it is: who (the writer's picture as Google shows it, or the name's first letter where
-  // the page has none), five stars said in words too, the review's own words, and a way to it on Google that opens beside the page,
-  // not in its place; and a card is as tall as its words, not as tall as the longest. The pictures come as their cards come into sight
-  await to(await top('.voices') + travel); await page.waitForTimeout(900)
-  const said6 = await page.evaluate(() => [...document.querySelectorAll('.cards li')].map(li => { const a = li.querySelector('footer a'), name = li.querySelector('b')?.textContent ?? '', face = li.querySelector('.face')
-    return { ok: [face?.tagName === 'IMG' ? face.complete && face.naturalWidth > 0 : face?.textContent === name[0]?.toUpperCase(), li.querySelector('.stars')?.getAttribute('aria-label') === '5 out of 5 stars', (li.querySelector('blockquote p')?.textContent.length ?? 0) > 20, a?.target === '_blank' && a.rel.includes('noopener') && /^https:\/\/(share\.google|www\.google\.com\/maps)\//.test(a.href)].every(Boolean), pic: face?.tagName === 'IMG', high: Math.round(li.getBoundingClientRect().height), words: li.querySelector('blockquote p')?.textContent.length ?? 0 } }))
+  // the voices: four of the shop's reviews, each a card set as the comment it is: who (the first letter of the name), five stars said
+  // in words too, the review's own words, and a way to it on Google that opens beside the page, not in its place; a card is as tall
+  // as its words, not as tall as the longest; at 1440 the four stand side by side. (There were eleven, with the writers' pictures,
+  // running sideways with the scroll; the ones kept say nothing of an effect on body, sleep or health.)
+  await to(await top('.voices')); await page.waitForTimeout(600)
+  const said6 = await page.evaluate(() => [...document.querySelectorAll('.cards li')].map(li => { const a = li.querySelector('footer a'), name = li.querySelector('b')?.textContent ?? '', face = li.querySelector('.face'), r = li.getBoundingClientRect()
+    return { ok: [face?.tagName === 'I' && face.textContent === name[0]?.toUpperCase(), li.querySelector('.stars')?.getAttribute('aria-label') === '5 out of 5 stars', (li.querySelector('blockquote p')?.textContent.length ?? 0) > 20, a?.target === '_blank' && a.rel.includes('noopener') && /^https:\/\/(share\.google|www\.google\.com\/maps)\//.test(a.href)].every(Boolean), left: Math.round(r.left), top: Math.round(r.top), high: Math.round(r.height), words: li.querySelector('blockquote p')?.textContent.length ?? 0 } }))
   const tall6 = said6.reduce((a, b) => b.words > a.words ? b : a), short6 = said6.reduce((a, b) => b.words < a.words ? b : a)
-  check(said6.length === 11 && said6.every(c => c.ok) && said6.filter(c => c.pic).length === 8 && tall6.high > short6.high * 1.5, `the reviews: ${said6.length} cards (11), of which ${said6.filter(c => c.ok).length} carry a face (${said6.filter(c => c.pic).length} a picture that has come, 8 are due; the others a letter), five stars in words, the review's words and a way to Google in a new tab; the card of the longest review is ${tall6.high}px high, that of the shortest ${short6.high}px (a card is as tall as its words)`)
+  const all6 = await page.evaluate(() => { const a = document.querySelector('.voices header a'); return !!a && a.target === '_blank' && /^https:\/\/www\.google\.com\/maps\//.test(a.href) })
+  check(said6.length === 4 && said6.every(c => c.ok) && new Set(said6.map(c => c.left)).size === 4 && new Set(said6.map(c => c.top)).size === 1 && tall6.high > short6.high * 1.5 && all6, `the reviews: ${said6.length} cards (4), of which ${said6.filter(c => c.ok).length} carry a letter for a face, five stars in words, the review's words and a way to Google in a new tab; they stand at ${said6.map(c => c.left).join(', ')}px across (four places, one row); the card of the longest review is ${tall6.high}px high, that of the shortest ${short6.high}px (a card is as tall as its words); the way to all the reviews is ${all6 ? 'there' : 'not there'}`)
   // each note of a blend carries a picture of its plant, and the picture has come
   const pills6 = await page.evaluate(() => [...document.querySelectorAll('.chips li')].map(li => { const i = li.querySelector('img'); return !!i && i.complete && i.naturalWidth > 0 }))
   check(pills6.length === 9 && pills6.every(Boolean), `the blends' notes: ${pills6.filter(Boolean).length} of ${pills6.length} carry a picture that has loaded (9 of 9)`)
@@ -709,7 +708,7 @@ async page => {
   const away6 = await run6()
   await to(0); await page.waitForTimeout(600)
   const top6 = await run6()
-  await to(await top('.voices') + travel); await page.waitForTimeout(600)      // back where the checks that follow expect the page
+  await to(await top('.voices')); await page.waitForTimeout(600)      // back where the checks that follow expect the page
   check(!away6 && top6 > 3, `the blends' and the field's own animations: ${away6} run while the reviews have the window (none should), ${top6} back at the top (the first blend's plants and its seal should)`)
 
   // 5. The picture of the beekeepers fills its part of the page on a wide window, edge to edge; the bar over
@@ -955,7 +954,7 @@ async page => {
   //    honey, what buyers say, what it is not, what is in it, the shops, the questions, a letter, the three together. (The jars' sizes
   //    had a part of their own: they are told by the keys under the jar, by the trio's prices and among the questions, and that was once too many.)
   const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].map(s => s.className.split(' ')[0]).join())
-  check(order === 'blends,field,cup,ways,people,voices,not,inside,range,shops,ask,write,three', `the parts of the page stand as ${order}`)
+  check(order === 'blends,field,cup,ways,dishes,people,voices,not,inside,range,shops,ask,write,three', `the parts of the page stand as ${order}`)
   // every way within the page leads somewhere, and every picture of the added parts has come
   const loose = await page.evaluate(async () => {
     const out = [...document.querySelectorAll('a[href^="#"]')].filter(a => a.getAttribute('href').length > 1 && !document.getElementById(a.getAttribute('href').slice(1))).map(a => `nothing at ${a.getAttribute('href')}`)
@@ -964,25 +963,55 @@ async page => {
   })
   check(!loose, `ways and pictures: ${loose}`)
 
-  //     The page's first line says what this is before any blend is named. Each blend's sentence begins with its name and what it is
-  //     for, in the words the maker prints on its label (the 260 g and 500 g labels carry them: Dynamisant / Uplifting, Focus calme /
-  //     Calm Focus, Sommeil / Sleep; the shop's photographs, read 2026-12-07), and the foot of the page says what those words are and are not
-  const first6 = await page.evaluate(() => { const text = el => el?.textContent.replace(/\s+/g, ' ').trim(); return { head: text(document.querySelector('.blends h1')), said: [...document.querySelectorAll('.slide .lede')].map(el => text(el).split('. ').slice(0, 2).join('. ') + '.').join(' | '), foot: text(document.querySelector('.end footer .fine')), sizes: [...document.querySelectorAll('.range')].map(el => `${el.querySelectorAll('.sizes > div').length} sizes, ${el.querySelector('img')?.getAttribute('src').split('/').pop()}`).join() } })
-  check(first6.head === 'The scent of a Quebec forest, stirred into honey' && first6.said === 'Sunshine. Uplifting. | Soothing Berry. Calm focus. | Grounding Rest. For sleep.', `the page's first line reads "${first6.head}"; the blends' sentences begin "${first6.said}"`)
-  check(/describe a blend's aroma and the hour it is made for, not an effect on health/.test(first6.foot) && first6.sizes === '4 sizes, jars-all.webp', `the foot of the page says of the labels' words: "${first6.foot}"; the shop's picture of all its jars stands once, as "${first6.sizes}" (4 sizes, jars-all.webp: it was taken out with the list of sizes, and asked back)`)
+  //     The page's first line says what this is before any blend is named. Each blend's sentence begins with its name and goes on to
+  //     what is in it. The page's own words say taste, scent, hour and maker and nothing of an effect: the words the maker prints on the
+  //     260 g and 500 g labels (Dynamisant / Uplifting, Focus calme / Calm Focus, Sommeil / Sleep) stay in the pictures of the jars and
+  //     are not repeated in the text, and the foot of the page no longer has them to explain
+  const first6 = await page.evaluate(() => { const text = el => el?.textContent.replace(/\s+/g, ' ').trim(); return { head: text(document.querySelector('.blends h1')), said: [...document.querySelectorAll('.slide .lede')].map(el => text(el).split(' ').slice(0, 4).join(' ')).join(' | '), own: text(document.querySelector('.blends')) + ' ' + text(document.querySelector('.three')), foot: text(document.querySelector('.end footer .fine')), sizes: [...document.querySelectorAll('.range')].map(el => `${el.querySelectorAll('.sizes > div').length} sizes, ${el.querySelector('img')?.getAttribute('src').split('/').pop()}`).join() } })
+  check(first6.head === 'A Quebec honey you drink' && first6.said === 'Sunshine. Citrus peel, rosemary | Soothing Berry. Rose, geranium | Grounding Rest. Balsam fir,' && !/uplifting|a lift|calm focus|sleep/i.test(first6.own), `the page's first line reads "${first6.head}"; the blends' sentences begin "${first6.said}"; the blends and the trio say ${first6.own.match(/uplifting|a lift|calm focus|sleep/gi)?.join(', ') ?? 'nothing'} of an effect (nothing is due)`)
+  check(first6.foot === 'A food, not a supplement. Not for infants under 12 months.' && first6.sizes === '4 sizes, jars-all.webp', `the foot of the page says: "${first6.foot}"; the shop's picture of all its jars stands once, as "${first6.sizes}" (4 sizes, jars-all.webp: it was taken out with the list of sizes, and asked back)`)
+
+  //     Prices, sizes and cups stand in several places: the keys under the jar, the table of jars, the trio's table, two answers, the
+  //     bar's and the ways' buttons, the cup's note. They agree: the keys under the jar and the trio's prices are the table the others
+  //     are held to, and what the trio saves is three single jars less its own price.
+  const money = await page.evaluate(() => {
+    const text = el => el?.textContent.replace(/\s+/g, ' ').trim() ?? '', key = k => text(document.querySelector(`[data-t="${k}"]`)), n = s => +s.replace(/[^\d.]/g, ''), out = []
+    const rows = [...document.querySelectorAll('.pick')].map(p => [...p.querySelectorAll('button')].map(b => `${b.dataset.kind}:${b.dataset.price}:${b.dataset.cups}`).join())
+    if (new Set(rows).size !== 1) out.push(`the size keys differ between their ${rows.length} rows`)
+    const own = Object.fromEntries([...document.querySelector('.pick').querySelectorAll('button')].map(b => [b.dataset.kind, { price: b.dataset.price, cups: +b.dataset.cups }]))
+    const trio = Object.fromEntries([...document.querySelectorAll('.deal .sizes > div')].map(d => [d.dataset.kind, text(d.querySelector('dd:last-child'))]))
+    const due = {
+      'the 50 g key': [own[50].price, `${trio[50]} for the trio`],
+      'jars.cups.50g': [key('jars.cups.50g'), `About ${own[50].cups} cups`], 'jars.price.50g': [key('jars.price.50g'), `In the trio: three for ${trio[50]}`],
+      'jars.price.130g': [key('jars.price.130g'), `${own[130].price} · three for ${trio[130]}`], 'jars.price.260g': [key('jars.price.260g'), `${own[260].price} · three for ${trio[260]}`],
+      'the 500 g row': [text(document.querySelector('.range .sizes > div:last-child dd:last-child')), own[500].price],
+      'trio.note.130g': [key('trio.note.130g'), `CA$${3 * n(own[130].price) - n(trio[130])} less than three bought singly`], 'trio.note.260g': [key('trio.note.260g'), `CA$${3 * n(own[260].price) - n(trio[260])} less than three bought singly`],
+      'ask.sizes.a': [key('ask.sizes.a'), `Each blend comes in 130 g (${own[130].price}), 260 g (${own[260].price}) and 500 g (${own[500].price}). The trio comes as three jars of 50 g (${trio[50]}), 130 g (${trio[130]}) or 260 g (${trio[260]}).`],
+    }
+    for (const [name, [is, should]] of Object.entries(due)) if (is !== should) out.push(`${name} reads "${is}" ("${should}" is due)`)
+    const holds = {
+      'jars.cups.130g': [key('jars.cups.130g'), `About ${own[130].cups} cups`], 'jars.cups.260g': [key('jars.cups.260g'), `About ${own[260].cups} cups`], 'jars.cups.500g': [key('jars.cups.500g'), `About ${own[500].cups} cups`],
+      'trio.note.50g': [key('trio.note.50g'), `about ${own[50].cups} cups of each`], 'cup.also': [key('cup.also'), `A 130 g jar makes about ${own[130].cups} cups`],
+      'ask.cups.a, 130 g': [key('ask.cups.a'), `About ${own[130].cups} in a 130 g jar`], 'ask.cups.a, 260 g': [key('ask.cups.a'), `About ${own[260].cups} in a 260 g jar`], 'ask.cups.a, 500 g': [key('ask.cups.a'), `about ${own[500].cups} in a 500 g jar`],
+      'nav.try': [key('nav.try'), trio[50]], 'ways.try': [key('ways.try'), trio[50]],
+    }
+    for (const [name, [is, part]] of Object.entries(holds)) if (!is.includes(part)) out.push(`${name} reads "${is}" (it should hold "${part}")`)
+    return out.join('; ')
+  })
+  check(!money, `prices, sizes and cups across the page: ${money}`)
 
   // 12. The other ways, headed as what they are (the heading was once the four names in a row, which said nothing): four of them, each
   //    named and said. The picture that follows has almost this part's colour for its sky, and begins in it: a ground of this colour lies
   //    over the picture's top and thins out down it, so no line parts the two.
   const ways = await page.evaluate(() => `${document.querySelector('.ways h2').textContent.replace(/\s+/g, ' ').trim()}. ` + [...document.querySelectorAll('.ways li')].map(li => `${li.querySelector('b')?.textContent}: ${li.querySelector('p')?.textContent.length > 20}`).join('; '))
-  check(ways === 'Other ways to take it. Cold: true; From the spoon: true; In tea: true; In the kitchen: true', `the other ways: ${ways}`)
+  check(ways === 'Other ways to take it. Cold: true; From the spoon: true; In tea or milk: true; In the kitchen: true', `the other ways: ${ways}`)
   const seam = await page.evaluate(() => {
     const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
     const rgb = c => { pen.clearRect(0, 0, 1, 1); pen.fillStyle = '#000'; pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].join() }
-    const ways = document.querySelector('.ways'), next = ways.nextElementSibling, over = getComputedStyle(next, '::after')
+    const ways = document.querySelector('.dishes'), next = ways.nextElementSibling, over = getComputedStyle(next, '::after')
     return { next: next.className, ground: rgb(getComputedStyle(ways).backgroundColor), above: rgb(getComputedStyle(next).getPropertyValue('--above').trim() || 'transparent'), laid: over.content !== 'none' && /^linear-gradient/.test(over.backgroundImage) && Math.round(over.getPropertyValue('top') === 'auto' ? 1 : parseFloat(over.top)) === 0 }
   })
-  check(seam.next.split(' ')[0] === 'people' && seam.ground === seam.above && seam.laid, `after the other ways comes .${seam.next}: this part's ground is ${seam.ground}, the picture's sky begins in ${seam.above}, and a ground that thins out ${seam.laid ? 'lies' : 'does not lie'} over the picture's top`)
+  check(seam.next.split(' ')[0] === 'people' && seam.ground === seam.above && seam.laid, `after the other ways and the recipes comes .${seam.next}: this part's ground is ${seam.ground}, the picture's sky begins in ${seam.above}, and a ground that thins out ${seam.laid ? 'lies' : 'does not lie'} over the picture's top`)
 
   // 13. What is in the jar. Each blend names the terpenes the atlas gives it (atlas/data.mjs), each a way to its page, which is there.
   //    The nutrition panel is the shop's, word for word (assets.zyrosite.com/AE0aqKqr8MfK0R1n/nutrition_7g-90ZGE991PcBdg5rp.svg, the

@@ -38,13 +38,13 @@
   },
   "blends": {
     "label": "Les trois mélanges",
-    "title": "Le parfum d’une forêt du Québec, mêlé au miel",
+    "title": "Un miel du Québec qui se boit",
     "sunshine": {
       "nameSize": "--n: 9",
       "name": "<span>Rayon</span><span>de Soleil</span>",
       "jar": "Pot de miel Rayon de Soleil",
       "title": "<span class=\"vh\">Rayon de Soleil. </span>Pour la tasse du matin",
-      "lede": "<b>Rayon de Soleil.</b> Dynamisant. Écorce d’agrumes, romarin et pin sur un miel d’été léger de trèfle, de pissenlit et de fleurs de pommier.",
+      "lede": "<b>Rayon de Soleil.</b> Écorce d’agrumes, romarin et pin sur un miel d’été léger de trèfle, de pissenlit et de fleurs de pommier.",
       "plants": {
         "citrus": "Écorce d’agrumes",
         "rosemary": "Romarin",
@@ -52,7 +52,6 @@
       },
       "shop": "Acheter Rayon de Soleil <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
       "terpenes": "8 terpènes",
-      "for": "Dynamisant",
       "taste": "Vif, frais",
       "time": "Matin",
       "honey": "Fleurs sauvages d’été"
@@ -76,24 +75,21 @@
       }
     },
     "spec": {
-      "for": "Profil",
       "taste": "Goût",
       "time": "Moment",
       "honey": "Miel",
-      "makes": "Donne"
+      "makes": "Donne",
+      "lasts": "Dure"
     },
     "cups": {
-      "130g": "Environ 15 tasses",
-      "50g": "Environ 6 tasses",
-      "260g": "Environ 30 tasses",
-      "500g": "Environ 60 tasses"
+      "130g": "Environ 15 tasses"
     },
     "berry": {
       "nameSize": "--n: 9",
       "name": "<span>Baie</span><span>Apaisante</span>",
       "jar": "Pot de miel Baie Apaisante",
       "title": "<span class=\"vh\">Baie Apaisante. </span>Pour la tasse d’après-midi",
-      "lede": "<b>Baie Apaisante.</b> Focus calme. Rose, géranium et verveine sur un miel de fleurs de bleuets sauvages du Saguenay.",
+      "lede": "<b>Baie Apaisante.</b> Rose, géranium et verveine sur un miel de fleurs de bleuets sauvages du Saguenay.",
       "plants": {
         "rose": "Rose",
         "geranium": "Géranium",
@@ -101,7 +97,6 @@
       },
       "shop": "Acheter Baie Apaisante <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
       "terpenes": "7 terpènes",
-      "for": "Focus calme",
       "taste": "Doux, floral, fruité",
       "time": "Après-midi",
       "honey": "Fleurs de bleuets sauvages"
@@ -111,7 +106,7 @@
       "name": "<span>Repos</span><span>Enraciné</span>",
       "jar": "Pot de miel Repos Enraciné",
       "title": "<span class=\"vh\">Repos Enraciné. </span>Pour la tasse du soir",
-      "lede": "<b>Repos Enraciné.</b> Pour le sommeil. Sapin baumier, houblon et lavande sur un miel de sarrasin foncé.",
+      "lede": "<b>Repos Enraciné.</b> Sapin baumier, houblon et lavande sur un miel de sarrasin foncé.",
       "plants": {
         "fir": "Sapin baumier",
         "hops": "Houblon",
@@ -119,7 +114,6 @@
       },
       "shop": "Acheter Repos Enraciné <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
       "terpenes": "7 terpènes",
-      "for": "Sommeil",
       "taste": "Foncé, corsé, malté",
       "time": "Soir",
       "honey": "Sarrasin"
@@ -139,7 +133,13 @@
     "prev": "Mélange précédent",
     "next": "Mélange suivant",
     "makes": "Environ {n} tasses",
-    "weight": "{g}&nbsp;g,"
+    "weight": "{g}&nbsp;g,",
+    "lasts": {
+      "130g": "Deux semaines à une tasse par jour",
+      "260g": "Un mois à une tasse par jour",
+      "500g": "Deux mois à une tasse par jour"
+    },
+    "shops": "Dans 14 magasins au Québec"
   },
   "sheets": {
     "sunshine": {
@@ -273,7 +273,7 @@
       "3": "cuillère à thé comble de miel, mélangée",
       "4": "104–122&nbsp;°F dans la tasse&nbsp;: chaud, sans bouillir"
     },
-    "also": "Il se mélange aussi à l’eau froide, ou se prend directement à la cuillère. Un pot de 130&nbsp;g donne environ 15 tasses. <a class=\"more\" href=\"https://highforest.ca/highforest-product-guide\">Préparation et conservation</a>"
+    "also": "Il se mélange aussi à l’eau froide, ou se prend directement à la cuillère. Un pot de 130&nbsp;g donne environ 15 tasses&nbsp;: deux semaines à une tasse par jour. <a class=\"more\" href=\"https://highforest.ca/highforest-product-guide\">Préparation et conservation</a>"
   },
   "ways": {
     "title": "Le prendre autrement",
@@ -284,11 +284,11 @@
     },
     "spoon": {
       "title": "À la cuillère",
-      "text": "Directement du pot, un quart de cuillère à thé ou une cuillère comble. Non dilué, son goût est le plus intense."
+      "text": "Directement du pot, un quart de cuillère à thé ou une cuillère comble. Son goût est beaucoup plus prononcé que celui d’un miel ordinaire&nbsp;: il est fait pour la tasse."
     },
     "tea": {
-      "title": "Dans le thé",
-      "text": "Dans un thé qui s’accorde au mélange, une fois qu’il est chaud sans être brûlant."
+      "title": "Dans le thé ou le lait",
+      "text": "Dans un thé qui s’accorde au mélange, ou dans du lait chaud, une fois qu’il est chaud sans être brûlant."
     },
     "kitchen": {
       "title": "En cuisine",
@@ -305,11 +305,9 @@
   },
   "voices": {
     "title": "Ce qu’on en dit",
-    "intro": "Les 15 avis Google de la boutique ont une moyenne de 5,0. Onze pouvaient être lus le 7 décembre 2026&nbsp;: huit sur Google, avec les dates et les photos des auteurs telles que Google les affiche, et trois tels que le site de la boutique les cite.",
+    "intro": "Les 15 avis Google de la boutique ont une moyenne de 5,0. Quatre sont cités ici&nbsp;: trois tels que Google les affichait le 7 décembre 2026, un tel que le site de la boutique le cite. <a href=\"https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1\" target=\"_blank\" rel=\"noopener\">Tous les avis sur Google</a>",
     "stars": "5 étoiles sur 5",
     "ago": {
-      "months3": "il y a 3 mois",
-      "months10": "il y a 10 mois",
       "year": "il y a un an"
     },
     "source": "Avis Google <svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M3 1h6v6M9 1 1 9\"/></svg>"
@@ -367,7 +365,13 @@
       "260g": "22&nbsp;$ · trois pour 55&nbsp;$"
     },
     "choose": "Choisir un pot <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
-    "photo": "Douze pots de miel High Forest&nbsp;: chacun des trois mélanges en pots de 50&nbsp;g, 130&nbsp;g, 260&nbsp;g et 500&nbsp;g"
+    "photo": "Douze pots de miel High Forest&nbsp;: chacun des trois mélanges en pots de 50&nbsp;g, 130&nbsp;g, 260&nbsp;g et 500&nbsp;g",
+    "cups": {
+      "50g": "Environ 6 tasses",
+      "130g": "Environ 15 tasses&nbsp;: deux semaines à une tasse par jour",
+      "260g": "Environ 30 tasses&nbsp;: un mois",
+      "500g": "Environ 60 tasses&nbsp;: deux mois"
+    }
   },
   "shops": {
     "map": {
@@ -398,7 +402,7 @@
     },
     "cups": {
       "q": "Combien de tasses par pot&nbsp;?",
-      "a": "Environ 15 dans un pot de 130&nbsp;g, à une cuillère à thé comble par tasse. Le tableau de la valeur nutritive compte une cuillère à thé pour 7&nbsp;g&nbsp;: 20 Calories, 6&nbsp;g de sucres."
+      "a": "Environ 15 dans un pot de 130&nbsp;g, à une cuillère à thé comble par tasse&nbsp;: deux semaines à une tasse par jour. Environ 30 dans un pot de 260&nbsp;g, un mois&nbsp;; environ 60 dans un pot de 500&nbsp;g, deux mois. Le tableau de la valeur nutritive compte une cuillère à thé pour 7&nbsp;g&nbsp;: 20 Calories, 6&nbsp;g de sucres."
     },
     "keep": {
       "q": "Comment le conserver&nbsp;?",
@@ -426,9 +430,9 @@
   "trio": {
     "title": "Prenez les trois",
     "row": {
-      "sunshine": "Matin · dynamisant",
-      "berry": "Après-midi · focus calme",
-      "rest": "Soir · sommeil"
+      "sunshine": "Matin",
+      "berry": "Après-midi",
+      "rest": "Soir"
     },
     "label": "Le trio&nbsp;: un pot de chaque mélange",
     "note": {
@@ -442,7 +446,7 @@
       "260g": "55&nbsp;$"
     },
     "get": "Prendre les trois <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
-    "fine": "Livraison au Canada&nbsp;: gratuite pour les commandes de 100&nbsp;$ et plus&nbsp;; en deçà, ses frais sont indiqués au moment du paiement. Les pots non ouverts peuvent être retournés dans les 30 jours. <a href=\"#shops\">Aussi dans 14 magasins au Québec</a>."
+    "fine": "Livraison au Canada&nbsp;: gratuite pour les commandes de 100&nbsp;$ et plus&nbsp;; en deçà, ses frais sont indiqués au moment du paiement. Les pots non ouverts peuvent être retournés dans les 30 jours."
   },
   "end": {
     "more": "Plus",
@@ -455,7 +459,7 @@
     "elsewhere": "Ailleurs",
     "privacy": "Confidentialité",
     "terms": "Conditions",
-    "fine": "Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois. Dynamisant, focus calme et sommeil décrivent l’arôme d’un mélange et le moment de la journée pour lequel il est fait, et non un effet sur la santé.",
+    "fine": "Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois.",
     "recipes": "Recettes"
   },
   "recipes": {

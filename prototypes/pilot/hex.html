@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>The 50 g jar, live</title>
 <link rel="stylesheet" href="../../tokens.css">
 <style>
@@ -35,7 +36,7 @@ const cv = document.querySelector('canvas'), cells = [...document.querySelectorA
 const paint = await jars(cv), hx = await hex(cv.getContext('webgl2'))
 cv.addEventListener('webglcontextrestored', hx.build)
 
-// the jars at their own sizes: the 130 g jar 4.9 cm high (prototypes/v5.html, CM), the 50 g one 5.25 cm, lid and all
+// the jars at their own sizes: the 130 g jar 4.9 cm high (assets/shot.js, KINDS), the 50 g one 5.25 cm, lid and all
 const CM = { round: 4.9, hex: 5.25 }, TOP = KINDS[130].eyes.at(-1)[0] + .02
 let W, H, spin = .3, pace = 0, held, tip = .22, then = 0, still = 0
 const size = () => { W = innerWidth; H = innerHeight; paint.size(W, H, min(devicePixelRatio, 2)) }

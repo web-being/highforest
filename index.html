@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-t="page.title">High Forest – aromatic Quebec honey for the cup</title>
 <meta name="description" content="Three unpasteurized Quebec honeys blended with terpenes, the aroma compounds of citrus peel, lavender and balsam fir. A teaspoon in warm water makes the cup." data-t-content="page.description">
+<!-- Kept out of search while the page stands on web-being.org: this line goes on the day the page moves to highforest.ca -->
+<meta name="robots" content="noindex">
 <link rel="alternate" hreflang="en" href="./">
 <link rel="alternate" hreflang="fr" href="fr.html">
 <script>
@@ -27,7 +29,7 @@ addEventListener('error', () => self.playing || document.documentElement.classLi
  *   each as large beside the others as it is; the wood that opens round the jar with what the honey is; a field of plants that rises
  *   over it under one sentence and, when asked, is followed from terpene to terpene; three open jars that the plants run into, kind
  *   after kind as the scroll goes on, each jar's terpenes named under it; the cup made before the eye as far as the scroll has gone;
- *   the other ways to take it, a picture across the page, the shop's Google reviews as cards that run sideways, three refusals, what is in each jar under the shop's
+ *   the other ways to take it, a picture across the page, recipes, four of the shop's Google reviews as cards, three refusals, what is in each jar under the shop's
  *   photograph of it, the three jars in the size chosen from the shop's table, the shops that carry them on a map beside their list,
  *   questions, a letter, the offer, footer
  * theme: custom · vibe: "boreal wood, daylight, label colours" · paper: oklch(97.4% 0.006 165) · accent: oklch(81% 0.135 84)
@@ -93,7 +95,9 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
 .act [data-sold], figcaption, .fine, blockquote footer { color: var(--color-muted); font-size: var(--text-s); }
 /* what buyers have said of it, in one line beside a way to buy: it leads to their words */
-.proof { font-size: var(--text-s); }
+.proof { display: grid; justify-items: start; font-size: var(--text-s); }      /* the stars, and under them the shops that carry it: a way to their list */
+.slide .proof a { min-height: 2rem; }      /* two lines beside a jar, where a pointer reads them (a narrow stage does not show them) */
+.three .proof { justify-items: center; }
 .proof a { display: inline-flex; align-items: baseline; gap: 0.5em; min-height: var(--tap); align-items: center; text-decoration: none; }
 .proof a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .more { display: inline-flex; align-items: center; min-height: var(--tap); white-space: nowrap; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
@@ -172,7 +176,8 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .spec dl { width: 100%; max-width: 17rem; font-size: var(--text-s); }
 .spec dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid color-mix(in oklab, currentColor 22%, transparent); }
 .spec dt { color: var(--color-muted); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
-.spec dd { text-align: right; }
+.spec dd { text-align: right; text-wrap: balance; }
+.spec dl div[hidden] { display: none; }      /* how long a jar lasts is not said of the 50 g one */
 .jars, .pour, .spot, .grab, .bar { display: none; }
 @media (min-width: 861px) and (min-aspect-ratio: 1/1) {
   .slide { grid-template: "jar copy" auto "jar spec" auto / minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
@@ -536,16 +541,18 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .live .people .copy > :not(h2) { opacity: 0; translate: 0 1.25rem; transition: opacity 0.8s var(--ease-out) calc(var(--i, 0) * 90ms + 250ms), translate 0.9s var(--ease-out) calc(var(--i, 0) * 90ms + 250ms); }
 .live .people.in .copy > * { opacity: 1; translate: none; }
 
-/* ─── what people say: the shop's Google reviews, each a card set as the comment it is (the writer's face as Google shows it, or the
-   name's first letter where the page has none; the stars given; when; the words; a way to the review itself in a new tab). A card is
-   as tall as its words; the cards run sideways ─── */
+/* ─── what people say: four of the shop's Google reviews, each a card set as the comment it is (the first letter of the writer's name;
+   the stars given; when; the words; a way to the review itself in a new tab). A card is as tall as its words; the four stand side by
+   side where there is room, two and two or one under another where there is not ─── */
 .voices { padding: var(--space-9) 0 var(--space-8); }
 .voices .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 .voices header { display: grid; gap: var(--space-3); padding-inline: var(--inset); }
 .voices h2 { max-width: 11em; }
 .voices header .fine { max-width: 38rem; }
-.cards { display: flex; align-items: start; gap: var(--space-4); padding-inline: var(--inset); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--inset); scrollbar-width: none; }
-.cards li { --color-paper: var(--card); flex: none; scroll-snap-align: start; display: grid; width: clamp(17.5rem, 27vw, 23rem); padding: var(--space-5); border-radius: var(--round); background: var(--color-paper); }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-4); padding-inline: var(--inset); }
+.cards li { --color-paper: var(--card); display: grid; padding: var(--space-5); border-radius: var(--round); background: var(--color-paper); }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .voice { display: grid; gap: var(--space-3); }
 .voice header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-3); padding: 0; }
 .face { grid-row: span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; object-fit: cover; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-l)/1 var(--font-display); font-style: normal; }
@@ -555,11 +562,6 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .voice blockquote p { font: 400 var(--text-m)/1.5 var(--font-text); }
 .voice footer a { display: inline-flex; align-items: center; gap: 0.4em; min-height: var(--tap); font-size: var(--text-s); text-underline-offset: 0.25em; }
 .voice footer svg { width: 0.625em; height: 0.625em; fill: none; stroke: currentColor; stroke-width: 1.25; }
-@media (min-width: 861px) {
-  .live .voices { height: calc(100svh + var(--travel, 0px)); padding: 0; }
-  .live .voices .stage { position: sticky; top: 0; height: 100svh; align-content: center; overflow: clip; }
-  .live .cards { overflow: visible; }
-}
 
 /* ─── what it is not ─── */
 .not { display: grid; gap: var(--space-7); padding: var(--space-9) var(--inset); background: var(--color-paper); }
@@ -733,7 +735,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .write .fine a { text-underline-offset: 0.25em; }
 
 /* ─── recipes: one from each blend on the blend's own ground, and the way to the rest of them (recipes/) ─── */
-.dishes { --color-paper: var(--water); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: 0 var(--inset) var(--space-9); background: var(--color-paper); }
+.dishes { --color-paper: var(--water); scroll-margin-top: var(--space-9); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: 0 var(--inset) var(--space-9); background: var(--color-paper); }
 .dishes header { display: grid; justify-items: start; gap: var(--space-3); }
 .dishes header p { max-width: 30rem; color: var(--color-muted); }
 .dishes ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
@@ -776,7 +778,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <main>
 <section class="blends" id="blends" aria-label="The three blends" data-mast="wood" data-t-aria-label="blends.label">
   <div class="stage" data-ground="wood">
-    <h1 data-t="blends.title">The scent of a Quebec forest, stirred into honey</h1>
+    <h1 data-t="blends.title">A Quebec honey you drink</h1>
 
     <article class="slide scene sun" data-on>
       <div class="back">
@@ -789,14 +791,14 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <img class="jar" src="assets/jars/photo/sunshine.webp" width="1200" height="989" alt="Jar of Sunshine honey" data-t-alt="blends.sunshine.jar">
       <div class="copy">
         <h2 class="rise" data-t="blends.sunshine.title"><span class="vh">Sunshine. </span>For the morning cup</h2>
-        <p class="lede" data-t="blends.sunshine.lede"><b>Sunshine.</b> Uplifting. Citrus peel, rosemary and pine over a light summer honey of clover, dandelion and apple blossom.</p>
+        <p class="lede" data-t="blends.sunshine.lede"><b>Sunshine.</b> Citrus peel, rosemary and pine over a light summer honey of clover, dandelion and apple blossom.</p>
         <ul class="chips"><li data-t-text="blends.sunshine.plants.citrus"><img src="assets/plants/s/lemon-peel.webp" width="538" height="640" alt="">Citrus peel</li><li data-t-text="blends.sunshine.plants.rosemary"><img src="assets/plants/s/rosemary-sprig.webp" width="427" height="640" alt="">Rosemary</li><li data-t-text="blends.sunshine.plants.pine"><img src="assets/plants/s/pine-cone.webp" width="568" height="640" alt="">Pine</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/sunshine-tea" data-t="blends.sunshine.shop" data-t-href="url.sunshine">Shop Sunshine <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span data-t="blends.price.130g">CA$15</span></span> <span class="pick" role="group" aria-label="Jar size" data-t-aria-label="blends.size"><button type="button" aria-pressed="false" data-kind="50" data-price="CA$20 for the trio" data-cups="6" data-shop="https://highforest.ca/bundle-of-3-fr" data-t-data-price="blends.price.50g" data-t-data-shop="url.trio">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-t-data-price="blends.price.130g" data-price="CA$15" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-t-data-price="blends.price.260g" data-price="CA$22" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-t-data-price="blends.price.500g" data-price="CA$35" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-sunshine" data-t="blends.sunshine.terpenes">8 terpenes</button></p>
-        <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a></p>
+        <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a><a href="#shops" data-t="blends.shops">In 14 Quebec shops</a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-sunshine"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288" data-t="blends.seal.eight.ring">Eight terpenes · see which they are ·</textPath></text></svg><b aria-hidden="true">8</b><span class="vh" data-t="blends.seal.eight.label">Eight terpenes: see which they are</span></button>
-        <dl><div><dt data-t="blends.spec.for">For</dt><dd data-t="blends.sunshine.for">A lift</dd></div><div><dt data-t="blends.spec.taste">Taste</dt><dd data-t="blends.sunshine.taste">Bright, fresh</dd></div><div><dt data-t="blends.spec.time">Time</dt><dd data-t="blends.sunshine.time">Morning</dd></div><div><dt data-t="blends.spec.honey">Honey</dt><dd data-t="blends.sunshine.honey">Summer wildflower</dd></div><div><dt data-t="blends.spec.makes">Makes</dt><dd data-makes data-t="blends.cups.130g">About 15 cups</dd></div></dl>
+        <dl><div><dt data-t="blends.spec.taste">Taste</dt><dd data-t="blends.sunshine.taste">Bright, fresh</dd></div><div><dt data-t="blends.spec.time">Time</dt><dd data-t="blends.sunshine.time">Morning</dd></div><div><dt data-t="blends.spec.honey">Honey</dt><dd data-t="blends.sunshine.honey">Summer wildflower</dd></div><div><dt data-t="blends.spec.makes">Makes</dt><dd data-makes data-t="blends.cups.130g">About 15 cups</dd></div><div><dt data-t="blends.spec.lasts">Lasts</dt><dd data-lasts data-t="blends.lasts.130g">Two weeks at a cup a day</dd></div></dl>
       </div>
     </article>
 
@@ -811,14 +813,14 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <img class="jar" src="assets/jars/photo/soothing-berry.webp" width="1200" height="989" alt="Jar of Soothing Berry honey" data-t-alt="blends.berry.jar" loading="lazy">
       <div class="copy">
         <h2 class="rise" data-t="blends.berry.title"><span class="vh">Soothing Berry. </span>For the afternoon cup</h2>
-        <p class="lede" data-t="blends.berry.lede"><b>Soothing Berry.</b> Calm focus. Rose, geranium and verbena over wild-blueberry-blossom honey from Saguenay.</p>
+        <p class="lede" data-t="blends.berry.lede"><b>Soothing Berry.</b> Rose, geranium and verbena over wild-blueberry-blossom honey from Saguenay.</p>
         <ul class="chips"><li data-t-text="blends.berry.plants.rose"><img src="assets/plants/s/rosebud.webp" width="577" height="640" alt="">Rose</li><li data-t-text="blends.berry.plants.geranium"><img src="assets/plants/s/geranium.webp" width="613" height="640" alt="">Geranium</li><li data-t-text="blends.berry.plants.verbena"><img src="assets/plants/s/verbena.webp" width="456" height="640" alt="">Verbena</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/soothing-berry-fr" data-t="blends.berry.shop" data-t-href="url.berry">Shop Soothing Berry <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span data-t="blends.price.130g">CA$15</span></span> <span class="pick" role="group" aria-label="Jar size" data-t-aria-label="blends.size"><button type="button" aria-pressed="false" data-kind="50" data-price="CA$20 for the trio" data-cups="6" data-shop="https://highforest.ca/bundle-of-3-fr" data-t-data-price="blends.price.50g" data-t-data-shop="url.trio">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-t-data-price="blends.price.130g" data-price="CA$15" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-t-data-price="blends.price.260g" data-price="CA$22" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-t-data-price="blends.price.500g" data-price="CA$35" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-berry" data-t="blends.berry.terpenes">7 terpenes</button></p>
-        <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a></p>
+        <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a><a href="#shops" data-t="blends.shops">In 14 Quebec shops</a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-berry"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288" data-t="blends.seal.seven.ring">Seven terpenes · see which they are ·</textPath></text></svg><b aria-hidden="true">7</b><span class="vh" data-t="blends.seal.seven.label">Seven terpenes: see which they are</span></button>
-        <dl><div><dt data-t="blends.spec.for">For</dt><dd data-t="blends.berry.for">Calm focus</dd></div><div><dt data-t="blends.spec.taste">Taste</dt><dd data-t="blends.berry.taste">Soft, floral, fruity</dd></div><div><dt data-t="blends.spec.time">Time</dt><dd data-t="blends.berry.time">Afternoon</dd></div><div><dt data-t="blends.spec.honey">Honey</dt><dd data-t="blends.berry.honey">Wild blueberry blossom</dd></div><div><dt data-t="blends.spec.makes">Makes</dt><dd data-makes data-t="blends.cups.130g">About 15 cups</dd></div></dl>
+        <dl><div><dt data-t="blends.spec.taste">Taste</dt><dd data-t="blends.berry.taste">Soft, floral, fruity</dd></div><div><dt data-t="blends.spec.time">Time</dt><dd data-t="blends.berry.time">Afternoon</dd></div><div><dt data-t="blends.spec.honey">Honey</dt><dd data-t="blends.berry.honey">Wild blueberry blossom</dd></div><div><dt data-t="blends.spec.makes">Makes</dt><dd data-makes data-t="blends.cups.130g">About 15 cups</dd></div><div><dt data-t="blends.spec.lasts">Lasts</dt><dd data-lasts data-t="blends.lasts.130g">Two weeks at a cup a day</dd></div></dl>
       </div>
     </article>
 
@@ -833,14 +835,14 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <img class="jar" src="assets/jars/photo/grounding-rest.webp" width="1200" height="989" alt="Jar of Grounding Rest honey" data-t-alt="blends.rest.jar" loading="lazy">
       <div class="copy">
         <h2 class="rise" data-t="blends.rest.title"><span class="vh">Grounding Rest. </span>For the evening cup</h2>
-        <p class="lede" data-t="blends.rest.lede"><b>Grounding Rest.</b> For sleep. Balsam fir, hops and lavender over dark buckwheat honey.</p>
+        <p class="lede" data-t="blends.rest.lede"><b>Grounding Rest.</b> Balsam fir, hops and lavender over dark buckwheat honey.</p>
         <ul class="chips"><li data-t-text="blends.rest.plants.fir"><img src="assets/plants/s/beta-pinene.webp" width="624" height="640" alt="">Balsam fir</li><li data-t-text="blends.rest.plants.hops"><img src="assets/plants/s/hop-pair.webp" width="613" height="640" alt="">Hops</li><li data-t-text="blends.rest.plants.lavender"><img src="assets/plants/s/lavender-spike.webp" width="333" height="640" alt="">Lavender</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/grounding-rest-fr" data-t="blends.rest.shop" data-t-href="url.rest">Shop Grounding Rest <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span data-t="blends.price.130g">CA$15</span></span> <span class="pick" role="group" aria-label="Jar size" data-t-aria-label="blends.size"><button type="button" aria-pressed="false" data-kind="50" data-price="CA$20 for the trio" data-cups="6" data-shop="https://highforest.ca/bundle-of-3-fr" data-t-data-price="blends.price.50g" data-t-data-shop="url.trio">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-t-data-price="blends.price.130g" data-price="CA$15" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-t-data-price="blends.price.260g" data-price="CA$22" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-t-data-price="blends.price.500g" data-price="CA$35" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-rest" data-t="blends.rest.terpenes">7 terpenes</button></p>
-        <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a></p>
+        <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a><a href="#shops" data-t="blends.shops">In 14 Quebec shops</a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-rest"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288" data-t="blends.seal.seven.ring">Seven terpenes · see which they are ·</textPath></text></svg><b aria-hidden="true">7</b><span class="vh" data-t="blends.seal.seven.label">Seven terpenes: see which they are</span></button>
-        <dl><div><dt data-t="blends.spec.for">For</dt><dd data-t="blends.rest.for">Sleep</dd></div><div><dt data-t="blends.spec.taste">Taste</dt><dd data-t="blends.rest.taste">Dark, robust, malty</dd></div><div><dt data-t="blends.spec.time">Time</dt><dd data-t="blends.rest.time">Evening</dd></div><div><dt data-t="blends.spec.honey">Honey</dt><dd data-t="blends.rest.honey">Buckwheat</dd></div><div><dt data-t="blends.spec.makes">Makes</dt><dd data-makes data-t="blends.cups.130g">About 15 cups</dd></div></dl>
+        <dl><div><dt data-t="blends.spec.taste">Taste</dt><dd data-t="blends.rest.taste">Dark, robust, malty</dd></div><div><dt data-t="blends.spec.time">Time</dt><dd data-t="blends.rest.time">Evening</dd></div><div><dt data-t="blends.spec.honey">Honey</dt><dd data-t="blends.rest.honey">Buckwheat</dd></div><div><dt data-t="blends.spec.makes">Makes</dt><dd data-makes data-t="blends.cups.130g">About 15 cups</dd></div><div><dt data-t="blends.spec.lasts">Lasts</dt><dd data-lasts data-t="blends.lasts.130g">Two weeks at a cup a day</dd></div></dl>
       </div>
     </article>
 
@@ -1042,7 +1044,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <li><b>1</b><p data-t="cup.step.3">heaping teaspoon of honey, stirred in</p></li>
       <li class="sum"><b>40–50&nbsp;°C</b><p data-t="cup.step.4">104–122&nbsp;°F in the cup: warm, not boiling</p></li>
     </ol>
-    <p class="fine also" data-t="cup.also">It also stirs into cold water, or goes straight from the spoon. A 130&nbsp;g jar makes about 15 cups. <a class="more" href="https://highforest.ca/highforest-product-guide">Preparation and storage</a></p>
+    <p class="fine also" data-t="cup.also">It also stirs into cold water, or goes straight from the spoon. A 130&nbsp;g jar makes about 15 cups: two weeks at a cup a day. <a class="more" href="https://highforest.ca/highforest-product-guide">Preparation and storage</a></p>
   </div>
 </section>
 
@@ -1054,8 +1056,8 @@ a.pot:hover img { translate: 0 -0.25rem; }
   </header>
   <ul>
     <li><b data-t="ways.cold.title">Cold</b><p data-t="ways.cold.text">Stir a heaping teaspoon into room-temperature water until it has dissolved, then add ice or chill it. In cold water honey dissolves slowly.</p></li>
-    <li><b data-t="ways.spoon.title">From the spoon</b><p data-t="ways.spoon.text">Straight from the jar, a quarter teaspoon or a heaping one. Undiluted, the taste is at its strongest.</p></li>
-    <li><b data-t="ways.tea.title">In tea</b><p data-t="ways.tea.text">In a tea that suits the blend, once it is warm and no longer hot.</p></li>
+    <li><b data-t="ways.spoon.title">From the spoon</b><p data-t="ways.spoon.text">Straight from the jar, a quarter teaspoon or a heaping one. It tastes much stronger than plain honey: it is made for the cup.</p></li>
+    <li><b data-t="ways.tea.title">In tea or milk</b><p data-t="ways.tea.text">In a tea that suits the blend, or in warm milk, once it is warm and no longer hot.</p></li>
     <li><b data-t="ways.kitchen.title">In the kitchen</b><p data-t="ways.kitchen.text">In a mocktail or a cocktail, in a vinaigrette, on a cheese board, in a smoothie, over yogurt. Kept under 50&nbsp;°C (122&nbsp;°F), as in the cup.</p></li>
   </ul>
 </section>
@@ -1085,18 +1087,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
 
 <section class="voices" id="voices" data-mast="day">
   <div class="stage">
-    <header><h2 class="rise" data-t="voices.title">What people say</h2><p class="fine" data-t="voices.intro">The shop’s 15 Google reviews average 5.0. Eleven could be read on 7 December 2026: eight on Google, with Google’s dates and the writers’ pictures as Google shows them, and three as the shop’s own site quotes them.</p></header>
+    <header><h2 class="rise" data-t="voices.title">What people say</h2><p class="fine" data-t="voices.intro">The shop’s 15 Google reviews average 5.0. Four are quoted here: three as Google showed them on 7 December 2026, one as the shop’s own site quotes it. <a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener">All of them on Google</a></p></header>
     <ul class="cards">
-      <li style="--card: var(--field-pine)"><article class="voice"><header><img class="face" src="assets/reviews/tanya-johnston.webp" width="96" height="96" alt="" loading="lazy"><b>Tanya Johnston</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.months3">3 months ago</span></p></header><blockquote lang="en"><p>HighForest’s terpene-infused honey has become a cherished daily ritual where time slows, the mind quiets, and the nervous system relaxes. An elegant and high-quality product that deserves to be experienced!</p></blockquote><footer><a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
-      <li style="--card: var(--field-rose)"><article class="voice"><header><img class="face" src="assets/reviews/21stcenturyweaver.webp" width="96" height="96" alt="" loading="lazy"><b>21stCenturyWeaver</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.months10">10 months ago</span></p></header><blockquote lang="en"><p>I came across HighForest Elevate’s honey terpenes beverage last year and I can’t get enough of it. I’m a warm beverage lover and this line of products not only satisfies with flavour but actually provides noticeable changes in bodily sensations. The sunshine remedy is my favourite, it somehow magically elevates and rebalances my senses even when I’m tired or just feeling out of sorts. Congratulations HighForest! This is a great new innovative and healthy product option in the beverage industry!</p></blockquote><footer><a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
-      <li style="--card: var(--field-honey)"><article class="voice"><header><img class="face" src="assets/reviews/alexandra-glezos.webp" width="96" height="96" alt="" loading="lazy"><b>Alexandra Glezos</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">a year ago</span></p></header><blockquote lang="en"><p>As a sommelier and having worked in fine dining for over 24 years I can appreciate the degree of finesse that these products have. They are not only yummy but also very healthy and were a nice boost to my body.</p></blockquote><footer><a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
-      <li style="--card: var(--field-lavender)"><article class="voice"><header><img class="face" src="assets/reviews/eloi-a-zayat.webp" width="96" height="96" alt="" loading="lazy"><b>Eloï A. Zayat</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">a year ago</span></p></header><blockquote lang="en"><p>Incredible value in those little honey tea pots! Taste is fantastic and very fun and ecological to use!</p></blockquote><footer><a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
-      <li style="--card: var(--field-hops)"><article class="voice"><header><img class="face" src="assets/reviews/zache-hall.webp" width="96" height="96" alt="" loading="lazy"><b>Zaché Hall</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">a year ago</span></p></header><blockquote lang="en"><p>This is a high quality product. Purchased and tried all three flavours. I have them with green tea. The base honeys taste delicious and of high quality. The terpenes add to the natural flavour of the honeys without being overbearing or out of place.</p></blockquote><footer><a href="https://share.google/E8MCotH976yIQSajv" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
-      <li style="--card: var(--field-lemon)"><article class="voice"><header><img class="face" src="assets/reviews/jeen-kirwen.webp" width="96" height="96" alt="" loading="lazy"><b>Jeen Kirwen</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">a year ago</span></p></header><blockquote lang="en"><p>I love these products! Original and well done. I like the variety and am able to choose in the moment. The taste is marvellous.</p></blockquote><footer><a href="https://share.google/sVGPTjC1zPgEMN6HH" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
-      <li style="--card: var(--field-spice)"><article class="voice"><header><img class="face" src="assets/reviews/paul-weldon.webp" width="96" height="96" alt="" loading="lazy"><b>Paul Weldon</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">a year ago</span></p></header><blockquote lang="en"><p>Great product I highly recommend it thx high forest</p></blockquote><footer><a href="https://share.google/joWk21vIVCfpk4vGG" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
-      <li style="--card: var(--field-pine)" lang="fr"><article class="voice"><header><img class="face" src="assets/reviews/mame-oumy-cisse.webp" width="96" height="96" alt="" loading="lazy"><b>mame oumy cissé</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span>il y a un an</span></p></header><blockquote><p>Très bon produit, les saveurs sont soft, ça aide vraiment à la détente et à l’amélioration du sommeil. Je manque souvent d’énergie mais depuis que je l’utilise j’ai remarqué un regain d’énergie au quotidien. Je le recommande fortement.</p></blockquote><footer><a href="https://share.google/Oh5Zrp5uJjk7wz1FN" target="_blank" rel="noopener">Avis Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
-      <li style="--card: var(--field-rose)" lang="fr"><article class="voice"><header><i class="face" aria-hidden="true">G</i><b>Ghislain Boucher</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span></p></header><blockquote><p>J’ai essayé les trois différent miel et ils sont tous délicieux et les effets sont incroyables...bref un produit à essayer et vous l’adopterai sans aucun doute. Je ne peux plus m’en passer😊</p></blockquote><footer><a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener">Avis Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
-      <li style="--card: var(--field-honey)" lang="fr"><article class="voice"><header><i class="face" aria-hidden="true">I</i><b>IMU URME</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span></p></header><blockquote><p>Top notch. Vraiment excellent au goût et pour la santé !</p></blockquote><footer><a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener">Avis Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
+      <li style="--card: var(--field-hops)"><article class="voice"><header><i class="face" aria-hidden="true">Z</i><b>Zaché Hall</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">a year ago</span></p></header><blockquote lang="en"><p>This is a high quality product. Purchased and tried all three flavours. I have them with green tea. The base honeys taste delicious and of high quality. The terpenes add to the natural flavour of the honeys without being overbearing or out of place.</p></blockquote><footer><a href="https://share.google/E8MCotH976yIQSajv" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
+      <li style="--card: var(--field-lemon)"><article class="voice"><header><i class="face" aria-hidden="true">J</i><b>Jeen Kirwen</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">a year ago</span></p></header><blockquote lang="en"><p>I love these products! Original and well done. I like the variety and am able to choose in the moment. The taste is marvellous.</p></blockquote><footer><a href="https://share.google/sVGPTjC1zPgEMN6HH" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
+      <li style="--card: var(--field-spice)"><article class="voice"><header><i class="face" aria-hidden="true">P</i><b>Paul Weldon</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">a year ago</span></p></header><blockquote lang="en"><p>Great product I highly recommend it thx high forest</p></blockquote><footer><a href="https://share.google/joWk21vIVCfpk4vGG" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
       <li style="--card: var(--field-lavender)" lang="fr"><article class="voice"><header><i class="face" aria-hidden="true">H</i><b>Hélène</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span></p></header><blockquote><p>Des produits authentiques exceptionnels je recommande les 3 pour tous 😊</p></blockquote><footer><a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1" target="_blank" rel="noopener">Avis Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
     </ul>
   </div>
@@ -1163,10 +1158,10 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="copy">
     <h2 class="rise" id="jars-h" data-t="jars.title">Three blends, four jars</h2>
     <dl class="sizes">
-      <div><dt>50&nbsp;g</dt><dd data-t="blends.cups.50g">About 6 cups</dd><dd data-t="jars.price.50g">In the trio: three for CA$20</dd></div>
-      <div><dt>130&nbsp;g</dt><dd data-t="blends.cups.130g">About 15 cups</dd><dd data-t="jars.price.130g">CA$15 · three for CA$35</dd></div>
-      <div><dt>260&nbsp;g</dt><dd data-t="blends.cups.260g">About 30 cups</dd><dd data-t="jars.price.260g">CA$22 · three for CA$55</dd></div>
-      <div><dt>500&nbsp;g</dt><dd data-t="blends.cups.500g">About 60 cups</dd><dd data-t="blends.price.500g">CA$35</dd></div>
+      <div><dt>50&nbsp;g</dt><dd data-t="jars.cups.50g">About 6 cups</dd><dd data-t="jars.price.50g">In the trio: three for CA$20</dd></div>
+      <div><dt>130&nbsp;g</dt><dd data-t="jars.cups.130g">About 15 cups: two weeks at a cup a day</dd><dd data-t="jars.price.130g">CA$15 · three for CA$35</dd></div>
+      <div><dt>260&nbsp;g</dt><dd data-t="jars.cups.260g">About 30 cups: a month</dd><dd data-t="jars.price.260g">CA$22 · three for CA$55</dd></div>
+      <div><dt>500&nbsp;g</dt><dd data-t="jars.cups.500g">About 60 cups: two months</dd><dd data-t="blends.price.500g">CA$35</dd></div>
     </dl>
     <p class="act"><a class="btn" href="https://highforest.ca/shop-wellness-honey" data-t="jars.choose" data-t-href="url.store">Choose a jar <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
   </div>
@@ -1222,7 +1217,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="qa">
     <details name="q"><summary data-t="ask.first.q">Which blend first?</summary><p data-t="ask.first.a">Sunshine is bright and citrusy, for mornings. Soothing Berry is floral and fruity, for an afternoon pause. Grounding Rest is warm and woody, for evenings. If you cannot say, <a href="https://highforest.ca/bundle-of-3-fr">the trio</a> holds all three.</p></details>
     <details name="q"><summary data-t="ask.sizes.q">What sizes are there?</summary><p data-t="ask.sizes.a">Each blend comes in 130&nbsp;g (CA$15), 260&nbsp;g (CA$22) and 500&nbsp;g (CA$35). The trio comes as three jars of 50&nbsp;g (CA$20), 130&nbsp;g (CA$35) or 260&nbsp;g (CA$55).</p></details>
-    <details name="q"><summary data-t="ask.cups.q">How many cups in a jar?</summary><p data-t="ask.cups.a">About 15 in a 130&nbsp;g jar, at one heaping teaspoon a cup. The nutrition table counts a teaspoon as 7&nbsp;g: 20 Calories, 6&nbsp;g of sugars.</p></details>
+    <details name="q"><summary data-t="ask.cups.q">How many cups in a jar?</summary><p data-t="ask.cups.a">About 15 in a 130&nbsp;g jar, at one heaping teaspoon a cup: two weeks at a cup a day. About 30 in a 260&nbsp;g jar, a month; about 60 in a 500&nbsp;g jar, two months. The nutrition table counts a teaspoon as 7&nbsp;g: 20 Calories, 6&nbsp;g of sugars.</p></details>
     <details name="q"><summary data-t="ask.keep.q">How do I keep it?</summary><p data-t="ask.keep.a">In a cupboard, lid closed, not in the fridge. Honey that has crystallized has not spoiled: stand the closed jar in warm water, about 40&nbsp;°C (104&nbsp;°F) and no hotter than 50&nbsp;°C (122&nbsp;°F), until it runs again. It is best before three years from the day it was made.</p></details>
     <details name="q"><summary data-t="ask.shipping.q">Shipping and returns?</summary><p data-t="ask.shipping.a">Shipping is within Canada, and free on orders of CA$100 or more; below that, its cost and the delivery time are shown at checkout. Unopened jars can be returned within 30 days for a refund. An order that arrives damaged or wrong is put right if you write within 30 days.</p></details>
     <details name="q"><summary data-t="ask.shops.q">Can I buy it in a shop?</summary><p data-t="ask.shops.a">Yes, in 14 shops in Quebec: in Montréal, the Eastern Townships, Sherbrooke and the Laurentians. <a href="#shops">The list of them</a>.</p></details>
@@ -1245,9 +1240,9 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="shelf">
   <svg class="ribbon" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 190C150 60 330 290 600 170S1010 60 1240 170"/></svg>
   <ul class="row">
-    <li><a href="https://highforest.ca/sunshine-tea" data-t-href="url.sunshine"><img src="assets/jars/photo/sunshine.webp" width="1200" height="989" data-jar="sunshine" alt="Jar of Sunshine honey" data-t-alt="blends.sunshine.jar" loading="lazy"><b data-t="names.sunshine">Sunshine</b><span data-t="trio.row.sunshine">Morning · a lift</span></a></li>
-    <li><a href="https://highforest.ca/soothing-berry-fr" data-t-href="url.berry"><img src="assets/jars/photo/soothing-berry.webp" width="1200" height="989" data-jar="soothing-berry" alt="Jar of Soothing Berry honey" data-t-alt="blends.berry.jar" loading="lazy"><b data-t="names.berry">Soothing Berry</b><span data-t="trio.row.berry">Afternoon · calm focus</span></a></li>
-    <li><a href="https://highforest.ca/grounding-rest-fr" data-t-href="url.rest"><img src="assets/jars/photo/grounding-rest.webp" width="1200" height="989" data-jar="grounding-rest" alt="Jar of Grounding Rest honey" data-t-alt="blends.rest.jar" loading="lazy"><b data-t="names.rest">Grounding Rest</b><span data-t="trio.row.rest">Evening · sleep</span></a></li>
+    <li><a href="https://highforest.ca/sunshine-tea" data-t-href="url.sunshine"><img src="assets/jars/photo/sunshine.webp" width="1200" height="989" data-jar="sunshine" alt="Jar of Sunshine honey" data-t-alt="blends.sunshine.jar" loading="lazy"><b data-t="names.sunshine">Sunshine</b><span data-t="trio.row.sunshine">Morning</span></a></li>
+    <li><a href="https://highforest.ca/soothing-berry-fr" data-t-href="url.berry"><img src="assets/jars/photo/soothing-berry.webp" width="1200" height="989" data-jar="soothing-berry" alt="Jar of Soothing Berry honey" data-t-alt="blends.berry.jar" loading="lazy"><b data-t="names.berry">Soothing Berry</b><span data-t="trio.row.berry">Afternoon</span></a></li>
+    <li><a href="https://highforest.ca/grounding-rest-fr" data-t-href="url.rest"><img src="assets/jars/photo/grounding-rest.webp" width="1200" height="989" data-jar="grounding-rest" alt="Jar of Grounding Rest honey" data-t-alt="blends.rest.jar" loading="lazy"><b data-t="names.rest">Grounding Rest</b><span data-t="trio.row.rest">Evening</span></a></li>
   </ul>
   </div>
   <div class="deal">
@@ -1258,9 +1253,9 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <div data-kind="260"><dt>3 × 260&nbsp;g</dt><dd data-t="trio.note.260g">CA$11 less than three bought singly</dd><dd data-t="trio.price.260g">CA$55</dd></div>
     </dl>
   </div>
-  <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a></p>
+  <p class="proof"><a href="#voices" data-t="blends.proof"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 15 Google reviews</a><a href="#shops" data-t="blends.shops">In 14 Quebec shops</a></p>
   <p class="act"><a class="btn" href="https://highforest.ca/bundle-of-3-fr" data-t="trio.get" data-t-href="url.trio">Get all three <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
-  <p class="fine" data-t="trio.fine">Shipping within Canada: free on orders of CA$100 or more, its cost shown at checkout under that. Unopened jars can be returned within 30 days. <a href="#shops">Also in 14 shops in Quebec</a>.</p>
+  <p class="fine" data-t="trio.fine">Shipping within Canada: free on orders of CA$100 or more, its cost shown at checkout under that. Unopened jars can be returned within 30 days.</p>
 </section>
 </main>
 
@@ -1271,7 +1266,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <footer>
     <nav class="ends" aria-label="More" data-t-aria-label="end.more"><a href="recipes/" data-t="end.recipes" data-t-href="url.recipes">Recipes</a><a href="botanical-terpenes/" data-t="end.atlas">Terpene atlas</a><a href="https://highforest.ca/unpasteurized-honey" data-t="end.honey" data-t-href="url.unpasteurized">The honey</a><a href="https://highforest.ca/celebrating-collaboration-miel-fontaine" data-t-href="url.fontaine">Miel Fontaine</a><a href="https://highforest.ca/highforest-product-guide" data-t="end.guide">Product guide</a><a href="#shops" data-t="end.findShop">Find a shop</a><a href="https://highforest.ca/blog-high-forest-terpene-infused-honey" data-t="end.blog" data-t-href="url.blog">Blog</a><a href="#write" data-t="end.contact">Contact</a><a href="fr.html" lang="fr" hreflang="fr" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">Français</a></nav>
     <nav class="ends quiet" aria-label="Elsewhere" data-t-aria-label="end.elsewhere"><a href="https://www.instagram.com/highforestea/">Instagram</a><a href="https://www.facebook.com/highforestea">Facebook</a><a href="https://www.tiktok.com/@highforesthoneytea">TikTok</a><a href="https://www.youtube.com/@highforestea">YouTube</a><a href="https://www.pinterest.com/highforestea/">Pinterest</a><a href="mailto:info@highforest.world">info@highforest.world</a><a href="https://highforest.ca/privacy-policy-highforest" data-t="end.privacy" data-t-href="url.privacy">Privacy</a><a href="https://highforest.ca/terms-of-service-highforest-terms-of-service" data-t="end.terms" data-t-href="url.terms">Terms</a></nav>
-    <p class="fine" data-t="end.fine">A food, not a supplement. Not for infants under 12 months. Uplifting, calm focus and sleep describe a blend's aroma and the hour it is made for, not an effect on health.</p>
+    <p class="fine" data-t="end.fine">A food, not a supplement. Not for infants under 12 months.</p>
   </footer>
 </div>
 
@@ -1279,6 +1274,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
 {
   "blends": {
     "makes": "About {n} cups",
+    "lasts": {
+      "130g": "Two weeks at a cup a day",
+      "260g": "A month at a cup a day",
+      "500g": "Two months at a cup a day"
+    },
     "weight": "{g}\u00a0g,"
   },
   "tip": {
@@ -1742,14 +1742,15 @@ const live = async () => {
   // the jar's size. Another jar's pictures are fetched when it is asked for (the 50 g jar is drawn live: what draws it is); it comes in where
   // the other stood, and the weight, the price and the cups follow it. Only the jar on the page keeps its pictures drawn. The 50 g jar is
   // not sold alone: while it stands, each blend's way to the shop leads to the trio
-  const sizes = $$('.pick button'), sold = $$('[data-sold]'), makes = $$('[data-makes]'), shops = $$('.slide .act a.btn').map(a => [a, a.href])
+  const sizes = $$('.pick button'), sold = $$('[data-sold]'), makes = $$('[data-makes]'), lasts = $$('[data-lasts]'), shops = $$('.slide .act a.btn').map(a => [a, a.href])
   let asked = kind
   const press = g => { for (const b of sizes) b.ariaPressed = +b.dataset.kind === g }
-  const tell = g => {                                                    // the weight, the price and the cups of the jar on the page
+  const tell = g => {                                                    // the weight, the price and the cups of the jar on the page, and how long it lasts (the 50 g jar is for tasting: no time is given it)
     const b = sizes.find(b => +b.dataset.kind === g)
     press(g)
     for (const el of sold) { el.firstChild.textContent = spell(T.blends.weight, { g }) + ' '; el.lastChild.textContent = b.dataset.price }
     for (const el of makes) el.textContent = spell(T.blends.makes, { n: b.dataset.cups })
+    for (const el of lasts) { const t = T.blends.lasts[g + 'g']; el.parentNode.hidden = !t; if (t) el.textContent = t }
     for (const [a, own] of shops) a.href = b.dataset.shop ?? own
   }
   tell(kind)
@@ -1990,10 +1991,6 @@ const live = async () => {
     }, () => {})
   }, { rootMargin: '200% 0px' }).observe(sight)
 
-  // ─── the voices: their cards run sideways as far as they overflow ───
-  const voices = $('.voices'), cards = $('.cards'), wide = matchMedia('(min-width: 861px)')
-  const travel = () => wide.matches ? max(0, cards.scrollWidth - voices.clientWidth) : 0
-  gsap.to(cards, { x: () => -travel(), ease: 'none', scrollTrigger: { trigger: voices, start: 'top top', end: 'bottom bottom', scrub: .3, invalidateOnRefresh: true } })
 
   // ─── the rest: a line for how far down the page is, the bar's ink, honey that runs, parts that arrive ───
   gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } })
@@ -2016,7 +2013,7 @@ const live = async () => {
   let place = mark(), laid = [stage.clientWidth, stage.clientHeight]
   ScrollTrigger.addEventListener('scrollEnd', () => stage.clientWidth === W && stage.clientHeight === H && (place = mark()))
   addEventListener('resize', () => self.fits() || location.reload())      // too small for a stage now: back to the document
-  ScrollTrigger.addEventListener('refreshInit', () => { voices.style.setProperty('--travel', travel() + 'px'); measure(); gauge() })
+  ScrollTrigger.addEventListener('refreshInit', () => { measure(); gauge() })
   ScrollTrigger.addEventListener('refresh', () => {
     if (W !== laid[0] || H !== laid[1]) { const [el, f] = place, r = el.getBoundingClientRect(); scrollTo(0, scrollY + r.top + f * r.height); ScrollTrigger.update(); laid = [W, H] }
     lay(blends.at.v); flow(river.at.v); brew(brewing.at.v)

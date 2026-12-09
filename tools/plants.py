@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# The plants of prototypes/v2.html and prototypes/v3.html: one object for each terpene (PLANTS),
+# The plants of the home page (index.html; made first for its second and third prototypes): one object for each terpene (PLANTS),
 # and parts and loose pieces of the same plants, honey and a cup (BITS), all in one style, each set at
 # one scale. They are generated pictures, not photographs of anything in the honey.
 # For each name in PLANTS and BITS this

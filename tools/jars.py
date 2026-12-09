@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Prepares the three 130 g jar photographs from highforest.ca for prototypes/v2.html, where a jar
+# Prepares the three 130 g jar photographs from highforest.ca for the home page's second prototype (prototypes/v2.html, in the
+# repository's history), where a jar
 # turns on its axis. A jar is a body of revolution: lid, glass and honey look the same from every
 # side, so only the label has to move. For each photograph this writes
 #   assets/jars/turn/<id>.webp        the jar cut out of its white ground, as photographed

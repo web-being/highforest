@@ -362,6 +362,8 @@ const page = ({ dir = '', title, desc, body, scripts = [], tail = '' }) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(title)} | High Forest</title>
 <meta name="description" content="${e(desc)}">
+<!-- Kept out of search while the atlas stands on web-being.org: this line goes on the day it moves to highforest.ca -->
+<meta name="robots" content="noindex">
 <link rel="canonical" href="${site}${dir && '/' + dir.slice(0, -1)}">
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(desc)}">

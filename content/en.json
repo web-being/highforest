@@ -38,13 +38,13 @@
   },
   "blends": {
     "label": "The three blends",
-    "title": "The scent of a Quebec forest, stirred into honey",
+    "title": "A Quebec honey you drink",
     "sunshine": {
       "nameSize": "--n: 5",
       "name": "<span>Sun</span><span>shine</span>",
       "jar": "Jar of Sunshine honey",
       "title": "<span class=\"vh\">Sunshine. </span>For the morning cup",
-      "lede": "<b>Sunshine.</b> Uplifting. Citrus peel, rosemary and pine over a light summer honey of clover, dandelion and apple blossom.",
+      "lede": "<b>Sunshine.</b> Citrus peel, rosemary and pine over a light summer honey of clover, dandelion and apple blossom.",
       "plants": {
         "citrus": "Citrus peel",
         "rosemary": "Rosemary",
@@ -52,7 +52,6 @@
       },
       "shop": "Shop Sunshine <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
       "terpenes": "8 terpenes",
-      "for": "A lift",
       "taste": "Bright, fresh",
       "time": "Morning",
       "honey": "Summer wildflower"
@@ -65,6 +64,7 @@
     },
     "size": "Jar size",
     "proof": "<span class=\"stars\" aria-hidden=\"true\">★★★★★</span> 5.0 from 15 Google reviews",
+    "shops": "In 14 Quebec shops",
     "seal": {
       "eight": {
         "ring": "Eight terpenes · see which they are ·",
@@ -76,24 +76,26 @@
       }
     },
     "spec": {
-      "for": "For",
       "taste": "Taste",
       "time": "Time",
       "honey": "Honey",
-      "makes": "Makes"
+      "makes": "Makes",
+      "lasts": "Lasts"
     },
     "cups": {
-      "130g": "About 15 cups",
-      "50g": "About 6 cups",
-      "260g": "About 30 cups",
-      "500g": "About 60 cups"
+      "130g": "About 15 cups"
+    },
+    "lasts": {
+      "130g": "Two weeks at a cup a day",
+      "260g": "A month at a cup a day",
+      "500g": "Two months at a cup a day"
     },
     "berry": {
       "nameSize": "--n: 8",
       "name": "<span>Soothing</span><span>Berry</span>",
       "jar": "Jar of Soothing Berry honey",
       "title": "<span class=\"vh\">Soothing Berry. </span>For the afternoon cup",
-      "lede": "<b>Soothing Berry.</b> Calm focus. Rose, geranium and verbena over wild-blueberry-blossom honey from Saguenay.",
+      "lede": "<b>Soothing Berry.</b> Rose, geranium and verbena over wild-blueberry-blossom honey from Saguenay.",
       "plants": {
         "rose": "Rose",
         "geranium": "Geranium",
@@ -101,7 +103,6 @@
       },
       "shop": "Shop Soothing Berry <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
       "terpenes": "7 terpenes",
-      "for": "Calm focus",
       "taste": "Soft, floral, fruity",
       "time": "Afternoon",
       "honey": "Wild blueberry blossom"
@@ -111,7 +112,7 @@
       "name": "<span>Grounding</span><span>Rest</span>",
       "jar": "Jar of Grounding Rest honey",
       "title": "<span class=\"vh\">Grounding Rest. </span>For the evening cup",
-      "lede": "<b>Grounding Rest.</b> For sleep. Balsam fir, hops and lavender over dark buckwheat honey.",
+      "lede": "<b>Grounding Rest.</b> Balsam fir, hops and lavender over dark buckwheat honey.",
       "plants": {
         "fir": "Balsam fir",
         "hops": "Hops",
@@ -119,7 +120,6 @@
       },
       "shop": "Shop Grounding Rest <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
       "terpenes": "7 terpenes",
-      "for": "Sleep",
       "taste": "Dark, robust, malty",
       "time": "Evening",
       "honey": "Buckwheat"
@@ -273,7 +273,7 @@
       "3": "heaping teaspoon of honey, stirred in",
       "4": "104–122&nbsp;°F in the cup: warm, not boiling"
     },
-    "also": "It also stirs into cold water, or goes straight from the spoon. A 130&nbsp;g jar makes about 15 cups. <a class=\"more\" href=\"https://highforest.ca/highforest-product-guide\">Preparation and storage</a>"
+    "also": "It also stirs into cold water, or goes straight from the spoon. A 130&nbsp;g jar makes about 15 cups: two weeks at a cup a day. <a class=\"more\" href=\"https://highforest.ca/highforest-product-guide\">Preparation and storage</a>"
   },
   "ways": {
     "title": "Other ways to take it",
@@ -284,11 +284,11 @@
     },
     "spoon": {
       "title": "From the spoon",
-      "text": "Straight from the jar, a quarter teaspoon or a heaping one. Undiluted, the taste is at its strongest."
+      "text": "Straight from the jar, a quarter teaspoon or a heaping one. It tastes much stronger than plain honey: it is made for the cup."
     },
     "tea": {
-      "title": "In tea",
-      "text": "In a tea that suits the blend, once it is warm and no longer hot."
+      "title": "In tea or milk",
+      "text": "In a tea that suits the blend, or in warm milk, once it is warm and no longer hot."
     },
     "kitchen": {
       "title": "In the kitchen",
@@ -325,11 +325,9 @@
   },
   "voices": {
     "title": "What people say",
-    "intro": "The shop’s 15 Google reviews average 5.0. Eleven could be read on 7 December 2026: eight on Google, with Google’s dates and the writers’ pictures as Google shows them, and three as the shop’s own site quotes them.",
+    "intro": "The shop’s 15 Google reviews average 5.0. Four are quoted here: three as Google showed them on 7 December 2026, one as the shop’s own site quotes it. <a href=\"https://www.google.com/maps/place/data=!4m4!3m3!1s0x0:0xe54e17ea94b5f005!9m1!1b1\" target=\"_blank\" rel=\"noopener\">All of them on Google</a>",
     "stars": "5 out of 5 stars",
     "ago": {
-      "months3": "3 months ago",
-      "months10": "10 months ago",
       "year": "a year ago"
     },
     "source": "Google review <svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M3 1h6v6M9 1 1 9\"/></svg>"
@@ -381,6 +379,12 @@
   },
   "jars": {
     "title": "Three blends, four jars",
+    "cups": {
+      "50g": "About 6 cups",
+      "130g": "About 15 cups: two weeks at a cup a day",
+      "260g": "About 30 cups: a month",
+      "500g": "About 60 cups: two months"
+    },
     "price": {
       "50g": "In the trio: three for CA$20",
       "130g": "CA$15 · three for CA$35",
@@ -418,7 +422,7 @@
     },
     "cups": {
       "q": "How many cups in a jar?",
-      "a": "About 15 in a 130&nbsp;g jar, at one heaping teaspoon a cup. The nutrition table counts a teaspoon as 7&nbsp;g: 20 Calories, 6&nbsp;g of sugars."
+      "a": "About 15 in a 130&nbsp;g jar, at one heaping teaspoon a cup: two weeks at a cup a day. About 30 in a 260&nbsp;g jar, a month; about 60 in a 500&nbsp;g jar, two months. The nutrition table counts a teaspoon as 7&nbsp;g: 20 Calories, 6&nbsp;g of sugars."
     },
     "keep": {
       "q": "How do I keep it?",
@@ -446,9 +450,9 @@
   "trio": {
     "title": "Get all three",
     "row": {
-      "sunshine": "Morning · a lift",
-      "berry": "Afternoon · calm focus",
-      "rest": "Evening · sleep"
+      "sunshine": "Morning",
+      "berry": "Afternoon",
+      "rest": "Evening"
     },
     "label": "The trio: one jar of each blend",
     "note": {
@@ -462,7 +466,7 @@
       "260g": "CA$55"
     },
     "get": "Get all three <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
-    "fine": "Shipping within Canada: free on orders of CA$100 or more, its cost shown at checkout under that. Unopened jars can be returned within 30 days. <a href=\"#shops\">Also in 14 shops in Quebec</a>."
+    "fine": "Shipping within Canada: free on orders of CA$100 or more, its cost shown at checkout under that. Unopened jars can be returned within 30 days."
   },
   "end": {
     "more": "More",
@@ -476,6 +480,6 @@
     "elsewhere": "Elsewhere",
     "privacy": "Privacy",
     "terms": "Terms",
-    "fine": "A food, not a supplement. Not for infants under 12 months. Uplifting, calm focus and sleep describe a blend's aroma and the hour it is made for, not an effect on health."
+    "fine": "A food, not a supplement. Not for infants under 12 months."
   }
 }
