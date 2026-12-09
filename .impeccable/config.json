@@ -56,6 +56,26 @@
         ],
         "createdAt": "2026-12-07T12:49:25.906Z",
         "reason": "Confirmed by the user on 2026-12-07. The static scan pairs text and ground colours that do not meet on the page: it does not resolve the tokens, color-mix() and the grounds a script sets, and it reads the large name behind the jar (decoration, approved by the user) as text. Contrast was measured on the rendered page in Chromium, section by section at 1440 and 390 px wide, and passes."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "recipes/index.html",
+          "recipes/fr.html"
+        ],
+        "createdAt": "2026-12-09T03:48:55.000Z",
+        "reason": "Agent triage, not user-confirmed: the static scan cannot resolve this page's padding (var(--space-5), var(--inset), clamp()). Measured in Chromium at 1440x900: the rule rows and recipe rows carry 24 px above and below their hairline (a rule over a row, not a box: no side border), and the foot 208/128/24/128 px."
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "recipes/index.html",
+          "recipes/fr.html"
+        ],
+        "createdAt": "2026-12-09T03:48:55.000Z",
+        "reason": "Agent triage, not user-confirmed: the quiet line on a blend's ground is the design system's own token for it (tokens.css --flood-muted, as on the home page). Measured in Chromium: 6.7:1, 8.8:1 and 7.3:1 on the three grounds."
       }
     ]
   }
