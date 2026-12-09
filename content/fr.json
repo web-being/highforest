@@ -27,15 +27,15 @@
     "label": "Site",
     "blends": "Mélanges",
     "terpenes": "Terpènes",
-    "cup": "La tasse",
     "honey": "Le miel",
     "shops": "Magasins",
-    "questions": "Questions",
     "lang": {
       "code": "en",
       "label": "English"
     },
-    "try": "Essayer les trois<span class=\"from\"> · 20&nbsp;$</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+    "try": "Essayer les trois<span class=\"from\"> · 20&nbsp;$</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "guide": "Le guide",
+    "recipes": "Recettes"
   },
   "blends": {
     "label": "Les trois mélanges",
