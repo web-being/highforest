@@ -1016,7 +1016,7 @@ async page => {
       'the 50 g key': [own[50].price, `${trio[50]} for the trio`],
       'jars.cups.50g': [key('jars.cups.50g'), `~${own[50].cups} cups`], 'jars.price.50g': [key('jars.price.50g'), `${trio[50]} the trio of three`],
       'jars.price.130g': [key('jars.price.130g'), `${own[130].price} three for ${trio[130]}`], 'jars.price.260g': [key('jars.price.260g'), `${own[260].price} three for ${trio[260]}`],
-      'the 500 g row': [text(document.querySelector('.range .sizes > div:last-child .cost')), own[500].price], 'the ways to buy': [[...document.querySelectorAll('.range .sizes > div')].map(d => d.querySelector('a.btn')?.getAttribute('href')).join(' '), ['https://highforest.ca/bundle-of-3-fr', ...Array(3).fill('https://highforest.ca/shop-wellness-honey')].join(' ')],
+      'the 500 g row': [text(document.querySelector('.range .sizes > div:last-child .cost b')), own[500].price], 'jars.three500': [key('jars.three500'), 'three for CA$' + 3 * n(own[500].price) + ', shipped free'], 'the ways to buy': [[...document.querySelectorAll('.range .sizes > div')].map(d => d.querySelector('a.btn')?.getAttribute('href')).join(' '), ['https://highforest.ca/bundle-of-3-fr', ...Array(3).fill('https://highforest.ca/shop-wellness-honey')].join(' ')],
       'trio.note.130g': [key('trio.note.130g'), `CA$${3 * n(own[130].price) - n(trio[130])} less than three bought singly`], 'trio.note.260g': [key('trio.note.260g'), `CA$${3 * n(own[260].price) - n(trio[260])} less than three bought singly`],
       'ask.sizes.a': [key('ask.sizes.a'), `Each blend comes in 130 g (${own[130].price}), 260 g (${own[260].price}) and 500 g (${own[500].price}). The trio comes as three jars of 50 g (${trio[50]}), 130 g (${trio[130]}) or 260 g (${trio[260]}).`],
     }

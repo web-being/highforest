@@ -1208,7 +1208,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <div data-kind="50"><dt>50&nbsp;g</dt><dd data-t="jars.cups.50g">~6 cups</dd><dd class="cost" data-t="jars.price.50g"><b>CA$20</b> <small>the trio of three</small></dd><dd><a class="btn line" href="https://highforest.ca/bundle-of-3-fr" data-t="jars.buy" data-t-href="url.trio">Buy <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></dd></div>
       <div data-kind="130"><dt>130&nbsp;g</dt><dd data-t="jars.cups.130g">~15 cups <small>2 weeks at 1 cup/day</small></dd><dd class="cost" data-t="jars.price.130g"><b>CA$15</b> <small>three for CA$35</small></dd><dd><a class="btn line" href="https://highforest.ca/shop-wellness-honey" data-t="jars.buy" data-t-href="url.store">Buy <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></dd></div>
       <div data-kind="260"><dt>260&nbsp;g</dt><dd data-t="jars.cups.260g">~30 cups <small>1 month</small></dd><dd class="cost" data-t="jars.price.260g"><b>CA$22</b> <small>three for CA$55</small></dd><dd><a class="btn line" href="https://highforest.ca/shop-wellness-honey" data-t="jars.buy" data-t-href="url.store">Buy <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></dd></div>
-      <div data-kind="500"><dt>500&nbsp;g</dt><dd data-t="jars.cups.500g">~60 cups <small>2 months</small></dd><dd class="cost"><b data-t="blends.price.500g">CA$35</b></dd><dd><a class="btn line" href="https://highforest.ca/shop-wellness-honey" data-t="jars.buy" data-t-href="url.store">Buy <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></dd></div>
+      <div data-kind="500"><dt>500&nbsp;g</dt><dd data-t="jars.cups.500g">~60 cups <small>2 months</small></dd><dd class="cost"><b data-t="blends.price.500g">CA$35</b> <small data-t="jars.three500">three for CA$105, shipped free</small></dd><dd><a class="btn line" href="https://highforest.ca/shop-wellness-honey" data-t="jars.buy" data-t-href="url.store">Buy <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></dd></div>
     </dl>
   </div>
   <figure data-outlines="assets/jars-all.json"><img src="assets/jars-all.webp" width="1448" height="1086" alt="Twelve jars of High Forest honey: each of the three blends in a 50 g, a 130 g, a 260 g and a 500 g jar" data-t-alt="jars.photo" loading="lazy"></figure>
@@ -1374,6 +1374,7 @@ traced && fetch(traced).then(r => r.json()).then(({ size: [w, h], jars }) => {
   for (const g of range.querySelectorAll('.hit')) g.addEventListener('click', () => rows.find(r => r.dataset.kind === g.dataset.kind)?.querySelector('a')?.focus())
 }).catch(() => {})      // without the outlines the photograph and the table stand as they are
 </script>
+<script type="module" src="assets/door.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/ScrollToPlugin.min.js"></script>

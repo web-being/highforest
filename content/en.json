@@ -404,6 +404,7 @@
       "260g": "<b>CA$22</b> <small>three for CA$55</small>"
     },
     "buy": "Buy <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "three500": "three for CA$105, shipped free",
     "photo": "Twelve jars of High Forest honey: each of the three blends in a 50 g, a 130 g, a 260 g and a 500 g jar"
   },
   "shops": {
@@ -483,8 +484,8 @@
   },
   "end": {
     "more": "More",
-    "recipes": "Recipes",
     "guide": "The guide",
+    "recipes": "Recipes",
     "honey": "The honey",
     "atlas": "Terpene atlas",
     "findShop": "Find a shop",

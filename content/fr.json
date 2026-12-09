@@ -384,7 +384,8 @@
       "260g": "~30 tasses <small>1 mois</small>",
       "500g": "~60 tasses <small>2 mois</small>"
     },
-    "buy": "Acheter <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+    "buy": "Acheter <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "three500": "trois pour 105&nbsp;$, livraison gratuite"
   },
   "shops": {
     "map": {
