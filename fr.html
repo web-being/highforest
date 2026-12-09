@@ -642,7 +642,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .range .veil { fill: var(--color-paper); opacity: 0; pointer-events: none; transition: opacity var(--dur-morph) var(--ease-out); }
 .range .veil.on { opacity: 0.8; }
 .range .hit { fill: transparent; pointer-events: all; cursor: pointer; }
-.range .sizes div { transition: background-color var(--dur) var(--ease-out); }
+.range .sizes div { margin-inline: calc(var(--space-3) * -1); padding-inline: var(--space-3); transition: background-color var(--dur) var(--ease-out); }      /* the lit row's ground runs a little past its words, which stay where the heading's edge is */
 .range .sizes div.on { background-color: color-mix(in oklab, currentColor 7%, transparent); }
 .range .cost { color: var(--color-ink); text-align: right; }
 .range .cost b { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; }
@@ -1210,7 +1210,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <div data-kind="500"><dt>500&nbsp;g</dt><dd data-t="jars.cups.500g">~60 tasses <small>2 mois</small></dd><dd class="cost"><b data-t="blends.price.500g">35&nbsp;$</b></dd><dd><a class="btn line" href="https://highforest.ca/fr/boutique-miel-infuse-aux-terpenes" data-t="jars.buy" data-t-href="url.store">Acheter <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></dd></div>
     </dl>
   </div>
-  <figure><img src="assets/jars-all.webp" width="1448" height="1086" alt="Douze pots de miel High Forest&nbsp;: chacun des trois mélanges en pots de 50&nbsp;g, 130&nbsp;g, 260&nbsp;g et 500&nbsp;g" data-t-alt="jars.photo" loading="lazy"></figure>
+  <figure data-outlines="assets/jars-all.json"><img src="assets/jars-all.webp" width="1448" height="1086" alt="Douze pots de miel High Forest&nbsp;: chacun des trois mélanges en pots de 50&nbsp;g, 130&nbsp;g, 260&nbsp;g et 500&nbsp;g" data-t-alt="jars.photo" loading="lazy"></figure>
 </section>
 
 <section class="shops" id="shops" aria-labelledby="shops-h" data-mast="day">
