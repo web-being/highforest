@@ -76,6 +76,16 @@
         ],
         "createdAt": "2026-12-09T03:48:55.000Z",
         "reason": "Agent triage, not user-confirmed: the quiet line on a blend's ground is the design system's own token for it (tokens.css --flood-muted, as on the home page). Measured in Chromium: 6.7:1, 8.8:1 and 7.3:1 on the three grounds."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "honey/index.html",
+          "honey/fr.html"
+        ],
+        "createdAt": "2026-12-09T15:34:00.000Z",
+        "reason": "Agent triage, not user-confirmed: the static scan cannot resolve this page's padding (var(--space-*), var(--inset)). Measured in Chromium at 1440x900: the three definition columns 16/24/24/24 px, the heat figure's entries 16/12/24/12 px, the quotation 16 px from its bar, rows under a hairline 12 px below it, the head 160/128/64/128 px."
       }
     ]
   }

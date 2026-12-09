@@ -1,0 +1,74 @@
+/* High Forest · the frame every page but the home page shares: base, the bar, the buttons, the foot.
+ * Lifted from recipes/index.html (the first sub-page, which still carries its own copy), so that the next pages take it from here.
+ * Tokens only (tokens.css, loaded before this). A page adds its own parts in a <style> of its own. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; background: var(--wood); scroll-behavior: smooth; scroll-padding-top: var(--space-5); }
+body { background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-m)/1.5 var(--font-text); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.005em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; min-width: 0; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+p a, dd a { text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+p a:hover, dd a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.label { font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
+.fine { color: var(--color-muted); font-size: var(--text-s); }
+.of-sunshine, .of-berry, .of-rest { font-weight: 500; }      /* a blend named in a sentence, in its label's colour: the deep tone on the day's ground, the lettering's on the wood */
+.of-sunshine { color: var(--color-sunshine); } .of-berry { color: var(--color-berry); } .of-rest { color: var(--color-rest); }
+[data-ground="wood"] .of-sunshine { color: var(--ink-sunshine); } [data-ground="wood"] .of-berry { color: var(--ink-berry); } [data-ground="wood"] .of-rest { color: var(--ink-rest); }
+
+/* ─── buttons ─── */
+.btn { display: inline-flex; align-items: center; gap: 0.75em; min-height: 3rem; padding-inline: 1.5rem; border: 1px solid var(--color-ink); border-radius: 3rem; background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-s)/1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), scale var(--dur) var(--ease-out); }
+.btn svg { width: 1em; height: 0.625em; fill: none; stroke: currentColor; stroke-width: 1.5; transition: translate var(--dur-morph) var(--ease-out); }
+.btn:hover { background: transparent; color: var(--color-ink); }
+.btn:hover svg { translate: 0.25em 0; }
+.btn:active { scale: 0.97; }
+.btn.line { min-height: var(--tap); background: transparent; color: var(--color-ink); }
+.btn.line:hover { background: var(--color-ink); color: var(--color-paper); }
+/* a row of pill links, each with its blend's dot (--dot) */
+.jump { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.jump a { --dot: var(--color-ink); display: inline-flex; align-items: center; gap: 0.6em; min-height: var(--tap); padding-inline: 1.1rem 1.25rem; border: 1px solid var(--color-rule-strong); border-radius: 3rem; font: 600 var(--text-s)/1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out), scale var(--dur) var(--ease-out); }
+.jump a::before { content: ""; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--dot); }
+.jump a:hover { border-color: var(--color-ink); background: var(--color-paper-2); }
+.jump a:active { scale: 0.97; }
+
+/* ─── the bar across the top, as the home page's, in the ink of the ground under it; it stays at the top of the page ─── */
+.mast { position: absolute; inset: 0 0 auto; z-index: var(--z-nav); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: 0.75rem var(--gutter); font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
+.mast nav { display: flex; }
+.mast nav a, .word, .ends a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: 0.75rem; text-decoration: none; white-space: nowrap; }
+.mast nav a:hover, .ends a:hover, .mast nav [aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
+.lang::before { content: ""; align-self: center; width: 1px; height: 1.1em; margin-right: 1.5rem; background: currentColor; opacity: 0.4; }
+.word { justify-self: start; gap: 0.5em; margin-left: -0.75rem; font: 500 var(--text-l)/1 var(--font-display); letter-spacing: 0.08em; }
+.word b { font-weight: 700; }
+.mark { flex: none; width: 2.4em; height: 1.4em; fill: currentColor; stroke: currentColor; }
+.mast .btn { justify-self: end; }
+@media (max-width: 860px) { .mast { grid-template-columns: 1fr auto; } .mast nav { display: none; } }
+@media (max-width: 520px) { .mast .from { display: none; } }
+@media (max-width: 400px) { .mast .btn { padding-inline: 1rem; letter-spacing: 0.06em; } .mast .btn svg { display: none; } }
+@media (max-width: 359px) { .mast { gap: 0.5rem; } .word { font-size: var(--text-m); letter-spacing: 0.04em; } .mast .btn { padding-inline: 0.75rem; } }      /* the French "Essayer les trois" fits at 320 */
+
+/* ─── the end, as the home page's: honey drips from the page above, the mark across the foot, the name set across the page ─── */
+.end { position: relative; display: grid; gap: var(--space-6); padding: clamp(7rem, 15vw, 13rem) var(--inset) var(--space-5); overflow: clip; background: var(--color-paper); }
+.drips { position: absolute; inset: 0 0 auto; width: 100%; height: clamp(5rem, 11vw, 10rem); fill: var(--field-honey); }
+.crest { position: absolute; inset: 0; background: currentColor; opacity: 0.07; -webkit-mask: url(mark-wide.webp) 50% 100% / 100% auto no-repeat; mask: url(mark-wide.webp) 50% 100% / 100% auto no-repeat; pointer-events: none; }
+.giant, .end footer { position: relative; }
+.giant { display: grid; margin-inline: -0.03em; font: 700 clamp(4.5rem, 24vw, 25rem)/0.78 var(--font-display); letter-spacing: -0.01em; text-transform: uppercase; }
+.giant span { overflow: clip; padding-bottom: 0.04em; }
+.giant span:last-child { justify-self: end; color: var(--gold); }
+.giant i { display: block; font-style: normal; }
+.ends { display: flex; flex-wrap: wrap; margin-inline: -0.75rem; font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
+.end footer { display: grid; gap: var(--space-2); }
+.ends.quiet { color: var(--color-muted); }
+
+/* motion that moves things (a press, an arrow that leans on): none for a reader who asks for none; colour still fades */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn:active, .jump a:active { scale: none; }
+  .btn:hover svg { translate: none; }
+}

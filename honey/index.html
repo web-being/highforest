@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" data-t-lang="page.lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="page.title">The honey – High Forest aromatic Quebec honey</title>
+<meta name="description" content="High Forest’s three unpasteurized Quebec honeys, what raw, unpasteurized and pasteurized mean for honey sold in Canada, and the heat the honey never goes past: 50 °C." data-t-content="page.description">
+<!-- Kept out of search while the page stands on web-being.org: this line goes on the day the page moves to highforest.ca -->
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="fr" href="fr.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Hallmark · macrostructure: a reference sheet · what the honey is (three honeys side by side, as the shop's pages give them, each in
+ *   its open jar on the honey's ground); then the one figure only this page has, a line of heat from 0 to 100 °C with the honey's
+ *   marks on it, each with its source; then the three words a jar may carry, set side by side in the words of whoever defines them;
+ *   then the apiary, on the wood; one quiet way to the shop; the foot
+ * theme: the home page's (index.html): tokens.css, Barlow Condensed and Barlow; the frame from assets/site.css
+ * A document: the line of heat reads as a labelled figure and a list without script; the script lets a pointer, a finger or the arrow
+ *   keys run along it and read the temperature in °C and °F at each place. Its words are kept in content/honey.en.json and
+ *   content/honey.fr.json (tools/lang.py builds fr.html).
+ * Every quotation is in the words of its source, linked where it stands; the two old pages it replaces are highforest.ca's
+ *   /unpasteurized-honey and /celebrating-collaboration-miel-fontaine (read 2026-12-09) */
+
+/* ─── the head: what the honey is, three jars on the honey's own ground (the ground their shadows were traced for, tools/trio.py) ─── */
+.top { --color-paper: var(--field-honey); display: grid; gap: var(--space-7); padding: clamp(7rem, 14vw, 10rem) var(--inset) var(--space-8); background: var(--color-paper); }
+.top h1 { font-size: var(--text-display); line-height: 0.86; }
+.top .lede { max-width: 34rem; margin-top: var(--space-5); font-size: var(--text-l); line-height: 1.35; }
+.honeys { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); isolation: isolate; }
+.honey { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: var(--space-2) var(--space-4); }
+.honey figure { position: relative; grid-row: 1 / span 3; }
+.honey figure img { width: 100%; }
+.honey .shade { position: absolute; z-index: -1; left: -50%; top: 0; width: 200%; max-width: none; height: 100%; pointer-events: none; }      /* the jar's shadow, traced apart from it: under all three, so none darkens a neighbour's label */
+.honey .label { align-self: end; }
+.top .of-sunshine { color: var(--flood-sunshine); } .top .of-berry { color: var(--flood-berry); } .top .of-rest { color: var(--flood-rest); }      /* on the honey's ground a blend is named in the deep tone of its label: its lighter one would not read there */
+.honey h3 { font-size: var(--text-xl); line-height: 1; letter-spacing: 0.02em; }
+.honey dl { display: grid; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-rule-strong); }
+.honey dt { color: var(--color-muted); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
+.honey dd { font-size: var(--text-s); line-height: 1.4; }
+@media (min-width: 760px) {      /* side by side: one row for the jars, one for the blend, one for the names, one for what each is, aligned across */
+  .honeys { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-6); }
+  .honey { grid-row: span 4; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); }
+  .honey figure { grid-row: auto; max-width: 22rem; }
+  .honey .label { align-self: start; }
+  .honey dd { font-size: var(--text-m); }
+}
+
+/* ─── honey and heat: a line from 0 to 100 °C. Filled as far as this honey ever goes (50 °C), struck through beyond; each mark of it
+       has a place on the line (--t, in °C, which is its % of the line) and a place in the list under it ─── */
+.heat { display: grid; gap: var(--space-7); padding: var(--space-9) var(--inset); }
+.heat header, .words header { display: grid; gap: var(--space-4); max-width: 44rem; }
+.heat h2, .words h2, .fontaine h2 { font-size: var(--text-2xl); line-height: 0.92; }
+.heat header p, .words header p { max-width: 36rem; color: var(--color-muted); font-size: var(--text-l); line-height: 1.35; }
+.scale { --thumb: 1.75rem; display: grid; }
+.scale .marks { margin-top: var(--space-6); }
+.scale .hint, .scale figcaption { margin-top: var(--space-4); }
+.ruler { position: relative; display: grid; gap: var(--space-3); }
+.ruler.live { padding-top: 4.25rem; cursor: ew-resize; touch-action: pan-y; }      /* room for the reading over the line; a finger that moves sideways reads, one that moves down scrolls */
+.ticks { position: relative; height: 2.5rem; }
+.ticks li, .track > *, .reading, .needle { position: absolute; left: calc(var(--t) * 1%); }
+.ticks li { bottom: 0; translate: calc(var(--t) * -1%) 0; display: grid; justify-items: center; white-space: nowrap; }      /* held by the point of itself that stands as far along it as its mark is along the line: never past either end */
+.ticks b { font: 700 var(--text-l)/1 var(--font-display); letter-spacing: 0.01em; }
+.ticks span { color: var(--color-muted); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.08em; }
+.track { position: relative; height: 1.5rem; }
+.track > * { top: 50%; translate: 0 -50%; }
+.track .rest { --t: 0; width: 100%; height: 0.75rem; border-radius: 1rem; background: repeating-linear-gradient(135deg, var(--color-rule-strong) 0 1px, var(--color-paper-2) 1px 7px); }      /* past 50 °C: no place for this honey */
+.track .kept { --t: 0; width: 50%; height: 0.75rem; border-radius: 1rem 0 0 1rem; background: linear-gradient(90deg, var(--water), var(--honey-light) 40%, var(--field-honey) 80%, var(--gold)); }
+.track .band { width: calc(var(--w) * 1%); height: 1.5rem; border-radius: 0.25rem; }
+.track .cup { --t: 40; --w: 10; background: var(--gold); box-shadow: inset 0 0 0 1px var(--honey-deep); }
+.track .hot { --t: 60; --w: 5; background: var(--honey-deep); }
+.track .limit { --t: 50; width: 2px; height: 3rem; margin-left: -1px; background: var(--color-ink); }
+.track .dot { width: 0.625rem; height: 0.625rem; translate: -50% -50%; border: 2px solid var(--color-ink); border-radius: 50%; background: var(--color-paper); }
+.leaders { display: none; width: 100%; height: 2.5rem; overflow: visible; fill: none; stroke: var(--color-rule-strong); stroke-width: 1; }
+.leaders line { transition: stroke var(--dur) var(--ease-out); }
+.leaders .on { stroke: var(--color-accent); stroke-width: 2; }
+.marks { display: grid; grid-template-columns: minmax(0, 1fr); }
+.marks li { display: grid; align-content: start; gap: var(--space-2); padding-block: var(--space-4) var(--space-5); border-top: 2px solid var(--color-rule); transition: border-color var(--dur) var(--ease-out); }
+.marks .temp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6em; color: var(--color-muted); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.08em; }
+.marks .temp b { color: var(--color-ink); font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.01em; }
+.marks h3 { font-size: var(--text-l); line-height: 1.05; letter-spacing: 0.02em; transition: color var(--dur) var(--ease-out); }
+.marks p:not(.temp) { max-width: 30rem; color: var(--color-muted); font-size: var(--text-s); }
+.marks li.on { border-top-color: var(--color-accent); }
+.marks li.on h3 { color: var(--color-accent); }
+.scale figcaption { max-width: var(--measure); }
+/* the reading: the temperature where the line is touched, held over it, and a needle down to the line */
+.probe:not([hidden]) { display: contents; }      /* its parts are placed on the ruler itself */
+.probe input { position: absolute; left: calc(var(--thumb) / -2); right: calc(var(--thumb) / -2); bottom: calc((1.5rem - var(--tap)) / 2); width: calc(100% + var(--thumb)); height: var(--tap); margin: 0; background: none; font-size: 1rem; pointer-events: none; -webkit-appearance: none; appearance: none; }      /* as wide as the line and a handle more, so the handle's middle stands where the line reads its value */
+.probe input::-webkit-slider-runnable-track { height: var(--tap); background: none; }
+.probe input::-moz-range-track { height: var(--tap); background: none; }
+.probe input::-webkit-slider-thumb { width: var(--thumb); height: var(--thumb); margin-top: calc((var(--tap) - var(--thumb)) / 2); border: 2px solid var(--color-ink); border-radius: 50%; background: var(--color-paper); box-shadow: 0 1px 6px var(--veil); transition: scale var(--dur) var(--ease-out); -webkit-appearance: none; appearance: none; }
+.probe input::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb); border: 2px solid var(--color-ink); border-radius: 50%; background: var(--color-paper); box-shadow: 0 1px 6px var(--veil); transition: scale var(--dur) var(--ease-out); }
+.ruler:hover .probe input::-webkit-slider-thumb { scale: 1.12; }
+.ruler:hover .probe input::-moz-range-thumb { scale: 1.12; }
+.ruler.held .probe input::-webkit-slider-thumb { scale: 1.25; background: var(--gold); }
+.ruler.held .probe input::-moz-range-thumb { scale: 1.25; background: var(--gold); }
+.probe input:focus-visible { outline: none; }
+.probe input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.probe input:focus-visible::-moz-range-thumb { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.reading { --t: var(--at); top: 0; translate: calc(var(--t) * -1%) 0; display: grid; justify-items: center; min-width: 7.5rem; padding: 0.4rem 0.75rem; border-radius: var(--radius); background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-xs)/1.25 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.reading b { font: 700 var(--text-l)/1 var(--font-display); letter-spacing: 0.01em; }
+.reading b span { color: var(--wood-muted); font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.08em; }
+.needle { --t: var(--at); top: 3.6rem; bottom: 0.75rem; width: 2px; margin-left: -1px; background: var(--color-ink); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .probe input::-webkit-slider-thumb, .probe input::-moz-range-thumb { transition: none; } }
+@media (max-width: 599px) { .ticks span { display: none; } .ticks { height: 1.5rem; } .ticks b { font-size: var(--text-m); } }
+@media (min-width: 700px) {
+  .marks { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-5); }
+}
+@media (min-width: 1100px) {      /* the six marks in a row under the line, each tied to its place on it */
+  .leaders { display: block; }
+  .scale .marks { margin-top: 0; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 0; }
+  .marks li { padding-inline: var(--space-3); }
+}
+
+/* ─── three words a jar may carry, side by side, rows aligned across: the word, what it means and who says so, High Forest's ─── */
+.words { display: grid; gap: var(--space-7); padding: 0 var(--inset) var(--space-9); }
+.defs { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-6); }
+.def { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-4) clamp(0.75rem, 2vw, 1.5rem) var(--space-5); border-top: 3px solid var(--color-ink); }
+.def h3 { font-size: clamp(1.75rem, 1rem + 2vw, 2.75rem); line-height: 0.95; overflow-wrap: normal; }
+.def .means { font-size: var(--text-m); line-height: 1.45; }
+.def blockquote.means { padding-left: var(--space-4); border-left: 3px solid var(--color-rule-strong); }
+.def .ours { display: grid; align-content: start; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--color-rule); font: 600 var(--text-m)/1.3 var(--font-text); }
+.def .ours .label { color: var(--color-muted); font-weight: 600; }
+.def.ours-is { border-top-color: var(--color-accent); background: var(--color-paper-2); }      /* High Forest's word: its column tinted, the rule over it in the accent */
+.def.ours-is .ours { border-top-color: var(--color-accent); }
+.infants { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-4); align-items: start; padding: var(--space-5); border-radius: var(--round); background: var(--wood); color: var(--wood-ink); }
+.infants .ico { grid-row: span 2; width: 2.5rem; height: 2.5rem; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.infants h3 { font-size: var(--text-xl); line-height: 1; letter-spacing: 0.02em; }
+.infants p { max-width: 52rem; color: var(--wood-muted); }
+.infants a { color: var(--wood-ink); }
+#strike rect { fill: white; }
+#strike path { fill: none; stroke: black; stroke-width: 4.5; stroke-linecap: round; }
+.words > .fine { max-width: var(--measure); }
+@media (min-width: 860px) {
+  .defs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto) auto; column-gap: 0; }
+  .def + .def { border-left: 1px solid var(--color-rule); }
+  .def { grid-row: span 4; grid-template-rows: subgrid; }
+  .infants { grid-column: 1 / -1; }
+}
+
+/* ─── the apiary, on the wood ─── */
+.fontaine { display: grid; gap: var(--space-6) var(--space-8); padding: var(--space-9) var(--inset); background: var(--color-paper); }
+.fontaine .say { display: grid; align-content: start; gap: var(--space-4); }
+.fontaine .label { color: var(--gold); }
+.fontaine .lede { max-width: 34rem; font-size: var(--text-l); line-height: 1.4; }
+.fontaine .facts { display: grid; align-content: start; gap: var(--space-5); }
+.fontaine dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-5); }
+.fontaine dl div { padding-top: var(--space-3); border-top: 1px solid var(--color-rule); }
+.fontaine dt { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.fontaine dd { margin-top: var(--space-2); color: var(--color-muted); font-size: var(--text-s); line-height: 1.4; }
+.fontaine address { font-style: normal; line-height: 1.5; }
+.fontaine address a { text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.fontaine address a:hover { text-decoration-thickness: 2px; }
+.fontaine .fine a { text-underline-offset: 0.25em; }
+@media (max-width: 380px) { .fontaine dl { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 960px) { .fontaine { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+
+/* ─── one way to the shop, quiet ─── */
+.buy { display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-8) var(--inset); border-top: 1px solid var(--color-rule); }
+.buy h2 { color: var(--color-muted); }
+</style>
+</head>
+
+<body>
+<header class="mast">
+  <a class="word" href="../" aria-label="High Forest" data-t-href="url.home"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true"><use href="#mark"/></svg><span><b>High</b>Forest</span></a>
+  <nav aria-label="Site" data-t-aria-label="nav.label"><a href="../#blends" data-t="nav.blends" data-t-href="url.blends">Blends</a><a href="../#cup" data-t="nav.cup" data-t-href="url.cup">The cup</a><a href="../recipes/" data-t="nav.recipes" data-t-href="url.recipes">Recipes</a><a href="../#shops" data-t="nav.shops" data-t-href="url.shops">Shops</a><a class="lang" href="fr.html" lang="fr" hreflang="fr" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">Français</a></nav>
+  <a class="btn line" href="https://highforest.ca/bundle-of-3-fr" data-t="nav.try" data-t-href="url.trio">Try all three<span class="from"> · CA$20</span> <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
+</header>
+<svg class="vh" aria-hidden="true"><defs><mask id="strike" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24"/><path d="M4.5 3.5l15 17"/></mask><symbol id="mark" viewBox="0 0 48 28"><path d="M2.5 20.5 12.5 8.6l3.4 3.5L24.4 2.4l5.4 6.9 3.6-2 12.1 13.2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.50 15.60L10.80 19.13L10.06 19.13L11.73 22.26L10.49 22.26L12.60 25.40L6.40 25.40L8.51 22.26L7.27 22.26L8.94 19.13L8.20 19.13ZM16.60 12.60L18.15 17.21L17.27 17.21L19.26 21.30L17.78 21.30L20.30 25.40L12.90 25.40L15.42 21.30L13.94 21.30L15.93 17.21L15.05 17.21ZM24.00 10.60L25.76 15.93L24.76 15.93L27.02 20.66L25.34 20.66L28.20 25.40L19.80 25.40L22.66 20.66L20.98 20.66L23.24 15.93L22.24 15.93ZM31.40 12.60L32.95 17.21L32.07 17.21L34.06 21.30L32.58 21.30L35.10 25.40L27.70 25.40L30.22 21.30L28.74 21.30L30.73 17.21L29.85 17.21ZM38.50 15.60L39.80 19.13L39.06 19.13L40.73 22.26L39.49 22.26L41.60 25.40L35.40 25.40L37.51 22.26L36.27 22.26L37.94 19.13L37.20 19.13Z" stroke="none"/><path d="M3 26.6h42" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol></defs></svg>
+
+<main>
+<header class="top">
+  <div>
+    <h1 data-t="top.title">The honey</h1>
+    <p class="lede" data-t="top.lede">Three Quebec honeys, unpasteurized, one in each blend. High Forest never heats them past 50&nbsp;°C to make the blends, and the cup is made no hotter.</p>
+  </div>
+  <section class="honeys" aria-labelledby="honeys-h">
+    <h2 class="vh" id="honeys-h" data-t="honeys.title">The three honeys</h2>
+    <article class="honey">
+      <figure><img class="shade" src="../assets/jars/photo/sunshine-open-shadow.webp" width="2592" height="1248" alt=""><img src="../assets/jars/photo/sunshine-open.webp" width="1296" height="1248" alt="An open jar of Sunshine, its honey a clear orange amber" data-t-alt="honeys.sunshine.photo"></figure>
+      <p class="label of-sunshine" data-t="honeys.sunshine.in">In Sunshine · morning</p>
+      <h3 data-t="honeys.sunshine.name">Summer wildflower</h3>
+      <dl>
+        <div><dt data-t="honeys.flowers">Flowers</dt><dd data-t="honeys.sunshine.flowers">Mostly dandelion, clover, raspberry and wild apple blossom</dd></div>
+        <div><dt data-t="honeys.from">From</dt><dd data-t="honeys.sunshine.from">Quebec, harvested in summer</dd></div>
+        <div><dt data-t="honeys.cup">In the cup</dt><dd data-t="honeys.sunshine.cup">Bright, fresh</dd></div>
+      </dl>
+    </article>
+    <article class="honey">
+      <figure><img class="shade" src="../assets/jars/photo/soothing-berry-open-shadow.webp" width="2592" height="1248" alt=""><img src="../assets/jars/photo/soothing-berry-open.webp" width="1296" height="1248" alt="An open jar of Soothing Berry, its honey pale and creamy" data-t-alt="honeys.berry.photo"></figure>
+      <p class="label of-berry" data-t="honeys.berry.in">In Soothing Berry · afternoon</p>
+      <h3 data-t="honeys.berry.name">Wild blueberry blossom</h3>
+      <dl>
+        <div><dt data-t="honeys.flowers">Flowers</dt><dd data-t="honeys.berry.flowers">Wild blueberry</dd></div>
+        <div><dt data-t="honeys.from">From</dt><dd data-t="honeys.berry.from">Saguenay–Lac-Saint-Jean, Quebec</dd></div>
+        <div><dt data-t="honeys.cup">In the cup</dt><dd data-t="honeys.berry.cup">Soft, floral, fruity</dd></div>
+      </dl>
+    </article>
+    <article class="honey">
+      <figure><img class="shade" src="../assets/jars/photo/grounding-rest-open-shadow.webp" width="2592" height="1248" alt=""><img src="../assets/jars/photo/grounding-rest-open.webp" width="1296" height="1248" alt="An open jar of Grounding Rest, its honey very dark brown" data-t-alt="honeys.rest.photo"></figure>
+      <p class="label of-rest" data-t="honeys.rest.in">In Grounding Rest · evening</p>
+      <h3 data-t="honeys.rest.name">Buckwheat</h3>
+      <dl>
+        <div><dt data-t="honeys.flowers">Flowers</dt><dd data-t="honeys.rest.flowers">Buckwheat</dd></div>
+        <div><dt data-t="honeys.from">From</dt><dd data-t="honeys.rest.from">Quebec</dd></div>
+        <div><dt data-t="honeys.cup">In the cup</dt><dd data-t="honeys.rest.cup">Dark, robust, malty</dd></div>
+      </dl>
+    </article>
+  </section>
+</header>
+
+<section class="heat" id="heat" aria-labelledby="heat-h">
+  <header>
+    <h2 id="heat-h" data-t="heat.title">Honey and heat</h2>
+    <p data-t="heat.lede">Where the honey goes between the cupboard and the cup, and the heat it never meets.</p>
+  </header>
+  <figure class="scale" style="--at: 45">
+    <div class="ruler">
+      <ol class="ticks" aria-hidden="true">
+        <li style="--t: 0"><b>0&nbsp;°C</b><span>32&nbsp;°F</span></li>
+        <li style="--t: 20"><b>20</b><span>68</span></li>
+        <li style="--t: 40"><b>40</b><span>104</span></li>
+        <li style="--t: 50"><b>50</b><span>122</span></li>
+        <li style="--t: 62.5"><b>60–65</b><span>140–149</span></li>
+        <li style="--t: 100"><b>100&nbsp;°C</b><span>212&nbsp;°F</span></li>
+      </ol>
+      <div class="track" aria-hidden="true">
+        <i class="rest"></i><i class="kept"></i><i class="band cup"></i><i class="band hot"></i><i class="limit"></i><i class="dot" style="--t: 20"></i><i class="dot" style="--t: 40"></i><i class="dot" style="--t: 100"></i>
+      </div>
+      <div class="probe" hidden>
+        <output class="reading" for="heat-probe" aria-hidden="true"><b>45&nbsp;°C <span>113&nbsp;°F</span></b><span></span></output>
+        <i class="needle"></i>
+        <input id="heat-probe" type="range" min="0" max="100" step="1" value="45" aria-label="Temperature" data-t-aria-label="heat.probe">
+      </div>
+    </div>
+    <svg class="leaders" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><line x1="120" y1="0" x2="50" y2="40" vector-effect="non-scaling-stroke"/><line x1="240" y1="0" x2="150" y2="40" vector-effect="non-scaling-stroke"/><line x1="270" y1="0" x2="250" y2="40" vector-effect="non-scaling-stroke"/><line x1="300" y1="0" x2="350" y2="40" vector-effect="non-scaling-stroke"/><line x1="375" y1="0" x2="450" y2="40" vector-effect="non-scaling-stroke"/><line x1="599" y1="0" x2="550" y2="40" vector-effect="non-scaling-stroke"/></svg>
+    <ol class="marks">
+      <li data-from="17" data-to="23">
+        <p class="temp"><b>20&nbsp;°C</b> 68&nbsp;°F</p>
+        <h3 data-t="heat.cupboard.title">The cupboard</h3>
+        <p data-t="heat.cupboard.text">Where the closed jar keeps. <a href="https://www.fao.org/4/w0076e/w0076e06.htm">FAO’s guide to honey</a> puts storage “near 20&nbsp;°C”; above 25&nbsp;°C, storage “causes increasing quality loss with time”.</p>
+      </li>
+      <li data-from="36" data-to="39">
+        <p class="temp"><b>40&nbsp;°C</b> 104&nbsp;°F</p>
+        <h3 data-t="heat.set.title">A jar that has set</h3>
+        <p data-t="heat.set.text">Set honey is still honey: <a href="https://inspection.canada.ca/en/about-cfia/acts-and-regulations/list-acts-and-regulations/documents-incorporated-reference/canadian-food-compositional-standards-0">Canada’s standard</a> allows it “partly or wholly crystallized”. Stand the closed jar in water at about 40&nbsp;°C until it runs again.</p>
+      </li>
+      <li data-from="40" data-to="49">
+        <p class="temp"><b>40–50&nbsp;°C</b> 104–122&nbsp;°F</p>
+        <h3 data-t="heat.cup.title">The cup</h3>
+        <p data-t="heat.cup.text">Half cold water, half boiling, then a heaping teaspoon of honey stirred in: warm, not hot.</p>
+      </li>
+      <li data-from="50" data-to="50">
+        <p class="temp"><b>50&nbsp;°C</b> 122&nbsp;°F</p>
+        <h3 data-t="heat.limit.title">Never past</h3>
+        <p data-t="heat.limit.text">High Forest does not heat its honey past 50&nbsp;°C to make the blends, and the cup is made no hotter. “Any application of heat has a negative effect on honey through the loss of thermolabile, aromatic substances” (<a href="https://www.fao.org/4/w0076e/w0076e06.htm">FAO</a>).</p>
+      </li>
+      <li data-from="60" data-to="65">
+        <p class="temp"><b>60–65&nbsp;°C</b> 140–149&nbsp;°F</p>
+        <h3 data-t="heat.hot.title">Pasteurizing</h3>
+        <p data-t="heat.hot.text">Honey’s yeasts “die after only a few minutes” here (<a href="https://www.fao.org/4/w0076e/w0076e05.htm">FAO</a>): pasteurized honey keeps from fermenting and sets later. High Forest’s honey never comes this far.</p>
+      </li>
+      <li data-from="97" data-to="100">
+        <p class="temp"><b>100&nbsp;°C</b> 212&nbsp;°F</p>
+        <h3 data-t="heat.boil.title">Boiling</h3>
+        <p data-t="heat.boil.text">Half the cup’s water, mixed with the cold half before the honey goes in. Never to warm a jar: the water “should certainly never be boiling” (<a href="https://www.fao.org/4/w0076e/w0076e06.htm">FAO</a>).</p>
+      </li>
+    </ol>
+    <p class="fine hint" hidden data-t="heat.hint">Run the pointer or a finger along the line, or use the arrow keys.</p>
+    <figcaption class="fine" data-t="heat.sources">40 to 50&nbsp;°C is High Forest’s own rule. FAO: R.&nbsp;Krell, <a href="https://www.fao.org/4/w0076e/w0076e00.htm"><i>Value-added products from beekeeping</i></a>, Agricultural Services Bulletin 124, 1996, sections 2.6.9 (pasteurizing), 2.6.10 (heating) and 2.7 (storage). Canada’s standard: <i>Canadian Food Compositional Standards</i>, 15.1.16, Honey.</figcaption>
+  </figure>
+</section>
+
+<section class="words" id="meaning" aria-labelledby="words-h">
+  <header>
+    <h2 id="words-h" data-t="words.title">Raw, unpasteurized, pasteurized</h2>
+    <p data-t="words.lede">What each word means for honey sold in Canada, and which one is High Forest’s.</p>
+  </header>
+  <div class="defs">
+    <article class="def">
+      <h3 data-t="words.raw.name">Raw</h3>
+      <blockquote class="means" cite="https://inspection.canada.ca/en/food-labels/labelling/industry/honey#s6c13"><p data-t="words.raw.means">“Honey can be considered as ‘raw’ when it has not undergone any treatment or process such as heat treatment (other than minimal heating used for the purpose of extraction) or filtering.”</p></blockquote>
+      <p class="fine" data-t="words.raw.source">Canadian Food Inspection Agency, <a href="https://inspection.canada.ca/en/food-labels/labelling/industry/honey#s6c13">labelling requirements for honey</a></p>
+      <p class="ours"><span class="label" data-t="words.ours">High Forest’s honey</span><span data-t="words.raw.ours">Not claimed: raw also rules out filtering.</span></p>
+    </article>
+    <article class="def ours-is">
+      <h3 data-t="words.unpasteurized.name">Unpasteurized</h3>
+      <p class="means" data-t="words.unpasteurized.means">Simply not pasteurized: Canada’s labelling rules for honey give the word no definition of its own.</p>
+      <p class="fine" data-t="words.unpasteurized.source">Canadian Food Inspection Agency, <a href="https://inspection.canada.ca/en/food-labels/labelling/industry/honey">labelling requirements for honey</a>: the word does not appear</p>
+      <p class="ours"><span class="label" data-t="words.ours">High Forest’s honey</span><span data-t="words.unpasteurized.ours">Yes: High Forest never heats it past 50&nbsp;°C.</span></p>
+    </article>
+    <article class="def">
+      <h3 data-t="words.pasteurized.name">Pasteurized</h3>
+      <blockquote class="means" cite="https://laws-lois.justice.gc.ca/eng/regulations/c.r.c.,_c._287/20110930/P1TT3xt3.html"><p data-t="words.pasteurized.means">Treated “by the controlled application of heat so that the honey is free of viable sugar-tolerant yeasts”.</p></blockquote>
+      <p class="fine" data-t="words.pasteurized.source">Canada’s <a href="https://laws-lois.justice.gc.ca/eng/regulations/c.r.c.,_c._287/20110930/P1TT3xt3.html">Honey Regulations</a>, section 2, since repealed</p>
+      <p class="ours"><span class="label" data-t="words.ours">High Forest’s honey</span><span data-t="words.pasteurized.ours">No.</span></p>
+    </article>
+    <aside class="infants" aria-labelledby="infants-h">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g mask="url(#strike)"><path d="M10.5 6.4c0-1.8.5-3 1.5-3s1.5 1.2 1.5 3M8.5 6.4h7v2.2h-7zM9.2 8.6l-.9 2.4v7.2a2.3 2.3 0 0 0 2.3 2.3h2.8a2.3 2.3 0 0 0 2.3-2.3V11l-.9-2.4M10.7 13.2h2.6M10.7 16.4h2.6"/></g><path d="M4.5 3.5l15 17"/></svg>
+      <h3 id="infants-h" data-t="words.infants.title">No honey before one year old</h3>
+      <p data-t="words.infants.text">Raw, unpasteurized or pasteurized: one rule. <a href="https://www.canada.ca/en/health-canada/services/food-safety-vulnerable-populations/infant-botulism.html">Health Canada</a>: “Do not give any type of honey to infants (babies who are less than one year old).” The spores that cause infant botulism are “sometimes found in both pasteurized and unpasteurized honey”.</p>
+    </aside>
+  </div>
+  <p class="fine" data-t="words.also">Pregnant: ask your healthcare provider about unpasteurized honey. Allergic to honey, bee products or a botanical on the label: read the ingredients first.</p>
+</section>
+
+<section class="fontaine" id="fontaine" aria-labelledby="fontaine-h" data-ground="wood">
+  <div class="say">
+    <p class="label" data-t="fontaine.label">The apiary High Forest works with</p>
+    <h2 id="fontaine-h">Miel Fontaine</h2>
+    <p class="lede" data-t="fontaine.lede">Jacques and Louise started it in 2007 <span lang="fr">«&nbsp;avec l’achat de deux ruches par curiosité&nbsp;»</span>: two hives, bought out of curiosity. Their farm is in Sainte-Cécile-de-Milton, in Montérégie.</p>
+  </div>
+  <div class="facts">
+    <dl>
+      <div><dt>2007</dt><dd data-t="fontaine.founded">Founded, with two hives</dd></div>
+      <div><dt data-t="fontaine.radiusNumber">30–40&nbsp;km</dt><dd data-t="fontaine.radius">round Sainte-Cécile-de-Milton: where several of its hives stand</dd></div>
+      <div><dt data-t="fontaine.roofWord">Each summer</dt><dd data-t="fontaine.roof">some of its colonies go up on the roof of the Caisse Desjardins de Granby</dd></div>
+      <div><dt data-t="fontaine.shopWord">All year</dt><dd data-t="fontaine.shop">its farm shop is open, with a tasting room and a window onto the work</dd></div>
+    </dl>
+    <address>587, 3e&nbsp;Rang Est, Sainte-Cécile-de-Milton, QC J0E&nbsp;2C0<br><a href="tel:+14503753388">450-375-3388</a> · <a href="https://mielfontaine.ca/" lang="fr" hreflang="fr">mielfontaine.ca</a></address>
+    <p data-t="fontaine.carries">Its shop also carries High Forest’s jars: it is on <a href="../#shops">the list of shops</a>.</p>
+    <p class="fine" data-t="fontaine.sources">As Miel Fontaine’s <a href="https://mielfontaine.ca/pages/a-propos" lang="fr" hreflang="fr">own page</a> and <a href="https://mielfontaine.ca/" lang="fr" hreflang="fr">home page</a>, a <a href="https://entrepreneuriathauteyamaska.ca/2023/09/06/miel-fontaine-entreprendre-en-haute-yamaska/" lang="fr" hreflang="fr">2023 profile</a> and its <a href="https://www.bonjourquebec.com/en-ca/listing/to-see-and-do/miel-fontaine/0qfd">Bonjour Québec listing</a> give them, read on 9&nbsp;December 2026.</p>
+  </div>
+</section>
+
+<section class="buy" aria-labelledby="buy-h">
+  <h2 class="label" id="buy-h" data-t="buy.title">The three blends, in the shop</h2>
+  <ul class="jump">
+    <li><a href="https://highforest.ca/sunshine-tea" style="--dot: var(--color-sunshine)" data-t="names.sunshine" data-t-href="url.sunshine">Sunshine</a></li>
+    <li><a href="https://highforest.ca/soothing-berry-fr" style="--dot: var(--color-berry)" data-t="names.berry" data-t-href="url.berry">Soothing Berry</a></li>
+    <li><a href="https://highforest.ca/grounding-rest-fr" style="--dot: var(--color-rest)" data-t="names.rest" data-t-href="url.rest">Grounding Rest</a></li>
+  </ul>
+</section>
+</main>
+
+<div class="end" data-ground="wood">
+  <svg class="drips" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V16H1403Q1391 16 1391 28V45A19 19 0 0 1 1353 45V28Q1353 16 1341 16H1295Q1283 16 1283 28V123A23 23 0 0 1 1237 123V28Q1237 16 1225 16H1173Q1161 16 1161 28V38A11 11 0 0 1 1139 38V28Q1139 16 1127 16H1033Q1021 16 1021 28V71A11 11 0 0 1 999 71V28Q999 16 987 16H953Q941 16 941 28V117A11 11 0 0 1 919 117V28Q919 16 907 16H842Q830 16 830 28V38A15 15 0 0 1 800 38V28Q800 16 788 16H663Q651 16 651 28V93A11 11 0 0 1 629 93V28Q629 16 617 16H595Q583 16 583 28V38A23 23 0 0 1 537 38V28Q537 16 525 16H447Q435 16 435 28V38A15 15 0 0 1 405 38V28Q405 16 393 16H303Q291 16 291 28V38A23 23 0 0 1 245 38V28Q245 16 233 16H213Q201 16 201 28V53A11 11 0 0 1 179 53V28Q179 16 167 16H93Q81 16 81 28V117A11 11 0 0 1 59 117V28Q59 16 47 16H0Z"/></svg>
+  <div class="crest" aria-hidden="true"></div>
+  <p class="giant" aria-hidden="true"><span><i>High</i></span><span><i>Forest</i></span></p>
+  <footer>
+    <nav class="ends" aria-label="More" data-t-aria-label="end.more"><a href="../" data-t="end.home" data-t-href="url.home">Home</a><a href="../recipes/" data-t="nav.recipes" data-t-href="url.recipes">Recipes</a><a href="../botanical-terpenes/" data-t="end.atlas">Terpene atlas</a><a href="https://highforest.ca/highforest-product-guide" data-t="end.guide">Product guide</a><a href="../#shops" data-t="end.findShop" data-t-href="url.shops">Find a shop</a><a href="../#write" data-t="end.contact" data-t-href="url.write">Contact</a><a href="fr.html" lang="fr" hreflang="fr" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">Français</a></nav>
+    <nav class="ends quiet" aria-label="Elsewhere" data-t-aria-label="end.elsewhere"><a href="https://www.instagram.com/highforestea/">Instagram</a><a href="https://www.facebook.com/highforestea">Facebook</a><a href="mailto:info@highforest.world">info@highforest.world</a><a href="https://highforest.ca/privacy-policy-highforest" data-t="end.privacy" data-t-href="url.privacy">Privacy</a><a href="https://highforest.ca/terms-of-service-highforest-terms-of-service" data-t="end.terms" data-t-href="url.terms">Terms</a></nav>
+    <p class="fine" data-t="end.fine">A food, not a supplement. Not for infants under 12 months.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="words">
+{
+  "say": {
+    "under": "This side of 50 °C",
+    "over": "Past 50 °C: never for this honey"
+  }
+}
+</script>
+<script type="module">
+// The line of heat, read where it is touched: a pointer run along it, a finger pressed and drawn sideways, or the arrow keys on its
+// handle give the temperature there in °C and °F, and the mark of the list it stands at; the nearest mark is lit in the list and its
+// leader on the line. The range input is the handle a keyboard and a screen reader use; the pointer is read from the line itself.
+const fig = document.querySelector('.scale'), ruler = fig.querySelector('.ruler'), probe = ruler.querySelector('.probe')
+const range = probe.querySelector('input'), [deg, say] = probe.querySelector('output').children, words = JSON.parse(document.getElementById('words').textContent).say
+const leads = [...fig.querySelectorAll('.leaders line')]
+const marks = [...fig.querySelectorAll('.marks li')].map((li, i) => ({ li, lead: leads[i], from: +li.dataset.from, to: +li.dataset.to, name: li.querySelector('h3').textContent }))
+const off = (m, c) => c < m.from ? m.from - c : c > m.to ? c - m.to : 0
+const fahrenheit = c => Math.round(c * 9 / 5 + 32)
+const nb = ' '
+
+function show(c) {
+  const at = marks.find(m => !off(m, c)), near = at || marks.reduce((a, m) => off(m, c) < off(a, c) ? m : a)
+  const name = at ? at.name : c < 50 ? words.under : words.over
+  fig.style.setProperty('--at', c)
+  deg.firstChild.nodeValue = `${c}${nb}°C `
+  deg.lastChild.textContent = `${fahrenheit(c)}${nb}°F`
+  say.textContent = name
+  range.setAttribute('aria-valuetext', `${c}${nb}°C, ${fahrenheit(c)}${nb}°F: ${name}`)
+  for (const m of marks) { m.li.classList.toggle('on', m === near); m.lead?.classList.toggle('on', m === near) }
+}
+
+function read(e) {
+  const r = ruler.querySelector('.track').getBoundingClientRect()
+  const c = Math.round(Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) * 100)
+  if (c !== +range.value) range.value = c
+  show(c)
+}
+
+probe.hidden = false
+fig.querySelector('.hint').hidden = false
+ruler.classList.add('live')
+range.addEventListener('input', () => show(+range.value))
+ruler.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || ruler.classList.contains('held')) read(e) })
+ruler.addEventListener('pointerdown', e => {      // the press keeps the handle in focus for the arrow keys after it, and selects no text
+  e.preventDefault(); ruler.classList.add('held'); ruler.setPointerCapture(e.pointerId); range.focus({ preventScroll: true }); read(e)
+})
+for (const end of ['pointerup', 'pointercancel']) ruler.addEventListener(end, () => ruler.classList.remove('held'))
+show(+range.value)
+</script>
+</body>
+</html>

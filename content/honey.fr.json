@@ -1,0 +1,164 @@
+{
+  "page": {
+    "lang": "fr",
+    "title": "Le miel – miel aromatique du Québec High Forest",
+    "description": "Les trois miels du Québec non pasteurisés de High Forest, ce que veulent dire brut, non pasteurisé et pasteurisé pour le miel vendu au Canada, et la chaleur que le miel ne dépasse jamais&nbsp;: 50&nbsp;°C."
+  },
+  "url": {
+    "home": "../fr.html",
+    "blends": "../fr.html#blends",
+    "cup": "../fr.html#cup",
+    "recipes": "../recipes/fr.html",
+    "shops": "../fr.html#shops",
+    "other": "./",
+    "trio": "https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes",
+    "sunshine": "https://highforest.ca/rayon-de-soleil-miel-aromatique-bien-etre",
+    "berry": "https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre",
+    "rest": "https://highforest.ca/repos-enracine",
+    "write": "../fr.html#write",
+    "privacy": "https://highforest.ca/fr/politique-de-confidentialite",
+    "terms": "https://highforest.ca/fr/conditions-thes-au-miel"
+  },
+  "nav": {
+    "label": "Site",
+    "blends": "Mélanges",
+    "cup": "La tasse",
+    "recipes": "Recettes",
+    "shops": "Magasins",
+    "lang": {
+      "code": "en",
+      "label": "English"
+    },
+    "try": "Essayer les trois<span class=\"from\"> · 20&nbsp;$</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+  },
+  "top": {
+    "title": "Le miel",
+    "lede": "Trois miels du Québec, non pasteurisés, un dans chaque mélange. High Forest ne les chauffe jamais au-delà de 50&nbsp;°C pour faire les mélanges, et la tasse ne se prépare pas plus chaude."
+  },
+  "honeys": {
+    "title": "Les trois miels",
+    "flowers": "Fleurs",
+    "from": "Provenance",
+    "cup": "Dans la tasse",
+    "sunshine": {
+      "photo": "Un pot ouvert de Rayon de Soleil, son miel d’un ambre orangé clair",
+      "in": "Dans Rayon de Soleil · matin",
+      "name": "Fleurs sauvages d’été",
+      "flowers": "Surtout pissenlit, trèfle, framboisier et fleurs de pommier sauvage",
+      "from": "Québec, récolté l’été",
+      "cup": "Vif, frais"
+    },
+    "berry": {
+      "photo": "Un pot ouvert de Baie Apaisante, son miel pâle et crémeux",
+      "in": "Dans Baie Apaisante · après-midi",
+      "name": "Fleurs de bleuets sauvages",
+      "flowers": "Bleuet sauvage",
+      "from": "Saguenay–Lac-Saint-Jean, Québec",
+      "cup": "Doux, floral, fruité"
+    },
+    "rest": {
+      "photo": "Un pot ouvert de Repos Enraciné, son miel brun très foncé",
+      "in": "Dans Repos Enraciné · soir",
+      "name": "Sarrasin",
+      "flowers": "Sarrasin",
+      "from": "Québec",
+      "cup": "Foncé, corsé, malté"
+    }
+  },
+  "heat": {
+    "title": "Le miel et la chaleur",
+    "lede": "Où va le miel, de l’armoire à la tasse, et la chaleur qu’il ne connaît jamais.",
+    "probe": "Température",
+    "cupboard": {
+      "title": "L’armoire",
+      "text": "Là où le pot fermé se conserve. Le <a href=\"https://www.fao.org/4/w0076e/w0076e06.htm\" hreflang=\"en\">guide de la FAO sur le miel</a> situe l’entreposage «&nbsp;près de 20&nbsp;°C&nbsp;»&nbsp;; au-delà de 25&nbsp;°C, l’entreposage «&nbsp;entraîne une perte de qualité qui augmente avec le temps&nbsp;»."
+    },
+    "set": {
+      "title": "Un pot cristallisé",
+      "text": "Cristallisé, le miel reste du miel&nbsp;: <a href=\"https://inspection.canada.ca/fr/propos-lacia/lois-reglements/liste-lois-reglements/documents-incorpores-renvoi/normes-canadiennes-composition-aliments-0\">la norme canadienne</a> lui reconnaît une consistance «&nbsp;soit partiellement soit entièrement cristallisée&nbsp;». Déposez le pot fermé dans de l’eau à environ 40&nbsp;°C jusqu’à ce qu’il redevienne liquide."
+    },
+    "cup": {
+      "title": "La tasse",
+      "text": "Moitié eau froide, moitié eau bouillante, puis une cuillère à thé comble de miel, bien mélangée&nbsp;: chaud, sans être brûlant."
+    },
+    "limit": {
+      "title": "Jamais au-delà",
+      "text": "High Forest ne chauffe pas son miel au-delà de 50&nbsp;°C pour faire les mélanges, et la tasse ne se prépare pas plus chaude. «&nbsp;Toute application de chaleur a un effet négatif sur le miel, par la perte de substances aromatiques thermolabiles&nbsp;» (<a href=\"https://www.fao.org/4/w0076e/w0076e06.htm\" hreflang=\"en\">FAO</a>)."
+    },
+    "hot": {
+      "title": "La pasteurisation",
+      "text": "Les levures du miel «&nbsp;meurent après quelques minutes seulement&nbsp;» à cette chaleur (<a href=\"https://www.fao.org/4/w0076e/w0076e05.htm\" hreflang=\"en\">FAO</a>)&nbsp;: le miel pasteurisé ne fermente pas et cristallise plus tard. Le miel de High Forest ne va jamais jusque-là."
+    },
+    "boil": {
+      "title": "L’ébullition",
+      "text": "La moitié de l’eau de la tasse, mêlée à la moitié froide avant d’ajouter le miel. Jamais pour réchauffer un pot&nbsp;: l’eau «&nbsp;ne devrait certainement jamais bouillir&nbsp;» (<a href=\"https://www.fao.org/4/w0076e/w0076e06.htm\" hreflang=\"en\">FAO</a>)."
+    },
+    "hint": "Glissez le pointeur ou le doigt le long de la ligne, ou utilisez les flèches du clavier.",
+    "sources": "40 à 50&nbsp;°C, c’est la règle de High Forest. FAO&nbsp;: R.&nbsp;Krell, <a href=\"https://www.fao.org/4/w0076e/w0076e00.htm\" hreflang=\"en\"><i>Value-added products from beekeeping</i></a>, Agricultural Services Bulletin 124, 1996, sections 2.6.9 (pasteurisation), 2.6.10 (chauffage) et 2.7 (entreposage)&nbsp;; ses phrases sont traduites de l’anglais. La norme canadienne&nbsp;: <i>Normes canadiennes de composition des aliments</i>, 15.1.16, Le miel."
+  },
+  "words": {
+    "title": "Brut, non pasteurisé, pasteurisé",
+    "lede": "Ce que veut dire chaque mot pour le miel vendu au Canada, et lequel est celui de High Forest.",
+    "ours": "Le miel de High Forest",
+    "raw": {
+      "name": "Brut",
+      "means": "«&nbsp;Le miel peut être considéré comme étant “brut” lorsqu’il n’a fait l’objet d’aucun traitement ou transformation, comme le traitement thermique (sauf pour le réchauffement minimal utilisé aux fins d’extraction) ou le filtrage.&nbsp;»",
+      "source": "Agence canadienne d’inspection des aliments, <a href=\"https://inspection.canada.ca/fr/etiquetage-aliments/etiquetage/industrie/miel#s6c13\">exigences en matière d’étiquetage du miel</a>",
+      "ours": "Non revendiqué&nbsp;: brut exclut aussi le filtrage."
+    },
+    "unpasteurized": {
+      "name": "Non pasteurisé",
+      "means": "Tout simplement pas pasteurisé&nbsp;: les règles canadiennes d’étiquetage du miel ne donnent au mot aucune définition propre.",
+      "source": "Agence canadienne d’inspection des aliments, <a href=\"https://inspection.canada.ca/fr/etiquetage-aliments/etiquetage/industrie/miel\">exigences en matière d’étiquetage du miel</a>&nbsp;: le mot n’y figure pas",
+      "ours": "Oui&nbsp;: High Forest ne le chauffe jamais au-delà de 50&nbsp;°C."
+    },
+    "pasteurized": {
+      "name": "Pasteurisé",
+      "means": "Traité «&nbsp;par l’application réglée de chaleur jusqu’au point où il est exempt de levures viables, tolérantes au sucre&nbsp;».",
+      "source": "Le <a href=\"https://laws-lois.justice.gc.ca/fra/reglements/c.r.c.,_ch._287/20110930/P1TT3xt3.html\">Règlement sur le miel</a> du Canada, article 2, abrogé depuis",
+      "ours": "Non."
+    },
+    "infants": {
+      "title": "Pas de miel avant un an",
+      "text": "Brut, non pasteurisé ou pasteurisé&nbsp;: une seule règle. <a href=\"https://www.canada.ca/fr/sante-canada/services/salubrite-aliments-pour-populations-vulnerables/botulisme-infantile.html\">Santé Canada</a>&nbsp;: «&nbsp;Ne donnez aucune sorte de miel à un nourrisson (bébé âgé de moins d’un an).&nbsp;» Les spores qui causent le botulisme infantile sont «&nbsp;parfois présentes dans le miel pasteurisé et non pasteurisé&nbsp;»."
+    },
+    "also": "Enceinte&nbsp;: consultez votre professionnel de la santé au sujet du miel non pasteurisé. Allergique au miel, aux produits de la ruche ou à une plante indiquée sur l’étiquette&nbsp;: lisez d’abord les ingrédients."
+  },
+  "fontaine": {
+    "label": "Le rucher avec lequel travaille High Forest",
+    "lede": "Jacques et Louise ont commencé en 2007, <span lang=\"fr\">«&nbsp;avec l’achat de deux ruches par curiosité&nbsp;»</span>. Leur ferme est à Sainte-Cécile-de-Milton, en Montérégie.",
+    "founded": "Fondée, avec deux ruches",
+    "radiusNumber": "30–40&nbsp;km",
+    "radius": "autour de Sainte-Cécile-de-Milton&nbsp;: là où se trouvent plusieurs de ses ruches",
+    "roofWord": "Chaque été",
+    "roof": "certaines de ses colonies s’installent sur le toit de la Caisse Desjardins de Granby",
+    "shopWord": "À l’année",
+    "shop": "sa boutique à la ferme est ouverte, avec une salle de dégustation et une fenêtre sur le travail",
+    "carries": "Sa boutique vend aussi les pots de High Forest&nbsp;: elle figure dans <a href=\"../fr.html#shops\">la liste des magasins</a>.",
+    "sources": "Selon la <a href=\"https://mielfontaine.ca/pages/a-propos\">page À propos</a> et la <a href=\"https://mielfontaine.ca/\">page d’accueil</a> de Miel Fontaine, un <a href=\"https://entrepreneuriathauteyamaska.ca/2023/09/06/miel-fontaine-entreprendre-en-haute-yamaska/\">portrait de 2023</a> et sa <a href=\"https://www.bonjourquebec.com/fr-ca/repertoire/quoi-faire/miel-fontaine/0qfd\">fiche Bonjour Québec</a>, lus le 9&nbsp;décembre 2026."
+  },
+  "buy": {
+    "title": "Les trois mélanges, dans la boutique"
+  },
+  "names": {
+    "sunshine": "Rayon de Soleil",
+    "berry": "Baie Apaisante",
+    "rest": "Repos Enraciné"
+  },
+  "end": {
+    "more": "Plus",
+    "home": "Accueil",
+    "atlas": "Atlas des terpènes",
+    "guide": "Guide des produits",
+    "findShop": "Trouver un magasin",
+    "contact": "Contact",
+    "elsewhere": "Ailleurs",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "fine": "Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois."
+  },
+  "say": {
+    "under": "En deçà de 50&nbsp;°C",
+    "over": "Au-delà de 50&nbsp;°C&nbsp;: jamais pour ce miel"
+  }
+}

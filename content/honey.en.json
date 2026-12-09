@@ -1,0 +1,164 @@
+{
+  "page": {
+    "lang": "en",
+    "title": "The honey – High Forest aromatic Quebec honey",
+    "description": "High Forest’s three unpasteurized Quebec honeys, what raw, unpasteurized and pasteurized mean for honey sold in Canada, and the heat the honey never goes past: 50 °C."
+  },
+  "url": {
+    "home": "../",
+    "blends": "../#blends",
+    "cup": "../#cup",
+    "recipes": "../recipes/",
+    "shops": "../#shops",
+    "other": "fr.html",
+    "trio": "https://highforest.ca/bundle-of-3-fr",
+    "sunshine": "https://highforest.ca/sunshine-tea",
+    "berry": "https://highforest.ca/soothing-berry-fr",
+    "rest": "https://highforest.ca/grounding-rest-fr",
+    "write": "../#write",
+    "privacy": "https://highforest.ca/privacy-policy-highforest",
+    "terms": "https://highforest.ca/terms-of-service-highforest-terms-of-service"
+  },
+  "nav": {
+    "label": "Site",
+    "blends": "Blends",
+    "cup": "The cup",
+    "recipes": "Recipes",
+    "shops": "Shops",
+    "lang": {
+      "code": "fr",
+      "label": "Français"
+    },
+    "try": "Try all three<span class=\"from\"> · CA$20</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+  },
+  "top": {
+    "title": "The honey",
+    "lede": "Three Quebec honeys, unpasteurized, one in each blend. High Forest never heats them past 50&nbsp;°C to make the blends, and the cup is made no hotter."
+  },
+  "honeys": {
+    "title": "The three honeys",
+    "sunshine": {
+      "photo": "An open jar of Sunshine, its honey a clear orange amber",
+      "in": "In Sunshine · morning",
+      "name": "Summer wildflower",
+      "flowers": "Mostly dandelion, clover, raspberry and wild apple blossom",
+      "from": "Quebec, harvested in summer",
+      "cup": "Bright, fresh"
+    },
+    "flowers": "Flowers",
+    "from": "From",
+    "cup": "In the cup",
+    "berry": {
+      "photo": "An open jar of Soothing Berry, its honey pale and creamy",
+      "in": "In Soothing Berry · afternoon",
+      "name": "Wild blueberry blossom",
+      "flowers": "Wild blueberry",
+      "from": "Saguenay–Lac-Saint-Jean, Quebec",
+      "cup": "Soft, floral, fruity"
+    },
+    "rest": {
+      "photo": "An open jar of Grounding Rest, its honey very dark brown",
+      "in": "In Grounding Rest · evening",
+      "name": "Buckwheat",
+      "flowers": "Buckwheat",
+      "from": "Quebec",
+      "cup": "Dark, robust, malty"
+    }
+  },
+  "heat": {
+    "title": "Honey and heat",
+    "lede": "Where the honey goes between the cupboard and the cup, and the heat it never meets.",
+    "probe": "Temperature",
+    "cupboard": {
+      "title": "The cupboard",
+      "text": "Where the closed jar keeps. <a href=\"https://www.fao.org/4/w0076e/w0076e06.htm\">FAO’s guide to honey</a> puts storage “near 20&nbsp;°C”; above 25&nbsp;°C, storage “causes increasing quality loss with time”."
+    },
+    "set": {
+      "title": "A jar that has set",
+      "text": "Set honey is still honey: <a href=\"https://inspection.canada.ca/en/about-cfia/acts-and-regulations/list-acts-and-regulations/documents-incorporated-reference/canadian-food-compositional-standards-0\">Canada’s standard</a> allows it “partly or wholly crystallized”. Stand the closed jar in water at about 40&nbsp;°C until it runs again."
+    },
+    "cup": {
+      "title": "The cup",
+      "text": "Half cold water, half boiling, then a heaping teaspoon of honey stirred in: warm, not hot."
+    },
+    "limit": {
+      "title": "Never past",
+      "text": "High Forest does not heat its honey past 50&nbsp;°C to make the blends, and the cup is made no hotter. “Any application of heat has a negative effect on honey through the loss of thermolabile, aromatic substances” (<a href=\"https://www.fao.org/4/w0076e/w0076e06.htm\">FAO</a>)."
+    },
+    "hot": {
+      "title": "Pasteurizing",
+      "text": "Honey’s yeasts “die after only a few minutes” here (<a href=\"https://www.fao.org/4/w0076e/w0076e05.htm\">FAO</a>): pasteurized honey keeps from fermenting and sets later. High Forest’s honey never comes this far."
+    },
+    "boil": {
+      "title": "Boiling",
+      "text": "Half the cup’s water, mixed with the cold half before the honey goes in. Never to warm a jar: the water “should certainly never be boiling” (<a href=\"https://www.fao.org/4/w0076e/w0076e06.htm\">FAO</a>)."
+    },
+    "hint": "Run the pointer or a finger along the line, or use the arrow keys.",
+    "sources": "40 to 50&nbsp;°C is High Forest’s own rule. FAO: R.&nbsp;Krell, <a href=\"https://www.fao.org/4/w0076e/w0076e00.htm\"><i>Value-added products from beekeeping</i></a>, Agricultural Services Bulletin 124, 1996, sections 2.6.9 (pasteurizing), 2.6.10 (heating) and 2.7 (storage). Canada’s standard: <i>Canadian Food Compositional Standards</i>, 15.1.16, Honey."
+  },
+  "words": {
+    "title": "Raw, unpasteurized, pasteurized",
+    "lede": "What each word means for honey sold in Canada, and which one is High Forest’s.",
+    "raw": {
+      "name": "Raw",
+      "means": "“Honey can be considered as ‘raw’ when it has not undergone any treatment or process such as heat treatment (other than minimal heating used for the purpose of extraction) or filtering.”",
+      "source": "Canadian Food Inspection Agency, <a href=\"https://inspection.canada.ca/en/food-labels/labelling/industry/honey#s6c13\">labelling requirements for honey</a>",
+      "ours": "Not claimed: raw also rules out filtering."
+    },
+    "ours": "High Forest’s honey",
+    "unpasteurized": {
+      "name": "Unpasteurized",
+      "means": "Simply not pasteurized: Canada’s labelling rules for honey give the word no definition of its own.",
+      "source": "Canadian Food Inspection Agency, <a href=\"https://inspection.canada.ca/en/food-labels/labelling/industry/honey\">labelling requirements for honey</a>: the word does not appear",
+      "ours": "Yes: High Forest never heats it past 50&nbsp;°C."
+    },
+    "pasteurized": {
+      "name": "Pasteurized",
+      "means": "Treated “by the controlled application of heat so that the honey is free of viable sugar-tolerant yeasts”.",
+      "source": "Canada’s <a href=\"https://laws-lois.justice.gc.ca/eng/regulations/c.r.c.,_c._287/20110930/P1TT3xt3.html\">Honey Regulations</a>, section 2, since repealed",
+      "ours": "No."
+    },
+    "infants": {
+      "title": "No honey before one year old",
+      "text": "Raw, unpasteurized or pasteurized: one rule. <a href=\"https://www.canada.ca/en/health-canada/services/food-safety-vulnerable-populations/infant-botulism.html\">Health Canada</a>: “Do not give any type of honey to infants (babies who are less than one year old).” The spores that cause infant botulism are “sometimes found in both pasteurized and unpasteurized honey”."
+    },
+    "also": "Pregnant: ask your healthcare provider about unpasteurized honey. Allergic to honey, bee products or a botanical on the label: read the ingredients first."
+  },
+  "fontaine": {
+    "label": "The apiary High Forest works with",
+    "lede": "Jacques and Louise started it in 2007 <span lang=\"fr\">«&nbsp;avec l’achat de deux ruches par curiosité&nbsp;»</span>: two hives, bought out of curiosity. Their farm is in Sainte-Cécile-de-Milton, in Montérégie.",
+    "founded": "Founded, with two hives",
+    "radiusNumber": "30–40&nbsp;km",
+    "radius": "round Sainte-Cécile-de-Milton: where several of its hives stand",
+    "roofWord": "Each summer",
+    "roof": "some of its colonies go up on the roof of the Caisse Desjardins de Granby",
+    "shopWord": "All year",
+    "shop": "its farm shop is open, with a tasting room and a window onto the work",
+    "carries": "Its shop also carries High Forest’s jars: it is on <a href=\"../#shops\">the list of shops</a>.",
+    "sources": "As Miel Fontaine’s <a href=\"https://mielfontaine.ca/pages/a-propos\" lang=\"fr\" hreflang=\"fr\">own page</a> and <a href=\"https://mielfontaine.ca/\" lang=\"fr\" hreflang=\"fr\">home page</a>, a <a href=\"https://entrepreneuriathauteyamaska.ca/2023/09/06/miel-fontaine-entreprendre-en-haute-yamaska/\" lang=\"fr\" hreflang=\"fr\">2023 profile</a> and its <a href=\"https://www.bonjourquebec.com/en-ca/listing/to-see-and-do/miel-fontaine/0qfd\">Bonjour Québec listing</a> give them, read on 9&nbsp;December 2026."
+  },
+  "buy": {
+    "title": "The three blends, in the shop"
+  },
+  "names": {
+    "sunshine": "Sunshine",
+    "berry": "Soothing Berry",
+    "rest": "Grounding Rest"
+  },
+  "end": {
+    "more": "More",
+    "home": "Home",
+    "atlas": "Terpene atlas",
+    "guide": "Product guide",
+    "findShop": "Find a shop",
+    "contact": "Contact",
+    "elsewhere": "Elsewhere",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "fine": "A food, not a supplement. Not for infants under 12 months."
+  },
+  "say": {
+    "under": "This side of 50&nbsp;°C",
+    "over": "Past 50&nbsp;°C: never for this honey"
+  }
+}
