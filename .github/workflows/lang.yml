@@ -31,6 +31,7 @@ jobs:
             done
             base="--base $was"
           fi
+          python3 tools/lang.test.py               # what the count may write, held before it writes: a fault here once reached the page
           python3 tools/lang.py push $base
           python3 tools/lang.py count              # the shops counted from their list, written where the text names the count
           python3 tools/lang.py pull

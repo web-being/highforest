@@ -373,7 +373,8 @@ def french(page, wrong):
 
 # ─── what a page counts from itself ───
 
-COUNTED = re.compile(r'(:text="(\w+)"[^<>]*>)[^<]*')      # within one tag: the page's script names the attribute too, in a comment
+COUNTED = re.compile(r'(<[a-zA-Z][^<>]*\s:text="(\w+)"[^<>]*>)[^<]*')      # the attribute in an element's own start tag, and the text that follows it
+CODE = re.compile(r'(<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>)')      # a page's scripts and styles are not its text: they name the attribute too, and are left as they are
 
 
 def counts(src):
@@ -383,7 +384,8 @@ def counts(src):
 
 def counted(text, n):
     """`text` with each number it names (`<b :text="shops">14</b>`) as `n` has it; a name `n` has nothing for is left as it stands"""
-    return COUNTED.sub(lambda m: m.group(1) + str(n[m.group(2)]) if n.get(m.group(2)) else m.group(0), text)
+    put = lambda part: COUNTED.sub(lambda m: m.group(1) + str(n[m.group(2)]) if n.get(m.group(2)) else m.group(0), part)
+    return ''.join(part if i % 2 else put(part) for i, part in enumerate(CODE.split(text)))      # (the count once ran from a comment in the page's script to the next ">" in it and wrote the number over the code between: the page lost its stage)
 
 
 def count():

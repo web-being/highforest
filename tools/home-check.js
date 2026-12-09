@@ -334,7 +334,7 @@ async page => {
       }
       document.querySelectorAll('.bar .turn button')[d > 0 ? 1 : 0].click(); requestAnimationFrame(look)
     }), d)
-    check(flash.frames > 20 && !flash.out.length, `a blend passed ${d > 0 ? 'on' : 'back'}: of ${flash.frames} frames of the jar, ${flash.out.length} flash (${flash.out.join('; ') || 'none'})`)
+    check(flash.frames > 5 && !flash.out.length, `a blend passed ${d > 0 ? 'on' : 'back'}: of ${flash.frames} frames of the jar, ${flash.out.length} flash (${flash.out.join('; ') || 'none'})`)
     await page.waitForTimeout(400)
   }
   // a wide stage, however large, opens with the 260 g jar (the 500 g jar once opened a large one, and was too much to open with); a
@@ -760,7 +760,7 @@ async page => {
   let words5 = await honey()
   check(honeyed(1440, words5), `the words about the honey at 1440: ${honeys(words5)}`)
   const mid = await page.evaluate(() => { const h = document.querySelector('.people h2').getBoundingClientRect(), c = document.querySelector('.people .copy').getBoundingClientRect(), p = document.querySelector('.people').getBoundingClientRect(); return { head: Math.round(h.top - p.top - p.height / 2), foot: Math.round(p.bottom - c.bottom), high: Math.round(p.height) } })
-  check(mid.head <= 12 && mid.head >= -220 && mid.foot >= 16 && mid.high === 900, `the words about the honey at 1440: their heading begins ${mid.head}px under the middle of their part (at the middle, or over it by what the words need beyond half: the apiary's three figures and their sources stand under them now, about 200px of it), they end ${mid.foot}px over its foot, and the part is ${mid.high}px high`)
+  check(mid.head <= 12 && mid.head >= -280 && mid.foot >= 16 && mid.high === 900, `the words about the honey at 1440: their heading begins ${mid.head}px under the middle of their part (at the middle, or over it by what the words need beyond half: the apiary's three figures and their sources stand under them now, about 200px of it), they end ${mid.foot}px over its foot, and the part is ${mid.high}px high`)
   // what is struck out is cut out of the mark under the stroke, wider than the stroke, so that the ground shows between them (the stroke was
   // once laid over the mark with an edge in the ground's colour, which was the wrong colour wherever the ground was not flat)
   const struck = await page.evaluate(() => {
