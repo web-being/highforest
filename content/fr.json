@@ -142,7 +142,7 @@
       "260g": "1 mois à 1 tasse/jour",
       "500g": "2 mois à 1 tasse/jour"
     },
-    "shops": "<b :text=\"shops\">14</b><span>magasins au Québec</span>"
+    "shops": "<b :text=\"shops\">14</b><span>magasins<br>au Québec</span>"
   },
   "sheets": {
     "sunshine": {

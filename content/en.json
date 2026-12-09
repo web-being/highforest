@@ -65,7 +65,7 @@
     },
     "size": "Jar size",
     "proof": "<b>5.0</b><span><span class=\"stars\" aria-hidden=\"true\">★★★★★</span> 15 Google reviews</span>",
-    "shops": "<b :text=\"shops\">14</b><span>Quebec shops</span>",
+    "shops": "<b :text=\"shops\">14</b><span>Quebec<br>shops</span>",
     "seal": {
       "eight": {
         "ring": "Eight terpenes · see which they are ·",

@@ -100,7 +100,7 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .proof { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
 .proof a { display: flex; align-items: center; gap: 0.6rem; min-height: var(--tap); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
 .proof b { font: 700 2.5rem/0.85 var(--font-display); letter-spacing: 0.01em; }
-.proof a > span { display: grid; max-width: 7.5em; }      /* what the figure counts, on two lines beside it */
+.proof a > span { display: grid; white-space: nowrap; }      /* what the figure counts, on two lines beside it and no more */
 .proof .stars { letter-spacing: 0.08em; }
 .proof a:hover > span { text-decoration: underline; text-underline-offset: 0.25em; }
 .three .proof { justify-content: center; }
@@ -215,9 +215,12 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 /* the jar can be taken hold of and turned; a finger that goes up or down scrolls the page as ever */
 .live .grab { display: block; position: absolute; z-index: 2; cursor: grab; touch-action: pan-y; }
 .live .held .grab { cursor: grabbing; }
-.live .slide .copy { position: absolute; z-index: 3; left: var(--gutter); top: calc(var(--top) + 2.25rem); bottom: 6.5rem; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; width: min(24rem, 28vw); pointer-events: none; }      /* from under the page's first line to over the bar at the stage's foot: the words begin at the top, and the two figures (the reviews, the shops) stand at the foot */
+.live .slide .copy { position: absolute; z-index: 3; left: var(--gutter); top: 7rem; bottom: 6.5rem; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; width: min(24rem, 28vw); pointer-events: none; }      /* from under the bar to over the keys at the stage's foot: the words stand at the stage's middle height, the page's first line over them, and the two figures (the reviews, the shops) at the foot */
+.live .slide .copy::before, .live .slide .copy::after { content: ""; flex: 1 1 0; }      /* the room over the words and the room under them: what the first line, the figures and the stage's foot take is the top's to make up, so the middle of the words with their first line is the stage's */
+.live .slide .copy::before { flex-basis: 5.5rem; }
+.live .slide .copy::after { order: 1; }
+.live .slide .proof { order: 2; }
 .live .slide .copy > * { pointer-events: auto; }      /* the room between the words and the figures is the stage's own: a hand there turns the jar or passes the slide */
-.live .slide .proof { margin-top: auto; }
 .live .copy.tight .chips, .live .copy.bare .proof { display: none; }      /* a stage too low for all of it (the script measures): the notes go first, then the figures; the words are never set over them */
 .live .spec { position: absolute; z-index: 3; right: var(--gutter); top: var(--top); display: grid; grid-auto-flow: row; justify-items: end; width: min(13rem, 17vw); pointer-events: auto; }
 /* a slide's words go with the slide: the honey's edge that takes a blend's ground takes its words, and leaves the next blend's behind it.
@@ -253,6 +256,7 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
   .live .spot { left: 9%; top: 10svh; width: 82%; height: 33svh; }
   .live .blends h1, .live .slide .copy { width: auto; right: var(--gutter); }
   .live .slide .copy { top: calc(var(--top) + 1.75rem); bottom: auto; min-height: 0; gap: var(--space-3); }
+  .live .slide .copy::before, .live .slide .copy::after { content: none; }
   .live .slide .copy h2 { font-size: clamp(1.75rem, 8vw, 3.5rem); }
   .live .lede { font-size: var(--text-s); }
   .live .chips, .live .spec, .live .slide .proof, .live .bar .pick { display: none; }
@@ -806,7 +810,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
         <p class="lede" data-t="blends.sunshine.lede"><b>Rayon de Soleil.</b> Écorce d’agrumes, romarin et pin sur un miel d’été léger de trèfle, de pissenlit et de fleurs de pommier.</p>
         <ul class="chips"><li data-t-text="blends.sunshine.plants.citrus"><img src="assets/plants/s/lemon-peel.webp" width="538" height="640" alt="">Écorce d’agrumes</li><li data-t-text="blends.sunshine.plants.rosemary"><img src="assets/plants/s/rosemary-sprig.webp" width="427" height="640" alt="">Romarin</li><li data-t-text="blends.sunshine.plants.pine"><img src="assets/plants/s/pine-cone.webp" width="568" height="640" alt="">Pin</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/rayon-de-soleil-miel-aromatique-bien-etre" data-t="blends.sunshine.shop" data-t-href="url.sunshine">Acheter Rayon de Soleil <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span data-t="blends.price.130g">15&nbsp;$</span></span> <span class="pick" role="group" aria-label="Format du pot" data-t-aria-label="blends.size"><button type="button" aria-pressed="false" data-kind="50" data-price="20&nbsp;$ le trio" data-cups="6" data-shop="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes" data-t-data-price="blends.price.50g" data-t-data-shop="url.trio">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-t-data-price="blends.price.130g" data-price="15&nbsp;$" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-t-data-price="blends.price.260g" data-price="22&nbsp;$" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-t-data-price="blends.price.500g" data-price="35&nbsp;$" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-sunshine" data-t="blends.sunshine.terpenes">8 terpènes</button></p>
-        <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins au Québec</span></a></p>
+        <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins<br>au Québec</span></a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-sunshine"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288" data-t="blends.seal.eight.ring">Huit terpènes · découvrez lesquels ·</textPath></text></svg><b aria-hidden="true">8</b><span class="vh" data-t="blends.seal.eight.label">Huit terpènes&nbsp;: découvrez lesquels</span></button>
@@ -828,7 +832,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
         <p class="lede" data-t="blends.berry.lede"><b>Baie Apaisante.</b> Rose, géranium et verveine sur un miel de fleurs de bleuets sauvages du Saguenay.</p>
         <ul class="chips"><li data-t-text="blends.berry.plants.rose"><img src="assets/plants/s/rosebud.webp" width="577" height="640" alt="">Rose</li><li data-t-text="blends.berry.plants.geranium"><img src="assets/plants/s/geranium.webp" width="613" height="640" alt="">Géranium</li><li data-t-text="blends.berry.plants.verbena"><img src="assets/plants/s/verbena.webp" width="456" height="640" alt="">Verveine</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre" data-t="blends.berry.shop" data-t-href="url.berry">Acheter Baie Apaisante <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span data-t="blends.price.130g">15&nbsp;$</span></span> <span class="pick" role="group" aria-label="Format du pot" data-t-aria-label="blends.size"><button type="button" aria-pressed="false" data-kind="50" data-price="20&nbsp;$ le trio" data-cups="6" data-shop="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes" data-t-data-price="blends.price.50g" data-t-data-shop="url.trio">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-t-data-price="blends.price.130g" data-price="15&nbsp;$" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-t-data-price="blends.price.260g" data-price="22&nbsp;$" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-t-data-price="blends.price.500g" data-price="35&nbsp;$" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-berry" data-t="blends.berry.terpenes">7 terpènes</button></p>
-        <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins au Québec</span></a></p>
+        <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins<br>au Québec</span></a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-berry"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288" data-t="blends.seal.seven.ring">Sept terpènes · découvrez lesquels ·</textPath></text></svg><b aria-hidden="true">7</b><span class="vh" data-t="blends.seal.seven.label">Sept terpènes&nbsp;: découvrez lesquels</span></button>
@@ -850,7 +854,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
         <p class="lede" data-t="blends.rest.lede"><b>Repos Enraciné.</b> Sapin baumier, houblon et lavande sur un miel de sarrasin foncé.</p>
         <ul class="chips"><li data-t-text="blends.rest.plants.fir"><img src="assets/plants/s/beta-pinene.webp" width="624" height="640" alt="">Sapin baumier</li><li data-t-text="blends.rest.plants.hops"><img src="assets/plants/s/hop-pair.webp" width="613" height="640" alt="">Houblon</li><li data-t-text="blends.rest.plants.lavender"><img src="assets/plants/s/lavender-spike.webp" width="333" height="640" alt="">Lavande</li></ul>
         <p class="act"><a class="btn" href="https://highforest.ca/repos-enracine" data-t="blends.rest.shop" data-t-href="url.rest">Acheter Repos Enraciné <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a> <span data-sold><span class="wt">130&nbsp;g, </span><span data-t="blends.price.130g">15&nbsp;$</span></span> <span class="pick" role="group" aria-label="Format du pot" data-t-aria-label="blends.size"><button type="button" aria-pressed="false" data-kind="50" data-price="20&nbsp;$ le trio" data-cups="6" data-shop="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes" data-t-data-price="blends.price.50g" data-t-data-shop="url.trio">50&nbsp;g</button><button type="button" aria-pressed="true" data-kind="130" data-t-data-price="blends.price.130g" data-price="15&nbsp;$" data-cups="15">130&nbsp;g</button><button type="button" aria-pressed="false" data-kind="260" data-t-data-price="blends.price.260g" data-price="22&nbsp;$" data-cups="30">260&nbsp;g</button><button type="button" aria-pressed="false" data-kind="500" data-t-data-price="blends.price.500g" data-price="35&nbsp;$" data-cups="60">500&nbsp;g</button></span> <button class="more holds" type="button" popovertarget="in-rest" data-t="blends.rest.terpenes">7 terpènes</button></p>
-        <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins au Québec</span></a></p>
+        <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins<br>au Québec</span></a></p>
       </div>
       <div class="spec">
         <button class="seal" type="button" popovertarget="in-rest"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="59.5"/><text><textPath href="#ring" textLength="288" data-t="blends.seal.seven.ring">Sept terpènes · découvrez lesquels ·</textPath></text></svg><b aria-hidden="true">7</b><span class="vh" data-t="blends.seal.seven.label">Sept terpènes&nbsp;: découvrez lesquels</span></button>
@@ -1266,7 +1270,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <div data-kind="260"><dt>3 × 260&nbsp;g</dt><dd data-t="trio.note.260g">11&nbsp;$ de moins que trois pots à l’unité</dd><dd data-t="trio.price.260g">55&nbsp;$</dd></div>
     </dl>
   </div>
-  <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins au Québec</span></a></p>
+  <p class="proof"><a href="#voices" data-t="blends.proof"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 avis Google</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>magasins<br>au Québec</span></a></p>
   <p class="act"><a class="btn" href="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes" data-t="trio.get" data-t-href="url.trio">Prendre les trois <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
   <p class="fine" data-t="trio.fine">Livraison au Canada&nbsp;: gratuite pour les commandes de 100&nbsp;$ et plus&nbsp;; en deçà, ses frais sont indiqués au moment du paiement. Les pots non ouverts peuvent être retournés dans les 30 jours.</p>
 </section>
@@ -1577,7 +1581,7 @@ const live = async () => {
   // jar (the plants in front of it and the words), each where it is, for the honey's edge and the wood's circle to cut it by
   // a stage too low for all of a blend's words lets go of its notes, and if that is not enough of the two figures at its foot
   const trim = c => { const proof = $('.proof', c), over = () => proof.offsetParent && proof.getBoundingClientRect().bottom > c.getBoundingClientRect().bottom + 1; c.classList.remove('tight', 'bare'); for (const k of ['tight', 'bare']) if (over()) c.classList.add(k) }
-  const footing = s => { trim($('.copy', s.el)); s.lead = $('.copy', s.el).offsetTop - 10; s.fore = [s.front, ...$$('.copy, .spec', s.el)].map(el => ({ el, x: el.offsetLeft, y: el.offsetTop })) }
+  const footing = s => { const c = $('.copy', s.el); trim(c); s.lead = c.offsetTop + $('h2', c).offsetTop - 10; s.fore = [s.front, ...$$('.copy, .spec', s.el)].map(el => ({ el, x: el.offsetLeft, y: el.offsetTop })) }
   const measure = () => {
     W = stage.clientWidth; H = stage.clientHeight
     paint?.size(W, H, min(devicePixelRatio, 2))
@@ -1746,7 +1750,7 @@ const live = async () => {
     if (!held) { spin += pace * dt; pace *= exp(-dt * 3) }
     if (abs(P - round(P)) > .01 || abs(p - round(p)) > .01) { spin += (round(spin / TURN) * TURN - spin) * ease; nod -= nod * ease; pace = 0 }
     look = look.map((v, i) => v + (want[i] - v) * ease)
-    const s = smooth(part(w, .08, .92)), up = sin(PI * s), turn = -(s + q) * TURN + (1 - up) * sin(t * .5) * .09 + spin + look[0] * .6        // from the face it shows at rest; on its way to the ring it turns once more
+    const s = smooth(part(w, .08, .92)), up = sin(PI * s), turn = -(k + s + q) * TURN + (1 - up) * sin(t * .5) * .09 + spin + look[0] * .6        // from the face it shows at rest, a turn to each blend passed; on its way to the ring it turns once more. (Counted from the first blend: counted from the blend it had left, the angle sprang back a whole turn the moment a pass ended, the picture taken then was told the jar had swept through it, and its label was smeared round for that one frame)
     const pose = g => { const at = stand(P, g), z = SIZE[g]; return { kind: g, x: at.x, y: at.y + look[1] * at.h * .04, h: at.h * (1 + .04 * up), turn: z.face + turn, tip: real ? clamp(at.tip + LIFT * up + nod + look[1] * .16, LOW, max(z.top, at.tip)) : at.tip + clamp(LIFT * up + nod + look[1] * .16, -LEAN, LEAN), eye: at.tip, roll: at.roll, swept: (turn - was) * .6, shadow: 1 - q } }
     const blend = s < .58 ? [{ id: IDS[k] }, { id: IDS[k + 1], a: part(s, .42, .58), shadow: 0 }] : [{ id: IDS[k + 1] }]
     // a jar that changes size: the one goes as the other comes, each where it stands
@@ -1775,7 +1779,7 @@ const live = async () => {
     for (const el of makes) el.textContent = spell(T.blends.makes, { n: b.dataset.cups })
     for (const el of lasts) { const t = T.blends.lasts[g + 'g']; el.hidden = !t; if (t) el.textContent = t }
     for (const [a, own] of shops) a.href = b.dataset.shop ?? own
-    for (const c of $$('.slide .copy')) trim(c)                           // a price that runs to another line may take the room the notes had
+    slides.forEach(footing); kicker.style.top = `${slides[clamp(shown, 0, last)].lead}px`                           // a price that runs to another line moves the words about their middle, and may take the room the notes had
   }
   tell(kind)
   // the other sizes' pictures are fetched and read as a hand comes to the size keys (a pointer over them, a finger down, the Tab key):

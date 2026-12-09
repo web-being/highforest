@@ -300,18 +300,39 @@ async page => {
   check(await open() === 'in-sunshine', `a tip open and the page moved 5px: the tips open are "${await open()}"`)
   await flick()
   check(await open() === '' && (await at()).y === 900, `a scroll with a tip open: the tips open are "${await open()}", the page rests at ${(await at()).y} (in the wood, at 900)`)
-  // The blend's words begin under the page's first line, near the top of a wide stage (21 % of its height down, and the first line's
-  // room), and the two figures, the reviews' score and the shops, stand at the stage's foot over the bar. (The words stood at mid-height
-  // for a while, to leave the jar's name behind them in sight, and were asked back up.) A stage too low for all of it lets go of the
-  // blend's notes first and of the figures after: the words are never set over the figures or the bar.
+  // The blend's words, with the page's first line over them, stand at the middle height of a wide stage, and the two figures, the
+  // reviews' score and the shops, at its foot over the keys. (The words began at mid-height once, and at the top before and after that;
+  // they were asked to the middle.) A stage too low for all of it lets go of the blend's notes first and of the figures after: the
+  // words are never set over the figures or the keys, nor the first line under the bar.
   for (const [w, h] of [[1440, 900], [1100, 700]]) {
     await fresh(w, h)
     for (const n of [0, 1, 2]) {
       if (n) { await page.locator('.bar .turn button').last().click(); await shifted() }
-      const up = await page.evaluate(n => { const c = document.querySelectorAll('.slide .copy')[n], r = e => e.getBoundingClientRect(), h2 = r(c.querySelector('h2')), h1 = r(document.querySelector('.blends h1')), bar = r(document.querySelector('.bar')), proof = c.querySelector('.proof'), shown = !!proof.offsetParent, act = r(c.querySelector('.act'))
-        return { head: Math.round(h2.top - (innerHeight * .21 + 36)), first: Math.round(h2.top - h1.bottom), shown, room: shown ? Math.round(r(proof).top - act.bottom) : 99, foot: Math.round(bar.top - (shown ? r(proof) : act).bottom), notes: !!c.querySelector('.chips').offsetParent } }, n)
-      check(Math.abs(up.head) <= 6 && up.first >= 4 && up.first <= 40 && up.room >= 12 && up.foot >= 8 && (up.shown ? up.foot <= 60 : !up.notes) && (h < 900 || up.shown && up.notes), `slide ${n + 1} at ${w}×${h}: its heading begins ${up.head}px from where the top of a wide stage sets it, the page's first line ends ${up.first}px over it; the two figures are ${up.shown ? `shown, ${up.room}px under the button and ${up.foot}px over the bar` : `let go of (the notes ${up.notes ? 'are still shown: they go first' : 'too'}), and the words end ${up.foot}px over the bar`} (at 1440×900 all of it has room)`)
+      const mid = await page.evaluate(n => { const c = document.querySelectorAll('.slide .copy')[n], r = e => e.getBoundingClientRect(), h2 = r(c.querySelector('h2')), h1 = r(document.querySelector('.blends h1')), bar = r(document.querySelector('.bar')), proof = c.querySelector('.proof'), shown = !!proof.offsetParent, act = r(c.querySelector('.act'))
+        return { off: Math.round((h1.top + act.bottom) / 2 - innerHeight / 2), first: Math.round(h2.top - h1.bottom), top: Math.round(h1.top - r(document.querySelector('.mast')).bottom), shown, room: shown ? Math.round(r(proof).top - act.bottom) : 99, foot: Math.round(bar.top - (shown ? r(proof) : act).bottom), notes: !!c.querySelector('.chips').offsetParent } }, n)
+      check((h < 900 || Math.abs(mid.off) <= 14 && mid.shown && mid.notes) && mid.first >= 4 && mid.first <= 40 && mid.top >= 0 && mid.room >= 12 && mid.foot >= 8 && (mid.shown ? mid.foot <= 60 : !mid.notes), `slide ${n + 1} at ${w}×${h}: the middle of its words with the page's first line stands ${mid.off}px from the stage's (within 14 at 1440×900, where all of it has room), the first line ends ${mid.first}px over the heading and begins ${mid.top}px under the bar; the two figures are ${mid.shown ? `shown, ${mid.room}px under the button and ${mid.foot}px over the keys` : `let go of (the notes ${mid.notes ? 'are still shown: they go first' : 'too'}), and the words end ${mid.foot}px over the keys`}`)
     }
+  }
+  // A pass that has ended stays ended: the jar, read from its canvas at every frame through a pass and after it, shows no frame unlike
+  // both its neighbours while they are like each other. (The jar's angle was counted from the blend it had left, and sprang back a whole
+  // turn the moment a pass ended: where the jar is drawn from its pictures, the picture of that frame was taken as of a jar swept
+  // through the turn, its label smeared round. Where the jar is a model drawn live, nothing is smeared, and nothing showed.)
+  await fresh(1440, 900)
+  for (const d of [1, 1, -1, -1]) {
+    const flash = await page.evaluate(d => new Promise(done => {
+      const cv = document.querySelector('.jars'), pen = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }).getContext('2d', { willReadFrequently: true }), seen = [], t0 = performance.now()
+      const far = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length }
+      const look = () => {
+        pen.clearRect(0, 0, 64, 64); pen.drawImage(cv, cv.width * .38, cv.height * .22, cv.width * .24, cv.height * .56, 0, 0, 64, 64); seen.push([performance.now() - t0, pen.getImageData(0, 0, 64, 64).data])
+        if (performance.now() - t0 < 2200) return requestAnimationFrame(look)
+        const out = []
+        for (let i = 1; i < seen.length - 1; i++) { const a = far(seen[i][1], seen[i - 1][1]), b = far(seen[i][1], seen[i + 1][1]), c = far(seen[i - 1][1], seen[i + 1][1]); if (Math.min(a, b) > 4 && Math.min(a, b) > 3 * c + 2) out.push(`${Math.round(seen[i][0])} ms: ${a.toFixed(1)} and ${b.toFixed(1)} from its neighbours, they ${c.toFixed(1)} from each other`) }
+        done({ frames: seen.length, out })
+      }
+      document.querySelectorAll('.bar .turn button')[d > 0 ? 1 : 0].click(); requestAnimationFrame(look)
+    }), d)
+    check(flash.frames > 20 && !flash.out.length, `a blend passed ${d > 0 ? 'on' : 'back'}: of ${flash.frames} frames of the jar, ${flash.out.length} flash (${flash.out.join('; ') || 'none'})`)
+    await page.waitForTimeout(400)
   }
   // a wide stage, however large, opens with the 260 g jar (the 500 g jar once opened a large one, and was too much to open with); a
   // stage higher than wide that has the room opens with the 500 g jar (with a fine pointer; without, a centimetre is more pixels)
