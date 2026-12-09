@@ -365,7 +365,7 @@ async page => {
   // The sentence that says what terpenes are stands in the wood, under the jar in its ring (it stood over the jar), and leads to the
   // atlas; the field's heading says the same first sentence
   const sentence = await page.evaluate(() => { const text = el => el.textContent.replace(/\s+/g, ' ').trim(), lede = document.querySelector('.intro .lede'), head = document.querySelector('.say h2'); return { lede: text(lede), atlas: lede.querySelector('a')?.getAttribute('href'), head: text(head) } })
-  check(sentence.lede === 'Terpenes are the aroma compounds of citrus peel, lavender and balsam fir. The terpene atlas names each one.' && sentence.atlas === '../botanical-terpenes/' && sentence.lede.startsWith(sentence.head), `the sentence in the wood reads "${sentence.lede}" and leads to ${sentence.atlas}; the field's heading reads "${sentence.head}"`)
+  check(sentence.lede === 'Terpenes are the aroma compounds of citrus peel, lavender and balsam fir. The terpene atlas names each one.' && sentence.atlas === 'botanical-terpenes/' && sentence.lede.startsWith(sentence.head), `the sentence in the wood reads "${sentence.lede}" and leads to ${sentence.atlas}; the field's heading reads "${sentence.head}"`)
   check(stands.paper === 1 && stands.words === 1 && stands.hand === '', `the field, come up: its ground stands at ${stands.paper}, its sentence at ${stands.words}, and a hand reaches ${stands.hand === 'none' ? 'through it' : 'it'}`)
   check(stands.veil === 'none', `the field, come up: over its plants lies ${stands.veil} (nothing should: a ground was once faded in behind the list of names, and the plants are to be seen there)`)
   // where each plant of the first kind stands, for those in sight: how near it is, and how far down the window

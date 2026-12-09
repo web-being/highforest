@@ -16,7 +16,11 @@
     "unpasteurized": "https://highforest.ca/fr/le-miel-non-pasteurise-avantages-risques-et-informations-importantes-sur-la-sante",
     "blog": "https://highforest.ca/fr/blog-miel-infuse",
     "privacy": "https://highforest.ca/fr/politique-de-confidentialite",
-    "terms": "https://highforest.ca/fr/conditions-thes-au-miel"
+    "terms": "https://highforest.ca/fr/conditions-thes-au-miel",
+    "recipes": "recipes/fr.html",
+    "soda": "recipes/fr.html#honey-soda",
+    "cream": "recipes/fr.html#whipped-cream",
+    "milk": "recipes/fr.html#warm-milk"
   },
   "nav": {
     "label": "Site",
@@ -451,6 +455,27 @@
     "elsewhere": "Ailleurs",
     "privacy": "Confidentialité",
     "terms": "Conditions",
-    "fine": "Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois. Dynamisant, focus calme et sommeil décrivent l’arôme d’un mélange et le moment de la journée pour lequel il est fait, et non un effet sur la santé."
+    "fine": "Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois. Dynamisant, focus calme et sommeil décrivent l’arôme d’un mélange et le moment de la journée pour lequel il est fait, et non un effet sur la santé.",
+    "recipes": "Recettes"
+  },
+  "recipes": {
+    "title": "Recettes",
+    "lede": "Neuf boissons et neuf choses à manger. Le miel n’est jamais cuit&nbsp;: il s’ajoute à la fin.",
+    "all": "Les 18 recettes",
+    "soda": {
+      "blend": "Rayon de Soleil · matin",
+      "name": "Soda au miel",
+      "text": "Eau pétillante, citron, glaçons."
+    },
+    "cream": {
+      "blend": "Baie Apaisante · après-midi",
+      "name": "Crème fouettée",
+      "text": "Pour un gâteau ou des crêpes, une fois refroidis."
+    },
+    "milk": {
+      "blend": "Repos Enraciné · soir",
+      "name": "Lait chaud",
+      "text": "Chauffé sans bouillir. Le miel s’ajoute à la fin."
+    }
   }
 }

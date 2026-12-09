@@ -1,0 +1,181 @@
+{
+  "page": {
+    "lang": "fr",
+    "title": "Recettes – miel aromatique du Québec High Forest",
+    "description": "Neuf boissons et neuf choses à manger avec les trois miels du Québec infusés aux terpènes de High Forest. Le miel n’est jamais cuit&nbsp;: il s’ajoute à la fin, quand le plat a tiédi."
+  },
+  "url": {
+    "home": "../fr.html",
+    "blends": "../fr.html#blends",
+    "cup": "../fr.html#cup",
+    "shops": "../fr.html#shops",
+    "other": "./",
+    "trio": "https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes",
+    "sunshine": "https://highforest.ca/rayon-de-soleil-miel-aromatique-bien-etre",
+    "berry": "https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre",
+    "rest": "https://highforest.ca/repos-enracine",
+    "unpasteurized": "https://highforest.ca/fr/le-miel-non-pasteurise-avantages-risques-et-informations-importantes-sur-la-sante",
+    "write": "../fr.html#write",
+    "privacy": "https://highforest.ca/fr/politique-de-confidentialite",
+    "terms": "https://highforest.ca/fr/conditions-thes-au-miel"
+  },
+  "nav": {
+    "label": "Site",
+    "blends": "Mélanges",
+    "cup": "La tasse",
+    "recipes": "Recettes",
+    "shops": "Magasins",
+    "lang": {
+      "code": "en",
+      "label": "English"
+    },
+    "try": "Essayer les trois<span class=\"from\"> · 20&nbsp;$</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+  },
+  "top": {
+    "title": "Recettes",
+    "lede": "Neuf boissons et neuf choses à manger. Le miel n’est jamais cuit&nbsp;: il s’ajoute à la fin.",
+    "jump": "Les trois mélanges"
+  },
+  "rules": {
+    "spoon": {
+      "title": "1 c. à thé",
+      "text": "par tasse ou par verre. Son goût est plus prononcé que celui d’un miel ordinaire&nbsp;: commencez par une cuillère à thé, puis ajustez au goût."
+    },
+    "heat": {
+      "title": "50&nbsp;°C",
+      "text": "au plus (122&nbsp;°F). Ni four ni cuisson&nbsp;: le miel s’ajoute quand le plat est cuit et qu’il a tiédi."
+    },
+    "cold": {
+      "title": "À froid",
+      "text": "les boissons commencent tièdes. Dans l’eau froide, le miel se dissout lentement&nbsp;: délayez-le d’abord dans un peu d’eau tiède."
+    }
+  },
+  "sunshine": {
+    "name": "Rayon de Soleil",
+    "time": "Matin",
+    "lede": "Écorce d’agrumes, romarin et pin sur un miel d’été léger de trèfle, de pissenlit et de fleurs de pommier.",
+    "photo": "Un pot ouvert de miel Rayon de Soleil, son étiquette bleue de face",
+    "shop": "Acheter Rayon de Soleil <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "soda": {
+      "name": "Soda au miel",
+      "needs": "<li>1 cuillère à thé comble de Rayon de Soleil</li><li>2 cuillères à soupe d’eau tiède</li><li>1 tasse (250&nbsp;ml) d’eau pétillante</li><li>un quartier de citron</li><li>glaçons</li>",
+      "how": "<li>Délayez le miel dans l’eau tiède jusqu’à ce qu’il soit dissous.</li><li>Versez sur des glaçons et complétez avec l’eau pétillante.</li><li>Pressez le citron au-dessus du verre.</li>"
+    },
+    "tea": {
+      "name": "Thé glacé",
+      "needs": "<li>1 cuillère à thé comble de Rayon de Soleil</li><li>1 tasse (250&nbsp;ml) de thé vert ou noir</li><li>une tranche de citron</li><li>glaçons</li>",
+      "how": "<li>Infusez le thé et laissez-le refroidir jusqu’à ce qu’il soit chaud sans être brûlant.</li><li>Ajoutez le miel et mélangez jusqu’à ce qu’il soit dissous.</li><li>Versez sur des glaçons, avec le citron.</li>"
+    },
+    "lemonade": {
+      "name": "Limonade du matin",
+      "needs": "<li>1 cuillère à thé comble de Rayon de Soleil</li><li>le jus d’un demi-citron</li><li>2 cuillères à soupe d’eau tiède</li><li>1 tasse (250&nbsp;ml) d’eau froide</li><li>glaçons</li>",
+      "how": "<li>Délayez le miel dans l’eau tiède jusqu’à ce qu’il soit dissous.</li><li>Ajoutez le jus de citron et l’eau froide.</li><li>Versez sur des glaçons.</li>"
+    },
+    "vinaigrette": {
+      "name": "Vinaigrette",
+      "needs": "<li>1 cuillère à thé de Rayon de Soleil</li><li>1 cuillère à soupe de jus de citron ou de vinaigre de cidre</li><li>3 cuillères à soupe d’huile d’olive</li><li>une pincée de sel</li>",
+      "how": "<li>Fouettez ensemble le miel, le jus de citron et le sel.</li><li>Incorporez l’huile peu à peu, en fouettant.</li><li>Mélangez à une salade pour deux.</li>"
+    },
+    "vegetables": {
+      "name": "Légumes grillés",
+      "needs": "<li>légumes grillés pour deux&nbsp;: courgettes, poivrons, carottes</li><li>1 cuillère à thé de Rayon de Soleil</li><li>1 cuillère à soupe d’huile d’olive</li><li>1 cuillère à thé de jus de citron</li>",
+      "how": "<li>Mélangez le miel, l’huile et le jus de citron.</li><li>Retirez les légumes du gril et laissez-les reposer quelques minutes, jusqu’à ce qu’ils soient chauds sans être brûlants.</li><li>Badigeonnez-les de miel et servez.</li>"
+    },
+    "yogurt": {
+      "name": "Yogourt et fruits",
+      "needs": "<li>un bol de yogourt nature</li><li>des fruits frais, coupés</li><li>1 cuillère à thé de Rayon de Soleil</li>",
+      "how": "<li>Déposez les fruits sur le yogourt.</li><li>Versez le miel en filet sur le dessus.</li>"
+    }
+  },
+  "berry": {
+    "name": "Baie Apaisante",
+    "time": "Après-midi",
+    "lede": "Rose, géranium et verveine sur un miel de fleurs de bleuets sauvages du Saguenay.",
+    "photo": "Un pot ouvert de miel Baie Apaisante, son étiquette mauve de face",
+    "shop": "Acheter Baie Apaisante <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "soda": {
+      "name": "Soda aux petits fruits",
+      "needs": "<li>1 cuillère à thé comble de Baie Apaisante</li><li>une poignée de bleuets ou de framboises</li><li>2 cuillères à soupe d’eau tiède</li><li>1 tasse (250&nbsp;ml) d’eau pétillante</li><li>glaçons</li>",
+      "how": "<li>Écrasez les petits fruits dans le verre avec le dos d’une cuillère.</li><li>Délayez le miel dans l’eau tiède jusqu’à ce qu’il soit dissous, puis versez-le sur les fruits.</li><li>Ajoutez des glaçons et complétez avec l’eau pétillante.</li>"
+    },
+    "tea": {
+      "name": "Tisane glacée",
+      "needs": "<li>1 cuillère à thé comble de Baie Apaisante</li><li>1 tasse (250&nbsp;ml) de tisane&nbsp;: hibiscus, églantier ou menthe</li><li>glaçons</li>",
+      "how": "<li>Infusez la tisane et laissez-la refroidir jusqu’à ce qu’elle soit chaude sans être brûlante.</li><li>Ajoutez le miel et mélangez jusqu’à ce qu’il soit dissous.</li><li>Versez sur des glaçons.</li>"
+    },
+    "smoothie": {
+      "name": "Frappé au kéfir",
+      "needs": "<li>1 cuillère à thé comble de Baie Apaisante</li><li>1 tasse (250&nbsp;ml) de kéfir ou de yogourt nature</li><li>une poignée de petits fruits, frais ou surgelés</li><li>une demi-banane</li>",
+      "how": "<li>Passez le kéfir, les petits fruits et la banane au mélangeur jusqu’à consistance lisse.</li><li>Ajoutez le miel et mélangez encore quelques secondes.</li>"
+    },
+    "cream": {
+      "name": "Crème fouettée",
+      "needs": "<li>1 tasse (250&nbsp;ml) de crème à fouetter 35&nbsp;%, froide</li><li>2 cuillères à thé de Baie Apaisante</li>",
+      "how": "<li>Fouettez la crème jusqu’à ce qu’elle commence à se tenir.</li><li>Ajoutez le miel et fouettez jusqu’à la formation de pics mous.</li><li>Servez sur un gâteau ou des crêpes qui ont tiédi.</li>"
+    },
+    "glaze": {
+      "name": "Glaçage pour gâteau refroidi",
+      "needs": "<li>1 cuillère à soupe de Baie Apaisante</li><li>1 cuillère à thé de jus de citron</li><li>un gâteau nature, cuit et refroidi</li>",
+      "how": "<li>Mélangez le miel et le jus de citron.</li><li>Badigeonnez-en le dessus du gâteau.</li>"
+    },
+    "cheese": {
+      "name": "Fromage frais",
+      "needs": "<li>ricotta ou autre fromage frais</li><li>pain grillé ou craquelins</li><li>1 cuillère à thé de Baie Apaisante</li><li>quelques petits fruits</li>",
+      "how": "<li>Tartinez le fromage sur le pain grillé.</li><li>Versez le miel en filet et ajoutez les petits fruits.</li>"
+    }
+  },
+  "rest": {
+    "name": "Repos Enraciné",
+    "time": "Soir",
+    "lede": "Sapin baumier, houblon et lavande sur un miel de sarrasin foncé.",
+    "photo": "Un pot ouvert de miel Repos Enraciné, son étiquette verte de face",
+    "shop": "Acheter Repos Enraciné <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "milk": {
+      "name": "Lait chaud",
+      "needs": "<li>1 cuillère à thé comble de Repos Enraciné</li><li>1 tasse (250&nbsp;ml) de lait ou de boisson d’avoine</li>",
+      "how": "<li>Chauffez le lait jusqu’à ce qu’il fume, sans le laisser bouillir.</li><li>Laissez-le refroidir quelques minutes, jusqu’à ce qu’il soit chaud sans être brûlant.</li><li>Ajoutez le miel et mélangez.</li>"
+    },
+    "chai": {
+      "name": "Chaï au rooibos",
+      "needs": "<li>1 cuillère à thé comble de Repos Enraciné</li><li>1 sachet de rooibos</li><li>1 bâton de cannelle, 2 gousses de cardamome, 2 clous de girofle, une tranche de gingembre</li><li>1 tasse (250&nbsp;ml) d’eau</li><li>un peu de lait</li>",
+      "how": "<li>Laissez mijoter les épices dans l’eau pendant cinq minutes. Retirez du feu, ajoutez le rooibos et laissez infuser cinq minutes de plus.</li><li>Filtrez dans une tasse, ajoutez le lait et laissez refroidir jusqu’à ce que ce soit chaud sans être brûlant.</li><li>Ajoutez le miel et mélangez.</li>"
+    },
+    "apple": {
+      "name": "Jus de pomme chaud à la cannelle",
+      "needs": "<li>1 cuillère à thé comble de Repos Enraciné</li><li>1 tasse (250&nbsp;ml) de jus de pomme</li><li>1 bâton de cannelle</li>",
+      "how": "<li>Chauffez le jus avec la cannelle jusqu’à ce qu’il fume.</li><li>Laissez-le refroidir quelques minutes, jusqu’à ce qu’il soit chaud sans être brûlant.</li><li>Retirez la cannelle, ajoutez le miel et mélangez.</li>"
+    },
+    "board": {
+      "name": "Plateau de fromages",
+      "needs": "<li>fromage bleu ou cheddar vieilli</li><li>noix de Grenoble</li><li>pain ou craquelins</li><li>Repos Enraciné, dans un petit bol</li>",
+      "how": "<li>Sortez le fromage pour qu’il soit à température ambiante.</li><li>Servez le miel à côté avec une petite cuillère, pour en mettre sur chaque morceau.</li>"
+    },
+    "butter": {
+      "name": "Beurre au miel",
+      "needs": "<li>½ tasse (115&nbsp;g) de beurre mou</li><li>1 cuillère à soupe de Repos Enraciné</li><li>une pincée de sel</li>",
+      "how": "<li>Battez le beurre, le miel et le sel jusqu’à consistance lisse.</li><li>Tartinez sur du pain chaud.</li>"
+    },
+    "ice": {
+      "name": "Crème glacée à la vanille",
+      "needs": "<li>crème glacée à la vanille</li><li>1 cuillère à thé de Repos Enraciné</li><li>noix de Grenoble ou pacanes grillées</li>",
+      "how": "<li>Déposez la crème glacée dans un bol.</li><li>Versez le miel en filet et parsemez de noix.</li>"
+    }
+  },
+  "kind": {
+    "drinks": "Boissons",
+    "food": "À manger"
+  },
+  "end": {
+    "more": "Plus",
+    "home": "Accueil",
+    "atlas": "Atlas des terpènes",
+    "honey": "Le miel",
+    "guide": "Guide des produits",
+    "findShop": "Trouver un magasin",
+    "contact": "Contact",
+    "elsewhere": "Ailleurs",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "fine": "Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois."
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "page": {
+    "lang": "en",
+    "title": "Recipes – High Forest aromatic Quebec honey",
+    "description": "Nine drinks and nine things to eat with High Forest's three terpene-infused Quebec honeys. The honey is never cooked: it goes in last, once the dish is warm."
+  },
+  "url": {
+    "home": "../",
+    "blends": "../#blends",
+    "cup": "../#cup",
+    "shops": "../#shops",
+    "other": "fr.html",
+    "trio": "https://highforest.ca/bundle-of-3-fr",
+    "sunshine": "https://highforest.ca/sunshine-tea",
+    "berry": "https://highforest.ca/soothing-berry-fr",
+    "rest": "https://highforest.ca/grounding-rest-fr",
+    "unpasteurized": "https://highforest.ca/unpasteurized-honey",
+    "write": "../#write",
+    "privacy": "https://highforest.ca/privacy-policy-highforest",
+    "terms": "https://highforest.ca/terms-of-service-highforest-terms-of-service"
+  },
+  "nav": {
+    "label": "Site",
+    "blends": "Blends",
+    "cup": "The cup",
+    "recipes": "Recipes",
+    "shops": "Shops",
+    "lang": {
+      "code": "fr",
+      "label": "Français"
+    },
+    "try": "Try all three<span class=\"from\"> · CA$20</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+  },
+  "top": {
+    "title": "Recipes",
+    "lede": "Nine drinks and nine things to eat. The honey is never cooked: it goes in last.",
+    "jump": "The three blends"
+  },
+  "rules": {
+    "spoon": {
+      "title": "1 tsp",
+      "text": "to a cup or a glass. The taste is stronger than plain honey’s: start with a teaspoon, then add to taste."
+    },
+    "heat": {
+      "title": "50&nbsp;°C",
+      "text": "at most (122&nbsp;°F). No baking, no cooking: the honey goes in once the dish is cooked and has cooled to warm."
+    },
+    "cold": {
+      "title": "Cold",
+      "text": "drinks start warm. In cold water honey dissolves slowly: stir it into a little warm water first."
+    }
+  },
+  "sunshine": {
+    "name": "Sunshine",
+    "time": "Morning",
+    "lede": "Citrus peel, rosemary and pine over a light summer honey of clover, dandelion and apple blossom.",
+    "photo": "An open jar of Sunshine honey, its blue label facing",
+    "shop": "Shop Sunshine <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "soda": {
+      "name": "Honey soda",
+      "needs": "<li>1 heaping teaspoon Sunshine</li><li>2 tablespoons warm water</li><li>1 cup (250&nbsp;ml) sparkling water</li><li>a wedge of lemon</li><li>ice</li>",
+      "how": "<li>Stir the honey into the warm water until it has dissolved.</li><li>Pour it over ice and top with the sparkling water.</li><li>Squeeze in the lemon.</li>"
+    },
+    "tea": {
+      "name": "Iced tea",
+      "needs": "<li>1 heaping teaspoon Sunshine</li><li>1 cup (250&nbsp;ml) green or black tea</li><li>a slice of lemon</li><li>ice</li>",
+      "how": "<li>Brew the tea and let it cool until it is warm, not hot.</li><li>Stir in the honey until it has dissolved.</li><li>Pour over ice, with the lemon.</li>"
+    },
+    "lemonade": {
+      "name": "Morning lemonade",
+      "needs": "<li>1 heaping teaspoon Sunshine</li><li>juice of half a lemon</li><li>2 tablespoons warm water</li><li>1 cup (250&nbsp;ml) cold water</li><li>ice</li>",
+      "how": "<li>Stir the honey into the warm water until it has dissolved.</li><li>Add the lemon juice and the cold water.</li><li>Pour over ice.</li>"
+    },
+    "vinaigrette": {
+      "name": "Vinaigrette",
+      "needs": "<li>1 teaspoon Sunshine</li><li>1 tablespoon lemon juice or cider vinegar</li><li>3 tablespoons olive oil</li><li>a pinch of salt</li>",
+      "how": "<li>Whisk the honey, the lemon juice and the salt together.</li><li>Whisk in the oil, a little at a time.</li><li>Toss with a salad for two.</li>"
+    },
+    "vegetables": {
+      "name": "Grilled vegetables",
+      "needs": "<li>grilled vegetables for two: zucchini, peppers, carrots</li><li>1 teaspoon Sunshine</li><li>1 tablespoon olive oil</li><li>1 teaspoon lemon juice</li>",
+      "how": "<li>Stir the honey, the oil and the lemon juice together.</li><li>Take the vegetables off the grill and let them rest a few minutes, until they are warm, not hot.</li><li>Brush the honey over them and serve.</li>"
+    },
+    "yogurt": {
+      "name": "Yogurt and fruit",
+      "needs": "<li>a bowl of plain yogurt</li><li>fresh fruit, cut up</li><li>1 teaspoon Sunshine</li>",
+      "how": "<li>Put the fruit on the yogurt.</li><li>Drizzle the honey over the top.</li>"
+    }
+  },
+  "berry": {
+    "name": "Soothing Berry",
+    "time": "Afternoon",
+    "lede": "Rose, geranium and verbena over wild-blueberry-blossom honey from Saguenay.",
+    "photo": "An open jar of Soothing Berry honey, its purple label facing",
+    "shop": "Shop Soothing Berry <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "soda": {
+      "name": "Berry soda",
+      "needs": "<li>1 heaping teaspoon Soothing Berry</li><li>a handful of blueberries or raspberries</li><li>2 tablespoons warm water</li><li>1 cup (250&nbsp;ml) sparkling water</li><li>ice</li>",
+      "how": "<li>Crush the berries in the glass with the back of a spoon.</li><li>Stir the honey into the warm water until it has dissolved, and pour it over the berries.</li><li>Add ice and top with the sparkling water.</li>"
+    },
+    "tea": {
+      "name": "Iced herbal tea",
+      "needs": "<li>1 heaping teaspoon Soothing Berry</li><li>1 cup (250&nbsp;ml) herbal tea: hibiscus, rosehip or mint</li><li>ice</li>",
+      "how": "<li>Brew the tea and let it cool until it is warm, not hot.</li><li>Stir in the honey until it has dissolved.</li><li>Pour over ice.</li>"
+    },
+    "smoothie": {
+      "name": "Kefir smoothie",
+      "needs": "<li>1 heaping teaspoon Soothing Berry</li><li>1 cup (250&nbsp;ml) kefir or plain yogurt</li><li>a handful of berries, fresh or frozen</li><li>half a banana</li>",
+      "how": "<li>Blend the kefir, the berries and the banana until smooth.</li><li>Add the honey and blend a few seconds more.</li>"
+    },
+    "cream": {
+      "name": "Whipped cream",
+      "needs": "<li>1 cup (250&nbsp;ml) cold whipping cream, 35%</li><li>2 teaspoons Soothing Berry</li>",
+      "how": "<li>Whip the cream until it begins to hold its shape.</li><li>Add the honey and whip to soft peaks.</li><li>Spoon over a cake or crêpes that have cooled to warm.</li>"
+    },
+    "glaze": {
+      "name": "Glaze for a cooled cake",
+      "needs": "<li>1 tablespoon Soothing Berry</li><li>1 teaspoon lemon juice</li><li>a plain cake, baked and cooled</li>",
+      "how": "<li>Stir the honey and the lemon juice together.</li><li>Brush it over the top of the cake.</li>"
+    },
+    "cheese": {
+      "name": "Fresh cheese",
+      "needs": "<li>ricotta or another fresh cheese</li><li>toast or crackers</li><li>1 teaspoon Soothing Berry</li><li>a few berries</li>",
+      "how": "<li>Spread the cheese on the toast.</li><li>Drizzle the honey over it and add the berries.</li>"
+    }
+  },
+  "rest": {
+    "name": "Grounding Rest",
+    "time": "Evening",
+    "lede": "Balsam fir, hops and lavender over dark buckwheat honey.",
+    "photo": "An open jar of Grounding Rest honey, its green label facing",
+    "shop": "Shop Grounding Rest <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "milk": {
+      "name": "Warm milk",
+      "needs": "<li>1 heaping teaspoon Grounding Rest</li><li>1 cup (250&nbsp;ml) milk or oat milk</li>",
+      "how": "<li>Warm the milk until it steams, without letting it boil.</li><li>Let it cool a few minutes, until it is warm, not hot.</li><li>Stir in the honey.</li>"
+    },
+    "chai": {
+      "name": "Rooibos chai",
+      "needs": "<li>1 heaping teaspoon Grounding Rest</li><li>1 rooibos tea bag</li><li>1 cinnamon stick, 2 cardamom pods, 2 cloves, a slice of ginger</li><li>1 cup (250&nbsp;ml) water</li><li>a splash of milk</li>",
+      "how": "<li>Simmer the spices in the water for five minutes. Take it off the heat, add the rooibos and steep five minutes more.</li><li>Strain into a cup, add the milk, and let it cool until it is warm, not hot.</li><li>Stir in the honey.</li>"
+    },
+    "apple": {
+      "name": "Warm apple juice with cinnamon",
+      "needs": "<li>1 heaping teaspoon Grounding Rest</li><li>1 cup (250&nbsp;ml) apple juice</li><li>1 cinnamon stick</li>",
+      "how": "<li>Warm the juice with the cinnamon until it steams.</li><li>Let it cool a few minutes, until it is warm, not hot.</li><li>Take out the cinnamon and stir in the honey.</li>"
+    },
+    "board": {
+      "name": "Cheese board",
+      "needs": "<li>blue cheese or an aged cheddar</li><li>walnuts</li><li>bread or crackers</li><li>Grounding Rest, in a small dish</li>",
+      "how": "<li>Set out the cheese at room temperature.</li><li>Serve the honey beside it with a small spoon, to put on each piece.</li>"
+    },
+    "butter": {
+      "name": "Honey butter",
+      "needs": "<li>½ cup (115&nbsp;g) soft butter</li><li>1 tablespoon Grounding Rest</li><li>a pinch of salt</li>",
+      "how": "<li>Beat the butter, the honey and the salt together until smooth.</li><li>Spread on warm bread.</li>"
+    },
+    "ice": {
+      "name": "Vanilla ice cream",
+      "needs": "<li>vanilla ice cream</li><li>1 teaspoon Grounding Rest</li><li>toasted walnuts or pecans</li>",
+      "how": "<li>Scoop the ice cream into a bowl.</li><li>Drizzle the honey over it and scatter the nuts.</li>"
+    }
+  },
+  "kind": {
+    "drinks": "Drinks",
+    "food": "Food"
+  },
+  "end": {
+    "more": "More",
+    "home": "Home",
+    "atlas": "Terpene atlas",
+    "honey": "The honey",
+    "guide": "Product guide",
+    "findShop": "Find a shop",
+    "contact": "Contact",
+    "elsewhere": "Elsewhere",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "fine": "A food, not a supplement. Not for infants under 12 months."
+  }
+}

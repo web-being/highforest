@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-t-lang="page.lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="page.title">Recipes – High Forest aromatic Quebec honey</title>
+<meta name="description" content="Nine drinks and nine things to eat with High Forest's three terpene-infused Quebec honeys. The honey is never cooked: it goes in last, once the dish is warm." data-t-content="page.description">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="fr" href="fr.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+/* Hallmark · macrostructure: a cookbook's page · the rules of the honey first, as three figures; then a chapter to each blend, its
+ *   open jar on the blend's own ground standing beside the recipes while they are read, drinks before food; each recipe a row of
+ *   name, what it takes and how, with an address of its own (#honey-soda)
+ * theme: the home page's (index.html): tokens.css, Barlow Condensed and Barlow, the bar, the buttons and the foot written as there
+ * A document: no script. Its words are kept in content/recipes.en.json and content/recipes.fr.json (tools/lang.py builds fr.html).
+ * Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 */
+:root { --head: clamp(2.5rem, 1.4rem + 3.4vw, 4.75rem); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; background: var(--wood); scroll-behavior: smooth; scroll-padding-top: var(--space-5); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-m)/1.5 var(--font-text); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.005em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; min-width: 0; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.label { font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
+.fine { color: var(--color-muted); font-size: var(--text-s); }
+.btn { display: inline-flex; align-items: center; gap: 0.75em; min-height: 3rem; padding-inline: 1.5rem; border: 1px solid var(--color-ink); border-radius: 3rem; background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-s)/1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), scale var(--dur) var(--ease-out); }
+.btn svg { width: 1em; height: 0.625em; fill: none; stroke: currentColor; stroke-width: 1.5; transition: translate var(--dur-morph) var(--ease-out); }
+.btn:hover { background: transparent; color: var(--color-ink); }
+.btn:hover svg { translate: 0.25em 0; }
+.btn:active { scale: 0.97; }
+.btn.line { min-height: var(--tap); background: transparent; color: var(--color-ink); }
+.btn.line:hover { background: var(--color-ink); color: var(--color-paper); }
+
+/* the bar across the top, as the home page's, in the ink of the ground under it; it stays at the top of the page */
+.mast { position: absolute; inset: 0 0 auto; z-index: var(--z-nav); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: 0.75rem var(--gutter); font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
+.mast nav { display: flex; }
+.mast nav a, .word, .ends a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: 0.75rem; text-decoration: none; white-space: nowrap; }
+.mast nav a:hover, .ends a:hover, .mast nav [aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
+.lang::before { content: ""; align-self: center; width: 1px; height: 1.1em; margin-right: 1.5rem; background: currentColor; opacity: 0.4; }
+.word { justify-self: start; gap: 0.5em; margin-left: -0.75rem; font: 500 var(--text-l)/1 var(--font-display); letter-spacing: 0.08em; }
+.word b { font-weight: 700; }
+.mark { flex: none; width: 2.4em; height: 1.4em; fill: currentColor; stroke: currentColor; }
+.mast .btn { justify-self: end; }
+@media (max-width: 860px) { .mast { grid-template-columns: 1fr auto; } .mast nav { display: none; } }
+@media (max-width: 520px) { .mast .from { display: none; } }
+@media (max-width: 400px) { .mast .btn { padding-inline: 1rem; letter-spacing: 0.06em; } .mast .btn svg { display: none; } }
+@media (max-width: 359px) { .mast { gap: 0.5rem; } .word { font-size: var(--text-m); letter-spacing: 0.04em; } }
+
+/* ─── the head: what the page is, and the three rules every recipe keeps ─── */
+.top { --color-paper: var(--water); --color-rule: color-mix(in oklab, currentColor 24%, transparent); display: grid; gap: var(--space-7); padding: clamp(7rem, 16vw, 11rem) var(--inset) var(--space-8); background: linear-gradient(var(--sky), var(--water) 60%); }
+.top h1 { font-size: var(--text-display); line-height: 0.86; }
+.top .lede { max-width: 30rem; margin-top: var(--space-5); font-size: var(--text-l); line-height: 1.35; }
+.rules { display: grid; grid-template-columns: minmax(0, 1fr); }
+.rules li { display: grid; align-content: start; gap: var(--space-3); padding-block: var(--space-5); border-top: 1px solid var(--color-rule); }
+.rules b { font: 700 clamp(3rem, 2rem + 3vw, 4.5rem)/0.85 var(--font-display); text-transform: uppercase; white-space: nowrap; }
+.rules p { max-width: 24rem; color: var(--color-muted); }
+.jump { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.jump a { --dot: var(--color-ink); display: inline-flex; align-items: center; gap: 0.6em; min-height: var(--tap); padding-inline: 1.1rem 1.25rem; border: 1px solid var(--color-rule); border-radius: 3rem; font: 600 var(--text-s)/1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out); }
+.jump a::before { content: ""; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--dot); }
+.jump a:hover { border-color: var(--color-ink); background: color-mix(in oklab, var(--color-paper) 60%, var(--label)); }
+.jump a:active { scale: 0.97; }
+@media (min-width: 800px) {
+  .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-7); border-bottom: 1px solid var(--color-rule); }
+}
+
+/* ─── a blend's chapter: its jar on its own ground, and its recipes beside it ─── */
+.blend { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-8) var(--inset); }
+.blend + .blend { padding-top: 0; }
+.jar { --color-paper: var(--flood); --color-ink: var(--wood-ink); --color-muted: var(--flood-muted); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--space-4); padding: var(--space-6); overflow: clip; border-radius: var(--round); background: var(--color-paper); color: var(--color-ink); }
+.jar h2 { color: var(--name); font-size: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem); line-height: 0.9; overflow-wrap: normal; }
+.jar p:not(.label) { max-width: 26rem; color: var(--color-muted); }
+.jar img { width: min(100%, 22rem); justify-self: center; margin-block: var(--space-2) calc(var(--space-4) * -1); }
+.jar .btn { margin-top: var(--space-3); }
+.dishes { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; --color-rule: var(--color-rule-strong); }
+.dishes h3 { padding-block: var(--space-6) var(--space-3); color: var(--color-accent); font: 600 var(--text-s)/1.3 var(--font-label); letter-spacing: 0.14em; }
+.dishes h3:first-child { padding-top: 0; }
+.dish { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3) var(--space-5); padding-block: var(--space-5); border-top: 1px solid var(--color-rule); scroll-margin-top: var(--space-5); }
+.dish:target h4 { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 0.12em; text-underline-offset: 0.16em; }
+.dish h4 { font-size: var(--text-xl); line-height: 1; letter-spacing: 0.02em; }
+.needs { font-size: var(--text-s); line-height: 1.45; }
+.needs li + li { margin-top: 0.3em; }
+.how { counter-reset: step; display: grid; gap: var(--space-2); }
+.how li { counter-increment: step; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); }
+.how li::before { content: counter(step); color: var(--color-accent); font: 700 var(--text-m)/1.5 var(--font-display); }
+@media (min-width: 560px) {
+  .dish { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .dish h4 { grid-column: 1 / -1; }
+  .jar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .jar > * { grid-column: 1; }
+  .jar img { grid-column: 2; grid-row: 1 / span 5; margin-block: 0; }
+}
+@media (min-width: 1100px) {
+  .blend { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .jar { position: sticky; top: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+  .jar img { grid-column: 1; grid-row: auto; width: 100%; margin-block: var(--space-2) calc(var(--space-4) * -1); }
+  .dish { grid-template-columns: 11rem minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  .dish h4 { grid-column: auto; }
+}
+
+/* ─── the end, as the home page's ─── */
+.end { position: relative; display: grid; gap: var(--space-6); padding: clamp(7rem, 15vw, 13rem) var(--inset) var(--space-5); overflow: clip; background: var(--color-paper); }
+.drips { position: absolute; inset: 0 0 auto; width: 100%; height: clamp(5rem, 11vw, 10rem); fill: var(--field-honey); }
+.crest { position: absolute; inset: 0; background: currentColor; opacity: 0.07; -webkit-mask: url(../assets/mark-wide.webp) 50% 100% / 100% auto no-repeat; mask: url(../assets/mark-wide.webp) 50% 100% / 100% auto no-repeat; pointer-events: none; }
+.giant, .end footer { position: relative; }
+.giant { display: grid; margin-inline: -0.03em; font: 700 clamp(4.5rem, 24vw, 25rem)/0.78 var(--font-display); letter-spacing: -0.01em; text-transform: uppercase; }
+.giant span { overflow: clip; padding-bottom: 0.04em; }
+.giant span:last-child { justify-self: end; color: var(--gold); }
+.giant i { display: block; font-style: normal; }
+.ends { display: flex; flex-wrap: wrap; margin-inline: -0.75rem; font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
+.end footer { display: grid; gap: var(--space-2); }
+.ends.quiet { color: var(--color-muted); }
+</style>
+</head>
+
+<body>
+<header class="mast">
+  <a class="word" href="../" aria-label="High Forest" data-t-href="url.home"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true"><use href="#mark"/></svg><span><b>High</b>Forest</span></a>
+  <nav aria-label="Site" data-t-aria-label="nav.label"><a href="../#blends" data-t="nav.blends" data-t-href="url.blends">Blends</a><a href="../#cup" data-t="nav.cup" data-t-href="url.cup">The cup</a><a href="./" aria-current="page" data-t="nav.recipes">Recipes</a><a href="../#shops" data-t="nav.shops" data-t-href="url.shops">Shops</a><a class="lang" href="fr.html" lang="fr" hreflang="fr" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">Français</a></nav>
+  <a class="btn line" href="https://highforest.ca/bundle-of-3-fr" data-t="nav.try" data-t-href="url.trio">Try all three<span class="from"> · CA$20</span> <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
+</header>
+<svg class="vh" aria-hidden="true"><defs><symbol id="mark" viewBox="0 0 48 28"><path d="M2.5 20.5 12.5 8.6l3.4 3.5L24.4 2.4l5.4 6.9 3.6-2 12.1 13.2" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.50 15.60L10.80 19.13L10.06 19.13L11.73 22.26L10.49 22.26L12.60 25.40L6.40 25.40L8.51 22.26L7.27 22.26L8.94 19.13L8.20 19.13ZM16.60 12.60L18.15 17.21L17.27 17.21L19.26 21.30L17.78 21.30L20.30 25.40L12.90 25.40L15.42 21.30L13.94 21.30L15.93 17.21L15.05 17.21ZM24.00 10.60L25.76 15.93L24.76 15.93L27.02 20.66L25.34 20.66L28.20 25.40L19.80 25.40L22.66 20.66L20.98 20.66L23.24 15.93L22.24 15.93ZM31.40 12.60L32.95 17.21L32.07 17.21L34.06 21.30L32.58 21.30L35.10 25.40L27.70 25.40L30.22 21.30L28.74 21.30L30.73 17.21L29.85 17.21ZM38.50 15.60L39.80 19.13L39.06 19.13L40.73 22.26L39.49 22.26L41.60 25.40L35.40 25.40L37.51 22.26L36.27 22.26L37.94 19.13L37.20 19.13Z" stroke="none"/><path d="M3 26.6h42" fill="none" stroke-width="1.6" stroke-linecap="round"/></symbol></defs></svg>
+
+<main>
+<header class="top">
+  <div>
+    <h1 data-t="top.title">Recipes</h1>
+    <p class="lede" data-t="top.lede">Nine drinks and nine things to eat. The honey is never cooked: it goes in last.</p>
+  </div>
+  <ul class="rules">
+    <li><b data-t="rules.spoon.title">1 tsp</b><p data-t="rules.spoon.text">to a cup or a glass. The taste is stronger than plain honey’s: start with a teaspoon, then add to taste.</p></li>
+    <li><b data-t="rules.heat.title">50&nbsp;°C</b><p data-t="rules.heat.text">at most (122&nbsp;°F). No baking, no cooking: the honey goes in once the dish is cooked and has cooled to warm.</p></li>
+    <li><b data-t="rules.cold.title">Cold</b><p data-t="rules.cold.text">drinks start warm. In cold water honey dissolves slowly: stir it into a little warm water first.</p></li>
+  </ul>
+  <nav class="jump" aria-label="The three blends" data-t-aria-label="top.jump"><a href="#sunshine" style="--dot: var(--color-sunshine)" data-t="sunshine.name">Sunshine</a><a href="#soothing-berry" style="--dot: var(--color-berry)" data-t="berry.name">Soothing Berry</a><a href="#grounding-rest" style="--dot: var(--color-rest)" data-t="rest.name">Grounding Rest</a></nav>
+</header>
+
+<section class="blend" id="sunshine" aria-labelledby="sunshine-h" style="--flood: var(--flood-sunshine); --name: var(--ink-sunshine)">
+  <div class="jar">
+    <p class="label" data-t="sunshine.time">Morning</p>
+    <h2 id="sunshine-h" data-t="sunshine.name">Sunshine</h2>
+    <p data-t="sunshine.lede">Citrus peel, rosemary and pine over a light summer honey of clover, dandelion and apple blossom.</p>
+    <img src="../assets/jars/photo/sunshine-open.webp" width="1296" height="1248" alt="An open jar of Sunshine honey, its blue label facing" data-t-alt="sunshine.photo">
+    <a class="btn" href="https://highforest.ca/sunshine-tea" data-t="sunshine.shop" data-t-href="url.sunshine">Shop Sunshine <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
+  </div>
+  <div class="dishes">
+    <h3 data-t="kind.drinks">Drinks</h3>
+    <article class="dish" id="honey-soda">
+      <h4 data-t="sunshine.soda.name">Honey soda</h4>
+      <ul class="needs" data-t="sunshine.soda.needs"><li>1 heaping teaspoon Sunshine</li><li>2 tablespoons warm water</li><li>1 cup (250&nbsp;ml) sparkling water</li><li>a wedge of lemon</li><li>ice</li></ul>
+      <ol class="how" data-t="sunshine.soda.how"><li>Stir the honey into the warm water until it has dissolved.</li><li>Pour it over ice and top with the sparkling water.</li><li>Squeeze in the lemon.</li></ol>
+    </article>
+    <article class="dish" id="iced-tea">
+      <h4 data-t="sunshine.tea.name">Iced tea</h4>
+      <ul class="needs" data-t="sunshine.tea.needs"><li>1 heaping teaspoon Sunshine</li><li>1 cup (250&nbsp;ml) green or black tea</li><li>a slice of lemon</li><li>ice</li></ul>
+      <ol class="how" data-t="sunshine.tea.how"><li>Brew the tea and let it cool until it is warm, not hot.</li><li>Stir in the honey until it has dissolved.</li><li>Pour over ice, with the lemon.</li></ol>
+    </article>
+    <article class="dish" id="morning-lemonade">
+      <h4 data-t="sunshine.lemonade.name">Morning lemonade</h4>
+      <ul class="needs" data-t="sunshine.lemonade.needs"><li>1 heaping teaspoon Sunshine</li><li>juice of half a lemon</li><li>2 tablespoons warm water</li><li>1 cup (250&nbsp;ml) cold water</li><li>ice</li></ul>
+      <ol class="how" data-t="sunshine.lemonade.how"><li>Stir the honey into the warm water until it has dissolved.</li><li>Add the lemon juice and the cold water.</li><li>Pour over ice.</li></ol>
+    </article>
+    <h3 data-t="kind.food">Food</h3>
+    <article class="dish" id="vinaigrette">
+      <h4 data-t="sunshine.vinaigrette.name">Vinaigrette</h4>
+      <ul class="needs" data-t="sunshine.vinaigrette.needs"><li>1 teaspoon Sunshine</li><li>1 tablespoon lemon juice or cider vinegar</li><li>3 tablespoons olive oil</li><li>a pinch of salt</li></ul>
+      <ol class="how" data-t="sunshine.vinaigrette.how"><li>Whisk the honey, the lemon juice and the salt together.</li><li>Whisk in the oil, a little at a time.</li><li>Toss with a salad for two.</li></ol>
+    </article>
+    <article class="dish" id="grilled-vegetables">
+      <h4 data-t="sunshine.vegetables.name">Grilled vegetables</h4>
+      <ul class="needs" data-t="sunshine.vegetables.needs"><li>grilled vegetables for two: zucchini, peppers, carrots</li><li>1 teaspoon Sunshine</li><li>1 tablespoon olive oil</li><li>1 teaspoon lemon juice</li></ul>
+      <ol class="how" data-t="sunshine.vegetables.how"><li>Stir the honey, the oil and the lemon juice together.</li><li>Take the vegetables off the grill and let them rest a few minutes, until they are warm, not hot.</li><li>Brush the honey over them and serve.</li></ol>
+    </article>
+    <article class="dish" id="yogurt-and-fruit">
+      <h4 data-t="sunshine.yogurt.name">Yogurt and fruit</h4>
+      <ul class="needs" data-t="sunshine.yogurt.needs"><li>a bowl of plain yogurt</li><li>fresh fruit, cut up</li><li>1 teaspoon Sunshine</li></ul>
+      <ol class="how" data-t="sunshine.yogurt.how"><li>Put the fruit on the yogurt.</li><li>Drizzle the honey over the top.</li></ol>
+    </article>
+  </div>
+</section>
+
+<section class="blend" id="soothing-berry" aria-labelledby="berry-h" style="--flood: var(--flood-berry); --name: var(--ink-berry)">
+  <div class="jar">
+    <p class="label" data-t="berry.time">Afternoon</p>
+    <h2 id="berry-h" data-t="berry.name">Soothing Berry</h2>
+    <p data-t="berry.lede">Rose, geranium and verbena over wild-blueberry-blossom honey from Saguenay.</p>
+    <img src="../assets/jars/photo/soothing-berry-open.webp" width="1296" height="1248" alt="An open jar of Soothing Berry honey, its purple label facing" data-t-alt="berry.photo" loading="lazy">
+    <a class="btn" href="https://highforest.ca/soothing-berry-fr" data-t="berry.shop" data-t-href="url.berry">Shop Soothing Berry <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
+  </div>
+  <div class="dishes">
+    <h3 data-t="kind.drinks">Drinks</h3>
+    <article class="dish" id="berry-soda">
+      <h4 data-t="berry.soda.name">Berry soda</h4>
+      <ul class="needs" data-t="berry.soda.needs"><li>1 heaping teaspoon Soothing Berry</li><li>a handful of blueberries or raspberries</li><li>2 tablespoons warm water</li><li>1 cup (250&nbsp;ml) sparkling water</li><li>ice</li></ul>
+      <ol class="how" data-t="berry.soda.how"><li>Crush the berries in the glass with the back of a spoon.</li><li>Stir the honey into the warm water until it has dissolved, and pour it over the berries.</li><li>Add ice and top with the sparkling water.</li></ol>
+    </article>
+    <article class="dish" id="iced-herbal-tea">
+      <h4 data-t="berry.tea.name">Iced herbal tea</h4>
+      <ul class="needs" data-t="berry.tea.needs"><li>1 heaping teaspoon Soothing Berry</li><li>1 cup (250&nbsp;ml) herbal tea: hibiscus, rosehip or mint</li><li>ice</li></ul>
+      <ol class="how" data-t="berry.tea.how"><li>Brew the tea and let it cool until it is warm, not hot.</li><li>Stir in the honey until it has dissolved.</li><li>Pour over ice.</li></ol>
+    </article>
+    <article class="dish" id="kefir-smoothie">
+      <h4 data-t="berry.smoothie.name">Kefir smoothie</h4>
+      <ul class="needs" data-t="berry.smoothie.needs"><li>1 heaping teaspoon Soothing Berry</li><li>1 cup (250&nbsp;ml) kefir or plain yogurt</li><li>a handful of berries, fresh or frozen</li><li>half a banana</li></ul>
+      <ol class="how" data-t="berry.smoothie.how"><li>Blend the kefir, the berries and the banana until smooth.</li><li>Add the honey and blend a few seconds more.</li></ol>
+    </article>
+    <h3 data-t="kind.food">Food</h3>
+    <article class="dish" id="whipped-cream">
+      <h4 data-t="berry.cream.name">Whipped cream</h4>
+      <ul class="needs" data-t="berry.cream.needs"><li>1 cup (250&nbsp;ml) cold whipping cream, 35%</li><li>2 teaspoons Soothing Berry</li></ul>
+      <ol class="how" data-t="berry.cream.how"><li>Whip the cream until it begins to hold its shape.</li><li>Add the honey and whip to soft peaks.</li><li>Spoon over a cake or crêpes that have cooled to warm.</li></ol>
+    </article>
+    <article class="dish" id="cake-glaze">
+      <h4 data-t="berry.glaze.name">Glaze for a cooled cake</h4>
+      <ul class="needs" data-t="berry.glaze.needs"><li>1 tablespoon Soothing Berry</li><li>1 teaspoon lemon juice</li><li>a plain cake, baked and cooled</li></ul>
+      <ol class="how" data-t="berry.glaze.how"><li>Stir the honey and the lemon juice together.</li><li>Brush it over the top of the cake.</li></ol>
+    </article>
+    <article class="dish" id="fresh-cheese">
+      <h4 data-t="berry.cheese.name">Fresh cheese</h4>
+      <ul class="needs" data-t="berry.cheese.needs"><li>ricotta or another fresh cheese</li><li>toast or crackers</li><li>1 teaspoon Soothing Berry</li><li>a few berries</li></ul>
+      <ol class="how" data-t="berry.cheese.how"><li>Spread the cheese on the toast.</li><li>Drizzle the honey over it and add the berries.</li></ol>
+    </article>
+  </div>
+</section>
+
+<section class="blend" id="grounding-rest" aria-labelledby="rest-h" style="--flood: var(--flood-rest); --name: var(--ink-rest)">
+  <div class="jar">
+    <p class="label" data-t="rest.time">Evening</p>
+    <h2 id="rest-h" data-t="rest.name">Grounding Rest</h2>
+    <p data-t="rest.lede">Balsam fir, hops and lavender over dark buckwheat honey.</p>
+    <img src="../assets/jars/photo/grounding-rest-open.webp" width="1296" height="1248" alt="An open jar of Grounding Rest honey, its green label facing" data-t-alt="rest.photo" loading="lazy">
+    <a class="btn" href="https://highforest.ca/grounding-rest-fr" data-t="rest.shop" data-t-href="url.rest">Shop Grounding Rest <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
+  </div>
+  <div class="dishes">
+    <h3 data-t="kind.drinks">Drinks</h3>
+    <article class="dish" id="warm-milk">
+      <h4 data-t="rest.milk.name">Warm milk</h4>
+      <ul class="needs" data-t="rest.milk.needs"><li>1 heaping teaspoon Grounding Rest</li><li>1 cup (250&nbsp;ml) milk or oat milk</li></ul>
+      <ol class="how" data-t="rest.milk.how"><li>Warm the milk until it steams, without letting it boil.</li><li>Let it cool a few minutes, until it is warm, not hot.</li><li>Stir in the honey.</li></ol>
+    </article>
+    <article class="dish" id="rooibos-chai">
+      <h4 data-t="rest.chai.name">Rooibos chai</h4>
+      <ul class="needs" data-t="rest.chai.needs"><li>1 heaping teaspoon Grounding Rest</li><li>1 rooibos tea bag</li><li>1 cinnamon stick, 2 cardamom pods, 2 cloves, a slice of ginger</li><li>1 cup (250&nbsp;ml) water</li><li>a splash of milk</li></ul>
+      <ol class="how" data-t="rest.chai.how"><li>Simmer the spices in the water for five minutes. Take it off the heat, add the rooibos and steep five minutes more.</li><li>Strain into a cup, add the milk, and let it cool until it is warm, not hot.</li><li>Stir in the honey.</li></ol>
+    </article>
+    <article class="dish" id="warm-apple-juice">
+      <h4 data-t="rest.apple.name">Warm apple juice with cinnamon</h4>
+      <ul class="needs" data-t="rest.apple.needs"><li>1 heaping teaspoon Grounding Rest</li><li>1 cup (250&nbsp;ml) apple juice</li><li>1 cinnamon stick</li></ul>
+      <ol class="how" data-t="rest.apple.how"><li>Warm the juice with the cinnamon until it steams.</li><li>Let it cool a few minutes, until it is warm, not hot.</li><li>Take out the cinnamon and stir in the honey.</li></ol>
+    </article>
+    <h3 data-t="kind.food">Food</h3>
+    <article class="dish" id="cheese-board">
+      <h4 data-t="rest.board.name">Cheese board</h4>
+      <ul class="needs" data-t="rest.board.needs"><li>blue cheese or an aged cheddar</li><li>walnuts</li><li>bread or crackers</li><li>Grounding Rest, in a small dish</li></ul>
+      <ol class="how" data-t="rest.board.how"><li>Set out the cheese at room temperature.</li><li>Serve the honey beside it with a small spoon, to put on each piece.</li></ol>
+    </article>
+    <article class="dish" id="honey-butter">
+      <h4 data-t="rest.butter.name">Honey butter</h4>
+      <ul class="needs" data-t="rest.butter.needs"><li>½ cup (115&nbsp;g) soft butter</li><li>1 tablespoon Grounding Rest</li><li>a pinch of salt</li></ul>
+      <ol class="how" data-t="rest.butter.how"><li>Beat the butter, the honey and the salt together until smooth.</li><li>Spread on warm bread.</li></ol>
+    </article>
+    <article class="dish" id="vanilla-ice-cream">
+      <h4 data-t="rest.ice.name">Vanilla ice cream</h4>
+      <ul class="needs" data-t="rest.ice.needs"><li>vanilla ice cream</li><li>1 teaspoon Grounding Rest</li><li>toasted walnuts or pecans</li></ul>
+      <ol class="how" data-t="rest.ice.how"><li>Scoop the ice cream into a bowl.</li><li>Drizzle the honey over it and scatter the nuts.</li></ol>
+    </article>
+  </div>
+</section>
+</main>
+
+<div class="end" data-ground="wood">
+  <svg class="drips" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V16H1403Q1391 16 1391 28V45A19 19 0 0 1 1353 45V28Q1353 16 1341 16H1295Q1283 16 1283 28V123A23 23 0 0 1 1237 123V28Q1237 16 1225 16H1173Q1161 16 1161 28V38A11 11 0 0 1 1139 38V28Q1139 16 1127 16H1033Q1021 16 1021 28V71A11 11 0 0 1 999 71V28Q999 16 987 16H953Q941 16 941 28V117A11 11 0 0 1 919 117V28Q919 16 907 16H842Q830 16 830 28V38A15 15 0 0 1 800 38V28Q800 16 788 16H663Q651 16 651 28V93A11 11 0 0 1 629 93V28Q629 16 617 16H595Q583 16 583 28V38A23 23 0 0 1 537 38V28Q537 16 525 16H447Q435 16 435 28V38A15 15 0 0 1 405 38V28Q405 16 393 16H303Q291 16 291 28V38A23 23 0 0 1 245 38V28Q245 16 233 16H213Q201 16 201 28V53A11 11 0 0 1 179 53V28Q179 16 167 16H93Q81 16 81 28V117A11 11 0 0 1 59 117V28Q59 16 47 16H0Z"/></svg>
+  <div class="crest" aria-hidden="true"></div>
+  <p class="giant" aria-hidden="true"><span><i>High</i></span><span><i>Forest</i></span></p>
+  <footer>
+    <nav class="ends" aria-label="More" data-t-aria-label="end.more"><a href="../" data-t="end.home" data-t-href="url.home">Home</a><a href="../botanical-terpenes/" data-t="end.atlas">Terpene atlas</a><a href="https://highforest.ca/unpasteurized-honey" data-t="end.honey" data-t-href="url.unpasteurized">The honey</a><a href="https://highforest.ca/highforest-product-guide" data-t="end.guide">Product guide</a><a href="../#shops" data-t="end.findShop" data-t-href="url.shops">Find a shop</a><a href="../#write" data-t="end.contact" data-t-href="url.write">Contact</a><a href="fr.html" lang="fr" hreflang="fr" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">Français</a></nav>
+    <nav class="ends quiet" aria-label="Elsewhere" data-t-aria-label="end.elsewhere"><a href="https://www.instagram.com/highforestea/">Instagram</a><a href="https://www.facebook.com/highforestea">Facebook</a><a href="mailto:info@highforest.world">info@highforest.world</a><a href="https://highforest.ca/privacy-policy-highforest" data-t="end.privacy" data-t-href="url.privacy">Privacy</a><a href="https://highforest.ca/terms-of-service-highforest-terms-of-service" data-t="end.terms" data-t-href="url.terms">Terms</a></nav>
+    <p class="fine" data-t="end.fine">A food, not a supplement. Not for infants under 12 months.</p>
+  </footer>
+</div>
+</body>
+</html>

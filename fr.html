@@ -505,7 +505,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 }
 
 /* ─── the other ways to take it, on the ground of a glass of cold water; the sky of the picture that follows comes out of that ground ─── */
-.ways + .people { --above: var(--water); }
+.dishes + .people { --above: var(--water); }
 .ways { --color-paper: var(--water); --color-rule: color-mix(in oklab, currentColor 24%, transparent); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-7); padding: var(--space-9) var(--inset); background: var(--color-paper); }
 .ways header { display: grid; align-content: start; justify-items: start; gap: var(--space-6); }
 .ways h2 { max-width: 9em; }
@@ -732,6 +732,20 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .write :user-invalid { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
 .write .fine { max-width: 22rem; }
 .write .fine a { text-underline-offset: 0.25em; }
+
+/* ─── recipes: one from each blend on the blend's own ground, and the way to the rest of them (recipes/) ─── */
+.dishes { --color-paper: var(--water); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: 0 var(--inset) var(--space-9); background: var(--color-paper); }
+.dishes header { display: grid; justify-items: start; gap: var(--space-3); }
+.dishes header p { max-width: 30rem; color: var(--color-muted); }
+.dishes ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.dishes li a { display: grid; grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 26%, 8rem); align-items: center; gap: var(--space-4); height: 100%; padding: var(--space-5); border-radius: var(--round); background: var(--flood); color: var(--wood-ink); text-decoration: none; transition: translate var(--dur-morph) var(--ease-out), scale var(--dur) var(--ease-out); }
+.dishes li a:hover { translate: 0 -0.25rem; }
+.dishes li a:active { scale: 0.98; }
+.dishes .label { color: var(--name); }
+.dishes b { display: block; margin-block: var(--space-2); font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.dishes li p { color: var(--flood-muted); font-size: var(--text-s); }
+.dishes img { width: 100%; }
+@media (min-width: 861px) { .dishes ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ─── the end ─── */
 .end { position: relative; display: grid; gap: var(--space-6); padding: clamp(7rem, 15vw, 13rem) var(--inset) var(--space-5); overflow: clip; background: var(--color-paper); }
@@ -1047,6 +1061,19 @@ a.pot:hover img { translate: 0 -0.25rem; }
   </ul>
 </section>
 
+<section class="dishes" id="recipes" aria-labelledby="recipes-h" data-mast="day">
+  <header>
+    <h2 class="rise" id="recipes-h" data-t="recipes.title">Recettes</h2>
+    <p data-t="recipes.lede">Neuf boissons et neuf choses à manger. Le miel n’est jamais cuit&nbsp;: il s’ajoute à la fin.</p>
+    <a class="more" href="recipes/fr.html" data-t="recipes.all" data-t-href="url.recipes">Les 18 recettes</a>
+  </header>
+  <ul>
+    <li style="--flood: var(--flood-sunshine); --name: var(--ink-sunshine)"><a href="recipes/fr.html#honey-soda" data-t-href="url.soda"><span><span class="label" data-t="recipes.soda.blend">Rayon de Soleil · matin</span><b data-t="recipes.soda.name">Soda au miel</b><p data-t="recipes.soda.text">Eau pétillante, citron, glaçons.</p></span><img src="assets/jars/photo/sunshine-open.webp" width="1296" height="1248" alt="" loading="lazy"></a></li>
+    <li style="--flood: var(--flood-berry); --name: var(--ink-berry)"><a href="recipes/fr.html#whipped-cream" data-t-href="url.cream"><span><span class="label" data-t="recipes.cream.blend">Baie Apaisante · après-midi</span><b data-t="recipes.cream.name">Crème fouettée</b><p data-t="recipes.cream.text">Pour un gâteau ou des crêpes, une fois refroidis.</p></span><img src="assets/jars/photo/soothing-berry-open.webp" width="1296" height="1248" alt="" loading="lazy"></a></li>
+    <li style="--flood: var(--flood-rest); --name: var(--ink-rest)"><a href="recipes/fr.html#warm-milk" data-t-href="url.milk"><span><span class="label" data-t="recipes.milk.blend">Repos Enraciné · soir</span><b data-t="recipes.milk.name">Lait chaud</b><p data-t="recipes.milk.text">Chauffé sans bouillir. Le miel s’ajoute à la fin.</p></span><img src="assets/jars/photo/grounding-rest-open.webp" width="1296" height="1248" alt="" loading="lazy"></a></li>
+  </ul>
+</section>
+
 <section class="people" id="honey" data-ground="wood" data-mast="day">
   <img class="view" src="assets/beekeepers.webp" width="1672" height="941" alt="Deux apiculteurs en combinaison dans un pré fleuri, à l’orée d’un bois" data-t-alt="honey.photo" loading="lazy">
   <div class="copy" data-mast="wood">
@@ -1243,7 +1270,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="crest" aria-hidden="true"></div>
   <p class="giant" aria-hidden="true"><span><i>High</i></span><span><i>Forest</i></span></p>
   <footer>
-    <nav class="ends" aria-label="Plus" data-t-aria-label="end.more"><a href="botanical-terpenes/" data-t="end.atlas">Atlas des terpènes</a><a href="https://highforest.ca/fr/le-miel-non-pasteurise-avantages-risques-et-informations-importantes-sur-la-sante" data-t="end.honey" data-t-href="url.unpasteurized">Le miel</a><a href="https://highforest.ca/fr/nos-partenaires-miel-fontaine" data-t-href="url.fontaine">Miel Fontaine</a><a href="https://highforest.ca/highforest-product-guide" data-t="end.guide">Guide des produits</a><a href="#shops" data-t="end.findShop">Trouver un magasin</a><a href="https://highforest.ca/fr/blog-miel-infuse" data-t="end.blog" data-t-href="url.blog">Blog</a><a href="#write" data-t="end.contact">Contact</a><a href="./" lang="en" hreflang="en" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">English</a></nav>
+    <nav class="ends" aria-label="Plus" data-t-aria-label="end.more"><a href="recipes/fr.html" data-t="end.recipes" data-t-href="url.recipes">Recettes</a><a href="botanical-terpenes/" data-t="end.atlas">Atlas des terpènes</a><a href="https://highforest.ca/fr/le-miel-non-pasteurise-avantages-risques-et-informations-importantes-sur-la-sante" data-t="end.honey" data-t-href="url.unpasteurized">Le miel</a><a href="https://highforest.ca/fr/nos-partenaires-miel-fontaine" data-t-href="url.fontaine">Miel Fontaine</a><a href="https://highforest.ca/highforest-product-guide" data-t="end.guide">Guide des produits</a><a href="#shops" data-t="end.findShop">Trouver un magasin</a><a href="https://highforest.ca/fr/blog-miel-infuse" data-t="end.blog" data-t-href="url.blog">Blog</a><a href="#write" data-t="end.contact">Contact</a><a href="./" lang="en" hreflang="en" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">English</a></nav>
     <nav class="ends quiet" aria-label="Ailleurs" data-t-aria-label="end.elsewhere"><a href="https://www.instagram.com/highforestea/">Instagram</a><a href="https://www.facebook.com/highforestea">Facebook</a><a href="https://www.tiktok.com/@highforesthoneytea">TikTok</a><a href="https://www.youtube.com/@highforestea">YouTube</a><a href="https://www.pinterest.com/highforestea/">Pinterest</a><a href="mailto:info@highforest.world">info@highforest.world</a><a href="https://highforest.ca/fr/politique-de-confidentialite" data-t="end.privacy" data-t-href="url.privacy">Confidentialité</a><a href="https://highforest.ca/fr/conditions-thes-au-miel" data-t="end.terms" data-t-href="url.terms">Conditions</a></nav>
     <p class="fine" data-t="end.fine">Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois. Dynamisant, focus calme et sommeil décrivent l’arôme d’un mélange et le moment de la journée pour lequel il est fait, et non un effet sur la santé.</p>
   </footer>
@@ -1980,7 +2007,7 @@ const live = async () => {
   gsap.fromTo('.ribbon', { '--p': 0 }, { '--p': 1, ease: 'none', scrollTrigger: { trigger: '.three', start: 'top 70%', end: 'top 5%', scrub: .4 } })
   gsap.fromTo('.drips', { scaleY: .12 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.end', start: 'top bottom', end: 'top 35%', scrub: .4 } })
   const arrive = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); arrive.unobserve(e.target) } }, { rootMargin: '0px 0px -22% 0px' })
-  for (const el of $$('.say, .cup header, .ways, .people, .voices header, .not, .inside, .range, .shops, .ask, .write, .three, .end')) arrive.observe(el)
+  for (const el of $$('.say, .cup header, .ways, .dishes, .people, .voices header, .not, .inside, .range, .shops, .ask, .write, .three, .end')) arrive.observe(el)
 
   // a window resized keeps its place: the same part of the page, as far through it as it was when a scroll last ended in the page as it is
   // now laid out. ScrollTrigger is told of the move at once: it would hear of it a frame later, and after a slow frame (a phone turned) that

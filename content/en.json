@@ -12,6 +12,10 @@
     "berry": "https://highforest.ca/soothing-berry-fr",
     "rest": "https://highforest.ca/grounding-rest-fr",
     "store": "https://highforest.ca/shop-wellness-honey",
+    "recipes": "recipes/",
+    "soda": "recipes/#honey-soda",
+    "cream": "recipes/#whipped-cream",
+    "milk": "recipes/#warm-milk",
     "fontaine": "https://highforest.ca/celebrating-collaboration-miel-fontaine",
     "unpasteurized": "https://highforest.ca/unpasteurized-honey",
     "blog": "https://highforest.ca/blog-high-forest-terpene-infused-honey",
@@ -291,6 +295,26 @@
       "text": "In a mocktail or a cocktail, in a vinaigrette, on a cheese board, in a smoothie, over yogurt. Kept under 50&nbsp;°C (122&nbsp;°F), as in the cup."
     }
   },
+  "recipes": {
+    "title": "Recipes",
+    "lede": "Nine drinks and nine things to eat. The honey is never cooked: it goes in last.",
+    "all": "All 18 recipes",
+    "soda": {
+      "blend": "Sunshine · morning",
+      "name": "Honey soda",
+      "text": "Sparkling water, lemon, ice."
+    },
+    "cream": {
+      "blend": "Soothing Berry · afternoon",
+      "name": "Whipped cream",
+      "text": "For a cake or crêpes, once they have cooled."
+    },
+    "milk": {
+      "blend": "Grounding Rest · evening",
+      "name": "Warm milk",
+      "text": "Warmed, not boiled. The honey goes in last."
+    }
+  },
   "honey": {
     "photo": "Two beekeepers in bee suits stand in a flowering meadow at the edge of a wood",
     "title": "Quebec honey, unpasteurized",
@@ -442,6 +466,7 @@
   },
   "end": {
     "more": "More",
+    "recipes": "Recipes",
     "atlas": "Terpene atlas",
     "honey": "The honey",
     "guide": "Product guide",
