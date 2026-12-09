@@ -99,11 +99,14 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .proof { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
 .proof a { display: flex; align-items: center; gap: 0.6rem; min-height: var(--tap); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
 .proof b { font: 700 2.5rem/0.85 var(--font-display); letter-spacing: 0.01em; }
-.proof a > span { display: grid; white-space: nowrap; }      /* what the figure counts, on two lines beside it and no more */
+.proof a > span { display: grid; white-space: nowrap; text-align: left; }      /* what the figure counts, on two lines beside it and no more */
 .proof .stars { letter-spacing: 0.08em; }
 .proof a:hover > span { text-decoration: underline; text-underline-offset: 0.25em; }
 .three .proof { justify-content: center; }
-.n { color: var(--color-ink); font-weight: 500; }      /* a number the page counts, in a sentence */
+.n { color: var(--color-ink); font-weight: 500; }      /* a number the page counts, or a price, in a sentence */
+.of-sunshine, .of-berry, .of-rest { font-weight: 500; }      /* a blend named in a sentence, in its label's colour: the deep tone on the day's ground, the lettering's on the wood */
+.of-sunshine { color: var(--color-sunshine); } .of-berry { color: var(--color-berry); } .of-rest { color: var(--color-rest); }
+[data-ground="wood"] .of-sunshine { color: var(--ink-sunshine); } [data-ground="wood"] .of-berry { color: var(--ink-berry); } [data-ground="wood"] .of-rest { color: var(--ink-rest); }
 .more { display: inline-flex; align-items: center; min-height: var(--tap); white-space: nowrap; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 .more:hover, p a:hover { text-decoration-thickness: 2px; }
 /* a mark drawn in line; one that says no is struck through, and what the stroke crosses is cut away either side of it, so the ground
@@ -198,7 +201,7 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .live .blends { height: 300svh; }      /* the blend, the wood that opens round its jar, and a window more in which the field comes up over the wood */
 .live .blends .stage { position: sticky; top: 0; height: 100svh; overflow: clip; -webkit-user-select: none; user-select: none; }      /* a stage that is drawn sideways and whose jar is turned by a hand: its words are not to be picked up by the drag */
 .live .blends .tip { -webkit-user-select: text; user-select: text; }      /* a tip is read, not drawn: its words can be taken */
-.live .blends h1 { left: var(--gutter); top: calc(var(--top) + 1.125rem); width: min(24rem, 28vw); translate: 0 -100%; transition: top var(--dur-morph) var(--ease-out); }      /* the page's first line stands just over the blend's heading, wherever that begins (the script says where): it ends there, however many lines it runs to */
+.live .blends h1 { left: var(--gutter); top: calc(var(--top) + 1.125rem); width: min(24rem, 28vw); translate: 0 -100%; }      /* the page's first line stands just over the blend's heading, wherever that begins (the script says where): it ends there, however many lines it runs to */
 .live .slide { position: absolute; inset: 0; display: block; padding: 0; overflow: visible; isolation: auto; background: none; pointer-events: none; }
 .live .back { overflow: clip; background: var(--color-paper); visibility: hidden; }
 .live .slide:first-of-type .back { visibility: visible; }
@@ -214,11 +217,9 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 /* the jar can be taken hold of and turned; a finger that goes up or down scrolls the page as ever */
 .live .grab { display: block; position: absolute; z-index: 2; cursor: grab; touch-action: pan-y; }
 .live .held .grab { cursor: grabbing; }
-.live .slide .copy { position: absolute; z-index: 3; left: var(--gutter); top: 7rem; bottom: 6.5rem; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; width: min(24rem, 28vw); pointer-events: none; }      /* from under the bar to over the keys at the stage's foot: the words stand at the stage's middle height, the page's first line over them, and the two figures (the reviews, the shops) at the foot */
-.live .slide .copy::before, .live .slide .copy::after { content: ""; flex: 1 1 0; }      /* the room over the words and the room under them: what the first line, the figures and the stage's foot take is the top's to make up, so the middle of the words with their first line is the stage's */
-.live .slide .copy::before { flex-basis: 5.5rem; }
-.live .slide .copy::after { order: 1; }
-.live .slide .proof { order: 2; }
+.live .slide .copy { position: absolute; z-index: 3; left: var(--gutter); top: 7rem; bottom: 6.5rem; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--lead, 5.5rem); width: min(24rem, 28vw); pointer-events: none; }      /* from under the bar to over the keys at the stage's foot. The words of every blend begin at one height (--lead, which the script measures: where the tallest of them, with the page's first line over it, has the stage's middle), so that line stands still as the blends pass; the two figures (the reviews, the shops) stand at the foot */
+.live .slide .copy::after { content: ""; flex: 1 1 0; }
+.live .slide .proof { order: 1; }
 .live .slide .copy > * { pointer-events: auto; }      /* the room between the words and the figures is the stage's own: a hand there turns the jar or passes the slide */
 .live .copy.tight .chips, .live .copy.bare .proof { display: none; }      /* a stage too low for all of it (the script measures): the notes go first, then the figures; the words are never set over them */
 .live .spec { position: absolute; z-index: 3; right: var(--gutter); top: var(--top); display: grid; grid-auto-flow: row; justify-items: end; width: min(13rem, 17vw); pointer-events: auto; }
@@ -254,8 +255,8 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 @media (max-aspect-ratio: 1/1), (max-width: 860px) {
   .live .spot { left: 9%; top: 10svh; width: 82%; height: 33svh; }
   .live .blends h1, .live .slide .copy { width: auto; right: var(--gutter); }
-  .live .slide .copy { top: calc(var(--top) + 1.75rem); bottom: auto; min-height: 0; gap: var(--space-3); }
-  .live .slide .copy::before, .live .slide .copy::after { content: none; }
+  .live .slide .copy { top: calc(var(--top) + 1.75rem); bottom: auto; min-height: 0; gap: var(--space-3); padding-top: 0; }
+  .live .slide .copy::after { content: none; }
   .live .slide .copy h2 { font-size: clamp(1.75rem, 8vw, 3.5rem); }
   .live .lede { font-size: var(--text-s); }
   .live .chips, .live .spec, .live .slide .proof, .live .bar .pick { display: none; }
@@ -476,7 +477,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 }
 
 /* ─── the cup: half cold water, half boiling, a spoon of honey; the scroll makes it before the eye ─── */
-.cup { padding: var(--space-9) var(--inset) var(--space-8); }
+.cup { --color-rule: color-mix(in oklab, currentColor 26%, transparent); padding: var(--space-9) var(--inset) var(--space-8); }      /* its rules are the ink's, thinned: a grey of the day's paper stood dull on the sky */
 .cup .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 .cup h2 { max-width: 11em; }
 .brew { position: relative; justify-self: center; width: min(100%, 26rem); aspect-ratio: 1; }
@@ -542,6 +543,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .view { width: 100%; height: 62svh; object-fit: cover; object-position: 32% 40%; }
 .people .copy { max-width: 36rem; gap: var(--space-4); padding: var(--space-7) var(--inset) var(--space-8); container-type: inline-size; }
 .people .act { gap: 0 var(--space-5); }
+/* what can be checked of the apiary, as three figures: each as its own pages or a named profile give it, with the way there */
+.marks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); padding-top: var(--space-4); border-top: 1px solid color-mix(in oklab, currentColor 30%, transparent); }
+.marks dt { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.marks dd { margin-top: var(--space-2); color: var(--color-muted); font-size: var(--text-s); line-height: 1.35; }
+.people .fine a { text-underline-offset: 0.25em; }
 .people h2 { font-size: min(var(--head), 15.5cqi); }      /* its longest word, unpasteurized, on one line */
 @media (min-width: 861px) and (min-aspect-ratio: 1/1) {
   .people { min-height: 100svh; align-items: end; justify-items: end; padding: var(--space-8) var(--inset); overflow: clip; }
@@ -624,8 +630,23 @@ a.pot:hover img { translate: 0 -0.25rem; }
 /* ─── every jar the shop fills: its own photograph of them, and what each holds ─── */
 .range { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-6) var(--space-7); padding: var(--space-9) var(--inset) var(--space-8); }
 .range .copy { gap: var(--space-5); max-width: 34rem; }
-.range img { width: 100%; mix-blend-mode: multiply; mask: linear-gradient(to right, transparent, black 5%), linear-gradient(transparent, black 5%, black 92%, transparent); mask-composite: intersect; }      /* a photograph on white: on the page's paper its white is the paper, and its edges go out softly (but for the right, where its own jars are cut) */
-.range figure { margin-right: calc(var(--inset) * -1); }      /* the shop's photograph is cut at its right, through its own jars: it runs off the page there, and the cut is the window's */
+.range img { width: 100%; mix-blend-mode: multiply; }      /* a photograph on white: on the page's paper its white is the paper, and its edges go out softly (but for the right, where its own jars are cut) */
+.range figure { position: relative; background: var(--color-paper); }      /* the photograph's white is multiplied into the paper under it: the paper is laid here, since a part that is being moved in blends with nothing behind it */
+.range .sizes div { grid-template-columns: 4.25rem minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--space-4); }
+.range .sizes small { display: block; font-size: var(--text-xs); }
+/* over the photograph: a veil of the page's paper with the jars of one size cut out of it, shown while that size's row is under a hand;
+   and the jars themselves as places a hand can be on (the mask keeps what is white in it and cuts what is black) */
+.range .lit { position: absolute; inset: 0; width: 100%; height: 100%; }
+.range .lit mask rect { fill: white; } .range .lit mask path { fill: black; }
+.range .veil { fill: var(--color-paper); opacity: 0; pointer-events: none; transition: opacity var(--dur-morph) var(--ease-out); }
+.range .veil.on { opacity: 0.8; }
+.range .hit { fill: transparent; pointer-events: all; cursor: pointer; }
+.range .sizes div { transition: background-color var(--dur) var(--ease-out); }
+.range .sizes div.on { background-color: color-mix(in oklab, currentColor 7%, transparent); }
+.range .cost { color: var(--color-ink); text-align: right; }
+.range .cost b { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; }
+.range .sizes .btn { min-height: 2.5rem; padding-inline: 1.1rem; }
+@media (max-width: 420px) { .range .sizes div { grid-template-columns: 3.5rem minmax(0, 1fr) auto; } .range .sizes dd:last-child { grid-column: 2 / -1; justify-self: end; } }      /* the shop's photograph is cut at its right, through its own jars: it runs off the page there, and the cut is the window's */
 @media (min-width: 861px) { .range { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
 /* ─── a list of sizes: what each is, what is said of it, its price ─── */
 .sizes { width: 100%; }
@@ -672,6 +693,8 @@ a.pot:hover img { translate: 0 -0.25rem; }
 /* the row comes as its part does: the names one after another, the jars up from a little under their place, all on one canvas */
 .live .row li { opacity: 0; transition: opacity 0.6s var(--ease-out) calc(var(--i, 0) * 160ms + 200ms); }
 .row li:nth-child(2) { --i: 1; } .row li:nth-child(3) { --i: 2; }
+.row li { position: relative; }
+.row li + li::before { content: "+"; position: absolute; left: calc(clamp(0.5rem, 3vw, 3rem) / -2); top: 36%; translate: -50% -50%; font: 700 var(--text-2xl)/1 var(--font-display); }      /* one and one and one: the three jars are bought together */
 .live .three.in .row li { opacity: 1; }
 .live .shots { opacity: 0; translate: 0 5rem; transition: opacity 0.6s var(--ease-out) 200ms, translate 1s var(--ease-drawer) 200ms; }
 .live .three.in .shots { opacity: 1; translate: none; }
@@ -1095,7 +1118,13 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="copy" data-mast="wood">
     <h2 class="rise" data-t="honey.title">Quebec honey, unpasteurized</h2>
     <p data-t="honey.source">The honey comes from Miel Fontaine, a human-scale beekeeping company in Sainte-Cécile-de-Milton, Montérégie. Jacques and Louise have produced honey there since 2007.</p>
-    <p data-t="honey.kinds">Summer wildflower honey goes into Sunshine, wild blueberry blossom honey from Saguenay–Lac-Saint-Jean into Soothing Berry, buckwheat honey into Grounding Rest.</p>
+    <p data-t="honey.kinds">Summer wildflower honey goes into <b class="of-sunshine">Sunshine</b>, wild blueberry blossom honey from Saguenay–Lac-Saint-Jean into <b class="of-berry">Soothing Berry</b>, buckwheat honey into <b class="of-rest">Grounding Rest</b>.</p>
+    <dl class="marks">
+      <div><dt>2007</dt><dd data-t="honey.marks.founded">Founded, with two hives</dd></div>
+      <div><dt data-t="honey.marks.radiusNumber">30–40&nbsp;km</dt><dd data-t="honey.marks.radius">round Sainte-Cécile-de-Milton: where several of its hives stand</dd></div>
+      <div><dt data-t="honey.marks.shopWord">All year</dt><dd data-t="honey.marks.shop">its farm shop is open, at 587, 3e&nbsp;Rang&nbsp;Est</dd></div>
+    </dl>
+    <p class="fine" data-t="honey.marks.source">As Miel Fontaine’s <a href="https://mielfontaine.ca/pages/a-propos" target="_blank" rel="noopener" lang="fr" hreflang="fr">own pages</a> and a <a href="https://entrepreneuriathauteyamaska.ca/2023/09/06/miel-fontaine-entreprendre-en-haute-yamaska/" target="_blank" rel="noopener" lang="fr" hreflang="fr">2023 profile</a> give them.</p>
     <p class="act"><a class="more" href="https://highforest.ca/celebrating-collaboration-miel-fontaine" data-t="honey.fontaine" data-t-href="url.fontaine">Meet Miel Fontaine</a><a class="more" href="https://highforest.ca/unpasteurized-honey" data-t="honey.why" data-t-href="url.unpasteurized">Why unpasteurized</a></p>
   </div>
 </section>
@@ -1174,12 +1203,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="copy">
     <h2 class="rise" id="jars-h" data-t="jars.title">Three blends, four jars</h2>
     <dl class="sizes">
-      <div><dt>50&nbsp;g</dt><dd data-t="jars.cups.50g">~6 cups</dd><dd data-t="jars.price.50g">In the trio: three for CA$20</dd></div>
-      <div><dt>130&nbsp;g</dt><dd data-t="jars.cups.130g">~15 cups · 2 weeks at 1 cup/day</dd><dd data-t="jars.price.130g">CA$15 · three for CA$35</dd></div>
-      <div><dt>260&nbsp;g</dt><dd data-t="jars.cups.260g">~30 cups · 1 month</dd><dd data-t="jars.price.260g">CA$22 · three for CA$55</dd></div>
-      <div><dt>500&nbsp;g</dt><dd data-t="jars.cups.500g">~60 cups · 2 months</dd><dd data-t="blends.price.500g">CA$35</dd></div>
+      <div data-kind="50"><dt>50&nbsp;g</dt><dd data-t="jars.cups.50g">~6 cups</dd><dd class="cost" data-t="jars.price.50g"><b>CA$20</b> <small>the trio of three</small></dd><dd><a class="btn line" href="https://highforest.ca/bundle-of-3-fr" data-t="jars.buy" data-t-href="url.trio">Buy <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></dd></div>
+      <div data-kind="130"><dt>130&nbsp;g</dt><dd data-t="jars.cups.130g">~15 cups <small>2 weeks at 1 cup/day</small></dd><dd class="cost" data-t="jars.price.130g"><b>CA$15</b> <small>three for CA$35</small></dd><dd><a class="btn line" href="https://highforest.ca/shop-wellness-honey" data-t="jars.buy" data-t-href="url.store">Buy <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></dd></div>
+      <div data-kind="260"><dt>260&nbsp;g</dt><dd data-t="jars.cups.260g">~30 cups <small>1 month</small></dd><dd class="cost" data-t="jars.price.260g"><b>CA$22</b> <small>three for CA$55</small></dd><dd><a class="btn line" href="https://highforest.ca/shop-wellness-honey" data-t="jars.buy" data-t-href="url.store">Buy <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></dd></div>
+      <div data-kind="500"><dt>500&nbsp;g</dt><dd data-t="jars.cups.500g">~60 cups <small>2 months</small></dd><dd class="cost"><b data-t="blends.price.500g">CA$35</b></dd><dd><a class="btn line" href="https://highforest.ca/shop-wellness-honey" data-t="jars.buy" data-t-href="url.store">Buy <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></dd></div>
     </dl>
-    <p class="act"><a class="btn" href="https://highforest.ca/shop-wellness-honey" data-t="jars.choose" data-t-href="url.store">Choose a jar <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
   </div>
   <figure><img src="assets/jars-all.webp" width="1448" height="1086" alt="Twelve jars of High Forest honey: each of the three blends in a 50 g, a 130 g, a 260 g and a 500 g jar" data-t-alt="jars.photo" loading="lazy"></figure>
 </section>
@@ -1231,11 +1259,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="ask" id="questions" data-mast="day">
   <h2 class="rise" data-t="ask.title">Questions</h2>
   <div class="qa">
-    <details name="q"><summary data-t="ask.first.q">Which blend first?</summary><p data-t="ask.first.a">Sunshine is bright and citrusy, for mornings. Soothing Berry is floral and fruity, for an afternoon pause. Grounding Rest is warm and woody, for evenings. If you cannot say, <a href="https://highforest.ca/bundle-of-3-fr">the trio</a> holds all three.</p></details>
-    <details name="q"><summary data-t="ask.sizes.q">What sizes are there?</summary><p data-t="ask.sizes.a">Each blend comes in 130&nbsp;g (CA$15), 260&nbsp;g (CA$22) and 500&nbsp;g (CA$35). The trio comes as three jars of 50&nbsp;g (CA$20), 130&nbsp;g (CA$35) or 260&nbsp;g (CA$55).</p></details>
+    <details name="q"><summary data-t="ask.first.q">Which blend first?</summary><p data-t="ask.first.a"><b class="of-sunshine">Sunshine</b> is bright and citrusy, for mornings. <b class="of-berry">Soothing Berry</b> is floral and fruity, for an afternoon pause. <b class="of-rest">Grounding Rest</b> is warm and woody, for evenings. If you cannot say, <a href="https://highforest.ca/bundle-of-3-fr">the trio</a> holds all three.</p></details>
+    <details name="q"><summary data-t="ask.sizes.q">What sizes are there?</summary><p data-t="ask.sizes.a">Each blend comes in 130&nbsp;g (<b class="n">CA$15</b>), 260&nbsp;g (<b class="n">CA$22</b>) and 500&nbsp;g (<b class="n">CA$35</b>). The trio comes as three jars of 50&nbsp;g (<b class="n">CA$20</b>), 130&nbsp;g (<b class="n">CA$35</b>) or 260&nbsp;g (<b class="n">CA$55</b>).</p></details>
     <details name="q"><summary data-t="ask.cups.q">How many cups in a jar?</summary><p data-t="ask.cups.a">About 15 in a 130&nbsp;g jar, at one heaping teaspoon a cup: two weeks at a cup a day. About 30 in a 260&nbsp;g jar, a month; about 60 in a 500&nbsp;g jar, two months. The nutrition table counts a teaspoon as 7&nbsp;g: 20 Calories, 6&nbsp;g of sugars.</p></details>
     <details name="q"><summary data-t="ask.keep.q">How do I keep it?</summary><p data-t="ask.keep.a">In a cupboard, lid closed, not in the fridge. Honey that has crystallized has not spoiled: stand the closed jar in warm water, about 40&nbsp;°C (104&nbsp;°F) and no hotter than 50&nbsp;°C (122&nbsp;°F), until it runs again. It is best before three years from the day it was made.</p></details>
-    <details name="q"><summary data-t="ask.shipping.q">Shipping and returns?</summary><p data-t="ask.shipping.a">Shipping is within Canada, and free on orders of CA$100 or more; below that, its cost and the delivery time are shown at checkout. Unopened jars can be returned within 30 days for a refund. An order that arrives damaged or wrong is put right if you write within 30 days.</p></details>
+    <details name="q"><summary data-t="ask.shipping.q">Shipping and returns?</summary><p data-t="ask.shipping.a">Shipping is within Canada, and free on orders of <b class="n">CA$100</b> or more; below that, its cost and the delivery time are shown at checkout. Unopened jars can be returned within 30 days for a refund. An order that arrives damaged or wrong is put right if you write within 30 days.</p></details>
     <details name="q"><summary data-t="ask.shops.q">Can I buy it in a shop?</summary><p data-t="ask.shops.a">Yes, in <b class="n" :text="shops">14</b> shops in Quebec: in Montréal, the Eastern Townships, Sherbrooke and the Laurentians. <a href="#shops">The list of them</a>.</p></details>
   </div>
 </section>
@@ -1256,22 +1284,22 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <div class="shelf">
   <svg class="ribbon" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 190C150 60 330 290 600 170S1010 60 1240 170"/></svg>
   <ul class="row">
-    <li><a href="https://highforest.ca/sunshine-tea" data-t-href="url.sunshine"><img src="assets/jars/photo/sunshine.webp" width="1200" height="989" data-jar="sunshine" alt="Jar of Sunshine honey" data-t-alt="blends.sunshine.jar" loading="lazy"><b data-t="names.sunshine">Sunshine</b><span data-t="trio.row.sunshine">Morning · lively</span></a></li>
-    <li><a href="https://highforest.ca/soothing-berry-fr" data-t-href="url.berry"><img src="assets/jars/photo/soothing-berry.webp" width="1200" height="989" data-jar="soothing-berry" alt="Jar of Soothing Berry honey" data-t-alt="blends.berry.jar" loading="lazy"><b data-t="names.berry">Soothing Berry</b><span data-t="trio.row.berry">Afternoon · gentle</span></a></li>
-    <li><a href="https://highforest.ca/grounding-rest-fr" data-t-href="url.rest"><img src="assets/jars/photo/grounding-rest.webp" width="1200" height="989" data-jar="grounding-rest" alt="Jar of Grounding Rest honey" data-t-alt="blends.rest.jar" loading="lazy"><b data-t="names.rest">Grounding Rest</b><span data-t="trio.row.rest">Evening · quiet</span></a></li>
+    <li><a href="https://highforest.ca/sunshine-tea" data-t-href="url.sunshine"><img src="assets/jars/photo/sunshine.webp" width="1200" height="989" data-jar="sunshine" alt="Jar of Sunshine honey" data-t-alt="blends.sunshine.jar" loading="lazy"><b data-t="names.sunshine">Sunshine</b><span data-t="trio.row.sunshine">Morning, lively</span></a></li>
+    <li><a href="https://highforest.ca/soothing-berry-fr" data-t-href="url.berry"><img src="assets/jars/photo/soothing-berry.webp" width="1200" height="989" data-jar="soothing-berry" alt="Jar of Soothing Berry honey" data-t-alt="blends.berry.jar" loading="lazy"><b data-t="names.berry">Soothing Berry</b><span data-t="trio.row.berry">Afternoon, gentle</span></a></li>
+    <li><a href="https://highforest.ca/grounding-rest-fr" data-t-href="url.rest"><img src="assets/jars/photo/grounding-rest.webp" width="1200" height="989" data-jar="grounding-rest" alt="Jar of Grounding Rest honey" data-t-alt="blends.rest.jar" loading="lazy"><b data-t="names.rest">Grounding Rest</b><span data-t="trio.row.rest">Evening, quiet</span></a></li>
   </ul>
   </div>
   <div class="deal">
     <p class="label" data-t="trio.label">The trio: one jar of each blend</p>
     <dl class="sizes">
       <div data-kind="50"><dt>3 × 50&nbsp;g</dt><dd data-t="trio.note.50g">to taste them: about 6 cups of each</dd><dd data-t="trio.price.50g">CA$20</dd></div>
-      <div data-kind="130"><dt>3 × 130&nbsp;g</dt><dd data-t="trio.note.130g">CA$10 less than three bought singly</dd><dd data-t="trio.price.130g">CA$35</dd></div>
-      <div data-kind="260"><dt>3 × 260&nbsp;g</dt><dd data-t="trio.note.260g">CA$11 less than three bought singly</dd><dd data-t="trio.price.260g">CA$55</dd></div>
+      <div data-kind="130"><dt>3 × 130&nbsp;g</dt><dd data-t="trio.note.130g"><b class="n">CA$10</b> less than three bought singly</dd><dd data-t="trio.price.130g">CA$35</dd></div>
+      <div data-kind="260"><dt>3 × 260&nbsp;g</dt><dd data-t="trio.note.260g"><b class="n">CA$11</b> less than three bought singly</dd><dd data-t="trio.price.260g">CA$55</dd></div>
     </dl>
   </div>
   <p class="proof"><a href="#voices" data-t="blends.proof"><b>5.0</b><span><span class="stars" aria-hidden="true">★★★★★</span> 15 Google reviews</span></a><a href="#shops" data-t="blends.shops"><b :text="shops">14</b><span>Quebec<br>shops</span></a></p>
   <p class="act"><a class="btn" href="https://highforest.ca/bundle-of-3-fr" data-t="trio.get" data-t-href="url.trio">Get all three <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
-  <p class="fine" data-t="trio.fine">Shipping within Canada: free on orders of CA$100 or more, its cost shown at checkout under that. Unopened jars can be returned within 30 days.</p>
+  <p class="fine" data-t="trio.fine">Shipping within Canada: free on orders of <b class="n">CA$100</b> or more, its cost shown at checkout under that. Unopened jars can be returned within 30 days.</p>
 </section>
 </main>
 
@@ -1327,6 +1355,22 @@ a.pot:hover img { translate: 0 -0.25rem; }
 import sprae from './assets/vendor/sprae.js'
 const counted = { shops: document.querySelectorAll('.shops li[data-at]').length }
 for (const el of document.querySelectorAll('[\\:text]')) sprae(el, counted)
+
+// The photograph of all the jars: a size's row in the table lights its three jars, and a jar lights its row. The jars' outlines in the
+// photograph are traced (assets/jars-all.json, each the part of a jar that is in sight); the others are veiled in the page's paper.
+const range = document.querySelector('.range'), rows = [...range.querySelectorAll('.sizes > div')]
+const traced = range.querySelector('figure').dataset.outlines      // the figure names its outlines when it has them
+traced && fetch(traced).then(r => r.json()).then(({ size: [w, h], jars }) => {
+  const kinds = [...new Set(jars.map(j => j.kind))], of = k => jars.filter(j => j.kind === k).map(j => `<path d="${j.d}"/>`).join('')
+  range.querySelector('figure').insertAdjacentHTML('beforeend', `<svg class="lit" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs>${kinds.map(k => `<mask id="but-${k}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}"/>${of(k)}</mask>`).join('')}</defs>${kinds.map(k => `<rect class="veil" data-kind="${k}" width="${w}" height="${h}" mask="url(#but-${k})"/>`).join('')}${kinds.map(k => `<g class="hit" data-kind="${k}">${of(k)}</g>`).join('')}</svg>`)
+  const veils = [...range.querySelectorAll('.veil')]
+  const light = k => { for (const v of veils) v.classList.toggle('on', v.dataset.kind === k); for (const r of rows) r.classList.toggle('on', r.dataset.kind === k) }
+  for (const el of [...rows, ...range.querySelectorAll('.hit')]) {
+    el.addEventListener('pointerenter', () => light(el.dataset.kind)); el.addEventListener('pointerleave', () => light())
+    el.addEventListener('focusin', () => light(el.dataset.kind)); el.addEventListener('focusout', () => light())
+  }
+  for (const g of range.querySelectorAll('.hit')) g.addEventListener('click', () => rows.find(r => r.dataset.kind === g.dataset.kind)?.querySelector('a')?.focus())
+}).catch(() => {})      // without the outlines the photograph and the table stand as they are
 </script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
@@ -1578,9 +1622,23 @@ const live = async () => {
 
   // where a blend's things stand on the stage: where the page's first line ends, over this blend's heading; and what stands before the
   // jar (the plants in front of it and the words), each where it is, for the honey's edge and the wood's circle to cut it by
-  // a stage too low for all of a blend's words lets go of its notes, and if that is not enough of the two figures at its foot
-  const trim = c => { const proof = $('.proof', c), over = () => proof.offsetParent && proof.getBoundingClientRect().bottom > c.getBoundingClientRect().bottom + 1; c.classList.remove('tight', 'bare'); for (const k of ['tight', 'bare']) if (over()) c.classList.add(k) }
-  const footing = s => { const c = $('.copy', s.el); trim(c); s.lead = c.offsetTop + $('h2', c).offsetTop - 10; s.fore = [s.front, ...$$('.copy, .spec', s.el)].map(el => ({ el, x: el.offsetLeft, y: el.offsetTop })) }
+  // On a wide stage the words of every blend begin at one height, and the page's first line stands still over them: the height at which
+  // the tallest of them, with that line, has the stage's middle, or higher where the two figures at the foot need the room. A stage too
+  // low for all of it lets go of the blends' notes, all three alike, and if that is not enough of the two figures
+  const narrow = matchMedia('(max-aspect-ratio: 1/1), (max-width: 860px)')
+  const level = () => {
+    const cs = slides.map(s => $('.copy', s.el)), box = cs[0], over = kicker.offsetHeight + 10
+    for (const c of cs) c.classList.remove('tight', 'bare')
+    stage.style.removeProperty('--lead')
+    if (narrow.matches) return
+    for (const k of ['', 'tight', 'bare']) {
+      if (k) for (const c of cs) c.classList.add(k)
+      const tall = max(...cs.map(c => { const act = $('.act', c); return act.offsetTop + act.offsetHeight - $('h2', c).offsetTop })), foot = k === 'bare' ? 0 : $('.proof', box).offsetHeight + 32
+      const least = max(0, mast.offsetHeight + over - box.offsetTop), most = box.clientHeight - tall - foot, mid = (H - tall - over) / 2 + over - box.offsetTop
+      if (most >= least || k === 'bare') { stage.style.setProperty('--lead', `${round(max(least, min(mid, most)))}px`); break }
+    }
+  }
+  const footing = s => { const c = $('.copy', s.el); s.lead = c.offsetTop + $('h2', c).offsetTop - 10; s.fore = [s.front, ...$$('.copy, .spec', s.el)].map(el => ({ el, x: el.offsetLeft, y: el.offsetTop })) }
   const measure = () => {
     W = stage.clientWidth; H = stage.clientHeight
     paint?.size(W, H, min(devicePixelRatio, 2))
@@ -1600,6 +1658,7 @@ const live = async () => {
       z.jar = { x: jar.x, y: max(jar.y - h * (down - up) / 2, mast.offsetHeight + H * .02 + h * up), h }
       z.ring = { x: c.left - a.left + c.width / 2, y: c.top - a.top + c.height / 2 + wide * (over - below) / 2, h: wide }
     }
+    level()
     for (const s of slides) {
       footing(s)
       for (const b of s.bits) {            // a plant flies in from farther out along the line from the jar to where it stands; its own turn is undone, since it turns the way it moves too
@@ -1649,7 +1708,7 @@ const live = async () => {
   // The page's first line stands over the blend's heading, and the heading's block grows upward from its foot: when the block changes
   // height with no word from the window (a size whose price runs to another line, a font that comes late) the line is laid again, and where the words stand is taken again.
   // (It was laid only when the window was measured, and lay on the heading after the 50 g key was pressed)
-  const led = new ResizeObserver(() => { slides.forEach(footing); kicker.style.top = `${slides[round(slide.v)].lead}px` })
+  const led = new ResizeObserver(() => { level(); slides.forEach(footing); kicker.style.top = `${slides[round(slide.v)].lead}px` })
   for (const s of slides) led.observe($('.copy', s.el))
   const shift = i => { bound = i = clamp(i, 0, last); remember({ blend: i }); if (i !== slide.v) gsap.to(slide, { v: i, duration: .25 + .7 * min(abs(i - slide.v), 1), ease: 'power2.out', overwrite: true, onUpdate: () => lay(blends.at.v) }) }      // it sets out at once (it eased in, and a key pressed seemed to wait)
   // The hand on the honey's edge: a wheel turned sideways or a finger drawn sideways carries the edge with it, as far as the hand has gone
@@ -1778,7 +1837,7 @@ const live = async () => {
     for (const el of makes) el.textContent = spell(T.blends.makes, { n: b.dataset.cups })
     for (const el of lasts) { const t = T.blends.lasts[g + 'g']; el.hidden = !t; if (t) el.textContent = t }
     for (const [a, own] of shops) a.href = b.dataset.shop ?? own
-    slides.forEach(footing); kicker.style.top = `${slides[clamp(shown, 0, last)].lead}px`                           // a price that runs to another line moves the words about their middle, and may take the room the notes had
+    level(); slides.forEach(footing); kicker.style.top = `${slides[clamp(shown, 0, last)].lead}px`                  // a price that runs to another line makes the words taller: they are levelled again
   }
   tell(kind)
   // the other sizes' pictures are fetched and read as a hand comes to the size keys (a pointer over them, a finger down, the Tab key):

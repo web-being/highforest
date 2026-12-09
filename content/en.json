@@ -322,7 +322,15 @@
     "photo": "Two beekeepers in bee suits stand in a flowering meadow at the edge of a wood",
     "title": "Quebec honey, unpasteurized",
     "source": "The honey comes from Miel Fontaine, a human-scale beekeeping company in Sainte-Cécile-de-Milton, Montérégie. Jacques and Louise have produced honey there since 2007.",
-    "kinds": "Summer wildflower honey goes into Sunshine, wild blueberry blossom honey from Saguenay–Lac-Saint-Jean into Soothing Berry, buckwheat honey into Grounding Rest.",
+    "kinds": "Summer wildflower honey goes into <b class=\"of-sunshine\">Sunshine</b>, wild blueberry blossom honey from Saguenay–Lac-Saint-Jean into <b class=\"of-berry\">Soothing Berry</b>, buckwheat honey into <b class=\"of-rest\">Grounding Rest</b>.",
+    "marks": {
+      "founded": "Founded, with two hives",
+      "radiusNumber": "30–40&nbsp;km",
+      "radius": "round Sainte-Cécile-de-Milton: where several of its hives stand",
+      "shopWord": "All year",
+      "shop": "its farm shop is open, at 587, 3e&nbsp;Rang&nbsp;Est",
+      "source": "As Miel Fontaine’s <a href=\"https://mielfontaine.ca/pages/a-propos\" target=\"_blank\" rel=\"noopener\" lang=\"fr\" hreflang=\"fr\">own pages</a> and a <a href=\"https://entrepreneuriathauteyamaska.ca/2023/09/06/miel-fontaine-entreprendre-en-haute-yamaska/\" target=\"_blank\" rel=\"noopener\" lang=\"fr\" hreflang=\"fr\">2023 profile</a> give them."
+    },
     "fontaine": "Meet Miel Fontaine",
     "why": "Why unpasteurized"
   },
@@ -385,16 +393,16 @@
     "title": "Three blends, four jars",
     "cups": {
       "50g": "~6 cups",
-      "130g": "~15 cups · 2 weeks at 1 cup/day",
-      "260g": "~30 cups · 1 month",
-      "500g": "~60 cups · 2 months"
+      "130g": "~15 cups <small>2 weeks at 1 cup/day</small>",
+      "260g": "~30 cups <small>1 month</small>",
+      "500g": "~60 cups <small>2 months</small>"
     },
     "price": {
-      "50g": "In the trio: three for CA$20",
-      "130g": "CA$15 · three for CA$35",
-      "260g": "CA$22 · three for CA$55"
+      "50g": "<b>CA$20</b> <small>the trio of three</small>",
+      "130g": "<b>CA$15</b> <small>three for CA$35</small>",
+      "260g": "<b>CA$22</b> <small>three for CA$55</small>"
     },
-    "choose": "Choose a jar <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
+    "buy": "Buy <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
     "photo": "Twelve jars of High Forest honey: each of the three blends in a 50 g, a 130 g, a 260 g and a 500 g jar"
   },
   "shops": {
@@ -418,11 +426,11 @@
     "title": "Questions",
     "first": {
       "q": "Which blend first?",
-      "a": "Sunshine is bright and citrusy, for mornings. Soothing Berry is floral and fruity, for an afternoon pause. Grounding Rest is warm and woody, for evenings. If you cannot say, <a href=\"https://highforest.ca/bundle-of-3-fr\">the trio</a> holds all three."
+      "a": "<b class=\"of-sunshine\">Sunshine</b> is bright and citrusy, for mornings. <b class=\"of-berry\">Soothing Berry</b> is floral and fruity, for an afternoon pause. <b class=\"of-rest\">Grounding Rest</b> is warm and woody, for evenings. If you cannot say, <a href=\"https://highforest.ca/bundle-of-3-fr\">the trio</a> holds all three."
     },
     "sizes": {
       "q": "What sizes are there?",
-      "a": "Each blend comes in 130&nbsp;g (CA$15), 260&nbsp;g (CA$22) and 500&nbsp;g (CA$35). The trio comes as three jars of 50&nbsp;g (CA$20), 130&nbsp;g (CA$35) or 260&nbsp;g (CA$55)."
+      "a": "Each blend comes in 130&nbsp;g (<b class=\"n\">CA$15</b>), 260&nbsp;g (<b class=\"n\">CA$22</b>) and 500&nbsp;g (<b class=\"n\">CA$35</b>). The trio comes as three jars of 50&nbsp;g (<b class=\"n\">CA$20</b>), 130&nbsp;g (<b class=\"n\">CA$35</b>) or 260&nbsp;g (<b class=\"n\">CA$55</b>)."
     },
     "cups": {
       "q": "How many cups in a jar?",
@@ -434,7 +442,7 @@
     },
     "shipping": {
       "q": "Shipping and returns?",
-      "a": "Shipping is within Canada, and free on orders of CA$100 or more; below that, its cost and the delivery time are shown at checkout. Unopened jars can be returned within 30 days for a refund. An order that arrives damaged or wrong is put right if you write within 30 days."
+      "a": "Shipping is within Canada, and free on orders of <b class=\"n\">CA$100</b> or more; below that, its cost and the delivery time are shown at checkout. Unopened jars can be returned within 30 days for a refund. An order that arrives damaged or wrong is put right if you write within 30 days."
     },
     "shops": {
       "q": "Can I buy it in a shop?",
@@ -454,15 +462,15 @@
   "trio": {
     "title": "Get all three",
     "row": {
-      "sunshine": "Morning · lively",
-      "berry": "Afternoon · gentle",
-      "rest": "Evening · quiet"
+      "sunshine": "Morning, lively",
+      "berry": "Afternoon, gentle",
+      "rest": "Evening, quiet"
     },
     "label": "The trio: one jar of each blend",
     "note": {
       "50g": "to taste them: about 6 cups of each",
-      "130g": "CA$10 less than three bought singly",
-      "260g": "CA$11 less than three bought singly"
+      "130g": "<b class=\"n\">CA$10</b> less than three bought singly",
+      "260g": "<b class=\"n\">CA$11</b> less than three bought singly"
     },
     "price": {
       "50g": "CA$20",
@@ -470,7 +478,7 @@
       "260g": "CA$55"
     },
     "get": "Get all three <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
-    "fine": "Shipping within Canada: free on orders of CA$100 or more, its cost shown at checkout under that. Unopened jars can be returned within 30 days."
+    "fine": "Shipping within Canada: free on orders of <b class=\"n\">CA$100</b> or more, its cost shown at checkout under that. Unopened jars can be returned within 30 days."
   },
   "end": {
     "more": "More",

@@ -302,9 +302,17 @@
     "photo": "Deux apiculteurs en combinaison dans un pré fleuri, à l’orée d’un bois",
     "title": "Miel du Québec, non pasteurisé",
     "source": "Le miel vient de Miel Fontaine, une entreprise apicole à échelle humaine de Sainte-Cécile-de-Milton, en Montérégie. Jacques et Louise y produisent du miel depuis 2007.",
-    "kinds": "Le miel de fleurs sauvages d’été va dans Rayon de Soleil, le miel de fleurs de bleuets sauvages du Saguenay–Lac-Saint-Jean dans Baie Apaisante, le miel de sarrasin dans Repos Enraciné.",
+    "kinds": "Le miel de fleurs sauvages d’été va dans <b class=\"of-sunshine\">Rayon de Soleil</b>, le miel de fleurs de bleuets sauvages du Saguenay–Lac-Saint-Jean dans <b class=\"of-berry\">Baie Apaisante</b>, le miel de sarrasin dans <b class=\"of-rest\">Repos Enraciné</b>.",
     "fontaine": "Rencontrez Miel Fontaine",
-    "why": "Pourquoi non pasteurisé"
+    "why": "Pourquoi non pasteurisé",
+    "marks": {
+      "founded": "Fondée, avec deux ruches",
+      "radiusNumber": "30–40&nbsp;km",
+      "radius": "autour de Sainte-Cécile-de-Milton&nbsp;: là où sont plusieurs de ses ruches",
+      "shopWord": "À l’année",
+      "shop": "sa boutique à la ferme est ouverte, au 587, 3e&nbsp;Rang&nbsp;Est",
+      "source": "Selon les <a href=\"https://mielfontaine.ca/pages/a-propos\" target=\"_blank\" rel=\"noopener\">pages de Miel Fontaine</a> et un <a href=\"https://entrepreneuriathauteyamaska.ca/2023/09/06/miel-fontaine-entreprendre-en-haute-yamaska/\" target=\"_blank\" rel=\"noopener\">portrait de 2023</a>."
+    }
   },
   "voices": {
     "title": "Ce qu’on en dit",
@@ -364,18 +372,18 @@
   "jars": {
     "title": "Trois mélanges, quatre pots",
     "price": {
-      "50g": "En trio&nbsp;: trois pour 20&nbsp;$",
-      "130g": "15&nbsp;$ · trois pour 35&nbsp;$",
-      "260g": "22&nbsp;$ · trois pour 55&nbsp;$"
+      "50g": "<b>20&nbsp;$</b> <small>le trio de trois</small>",
+      "130g": "<b>15&nbsp;$</b> <small>trois pour 35&nbsp;$</small>",
+      "260g": "<b>22&nbsp;$</b> <small>trois pour 55&nbsp;$</small>"
     },
-    "choose": "Choisir un pot <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
     "photo": "Douze pots de miel High Forest&nbsp;: chacun des trois mélanges en pots de 50&nbsp;g, 130&nbsp;g, 260&nbsp;g et 500&nbsp;g",
     "cups": {
       "50g": "~6 tasses",
-      "130g": "~15 tasses · 2 semaines à 1 tasse/jour",
-      "260g": "~30 tasses · 1 mois",
-      "500g": "~60 tasses · 2 mois"
-    }
+      "130g": "~15 tasses <small>2 semaines à 1 tasse/jour</small>",
+      "260g": "~30 tasses <small>1 mois</small>",
+      "500g": "~60 tasses <small>2 mois</small>"
+    },
+    "buy": "Acheter <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
   },
   "shops": {
     "map": {
@@ -398,11 +406,11 @@
     "title": "Questions",
     "first": {
       "q": "Par quel mélange commencer&nbsp;?",
-      "a": "Rayon de Soleil&nbsp;: vif, aux notes d’agrumes, pour le matin. Baie Apaisante&nbsp;: floral et fruité, pour une pause l’après-midi. Repos Enraciné&nbsp;: chaleureux et boisé, pour le soir. Si vous hésitez, <a href=\"https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes\">le trio</a> réunit les trois."
+      "a": "<b class=\"of-sunshine\">Rayon de Soleil</b>&nbsp;: vif, aux notes d’agrumes, pour le matin. <b class=\"of-berry\">Baie Apaisante</b>&nbsp;: floral et fruité, pour une pause l’après-midi. <b class=\"of-rest\">Repos Enraciné</b>&nbsp;: chaleureux et boisé, pour le soir. Si vous hésitez, <a href=\"https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes\">le trio</a> réunit les trois."
     },
     "sizes": {
       "q": "Quels formats&nbsp;?",
-      "a": "Chaque mélange est offert en 130&nbsp;g (15&nbsp;$), 260&nbsp;g (22&nbsp;$) et 500&nbsp;g (35&nbsp;$). Le trio réunit trois pots de 50&nbsp;g (20&nbsp;$), de 130&nbsp;g (35&nbsp;$) ou de 260&nbsp;g (55&nbsp;$)."
+      "a": "Chaque mélange est offert en 130&nbsp;g (<b class=\"n\">15&nbsp;$</b>), 260&nbsp;g (<b class=\"n\">22&nbsp;$</b>) et 500&nbsp;g (<b class=\"n\">35&nbsp;$</b>). Le trio réunit trois pots de 50&nbsp;g (<b class=\"n\">20&nbsp;$</b>), de 130&nbsp;g (<b class=\"n\">35&nbsp;$</b>) ou de 260&nbsp;g (<b class=\"n\">55&nbsp;$</b>)."
     },
     "cups": {
       "q": "Combien de tasses par pot&nbsp;?",
@@ -414,7 +422,7 @@
     },
     "shipping": {
       "q": "Livraison et retours&nbsp;?",
-      "a": "La livraison se fait au Canada et elle est gratuite pour les commandes de 100&nbsp;$ et plus&nbsp;; en deçà, ses frais et le délai de livraison sont indiqués au moment du paiement. Les pots non ouverts peuvent être retournés dans les 30 jours pour un remboursement. Une commande qui arrive endommagée ou incorrecte est corrigée si vous nous écrivez dans les 30 jours."
+      "a": "La livraison se fait au Canada et elle est gratuite pour les commandes de <b class=\"n\">100&nbsp;$</b> et plus&nbsp;; en deçà, ses frais et le délai de livraison sont indiqués au moment du paiement. Les pots non ouverts peuvent être retournés dans les 30 jours pour un remboursement. Une commande qui arrive endommagée ou incorrecte est corrigée si vous nous écrivez dans les 30 jours."
     },
     "shops": {
       "q": "Puis-je l’acheter en magasin&nbsp;?",
@@ -434,15 +442,15 @@
   "trio": {
     "title": "Prenez les trois",
     "row": {
-      "sunshine": "Matin · entraînant",
-      "berry": "Après-midi · délicat",
-      "rest": "Soir · paisible"
+      "sunshine": "Matin, entraînant",
+      "berry": "Après-midi, délicat",
+      "rest": "Soir, paisible"
     },
     "label": "Le trio&nbsp;: un pot de chaque mélange",
     "note": {
       "50g": "pour les goûter&nbsp;: environ 6 tasses de chacun",
-      "130g": "10&nbsp;$ de moins que trois pots à l’unité",
-      "260g": "11&nbsp;$ de moins que trois pots à l’unité"
+      "130g": "<b class=\"n\">10&nbsp;$</b> de moins que trois pots à l’unité",
+      "260g": "<b class=\"n\">11&nbsp;$</b> de moins que trois pots à l’unité"
     },
     "price": {
       "50g": "20&nbsp;$",
@@ -450,7 +458,7 @@
       "260g": "55&nbsp;$"
     },
     "get": "Prendre les trois <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
-    "fine": "Livraison au Canada&nbsp;: gratuite pour les commandes de 100&nbsp;$ et plus&nbsp;; en deçà, ses frais sont indiqués au moment du paiement. Les pots non ouverts peuvent être retournés dans les 30 jours."
+    "fine": "Livraison au Canada&nbsp;: gratuite pour les commandes de <b class=\"n\">100&nbsp;$</b> et plus&nbsp;; en deçà, ses frais sont indiqués au moment du paiement. Les pots non ouverts peuvent être retournés dans les 30 jours."
   },
   "end": {
     "more": "Plus",
