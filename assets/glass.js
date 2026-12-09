@@ -29,6 +29,7 @@ const fine = (pts, r, step) => pts.flatMap((b, i) => {
 
 // ─── the jars, in radii of the body, as tools/bake.py has them ───
 const WALL = .07, WIDE = 1.004, STRIP = .223, TAB = .35, MARGIN = .04            // the glass; the label's cylinder; the seal's half width (radians) and its reach onto the lid
+const APART = .1                                                                 // how far apart a pixel's two lines may leave the glass, or what they see differ, and the pixel be drawn with them alone
 const FORM_N = 1024                                                              // the outline the glass is traced by, in rows: fine enough for the foot's small rounds
 const DENTS = 4, LUG = .1, DENT = [20 * RAD, 4 * RAD, .012, .02, .05]            // the lid's lugs (bake.py, DENT)
 const SHAPE = {
@@ -108,6 +109,19 @@ const corners = pts => pts.flatMap((p, i) => {
   const a = atan2(p[1] - pts[i - 1][1], p[0] - pts[i - 1][0]), b = atan2(pts[i + 1][1] - p[1], pts[i + 1][0] - p[0]), t = abs(b - a) % (2 * PI)
   return min(t, 2 * PI - t) > 40 * RAD ? [p, p] : [p]
 })
+// an outline's slope (its radius's rise, dr/dz) at a height, as bake.py shades its lathe: smooth, the faces' normals at each point averaged
+// and drawn across each face from one end to the other, unless the faces meet sharper than 40°, where each keeps its own. The outline
+// itself stays as it is, faces and all; only the light it bends and mirrors goes round its rounds smoothly, without a step at each face
+const shaded = pts => {
+  const up = pts.filter((p, i) => !i || p[1] > pts[i - 1][1] + 1e-9), face = up.slice(1).map((p, i) => { const dr = p[0] - up[i][0], dz = p[1] - up[i][1], l = hypot(dr, dz); return [dz / l, -dr / l] })
+  const end = (f, j) => { const a = face[f], b = face[j]; if (!b || a[0] * b[0] + a[1] * b[1] < cos(40 * RAD)) return a; const l = hypot(a[0] + b[0], a[1] + b[1]); return [(a[0] + b[0]) / l, (a[1] + b[1]) / l] }
+  const zs = up.map(p => p[1])
+  return z => {
+    let f = 0; while (f < face.length - 1 && zs[f + 1] < z) f++
+    const t = min(1, max(0, (z - zs[f]) / (zs[f + 1] - zs[f]))), a = end(f, f - 1), b = end(f, f + 1), n = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+    return -n[1] / max(n[0], 1e-4)
+  }
+}
 const ring = (r, z, a) => [r * sin(a), -r * cos(a), z]          // bake.py's lathe: round from the front (−y) toward +x
 const lathe = (outline, n, push = ring) => outline.map(([r, z]) => Array.from({ length: n }, (_, j) => push(r, z, 2 * PI * j / n)))
 // a jar's parts in its own frame, the label's middle to the front: the glass up into the lid, the label, the lid pressed in at its lugs,
@@ -129,18 +143,44 @@ function shapes(kind) {
   })
   // the outline the glass is traced by inside: its outside and the hollow's radius by height, and their slopes (a row of a texture)
   const out = dedupe([...s.FOOT.slice(3), ...s.NECK, [s.RIM, s.MOUTH]]), hol = s.HOLLOW.slice(1), N = FORM_N, row = new Float32Array(N * 4)
-  // the 130 g jar's foot stands on a small ring (bake.py, FOOT): traced inside as the glass straight down from over it, whose small rounds would
-  // break a grazing line into a dashed line of glints, and which no line from over the ground sees much of
-  const toe = kind == 130 ? .09 : 0, fo = z => interp(max(z, toe), out.map(p => p[1]), out.map(p => p[0])), fi = z => z < s.FLOOR ? 0 : interp(z, hol.map(p => p[1]), hol.map(p => p[0]))
+  // the foot (bake.py, FOOT: the 130 g jar's small ring, the larger jars' round): traced inside as the glass straight down from over it, whose
+  // small rounds would break a grazing line into a dashed line of glints, and which no line from over the ground sees much of
+  const toe = kind == 130 ? .09 : .15, fo = z => interp(max(z, toe), out.map(p => p[1]), out.map(p => p[0])), fi = z => z < s.FLOOR ? 0 : interp(z, hol.map(p => p[1]), hol.map(p => p[0]))
+  const so = shaded(out), si = shaded(hol)
   for (let i = 0; i < N; i++) {
-    const z = s.MOUTH * i / (N - 1), e = s.MOUTH / (N - 1) / 2, slope = (f, z) => (f(min(z + e, s.MOUTH)) - f(max(z - e, 0))) / (min(z + e, s.MOUTH) - max(z - e, 0))
-    row.set([fo(z), fi(z), slope(fo, z), z > s.FLOOR + e ? slope(fi, z) : 0], i * 4)
+    const z = s.MOUTH * i / (N - 1)
+    row.set([fo(z), fi(z), z < toe ? 0 : so(z), z > s.FLOOR ? si(z) : 0], i * 4)
   }
   return { g, parts, row, N }
 }
 
 // ─── the shaders ───
 const f = v => (+v).toFixed(5)
+// ─── the shadow on the ground: one rule for every jar ───
+// The 130 g jar's shadow (bake.py traced it: bake/shadow.webp, as its first eye, TIP, saw the floor) is every jar's: laid about the jar's
+// own foot where it stands on the floor, and drawn out from it as far as the jar is taller. The floor `sd` radii outside the foot of a
+// jar `ht` radii high is as dark as the 130 g jar's floor is (130's ht / ht) × sd outside its foot, the same way round: a jar twice as
+// high throws a shadow twice as long, as soft, as dark, and no more, and the foot keeps its own outline, round or six-sided (./hex.js
+// takes this from here). Under the foot (sd below 0) the foot's outline is laid on the 130 g jar's. g: the floor's point, the studio's x
+// and depth toward the eye, in the jar's radii from its axis
+const C130 = KINDS[130]
+// where a jar's outline meets the floor: its outermost point as low as its lowest (bake.py, FOOT); the 130 g jar's stands on a ring
+const stands = s => { const low = min(...s.FOOT.map(p => p[1])); return max(...s.FOOT.filter(p => p[1] <= low + .006).map(p => p[0])) }
+const FOOT130 = stands(SHAPE[130])
+export const CAST = `
+float cast_(sampler2D pic, vec2 g, float sd, float ht) {
+  float r = max(length(g), 1e-4);
+  vec2 h = g / r * (sd < 0. ? r / max(r - sd, 1e-3) * ${f(FOOT130)} : ${f(FOOT130)} + sd * ${f(C130.ht)} / ht);
+  vec3 q = vec3(h.x, ${f(-C130.ht / 2)}, h.y), e = vec3(0., ${f(EYE * sin(TIP))}, ${f(EYE * cos(TIP))}), s = e + (q - e) * (${f(EYE * EYE)} / dot(e, e - q));
+  vec2 uv = vec2(s.x, dot(s, vec3(0., ${f(cos(TIP))}, ${f(-sin(TIP))}))) / vec2(${f(2 * C130.shade[0])}, ${f(-2 * C130.shade[1])}) + .5;
+  vec2 edge = smoothstep(0., .16, uv) * smoothstep(0., .16, 1. - uv);
+  return all(greaterThan(uv, vec2(0.))) && all(lessThan(uv, vec2(1.))) ? max(0., texture(pic, uv).r - .012) / .988 * edge.x * edge.y : 0.;
+}`
+// how far about a jar's middle, on the picture, its shadow may fall (in its radii, across and up and down): the 130 g jar's (KINDS, ground),
+// drawn out from the foot as its shadow is
+export const beyond = ht => (C130.ground[0] - FOOT130) * ht / C130.ht          // how far past its foot a jar ht radii high may darken the floor
+const reach = (s, ht) => [stands(s) + beyond(ht), ht / 2 + (C130.ground[1] - C130.ht / 2) * ht / C130.ht]
+
 const VERT = `#version 300 es
 layout(location = 0) in vec3 at;
 layout(location = 1) in vec3 nm;
@@ -161,15 +201,11 @@ uniform vec3 eye;                    // in the studio: the jar's foot at the mid
 uniform vec3 lc[4], ln[4], li[4], ll[4]; uniform vec4 lx[4], ly[4];   // the lamps: key, strip, card, back
 uniform vec3 room, floorc;           // the room's light (bake.py: the world at .9), the floor's colour
 uniform float ht, alpha;
-uniform sampler2D shade; uniform vec2 far;   // the jar's own shadow on the floor, as bake.py traced it (bake/shadow.webp), and how far that picture reaches
+uniform sampler2D shade; uniform float foot;   // the 130 g jar's shadow on the floor, as bake.py traced it (bake/shadow.webp): every jar's, by CAST; where this jar's foot meets the floor
 out vec4 o;
-// how much of the light the floor at g has that the jar's shadow takes: looked up where bake.py's first eye saw g (assets/shot.js, DARK)
-float shadowAt(vec2 g) {
-  vec3 q = vec3(g.x, -ht / 2., -g.y), e = vec3(0., ${f(EYE * sin(TIP))}, ${f(EYE * cos(TIP))}), s = e + (q - e) * (${f(EYE * EYE)} / dot(e, e - q));
-  vec2 uv = vec2(s.x, dot(s, vec3(0., ${f(cos(TIP))}, ${f(-sin(TIP))}))) / (far * vec2(2., -2.)) + .5;
-  vec2 edge = smoothstep(0., .16, uv) * smoothstep(0., .16, 1. - uv);
-  return all(greaterThan(uv, vec2(0.))) && all(lessThan(uv, vec2(1.))) ? max(0., texture(shade, uv).r - .012) / .988 * edge.x * edge.y : 0.;
-}
+${CAST}
+// how much of the light the floor at g (the studio's x and y) has that the jar's shadow takes
+float shadowAt(vec2 g) { return cast_(shade, vec2(g.x, -g.y), length(g) - foot, ht); }
 float fres(float ci, float eta) {
   float s = eta * eta * (1. - ci * ci);
   if (s >= 1.) return 1.;
@@ -230,7 +266,7 @@ uniform highp sampler2D form; uniform float top, bot, flo, level, bandLo, bandHi
 uniform vec3 fill;                   // the lamps' light about the jar's middle, from every side alike (see glow)
 uniform vec3 take, sct;
 uniform vec3 cream;                  // a creamed honey (Soothing Berry): a pale body that light does not cross, of this colour, lit where it lies under the glass (none: 0)
-uniform int loops;
+uniform int loops, lines;            // lines: how many to a pixel at first (1 or 2, see main)
 vec4 R(float z) { float u = clamp(z / top, 0., 1.) * ${FORM_N - 1}.; int i = min(int(u), ${FORM_N - 2}); return mix(texelFetch(form, ivec2(i, 0), 0), texelFetch(form, ivec2(i + 1, 0), 0), u - float(i)); }
 vec3 radial(vec3 q, int k) { vec4 s = R(q.z); return normalize(vec3(q.xy / max(length(q.xy), 1e-5), -(k == 0 ? s.z : s.w))); }
 float meet(vec3 o, vec3 d, int k, bool out_) {
@@ -299,7 +335,10 @@ bool underLid(vec3 q, vec3 d) {
   vec2 g = q.xy + d.xy * (lidAt - q.z) / d.z; return dot(g, g) < lidR * lidR;
 }
 const vec3 INSIDE = vec3(.8, .6, .27) * .18;                                     // its gold mirroring the jar and the floor under it, by eye against the bake
-vec3 out_(vec3 q, vec3 d) { return underLid(q, d) ? INSIDE : env(q, d, .02, 5); }   // what the glass lets through sees the lamp behind, not the pale card
+// how soft a lamp's edge is to a line (the glass's own polish, or as wide as one pixel's lines spread where that is wider), and which way
+// the last line followed left the glass (the label's back: none, -z three times over), to tell where a pixel's lines part ways
+float soft_ = .02; vec3 last_ = vec3(0.);
+vec3 out_(vec3 q, vec3 d) { last_ = d; return underLid(q, d) ? INSIDE : env(q, d, soft_, 5); }   // what the glass lets through sees the lamp behind, not the pale card
 // a line leaving the foot's ledge upward meets the jar again, under the body's round over it: how far (none: -1)
 float again(vec3 o, vec3 e) {
   float a = 0., b = -1.;
@@ -309,7 +348,7 @@ float again(vec3 o, vec3 e) {
   return b;
 }
 vec3 trace(vec3 o, vec3 d) {
-  vec3 c = vec3(0.), w = vec3(1.);
+  vec3 c = vec3(0.), w = vec3(1.); last_ = d;
   bool air = false;
   for (int b = 0; b < 8 * loops; b++) {
     vec3 N; float t, eta; int at = 0;
@@ -322,10 +361,10 @@ vec3 trace(vec3 o, vec3 d) {
       t = min(min(tx, tb), min(min(tl, tn), tt));
       if (t > 1e8) break;
       through(o, d, t, c, w);
-      if (w.r + w.g + w.b < 1e-4) return c;
+      if (w.r + w.g + w.b < 1e-4) { last_ = vec3(0., 0., 3.); return c; }
       vec3 q = o + d * t;
       if (t == tt) { d.z = -d.z; o = q + d * 1e-3; w *= vec3(.8, .6, .27); continue; }   // the lid's underside, its gold a mirror down into the honey
-      if (t == tx && q.z > bandLo && q.z < bandHi) return c;                          // the label's back: no light reaches it through the honey
+      if (t == tx && q.z > bandLo && q.z < bandHi) { last_ = vec3(0., 0., -3.); return c; }   // the label's back: no light reaches it through the honey
       N = t == tx ? -radial(q, 0) : t == tb ? vec3(0., 0., 1.) : t == tl ? vec3(0., 0., -1.) : radial(q, 1);
       eta = 1.5; at = t == tx || t == tb ? 2 : 1;
       o = q;
@@ -353,16 +392,37 @@ vec3 trace(vec3 o, vec3 d) {
     }
     d = e; o += d * 1e-3; air = at == 1;
   }
-  return c + w * INSIDE;     // a line still caught in the glass after eight faces: as dark as the lid's inside, not the lamp it last pointed to
+  last_ = vec3(3., 0., 0.); return c + w * INSIDE;     // a line still caught in the glass after eight faces: as dark as the lid's inside, not the lamp it last pointed to
+}
+// what one line sees that meets the glass at q going v, the face there N: what the glass mirrors, and what it lets in
+vec3 look(vec3 q, vec3 v, vec3 N) {
+  float F = fres(-dot(v, N), 1. / 1.5);
+  vec3 r = reflect(v, N);
+  return F * (underLid(q, r) ? INSIDE : env(q, r, soft_, 9)) + (1. - F) * trace(q - N * 2e-3, refract(v, N, 1. / 1.5));
 }
 void main() {
   // the face's slope: over the label from the outline itself, as the mesh's normals blend across the neck's ring on its one long face up into
   // the lid; under it from the mesh, whose many short faces round the foot's small curves smoothly and keep its corners, as bake.py's shading does
   vec3 v = normalize(p - eye), N = p.z > bandLo ? radial(p, 0) : normalize(n);
   if (dot(N, v) > 0.) N = -N;
-  float F = fres(-dot(v, N), 1. / 1.5);
-  vec3 r = reflect(v, N);
-  put(F * (underLid(p, r) ? INSIDE : env(p, r, .02, 9)) + (1. - F) * trace(p - N * 2e-3, refract(v, N, 1. / 1.5)));
+  // Every lamp's edge is as soft as the pixel's mirrored lines spread, and no harder. On a screen of fine pixels (two or more to a page's
+  // pixel) one line for each; on a coarser one, two, at the ends of one diagonal, and where they part ways inside (the foot's small round,
+  // the neck's bead, the label's edge and the honey's top seen through the glass) or see much apart, two more at the ends of the other,
+  // every lamp's edge there as soft as they spread: one line meets those small things at a point, where the pixel covers a span, and
+  // leaves a stair or a dashed glint as large as the pixel
+  vec3 Nx = dFdx(N), Ny = dFdy(N), vx = dFdx(v), vy = dFdy(v), px = dFdx(p), py = dFdy(p), r = reflect(v, N);
+  float fan = length(dFdx(r)) + length(dFdy(r));
+  if (lines == 1) { soft_ = max(.02, fan); put(look(p, v, N)); return; }
+  soft_ = max(.02, fan * .5);
+  vec3 a = look(p - (px + py) * .25, normalize(v - (vx + vy) * .25), normalize(N - (Nx + Ny) * .25)), la = last_;
+  vec3 b = look(p + (px + py) * .25, normalize(v + (vx + vy) * .25), normalize(N + (Nx + Ny) * .25)), c = (a + b) * .5;
+  float apart = length(last_ - la);
+  if (apart > ${f(APART)} || length(tone(a) - tone(b)) > ${f(APART)}) {
+    soft_ = max(soft_, min(apart, 1.) * .5);
+    c = c * .5 + (look(p + (px - py) * .25, normalize(v + (vx - vy) * .25), normalize(N + (Nx - Ny) * .25))
+                + look(p - (px - py) * .25, normalize(v - (vx - vy) * .25), normalize(N - (Nx - Ny) * .25))) * .25;
+  }
+  put(c);
 }`
 // the label: the photographed one the whole way round, its middle to the jar's front; paper, matte with a soft gloss (bake.py: .38 rough)
 const PAPER = COMMON + `
@@ -440,19 +500,20 @@ void main() {
 }`
 const DARK = `#version 300 es
 precision highp float;
-in vec2 q; uniform sampler2D shade, kept; uniform float tip, alpha, low; uniform vec2 far; uniform vec3 paint; out vec4 o;
+in vec2 q; uniform sampler2D shade, kept; uniform float tip, alpha, low, ht, foot; uniform vec2 own; uniform vec3 paint; out vec4 o;   // own: how far this jar's honey's shadow picture reaches
 const float EYE = ${f(EYE)};
+${CAST}
 vec3 eyeAt(float t) { return vec3(0., EYE * sin(t), EYE * cos(t)); }
 vec3 upAt(float t) { return vec3(0., cos(t), -sin(t)); }
 vec2 seen(vec3 p, float t) { vec3 e = eyeAt(t), s = e + (p - e) * (EYE * EYE / dot(e, e - p)); return vec2(s.x, dot(s, upAt(t))); }
 float within(vec2 uv) { return step(0., min(min(uv.x, uv.y), 1. - max(uv.x, uv.y))); }
 vec3 srgb(vec3 c) { return mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c)); }
 void main() {
-  vec3 e = eyeAt(tip), d = vec3(q.x, 0., 0.) + q.y * upAt(tip) - e;
-  vec2 uv = seen(e + d * ((-low - e.y) / min(d.y, -1e-6)), ${f(TIP)}) / (far * vec2(2., -2.)) + .5;
-  vec2 edge = smoothstep(0., .16, uv) * smoothstep(0., .16, 1. - uv);
+  vec3 e = eyeAt(tip), d = vec3(q.x, 0., 0.) + q.y * upAt(tip) - e, at = e + d * ((-low - e.y) / min(d.y, -1e-6));
+  if (paint.r < 0.) { o = vec4(0., 0., 0., cast_(shade, at.xz, length(at.xz) - foot, ht) * step(d.y, 0.) * alpha); return; }
+  // the honey's own shadow, coloured, on a ground of the page's colour: its jar's own picture (bake.py, one for each honey and size)
+  vec2 uv = seen(at, ${f(TIP)}) / (own * vec2(2., -2.)) + .5, edge = smoothstep(0., .16, uv) * smoothstep(0., .16, 1. - uv);
   float k = edge.x * edge.y * within(uv) * step(d.y, 0.) * alpha;
-  if (paint.r < 0.) { o = vec4(0., 0., 0., max(0., texture(shade, uv).r - .012) / .988 * k); return; }
   vec3 t = 2. * texture(kept, uv).rgb;
   t = 1. + sign(t - 1.) * max(abs(t - 1.) - .025, 0.);
   vec3 g = srgb(paint), s = srgb(paint * mix(vec3(1.), t, k));
@@ -480,10 +541,10 @@ export default async function glass(cv, first = 130) {
   // the 50 g jar first (a reader who chose it comes back to it): ./hex.js draws it, and the round jars come when first asked for
   const round_ = first == 50 ? null : first
   const at = name => new URL(`./jars/${name}.webp`, import.meta.url)
-  // a kind: its meshes, its labels, its shadows (the grey one, and each honey's)
+  // a kind: its meshes, its labels, its shadows (the grey one, the 130 g jar's for every jar: see CAST; and each honey's, its own)
   const fetched = async kind => {
     const dir = kind == 130 ? '' : kind + '/'
-    const [arts, cast, casts] = await Promise.all([Promise.all(IDS.map(id => picture(at(`label/${dir}${id}`)).then(bitmap))), picture(at(`bake/${dir}shadow`)).then(bitmap),
+    const [arts, cast, casts] = await Promise.all([Promise.all(IDS.map(id => picture(at(`label/${dir}${id}`)).then(bitmap))), picture(at('bake/shadow')).then(bitmap),
       Promise.all(IDS.map(id => picture(at(`bake/${dir}shadow-${id}`)).then(bitmap))).catch(() => null)])
     await breath()
     return { kind, ...KINDS[kind], shape: SHAPE[kind], mesh: shapes(kind), arts, cast, casts }
@@ -584,15 +645,28 @@ export default async function glass(cv, first = 130) {
     return { vp: [0, 1, 2, 3].flatMap(j => M.map(r => r[j])), eye: e }        // column-major
   }
 
-  let W = 1, H = 1, ask = 2, soft = 1, late = 0, last = 0
+  let W = 1, H = 1, ask = 2, soft = 1, late = 0, swift = 0, last = 0, shown = []
   const fill = () => { const r = max(ask * soft, .5); cv.width = round(W * r); cv.height = round(H * r) }
   const bind = (u, i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); if (u) gl.uniform1i(u.loc, i) }   // a program may not use it
   const draw = list => {
     if (gl.isContextLost() || !progs) return
     // a screen that cannot keep twenty pictures a second at the ratio asked for is given a softer picture, as assets/brew.js does: a picture
-    // is late when the frame after it comes more than 50 ms after it was asked for (how often the page asks is the page's own affair)
+    // is late when the frame after it comes more than 50 ms after it was asked for (how often the page asks is the page's own affair). One
+    // that has kept forty a second for sixty pictures in a row is given a sharper one again, a step at a time (a step's pixels, 1.78 times
+    // as many, take under 45 ms where 25 were enough: it does not fall back). Either way the picture is drawn again at once at its new
+    // size: a canvas made larger or smaller is cleared, and the page may ask for no other
     const t = performance.now()
-    if (!last) { last = t; requestAnimationFrame(f => { late = f - last > 50 ? late + 1 : 0; last = 0; if (late > 5 && ask * soft > .5) { soft *= .75; late = 0; fill() } }) }
+    shown = list
+    if (!last) {
+      last = t
+      requestAnimationFrame(f => {
+        const gap = f - last, was = soft
+        last = 0; late = gap > 50 ? late + 1 : 0; swift = gap < 25 ? swift + 1 : 0
+        if (late > 5 && ask * soft > .5) soft *= .75
+        else if (swift > 60 && soft < 1) soft = min(1, soft / .75)
+        if (soft != was) { late = swift = 0; fill(); draw(shown) }
+      })
+    }
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     for (const body of [false, true]) for (const { id, kind = 130, x, y, h, turn = 0, tip = TIP, roll = 0, a = 1, shadow = 0, ground } of list) {
@@ -604,7 +678,7 @@ export default async function glass(cv, first = 130) {
         if (!(shadow > 0)) continue
         const u = progs.dark.u
         gl.disable(gl.DEPTH_TEST); gl.useProgram(progs.dark.p); gl.bindVertexArray(quad)
-        set(progs.dark, { place: [x, y, s, roll], half_: k.ground, view: [W, H], tip: ti, alpha: shadow * a, low: k.ht / 2, far: k.shade })
+        set(progs.dark, { place: [x, y, s, roll], half_: reach(sh, k.ht), view: [W, H], tip: ti, alpha: shadow * a, low: k.ht / 2, ht: k.ht, foot: stands(sh), own: k.shade })
         bind(u.shade, 0, k.dark)
         const honey = ground && k.kept?.[id]
         set(progs.dark, { paint: honey ? ground.map(v => unshow(v / 255)) : [-1, -1, -1] })
@@ -616,7 +690,7 @@ export default async function glass(cv, first = 130) {
       gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS)
       gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK)
       const cam = camera(x, y, s, ti, roll, k.ht), lamps = studio(k.ht), flood = FLOOD[id], [tk, back, dim, many, spread = 0, cream = [0, 0, 0]] = HONEY[kind][id]
-      const common = { vp: cam.vp, eye: cam.eye, turn: [cos(turn), sin(turn)], ...lamps, room: flood.map(v => v * .9 * GAIN), floorc: flood, ht: k.ht, alpha: a, far: k.shade }
+      const common = { vp: cam.vp, eye: cam.eye, turn: [cos(turn), sin(turn)], ...lamps, room: flood.map(v => v * .9 * GAIN), floorc: flood, ht: k.ht, foot: stands(k.shape), alpha: a }
       gl.bindVertexArray(k.vao)
       const part = (prog, name, vals = {}, cull = true) => {
         const [i0, i1] = k.mesh.parts[name]
@@ -631,7 +705,7 @@ export default async function glass(cv, first = 130) {
       part(progs.seal, 'seal-' + id, {}, false)
       part(progs.tin, 'lid', { brush: LIDK.slice(0, 4), grain: LIDK[4], coat: LIDK[5], fine: LIDK[6] }, false)
       gl.useProgram(progs.glass.p); bind(progs.glass.u.form, 1, k.form)
-      part(progs.glass, 'glass', { top: sh.MOUTH, bot: sh.FOOT[0][1], flo: sh.FLOOR, level: sh.LEVEL, bandLo: sh.LABEL[1], bandHi: sh.LABEL[0], lidAt: sh.LID, lidR: sh.CAPR, dim, many, spread, cream, take: tk, sct: [back, back, back], loops: 1 })
+      part(progs.glass, 'glass', { top: sh.MOUTH, bot: sh.FOOT[0][1], flo: sh.FLOOR, level: sh.LEVEL, bandLo: sh.LABEL[1], bandHi: sh.LABEL[0], lidAt: sh.LID, lidR: sh.CAPR, dim, many, spread, cream, take: tk, sct: [back, back, back], loops: 1, lines: ask < 1.5 ? 2 : 1 })
       gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST)
     }
     gl.bindVertexArray(null)

@@ -27,6 +27,7 @@
 //   hex.draw({ id, x, y, h, turn, tip, roll, a, shadow }, W, H) // as assets/shot.js has every field; W, H: the canvas in CSS pixels
 //   hex.build()                                                  // its GL objects again, after the context was lost and restored
 // At turn 0 the corner between the label's two front faces looks at the eye, as photograph 3 has it: the names read across it.
+import { CAST, beyond } from './glass.js'
 const { PI, sin, cos, sqrt, min, max, abs, ceil, floor, hypot, atan2 } = Math
 
 const EYE = 7.5, TIP = .1                     // the eye, in radii from the jar's middle and radians above level, as assets/shot.js has it
@@ -34,12 +35,12 @@ export const HEX = {
   ht: 2.207,                                  // its height, with its lid
   label: [1.374, .257],                       // its label's top and bottom above the base
   rim: .917,                                  // where its lid's far edge stands, seen from above: the lid's radius
-  ground: 3.6,                                // how far from its axis its shadow reaches on the ground, every way
   top: .9,                                    // how high the eye may go (radians): higher, the lid's top mirrors nothing of the studio and goes dark
 }
 const IDS = ['sunshine', 'soothing-berry', 'grounding-rest']
 const HT = HEX.ht, MID = HT / 2, F = cos(PI / 6)                       // F: the hexagon's flats, from the axis
 const ROUND = .06, HEEL = .06, WALL = .085, FLOOR = .19, LEVEL = 1.8   // the corners' round, the foot's; the glass; the honey's floor and top
+HEX.ground = F - HEEL + beyond(HT)                                    // how far from its axis its shadow reaches on the ground, every way: its foot, and as far past it as ./glass.js's CAST darkens the floor about a jar this high
 const SHALLOW = .3                                                    // how much honey a line in the foot must cross before it may leave the jar (inside, below)
 const SLOPE = 1.565, CUT = 1.434, NECK = 1.565                        // the shoulder: how far it draws in for its rise, where it meets the corners, the neck
 const [TOP, FOOT] = HEX.label, SEAM = 4                               // the label, and where its ends meet: the corner behind
@@ -69,9 +70,6 @@ const LAMPS = [
   [[1.6, 2.613, -5.2], [4, 3], 9.06, [1, .97, .92]],                  // the back lamp, through the honey: out of mirrors
   [[0, 3.213, -9], [14, 14], .78, [1, 1, 1], [0, 0, 1]],              // the pale card behind, in mirrors only, upright
 ]
-// the shadow of the round jar's bake falls nearly straight toward the eye, as from a back lamp standing here: fitted, with how dark each
-// lamp's shadow is and how fast its edge softens (shade, below), to assets/jars/bake/shadow.webp seen from above (0.03 off, rms)
-const FALL = [.73, 2.613, -5.2]
 
 // ─── the shape ───
 const smooth = t => (t = min(1, max(0, t))) * t * (3 - 2 * t)
@@ -154,29 +152,16 @@ const float PI = 3.14159265, HT = ${f(HT)}, Y0 = ${f(-MID)}, F = ${f(F)}, WALL =
 uniform vec3 eye, room, take, hue;           // hue: how much of each colour a radius of the honey scatters
 uniform vec3 lc[5], ln[5], li[5], ll[5];      // the lamps in the jar's own turn: where, which way they shine, their light (radiance by area), radiance
 uniform vec4 lx[5], ly[5];                    // their sides: which way, and half their size
-uniform vec3 fall;                            // where the back lamp's shadow is cast from (see shade)
-// ─ the jar's shadow on the ground at g (its own turn), how dark: fitted to the round jar's traced one (assets/jars/bake/shadow.webp), as the
-// footprint swept away from a lamp, its edge softening as it goes, and a dark close about the foot ─
+uniform sampler2D fallen; uniform vec2 spin;     // the 130 g jar's shadow on the floor (bake/shadow.webp), and this jar's turn (its cosine and sine)
+// ─ the jar's shadow on the ground at g (its own turn), how dark: every jar's (./glass.js, CAST), about this jar's six-sided foot ─
 float hexd(vec2 p, float f) {                 // how far p is outside the hexagon with flats at f, its corners rounded as the glass's
   const vec3 k = vec3(-.866025404, .5, .577350269);
   p = abs(p.yx); p -= 2. * min(dot(k.xy, p), 0.) * k.xy;
   float r = ${f(ROUND)}; p -= vec2(clamp(p.x, -k.z * (f - r), k.z * (f - r)), f - r);
   return length(p) * sign(p.y) - r;
 }
-float swept(vec2 g, vec3 c, float w, float soft) {
-  float hl = c.y - Y0;
-  vec2 to = -c.xz, D = hl > HT + .05 ? to * HT / (hl - HT) : normalize(to) * 8.;
-  vec2 across = vec2(-D.y, D.x) / length(D);
-  float a = mod(atan(across.x, across.y) + PI / 6., PI / 3.) - PI / 6., r = cos(a) - ${f(.155 * ROUND)};     // the jar's half width, seen along the shadow
-  float t = clamp(dot(g, D) / dot(D, D), 0., 1.), d = length(g - t * D) - r, e = .005 + t * length(D) * soft;
-  return w * smoothstep(e, -e, d);
-}
-float shade(vec2 g) {
-  float s = (1. - swept(g, lc[0], .051, .639)) * (1. - swept(g, lc[1], .043, .639)) * (1. - swept(g, fall, .586, .618));
-  float d = max(hexd(g, F), 0.);
-  s *= 1. - .155 * exp(-pow(d / .117, 1.35));
-  return mix(.96, 1. - s, smoothstep(0., .02, d));
-}
+${CAST}
+float shade(vec2 g) { return cast_(fallen, vec2(g.x * spin.x + g.y * spin.y, g.y * spin.x - g.x * spin.y), hexd(g, F - ${f(HEEL)}), HT); }   // its foot on the floor: the six sides, in by the heel's round
 `
 // the jar, in its own turn, to the picture: the eye's own arithmetic (assets/shot.js), its depth for the buffer
 const VERT = `#version 300 es
@@ -370,8 +355,7 @@ in vec3 p, n;
 uniform float alpha;
 out vec4 o;
 void main() {
-  float far = smoothstep(${f(HEX.ground)}, ${f(HEX.ground * .62)}, length(p.xz));                // let go before its quad ends, as the bake's picture does
-  o = vec4(0., 0., 0., shade(p.xz) * far * alpha * (1. - seen().a));
+  o = vec4(0., 0., 0., shade(p.xz) * alpha * (1. - seen().a));
 }`
 // the jar's picture, taken from its buffer pixel for pixel and laid onto the page
 const LAY = `#version 300 es
@@ -387,9 +371,9 @@ void main() { gl_Position = vec4(box.xy + (at.xy * .5 + .5) * box.zw, 0., 1.); }
 const picture = url => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(Error('No picture at ' + url)); im.src = url })
 
 export default async function hex(gl) {
-  const arts = await Promise.all(IDS.map(id => picture(new URL(`./jars/hex/${id}.webp`, import.meta.url))))
+  const [arts, shadow] = await Promise.all([Promise.all(IDS.map(id => picture(new URL(`./jars/hex/${id}.webp`, import.meta.url)))), picture(new URL('./jars/bake/shadow.webp', import.meta.url))])
   const shape = mesh()
-  let progs, vao, quad, flat, floor_, tex, fbo, rbo, rgb, res, size = [0, 0]
+  let progs, vao, quad, flat, floor_, tex, dark, fbo, rbo, rgb, res, size = [0, 0]
 
   const program = (vs, fs) => {
     const p = gl.createProgram()
@@ -452,6 +436,9 @@ export default async function hex(gl) {
       if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, min(8, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))
       return [id, t]
     }))
+    dark = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, dark)                // the 130 g jar's shadow, its numbers as they are (linear)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, shadow)
+    for (const [k, v] of [['TEXTURE_MIN_FILTER', 'LINEAR'], ['TEXTURE_MAG_FILTER', 'LINEAR'], ['TEXTURE_WRAP_S', 'CLAMP_TO_EDGE'], ['TEXTURE_WRAP_T', 'CLAMP_TO_EDGE']]) gl.texParameteri(gl.TEXTURE_2D, gl[k], gl[v])
     UNPACK.forEach((k, i) => k === 'PIXEL_UNPACK_BUFFER_BINDING' ? gl.bindBuffer(gl.PIXEL_UNPACK_BUFFER, pack[i]) : gl.pixelStorei(gl[k], pack[i]))
     fbo = gl.createFramebuffer(); res = gl.createFramebuffer(); rbo = rgb = null; size = [0, 0]      // what a lost context had is gone
     give(was)
@@ -506,13 +493,14 @@ export default async function hex(gl) {
     const ends = [-MID, MID].flatMap(yy => Array.from({ length: 24 }, (_, i) => [sin(i * PI / 12), yy, cos(i * PI / 12)])).map(dev)
     const [x0, y0] = [0, 1].map(i => max(0, floor(min(...ends.map(p => p[i])) - 2))), [x1, y1] = [0, 1].map(i => min([dw, dh][i], ceil(max(...ends.map(p => p[i])) + 2)))
     const bw = x1 - x0, bh = y1 - y0
-    const was = keep(1), L = lamps(turn)
+    const was = keep(2), L = lamps(turn)
     const use = (prog, extra) => {
       gl.useProgram(prog.p)
-      for (const [n, v] of Object.entries({ ...cam, ...L, room: ROOM[id], take: HONEY[id][0].map(t => t * PER), hue: HONEY[id][1].map(c => c * SCATTER * PER), fall: rot(turn, FALL), ...extra })) {
+      for (const [n, v] of Object.entries({ ...cam, ...L, room: ROOM[id], take: HONEY[id][0].map(t => t * PER), hue: HONEY[id][1].map(c => c * SCATTER * PER), spin: [cos(turn), sin(turn)], fallen: 1, ...extra })) {
         const u = prog.u[n]
         if (!u) continue
-        if (n === 'img' || n === 'art') gl.uniform1i(u, v)
+        if (n === 'img' || n === 'art' || n === 'fallen') gl.uniform1i(u, v)
+        else if (n === 'spin') gl.uniform2fv(u, v)
         else if (typeof v === 'number') gl.uniform1f(u, v)
         else if (n === 'lx' || n === 'ly') gl.uniform4fv(u, v)
         else if (n === 'jar') gl.uniform4i(u, ...v)
@@ -521,6 +509,7 @@ export default async function hex(gl) {
     }
     for (const k of FLAGS) gl.disable(gl[k])
     gl.colorMask(true, true, true, true); gl.depthMask(true); gl.depthFunc(gl.LESS); gl.blendEquation(gl.FUNC_ADD)
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, dark); gl.bindSampler(1, null)
     gl.activeTexture(gl.TEXTURE0)
     if (bw > 0 && bh > 0) {
       room(bw, bh)
