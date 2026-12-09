@@ -18,6 +18,10 @@ async page => {
   // a browser new to the site asks its root for an icon; this server has none to give, and that is no word of the page's
   const heard = m => m.type() === 'error' && !m.location().url.endsWith('/favicon.ico') && said.push(m.text()), thrown = e => said.push(String(e))
   page.on('console', heard); page.on('pageerror', thrown)
+  // GSAP holds its clock back when a frame has taken long (over half a second, it counts a thirtieth): a tween then takes far longer
+  // than its time on a runner that draws in software, and every wait here that counts in seconds is passed before the page has moved.
+  // The check turns that off, so that what the page plays takes the time it says on any machine
+  await page.addInitScript(() => { let g; Object.defineProperty(self, 'gsap', { configurable: true, get: () => g, set: v => { g = v; v?.ticker?.lagSmoothing(0) } }) })
   const fetched = [], noted = r => fetched.push(r.url())      // every file the page asks for, for what must not be asked for early
   page.on('request', noted)
   // the shops' map takes its tiles from OpenStreetMap's servers: the check answers in their place with one empty picture, so nothing is asked of the network
@@ -417,14 +421,15 @@ async page => {
   // 3px off the others' way, and the check failed one run in several). A browser gives back "+ -12.3px" as "- 12.3px"
   // The key under the sentence is pressed and the dive watched frame by frame; the two moments are taken where the first kind's plants,
   // which grow as the eye nears them, have a sixteenth and a third of their growing behind them (the other kinds are gone before it has half)
-  //     The page's clock is slowed while this is measured: the dive takes 0.9 s, which a runner that draws in software passes in five
-  //     frames, the other kinds gone before the second look (so it failed there, with no plants to compare, and passed on a desk)
+  //     The page's clock is slowed twentyfold while this is measured, and (above) not held back after a long frame: the dive takes
+  //     0.9 s, which a runner that draws in software passes in five frames, the other kinds gone before the second look. (It failed
+  //     there with no plants to compare; slowed only sevenfold, the runner's long frames held the tween back until the measure gave up.)
   await free(); await to(F + 900); await page.waitForTimeout(400)
   const [dive1, dive2] = await page.evaluate(() => new Promise(done => {
-    gsap.globalTimeline.timeScale(.15)
+    gsap.globalTimeline.timeScale(.05)
     const spots = () => [...document.querySelectorAll('.field .step:not(:last-of-type)')].map(st => [...st.querySelectorAll('.bit')].map(el => { const at = [...el.style.translate.matchAll(/-50% ([+-]) (-?[\d.]+)px/g)].map(m => (m[1] === '-' ? -1 : 1) * m[2]); return getComputedStyle(el).visibility === 'hidden' || at.length !== 2 ? null : at }))
     const lemon = [...document.querySelectorAll('.field .step:first-of-type .bit')], small = Math.min(...lemon.map(el => +el.style.scale || 1)), near = () => (Math.max(...lemon.map(el => +el.style.scale || 0)) - small) / (1 - small), got = [], t0 = performance.now()
-    const look = () => { if (near() > (got.length ? .3 : .06)) got.push(spots()); got.length === 2 || performance.now() - t0 > 20000 ? (gsap.globalTimeline.timeScale(1), done(got.length === 2 ? got : [spots(), spots()])) : requestAnimationFrame(look) }
+    const look = () => { if (near() > (got.length ? .3 : .06)) got.push(spots()); got.length === 2 || performance.now() - t0 > 45000 ? (gsap.globalTimeline.timeScale(1), done(got.length === 2 ? got : [spots(), spots()])) : requestAnimationFrame(look) }
     document.querySelector('.explore').click(); look()
   }))
   const pairs = dive1.slice(1).flatMap((kind, k) => kind.map((a, j) => [a, dive2[k + 1][j]])).filter(([a, b]) => a && b), mean = i => [0, 1].map(d => pairs.reduce((sum, q) => sum + q[i][d], 0) / pairs.length), m1 = mean(0), m2 = mean(1)
