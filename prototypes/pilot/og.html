@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<meta name="robots" content="noindex">
+<title>The card for a shared link</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+/* The picture a shared link shows (assets/og.jpg, assets/og.fr.jpg): 1200 by 630, the three jars among the plants whose scent is in
+   them, the mark, the line and what the honey is. This page is that picture, laid out to be photographed: open it 1200 by 630 (add
+   ?fr for the French), photograph the window at twice the size and bring it down. Tokens only; the pictures are the site's own. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; background: var(--wood); color: var(--wood-ink); font: 500 1.375rem/1.35 var(--font-text); -webkit-font-smoothing: antialiased; }
+.card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: radial-gradient(60rem 34rem at 73% 58%, var(--flood-rest), var(--wood) 70%); }
+.say { position: absolute; left: 64px; top: 56px; width: 500px; display: grid; gap: 22px; }
+.word { display: flex; align-items: center; gap: 12px; font: 500 30px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.word b { font-weight: 700; }
+.mark { width: 71px; height: 37px; fill: currentColor; }
+h1 { margin: 18px 0 0; font: 700 104px/0.86 var(--font-display); letter-spacing: 0.005em; text-transform: uppercase; }
+h1 i { color: var(--gold); font-style: normal; }
+p { margin: 0; max-width: 440px; color: var(--wood-muted); }
+ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; font: 600 17px/1 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; }
+li { padding: 10px 16px; border: 1px solid color-mix(in oklab, currentColor 45%, transparent); border-radius: 40px; white-space: nowrap; }
+.jars img, .bits img { position: absolute; display: block; }
+.jars img { filter: drop-shadow(0 22px 26px var(--shade)); }
+.bits img { filter: drop-shadow(0 10px 14px var(--shade)); }
+[lang="fr"] :lang(en), [lang="en"] :lang(fr) { display: none; }
+[lang="fr"] h1 { font-size: 84px; }
+[lang="fr"] ul { gap: 8px; font-size: 15px; letter-spacing: 0.1em; } [lang="fr"] li { padding-inline: 13px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+<div class="card">
+  <div class="bits" aria-hidden="true">
+    <img src="../../assets/plants/pine-needles.webp" style="left: 588px; top: 34px; width: 170px; rotate: -24deg">
+    <img src="../../assets/plants/rosebud.webp" style="left: 1020px; top: 22px; width: 112px; rotate: 16deg">
+    <img src="../../assets/plants/lavender-spike.webp" style="left: 1070px; top: 112px; width: 112px; rotate: 34deg">
+    <img src="../../assets/plants/lemon-half.webp" style="left: 548px; top: 214px; width: 120px; rotate: -12deg">
+    <img src="../../assets/plants/hop-pair.webp" style="left: 1010px; top: 520px; width: 82px; rotate: 14deg">
+    <img src="../../assets/plants/rosemary-sprig.webp" style="left: 552px; top: 470px; width: 112px; rotate: 30deg">
+    <img src="../../assets/plants/lemon-peel.webp" style="left: 846px; top: 524px; width: 84px; rotate: 8deg">
+    <img src="../../assets/plants/pine-cone.webp" style="left: 1104px; top: 526px; width: 80px; rotate: -16deg">
+    <img src="../../assets/plants/rose-petal.webp" style="left: 700px; top: 556px; width: 64px; rotate: -24deg">
+  </div>
+  <div class="jars" aria-hidden="true">
+    <img src="../../assets/jars/photo/soothing-berry.webp" style="left: 746px; top: 64px; width: 290px">
+    <img src="../../assets/jars/photo/sunshine.webp" style="left: 584px; top: 240px; width: 322px">
+    <img src="../../assets/jars/photo/grounding-rest.webp" style="left: 872px; top: 240px; width: 322px">
+  </div>
+  <div class="say">
+    <div class="word"><svg class="mark" viewBox="0 0 520 270"><use href="#mark"/></svg><span><b>High</b>Forest</span></div>
+    <h1 lang="en">A spoonful<br><i>of forest</i></h1>
+    <h1 lang="fr">Une cuillerée<br><i>de forêt</i></h1>
+    <p lang="en">Quebec honey, infused with the scent of plants. Stir a spoon into warm water.</p>
+    <p lang="fr">Du miel du Québec, infusé au parfum des plantes. Une cuillère dans l’eau chaude.</p>
+    <ul lang="en"><li>Quebec honey</li><li>Unpasteurized</li><li>Three blends</li></ul>
+    <ul lang="fr"><li>Miel du Québec</li><li>Non pasteurisé</li><li>Trois mélanges</li></ul>
+  </div>
+</div>
+<script type="module">
+// the maker's mark, from the one file every page takes it from; ?fr turns the card to French
+const svg = await (await fetch('../../assets/logo/mark-bar.svg')).text()
+document.querySelector('defs').innerHTML = svg.match(/<symbol[\s\S]*<\/symbol>/)[0]
+if (new URLSearchParams(location.search).has('fr')) document.documentElement.lang = 'fr'
+document.documentElement.dataset.ready = ''
+</script>
+</body>
+</html>

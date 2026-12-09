@@ -1,8 +1,8 @@
 {
   "page": {
     "lang": "en",
-    "title": "High Forest – aromatic Quebec honey for the cup",
-    "description": "Three unpasteurized Quebec honeys blended with terpenes, the aroma compounds of citrus peel, lavender and balsam fir. A teaspoon in warm water makes the cup."
+    "title": "High Forest – a spoonful of forest: Quebec honey for the cup",
+    "description": "Quebec honey infused with the scent of citrus peel, lavender and balsam fir. Stir a spoon into warm water and the cup smells of the forest. Three blends: morning, afternoon, evening."
   },
   "url": {
     "home": "./",
@@ -39,13 +39,13 @@
   },
   "blends": {
     "label": "The three blends",
-    "title": "A Quebec honey you drink",
+    "title": "A spoonful of forest",
     "sunshine": {
       "nameSize": "--n: 5",
       "name": "<span>Sun</span><span>shine</span>",
       "jar": "Jar of Sunshine honey",
       "title": "<span class=\"vh\">Sunshine. </span>For the morning cup",
-      "lede": "<b>Sunshine.</b> Citrus peel, rosemary and pine over a light summer honey of clover, dandelion and apple blossom.",
+      "lede": "<b>Sunshine.</b> Bright as fresh citrus peel, green with rosemary and pine, in a light summer honey of clover, dandelion and apple blossom.",
       "plants": {
         "citrus": "Citrus peel",
         "rosemary": "Rosemary",
@@ -97,7 +97,7 @@
       "name": "<span>Soothing</span><span>Berry</span>",
       "jar": "Jar of Soothing Berry honey",
       "title": "<span class=\"vh\">Soothing Berry. </span>For the afternoon cup",
-      "lede": "<b>Soothing Berry.</b> Rose, geranium and verbena over wild-blueberry-blossom honey from Saguenay.",
+      "lede": "<b>Soothing Berry.</b> A rose garden in a spoon: rose, geranium and verbena in wild-blueberry-blossom honey from Saguenay.",
       "plants": {
         "rose": "Rose",
         "geranium": "Geranium",
@@ -115,7 +115,7 @@
       "name": "<span>Grounding</span><span>Rest</span>",
       "jar": "Jar of Grounding Rest honey",
       "title": "<span class=\"vh\">Grounding Rest. </span>For the evening cup",
-      "lede": "<b>Grounding Rest.</b> Balsam fir, hops and lavender over dark buckwheat honey.",
+      "lede": "<b>Grounding Rest.</b> Balsam fir, hops and lavender in dark buckwheat honey: deep, malty, the last warm cup of the day.",
       "plants": {
         "fir": "Balsam fir",
         "hops": "Hops",

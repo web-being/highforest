@@ -1,8 +1,8 @@
 {
   "page": {
     "lang": "fr",
-    "title": "High Forest – miel aromatique du Québec pour la tasse",
-    "description": "Trois miels non pasteurisés du Québec mélangés à des terpènes, les composés aromatiques de l’écorce d’agrumes, de la lavande et du sapin baumier. Une cuillère à thé dans de l’eau chaude donne la tasse."
+    "title": "High Forest – une cuillerée de forêt&nbsp;: miel du Québec pour la tasse",
+    "description": "Du miel du Québec infusé au parfum de l’écorce d’agrumes, de la lavande et du sapin baumier. Une cuillère dans l’eau chaude, et la tasse sent la forêt. Trois mélanges&nbsp;: matin, après-midi, soir."
   },
   "url": {
     "home": "fr.html",
@@ -39,13 +39,13 @@
   },
   "blends": {
     "label": "Les trois mélanges",
-    "title": "Un miel du Québec qui se boit",
+    "title": "Une cuillerée de forêt",
     "sunshine": {
       "nameSize": "--n: 9",
       "name": "<span>Rayon</span><span>de Soleil</span>",
       "jar": "Pot de miel Rayon de Soleil",
       "title": "<span class=\"vh\">Rayon de Soleil. </span>Pour la tasse du matin",
-      "lede": "<b>Rayon de Soleil.</b> Écorce d’agrumes, romarin et pin sur un miel d’été léger de trèfle, de pissenlit et de fleurs de pommier.",
+      "lede": "<b>Rayon de Soleil.</b> Vif comme un zeste d’agrume, vert de romarin et de pin, dans un miel d’été léger de trèfle, de pissenlit et de fleurs de pommier.",
       "plants": {
         "citrus": "Écorce d’agrumes",
         "rosemary": "Romarin",
@@ -91,7 +91,7 @@
       "name": "<span>Baie</span><span>Apaisante</span>",
       "jar": "Pot de miel Baie Apaisante",
       "title": "<span class=\"vh\">Baie Apaisante. </span>Pour la tasse d’après-midi",
-      "lede": "<b>Baie Apaisante.</b> Rose, géranium et verveine sur un miel de fleurs de bleuets sauvages du Saguenay.",
+      "lede": "<b>Baie Apaisante.</b> Un jardin de roses dans une cuillère&nbsp;: rose, géranium et verveine dans un miel de fleurs de bleuets sauvages du Saguenay.",
       "plants": {
         "rose": "Rose",
         "geranium": "Géranium",
@@ -109,7 +109,7 @@
       "name": "<span>Repos</span><span>Enraciné</span>",
       "jar": "Pot de miel Repos Enraciné",
       "title": "<span class=\"vh\">Repos Enraciné. </span>Pour la tasse du soir",
-      "lede": "<b>Repos Enraciné.</b> Sapin baumier, houblon et lavande sur un miel de sarrasin foncé.",
+      "lede": "<b>Repos Enraciné.</b> Sapin baumier, houblon et lavande dans un miel de sarrasin foncé&nbsp;: profond, malté, la dernière tasse chaude de la journée.",
       "plants": {
         "fir": "Sapin baumier",
         "hops": "Houblon",
