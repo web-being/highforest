@@ -1359,10 +1359,7 @@ for (const el of document.querySelectorAll('[\\:text]')) sprae(el, counted)
 
 // The photograph of all the jars: a size's row in the table lights its three jars, and a jar lights its row. The jars' outlines in the
 // photograph are traced (assets/jars-all.json, each the part of a jar that is in sight); the others are veiled in the page's paper.
-const range = document.querySelector('.range'), rows = [...range.querySelectorAll('.sizes > div')]
-const traced = range.querySelector('figure').dataset.outlines      // the figure names its outlines when it has them
-traced && fetch(traced).then(r => r.json()).then(({ size: [w, h], jars }) => {
-  const kinds = [...new Set(jars.map(j => j.kind))], of = k => jars.filter(j => j.kind === k).map(j => `<path d="${j.d}"/>`).join('')
+const range = document.querySelector('.range'), rows = [...range.querySelectorAll('.sizes >14<path d="${j.d}"/>`).join('')
   range.querySelector('figure').insertAdjacentHTML('beforeend', `<svg class="lit" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs>${kinds.map(k => `<mask id="but-${k}" maskUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}"><rect width="${w}" height="${h}"/>${of(k)}</mask>`).join('')}</defs>${kinds.map(k => `<rect class="veil" data-kind="${k}" width="${w}" height="${h}" mask="url(#but-${k})"/>`).join('')}${kinds.map(k => `<g class="hit" data-kind="${k}">${of(k)}</g>`).join('')}</svg>`)
   const veils = [...range.querySelectorAll('.veil')]
   const light = k => { for (const v of veils) v.classList.toggle('on', v.dataset.kind === k); for (const r of rows) r.classList.toggle('on', r.dataset.kind === k) }
