@@ -361,7 +361,7 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
    to the next, then draws back and sees them run into the jars that carry them ─── */
 .field .stage { position: relative; }
 .say { display: grid; justify-items: center; gap: var(--space-5); padding: var(--space-9) var(--inset) var(--space-7); text-align: center; }
-.say h2 { max-width: 15em; font-size: clamp(2rem, 1rem + 4.6vw, 5.25rem); }
+.say h2 { --size: clamp(2rem, 1rem + 4.6vw, 5.25rem); max-width: 12em; font-size: var(--size); }      /* three lines in either language (it was 15em: at one width, 1280, the English fitted in two, and ran under the list at the side) */
 .say p { max-width: 34rem; color: var(--color-muted); }
 .field .note { padding: var(--space-7) var(--inset) 0; background: var(--field-lemon); }
 .step { --color-paper: var(--field); position: relative; display: grid; gap: var(--space-5); padding: var(--space-7) var(--inset) var(--space-8); overflow: clip; background: var(--color-paper); }
@@ -399,7 +399,11 @@ a.pot:hover img { translate: 0 -0.25rem; }
 .live .lit { display: block; position: absolute; inset: 60svh 0 0; pointer-events: none; }      /* where the bar stands over paper: from when the field's ground has mostly come */
 /* on the stage, from the back: the open jars, the plants, the words, the plants that are links (a terpene's own plant may pass over a word), the jars' fronts and lids, the list at the side.
    The sentence stands over the field, which rises under it and across it (a terpene's own plant too, while the sentence stands), and goes as the scroll dives in */
-.live .say { position: absolute; z-index: 3; inset: 0; place-content: center; padding-block: 0; pointer-events: none; will-change: opacity; }      /* a layer of its own, as the jars' words are: the plants are layers, and were painted over words that were not */
+.live .say { --clear: calc(var(--gutter) + var(--aside, 0px) + var(--space-5)); position: absolute; z-index: 3; inset: 0; place-content: center; padding: 0 max(var(--inset), var(--clear)); pointer-events: none; will-change: opacity; }      /* a layer of its own, as the jars' words are: the plants are layers, and were painted over words that were not */
+/* the sentence keeps clear of the list of kinds at the side, by the list's own width (`--aside`, measured) on both sides, and is set no
+   larger than three lines of it need there: 11.2em in French. (It stood in the whole stage's middle, and from 860 to 1440 wide its
+   words ran under the list) */
+.live .say h2 { font-size: min(var(--size), calc((100vw - 2 * var(--clear)) / 11.5)); }
 .live .stage[data-at="0"] a.bit { z-index: 1; }
 .live .say a, .live .say .explore { pointer-events: auto; }
 /* the terpenes one by one are to the side of the scroll's way: a key under the sentence leads there, and two round keys go on and back */
@@ -470,6 +474,8 @@ a.pot:hover img { translate: 0 -0.25rem; }
 @media (max-aspect-ratio: 1/1), (max-width: 860px) {
   .live .field { --u: min(1svh, 1.3vw); }
   .live .index { display: none; }
+  .live .say { padding-inline: var(--inset); }
+  .live .say h2 { font-size: var(--size); }
   .live .step .copy { bottom: 8svh; }
   .carry li { grid-template-columns: minmax(0, 1fr) repeat(3, 3rem); }
   .terp { font-size: clamp(0.875rem, 4.4vw, var(--text-m)); white-space: nowrap; }     /* the longest name, β-caryophyllene, on one line beside three jars at 320px */
@@ -1680,6 +1686,7 @@ const live = async () => {
         b.dx = dx * cos(r) - dy * sin(r); b.dy = dx * sin(r) + dy * cos(r)
       }
     }
+    const side = $('.field .index'); side.parentElement.style.setProperty('--aside', side.offsetWidth + 'px')      // the list at the field's side, for its sentence to keep clear of: before the headings' lines are counted
     lines()
     kicker.style.top = `${slides[clamp(shown, 0, last)].lead}px`
   }
@@ -2032,7 +2039,10 @@ const live = async () => {
   // the field: they are unfolded into the scroll's way, and the page goes to the one asked for. From there the scroll goes through all
   // of them and on into the jars; sideways (the round keys, a swipe, the arrow keys) goes from one to the next too. Escape, or the key
   // back from the first, returns to the whole field
-  const visit = k => { unfold(); river.go((headed = clamp(k, 0, N)) + 1) }
+  // Where the page is headed is said before the kinds are unfolded: the measuring in `unfold` lets out the end of a scroll that was held
+  // back while the key was down (ScrollTrigger says no scroll has ended under a finger), and heard with no heading, that end folded the
+  // kinds away the moment they were unfolded: a key pressed within a fifth of a second of the scroll's stopping led to the jars
+  const visit = k => { headed = clamp(k, 0, N); unfold(); river.go(headed + 1) }
   const among = () => round(clamp(river.at.v - 1, 0, N))                 // the kind the scroll is at; 0: the whole field
   marks.forEach((m, i) => $('button', m).onclick = () => visit(i + 1))
   $('.explore', bed).onclick = () => visit(1)

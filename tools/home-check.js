@@ -467,6 +467,15 @@ async page => {
   const counted6 = await page.evaluate(() => document.querySelector('.field .tally').textContent.replace(/\s+/g, ' ').trim() + ' ' + [...document.querySelectorAll('.field .tally .ticks li')].findIndex(l => l.hasAttribute('data-on')))
   check(foot6 === '00 / 06,visible,true,false,0' && nowhere6 === 900 && (await at()).step === 0 && counted6 === '01 / 06 0', `the field's foot under the sentence: count, key back, its disabled word, the key on's, ticks lit stand as ${foot6} (00 / 06,visible,true,false,0); the key back pressed, the page stands ${nowhere6}px into the field (900: nowhere to go); the key on leads to step ${(await at()).step + 1} (1), where the count reads "${counted6}" (01 / 06 0)`)
   await page.keyboard.press('Escape'); await toured()
+  // the key at the foot of the field pressed as the scroll stops, and held a third of a second (a hand that was scrolling a moment ago):
+  // the page goes to the first kind. (A scroll's end is not said while a key is down; kept back, it was heard as the kinds were
+  // unfolded and folded them away again, and the page went on to the jars)
+  const key6 = await page.locator('.field .explore').boundingBox()
+  await page.mouse.move(key6.x + key6.width / 2, key6.y + key6.height / 2)
+  await page.evaluate(y => new Promise(done => { scrollTo(0, y - 1); requestAnimationFrame(() => requestAnimationFrame(() => { scrollTo(0, y); requestAnimationFrame(() => requestAnimationFrame(done)) })) }), F + 900)
+  await page.mouse.down(); await page.waitForTimeout(350); await page.mouse.up(); await toured()
+  check((await at()).step === 0 && (await at()).y === F + 1800, `the key at the foot of the field, pressed as the scroll stops and held: step ${(await at()).step + 1} is named (1) and the page stands ${(await at()).y - F}px into the field (1800: the first kind; further on are the jars)`)
+  await page.keyboard.press('Escape'); await toured()
   // a plant of the whole field leads to its kind, and there it opens its dossier
   await page.evaluate(() => { const st = document.querySelector('.field .stage').getBoundingClientRect(); [...document.querySelectorAll('.field .step:nth-of-type(4) a.bit')].find(a => { const r = a.getBoundingClientRect(); return getComputedStyle(a).visibility !== 'hidden' && r.left > st.left + 40 && r.right < st.right - 40 && r.top > st.top + 80 && r.bottom < st.bottom - 40 })?.click() })
   await toured()
