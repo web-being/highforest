@@ -96,6 +96,16 @@
         ],
         "createdAt": "2026-12-09T16:40:30.000Z",
         "reason": "Agent triage, not user-confirmed: the static scan cannot resolve this page's padding (var(--space-*), var(--inset)). Measured in Chromium at 1440x900: table cells 12 px all round, the cold-water pills 17 px at the sides, the reading's bubble 6/12 px, rows under a hairline 16 to 24 px, the three ground bands 96/128 px."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "pour/index.html",
+          "pour/fr.html"
+        ],
+        "createdAt": "2026-12-09T17:44:14.000Z",
+        "reason": "Agent triage, not user-confirmed: the static scan cannot resolve this page's padding (var(--space-*), var(--inset)). Measured in Chromium at 390x844: the till 24/16/32/16 px, its jar pills 20 px at the sides, table cells 12 px, the address box 7/14 px, rows under a hairline 12 to 16 px, the wood band 96/16 px."
       }
     ]
   }

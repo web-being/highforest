@@ -1,0 +1,161 @@
+{
+  "page": {
+    "lang": "en",
+    "title": "By the cup – High Forest aromatic Quebec honey",
+    "description": "For a café, tea room, spa, inn or studio: what the honey in a cup of High Forest costs, with your own price worked out; how the cup is made behind the counter; how to get more jars."
+  },
+  "url": {
+    "home": "../",
+    "blends": "../#blends",
+    "guide": "../guide/",
+    "recipes": "../recipes/",
+    "honey": "../honey/",
+    "shops": "../#shops",
+    "other": "fr.html",
+    "trio": "https://highforest.ca/bundle-of-3-fr",
+    "sunshine": "https://highforest.ca/sunshine-tea",
+    "berry": "https://highforest.ca/soothing-berry-fr",
+    "rest": "https://highforest.ca/grounding-rest-fr",
+    "write": "#write",
+    "contact": "../#write",
+    "privacy": "https://highforest.ca/privacy-policy-highforest",
+    "terms": "https://highforest.ca/terms-of-service-highforest-terms-of-service"
+  },
+  "nav": {
+    "label": "Site",
+    "blends": "Blends",
+    "guide": "The guide",
+    "recipes": "Recipes",
+    "honey": "The honey",
+    "terpenes": "Terpenes",
+    "shops": "Shops",
+    "lang": {
+      "code": "fr",
+      "label": "Français"
+    },
+    "try": "Try all three<span class=\"from\"> · CA$20</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+  },
+  "top": {
+    "for": "For cafés, tea rooms, spas, inns and studios",
+    "title": "A spoonful of forest, by the cup",
+    "lede": "Unpasteurized Quebec honey infused with the scent of citrus peel, lavender and balsam fir. A heaping teaspoon in warm water makes a cup your guests smell before they taste."
+  },
+  "cost": {
+    "title": "What the honey in a cup costs you",
+    "caption": "At a heaping teaspoon a cup, before shipping",
+    "jar": "Jar",
+    "price": "Price",
+    "cups": "Cups",
+    "per": "Per cup"
+  },
+  "price": {
+    "130g": "CA$15",
+    "260g": "CA$22",
+    "500g": "CA$35"
+  },
+  "cups": {
+    "130g": "about 15",
+    "260g": "about 30",
+    "500g": "about 60"
+  },
+  "per": {
+    "130g": "CA$1.00",
+    "260g": "CA$0.73",
+    "500g": "CA$0.58"
+  },
+  "till": {
+    "title": "At your price",
+    "price": "What you would charge for a cup",
+    "before": "CA$",
+    "after": ""
+  },
+  "cup": {
+    "title": "Behind the counter",
+    "photo": "A glass mug of pale golden honey water with a teaspoon standing in it, beside an open jar of Sunshine honey and its lid",
+    "morning": "Morning",
+    "sunshine": "Citrus peel, rosemary, pine",
+    "afternoon": "Afternoon",
+    "berry": "Rose, geranium, verbena",
+    "evening": "Evening",
+    "rest": "Balsam fir, hops, lavender",
+    "steps": "The cup in three steps"
+  },
+  "names": {
+    "sunshine": "Sunshine",
+    "berry": "Soothing Berry",
+    "rest": "Grounding Rest"
+  },
+  "steps": {
+    "cold": {
+      "title": "Cold water",
+      "text": "In the cup first: half of it, or a little more."
+    },
+    "boil": {
+      "title": "Boiling water",
+      "text": "To fill it. The cup should come to 40 to 50&nbsp;°C (104 to 122&nbsp;°F): warm, not hot."
+    },
+    "honey": {
+      "title": "Honey",
+      "text": "A heaping teaspoon, stirred in until it dissolves. Never boiling water on the honey."
+    }
+  },
+  "ways": {
+    "ice": "<b>Over ice:</b> dissolve it in a little warm water first, then add cold water and ice.",
+    "tea": "<b>In tea or warm milk:</b> once it is warm and no longer hot.",
+    "more": "How much boiling water your cold water needs: <a href=\"../guide/#mix\">the&nbsp;guide</a>. Nine drinks: <a href=\"../recipes/\">the&nbsp;recipes</a>."
+  },
+  "guests": {
+    "title": "If a guest asks",
+    "in": {
+      "title": "What is in it",
+      "text": "Unpasteurized Quebec honey and terpenes, added as a flavouring. The label on the jar is the list to go by."
+    }
+  },
+  "safe": {
+    "infants": {
+      "title": "No honey before one year old",
+      "text": "<a href=\"https://www.canada.ca/en/health-canada/services/food-safety-vulnerable-populations/infant-botulism.html\">Health Canada</a>: “Do not give any type of honey to infants (babies who are less than one year old).”"
+    },
+    "allergy": {
+      "title": "Allergies",
+      "text": "Allergic to honey, bee products or a botanical on the label: read the ingredients first."
+    },
+    "cannabis": {
+      "title": "Not cannabis",
+      "text": "No cannabis, THC or CBD."
+    }
+  },
+  "next": {
+    "label": "More jars, and who to write to"
+  },
+  "more": {
+    "title": "More jars",
+    "text": "Three 500&nbsp;g jars come to CA$105 at the shop’s prices, and ship free: the shop ships free within Canada from CA$100.",
+    "shop": "Each blend in the shop"
+  },
+  "write": {
+    "title": "Write to"
+  },
+  "pour": {
+    "write": {
+      "address": "address to come"
+    }
+  },
+  "end": {
+    "more": "More",
+    "home": "Home",
+    "atlas": "Terpene atlas",
+    "findShop": "Find a shop",
+    "contact": "Contact",
+    "elsewhere": "Elsewhere",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "fine": "A food, not a supplement. Not for infants under 12 months."
+  },
+  "money": "CA${n}",
+  "say": {
+    "brings": "About {cups} cups at {price} bring in",
+    "costs": "The honey in each cup costs you about",
+    "wrong": "Digits only, with a point or a comma before the cents."
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "page": {
+    "lang": "fr",
+    "title": "À la tasse – miel aromatique du Québec High Forest",
+    "description": "Pour un café, un salon de thé, un spa, une auberge ou un studio&nbsp;: ce que coûte le miel d’une tasse de High Forest, calculé avec votre propre prix&nbsp;; comment préparer la tasse derrière le comptoir&nbsp;; comment obtenir d’autres pots."
+  },
+  "url": {
+    "home": "../fr.html",
+    "blends": "../fr.html#blends",
+    "guide": "../guide/fr.html",
+    "recipes": "../recipes/fr.html",
+    "honey": "../honey/fr.html",
+    "shops": "../fr.html#shops",
+    "other": "./",
+    "trio": "https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes",
+    "sunshine": "https://highforest.ca/rayon-de-soleil-miel-aromatique-bien-etre",
+    "berry": "https://highforest.ca/baie-apaisante-miel-aromatique-bien-etre",
+    "rest": "https://highforest.ca/repos-enracine",
+    "write": "#write",
+    "contact": "../fr.html#write",
+    "privacy": "https://highforest.ca/fr/politique-de-confidentialite",
+    "terms": "https://highforest.ca/fr/conditions-thes-au-miel"
+  },
+  "nav": {
+    "label": "Site",
+    "blends": "Mélanges",
+    "guide": "Le guide",
+    "recipes": "Recettes",
+    "honey": "Le miel",
+    "terpenes": "Terpènes",
+    "shops": "Magasins",
+    "lang": {
+      "code": "en",
+      "label": "English"
+    },
+    "try": "Essayer les trois<span class=\"from\"> · 20&nbsp;$</span> <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>"
+  },
+  "top": {
+    "for": "Pour les cafés, salons de thé, spas, auberges et studios",
+    "title": "Une cuillerée de forêt, à la tasse",
+    "lede": "Du miel non pasteurisé du Québec infusé au parfum de l’écorce d’agrumes, de la lavande et du sapin baumier. Une cuillère à thé comble dans de l’eau chaude donne une tasse qu’on sent avant de la goûter."
+  },
+  "cost": {
+    "title": "Ce que vous coûte le miel d’une tasse",
+    "caption": "À une cuillère à thé comble par tasse, avant la livraison",
+    "jar": "Pot",
+    "price": "Prix",
+    "cups": "Tasses",
+    "per": "Par tasse"
+  },
+  "price": {
+    "130g": "15&nbsp;$",
+    "260g": "22&nbsp;$",
+    "500g": "35&nbsp;$"
+  },
+  "cups": {
+    "130g": "environ 15",
+    "260g": "environ 30",
+    "500g": "environ 60"
+  },
+  "per": {
+    "130g": "1,00&nbsp;$",
+    "260g": "0,73&nbsp;$",
+    "500g": "0,58&nbsp;$"
+  },
+  "till": {
+    "title": "À votre prix",
+    "price": "Ce que vous demanderiez pour une tasse",
+    "before": "",
+    "after": "$"
+  },
+  "cup": {
+    "title": "Derrière le comptoir",
+    "photo": "Une tasse en verre d’eau au miel, d’un doré pâle, une cuillère à thé debout dedans, à côté d’un pot ouvert de Rayon de Soleil et de son couvercle",
+    "morning": "Matin",
+    "sunshine": "Écorce d’agrumes, romarin, pin",
+    "afternoon": "Après-midi",
+    "berry": "Rose, géranium, verveine",
+    "evening": "Soir",
+    "rest": "Sapin baumier, houblon, lavande",
+    "steps": "La tasse en trois étapes"
+  },
+  "names": {
+    "sunshine": "Rayon de Soleil",
+    "berry": "Baie Apaisante",
+    "rest": "Repos Enraciné"
+  },
+  "steps": {
+    "cold": {
+      "title": "Eau froide",
+      "text": "Dans la tasse d’abord&nbsp;: la moitié, ou un peu plus."
+    },
+    "boil": {
+      "title": "Eau bouillante",
+      "text": "Pour la remplir. La tasse doit arriver entre 40 et 50&nbsp;°C (104 et 122&nbsp;°F)&nbsp;: chaude, sans être brûlante."
+    },
+    "honey": {
+      "title": "Miel",
+      "text": "Une cuillère à thé comble, à mélanger jusqu’à ce que le miel soit dissous. Jamais d’eau bouillante sur le miel."
+    }
+  },
+  "ways": {
+    "ice": "<b>Sur glace&nbsp;:</b> délayez-le d’abord dans un peu d’eau tiède, puis ajoutez l’eau froide et les glaçons.",
+    "tea": "<b>Dans le thé ou le lait chaud&nbsp;:</b> une fois qu’il est chaud sans être brûlant.",
+    "more": "Combien d’eau bouillante demande votre eau froide&nbsp;: <a href=\"../guide/fr.html#mix\">le&nbsp;guide</a>. Neuf boissons&nbsp;: <a href=\"../recipes/fr.html\">les&nbsp;recettes</a>."
+  },
+  "guests": {
+    "title": "Si un client demande",
+    "in": {
+      "title": "Ce qu’il contient",
+      "text": "Du miel non pasteurisé du Québec et des terpènes, ajoutés comme arôme. La liste qui fait foi est celle de l’étiquette du pot."
+    }
+  },
+  "safe": {
+    "infants": {
+      "title": "Pas de miel avant un an",
+      "text": "<a href=\"https://www.canada.ca/fr/sante-canada/services/salubrite-aliments-pour-populations-vulnerables/botulisme-infantile.html\">Santé Canada</a>&nbsp;: «&nbsp;Ne donnez aucune sorte de miel à un nourrisson (bébé âgé de moins d’un an).&nbsp;»"
+    },
+    "allergy": {
+      "title": "Allergies",
+      "text": "Allergique au miel, aux produits de la ruche ou à une plante indiquée sur l’étiquette&nbsp;: lisez d’abord les ingrédients."
+    },
+    "cannabis": {
+      "title": "Pas du cannabis",
+      "text": "Ni cannabis, ni THC, ni CBD."
+    }
+  },
+  "next": {
+    "label": "D’autres pots, et à qui écrire"
+  },
+  "more": {
+    "title": "D’autres pots",
+    "text": "Trois pots de 500&nbsp;g coûtent 105&nbsp;$ aux prix de la boutique, et sont livrés gratuitement&nbsp;: la boutique livre gratuitement au Canada à partir de 100&nbsp;$.",
+    "shop": "Chaque mélange dans la boutique"
+  },
+  "write": {
+    "title": "Écrire à"
+  },
+  "pour": {
+    "write": {
+      "address": "adresse à venir"
+    }
+  },
+  "end": {
+    "more": "Plus",
+    "home": "Accueil",
+    "atlas": "Atlas des terpènes",
+    "findShop": "Trouver un magasin",
+    "contact": "Contact",
+    "elsewhere": "Ailleurs",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "fine": "Un aliment, pas un supplément. Pas pour les bébés de moins de 12 mois."
+  },
+  "money": "{n}&nbsp;$",
+  "say": {
+    "brings": "Environ {cups} tasses à {price} rapportent",
+    "costs": "Le miel de chaque tasse vous coûte environ",
+    "wrong": "Des chiffres seulement, avec une virgule ou un point avant les cents."
+  }
+}

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-t-lang="page.lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t="page.title">By the cup – High Forest aromatic Quebec honey</title>
+<meta name="description" content="For a café, tea room, spa, inn or studio: what the honey in a cup of High Forest costs, with your own price worked out; how the cup is made behind the counter; how to get more jars." data-t-content="page.description">
+<!-- Kept out of search while the page stands on web-being.org: this line goes on the day the page moves to highforest.ca -->
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="fr" href="fr.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Hallmark · macrostructure: a sheet left on the counter with the jar · who it is for, what it is in one line; then at once what the
+ *   honey in a cup costs, a table of the three jars, and the one thing only this page has, the till: the reader's jar and the reader's
+ *   price for a cup, answered with what the jar's cups bring in and what the honey in each costs; then the cup behind the counter (the
+ *   three blends by the hour, the guide's three steps, ice, tea, milk), under the sky the guide makes the cup under; what to tell a
+ *   guest, on the wood; more jars, and who to write to; the foot
+ * theme: the home page's (index.html): tokens.css, Barlow Condensed and Barlow; the frame from assets/site.css
+ * A document: without script the three jars' cost a cup stand as a table and the till is not shown. Its words are kept in
+ *   content/pour.en.json and content/pour.fr.json (tools/lang.py builds fr.html). Its numbers are the shop's: the prices of the jars
+ *   and the cups each makes at a heaping teaspoon, as the home page and the guide give them; it prints no price for the cup */
+
+/* ─── the head: who it is for, what it is ─── */
+.top { display: grid; gap: var(--space-4); padding: clamp(6rem, 12vw, 9rem) var(--inset) var(--space-6); background: linear-gradient(var(--honey-light), var(--color-paper)); }
+.top .label { color: var(--color-accent); }
+.top h1 { max-width: 14ch; font-size: clamp(2.75rem, 1.5rem + 5vw, 6rem); line-height: 0.9; }
+.top .lede { max-width: 36rem; font-size: var(--text-l); line-height: 1.35; }
+@media (min-width: 1000px) {      /* the line that says what it is beside the name of it, so the cost comes up into the first screen */
+  .top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-8); align-items: end; }
+  .top .label { grid-column: 1 / -1; }
+  .top .lede { padding-bottom: 0.4rem; }
+}
+
+/* ─── what the honey in a cup costs: the three jars as a table, and the till beside it ─── */
+.cost { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-8); padding: var(--space-5) var(--inset) var(--space-9); }
+.cost h2, .cup h2, .guests h2 { font-size: var(--text-2xl); line-height: 0.92; }
+.costs { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.costs caption { padding-bottom: var(--space-3); color: var(--color-muted); text-align: left; }
+.costs th, .costs td { padding: var(--space-3) var(--space-3) var(--space-3) 0; border-top: 1px solid var(--color-rule-strong); text-align: left; vertical-align: baseline; }
+.costs :is(th, td):last-child { padding-right: 0; text-align: right; }
+.costs thead th { padding-block: 0 var(--space-2); border-top: 0; color: var(--color-muted); font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; }
+.costs tbody th, .costs td:last-child { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.01em; white-space: nowrap; }
+.costs td { font-size: var(--text-m); }
+.costs tbody tr:last-child > * { border-bottom: 1px solid var(--color-rule-strong); }
+.costs tbody tr { transition: background-color var(--dur) var(--ease-out); }
+.costs tbody tr.on { background: linear-gradient(90deg, var(--honey-light), var(--color-paper)); }      /* the jar chosen in the till */
+.costs tbody tr.on > th { box-shadow: inset 3px 0 0 var(--gold); padding-left: var(--space-3); }
+@media (max-width: 379px) { .costs th, .costs td { padding-right: var(--space-2); } .costs td { font-size: var(--text-s); } .costs tbody th, .costs td:last-child { font-size: var(--text-l); } }
+
+/* the till: a jar, a price, an answer */
+.till:not([hidden]) { display: grid; align-content: start; gap: var(--space-5); padding: var(--space-5) clamp(1rem, 3vw, var(--space-6)) var(--space-6); border-radius: var(--round); background: var(--color-paper-2); }
+.till h3 { font-size: var(--text-xl); line-height: 1; letter-spacing: 0.02em; }
+.jars { min-width: 0; margin: 0; padding: 0; border: 0; }
+.jars legend, .price .label { display: block; margin-bottom: var(--space-3); padding: 0; color: var(--color-muted); }
+.pills { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pills label { position: relative; display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: 1.25rem; border: 1px solid var(--color-rule-strong); border-radius: 3rem; background: var(--color-paper); font: 600 var(--text-m)/1 var(--font-label); letter-spacing: 0.04em; cursor: pointer; transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), scale var(--dur) var(--ease-out); }
+.pills input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }      /* the whole pill is the radio */
+.pills label:hover { border-color: var(--color-ink); background: var(--color-paper-3); }
+.pills label:has(:checked) { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-paper); }
+.pills label:has(:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.pills label:active { scale: 0.97; }
+.price { display: block; }
+.box { display: flex; align-items: baseline; gap: 0.35rem; min-height: 3.5rem; padding: 0.7rem 1rem 0.6rem; border: 1px solid var(--color-rule-strong); border-radius: var(--radius); background: var(--color-paper); font: 700 var(--text-xl)/1.2 var(--font-display); letter-spacing: 0.02em; cursor: text; transition: border-color var(--dur) var(--ease-out); }
+.box:hover { border-color: var(--color-ink); }
+.box:focus-within { border-color: var(--color-ink); outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.box span { color: var(--color-muted); }
+.box span:empty { display: none; }
+.box input { flex: 1; min-width: 0; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: var(--color-ink); font: inherit; letter-spacing: inherit; }      /* 28 px: a phone does not zoom into it */
+.box input:focus-visible { outline: none; }      /* the box shows the focus */
+@supports (field-sizing: content) { .box input { flex: 0 1 auto; width: auto; field-sizing: content; min-width: 2ch; } }      /* the field as wide as the price, so a sign after it (French: 4,25 $) stands beside the number; the whole box still takes the press */
+.wrong .box { border-color: var(--color-accent); }
+.answer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--space-4) var(--space-5); }
+.answer:empty { display: none; }      /* nothing until there is a price */
+.answer > span { display: grid; align-content: start; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-rule-strong); }
+.answer .label { color: var(--color-muted); }
+.answer b { font: 700 clamp(2rem, 1.6rem + 1.2vw, 2.75rem)/1 var(--font-display); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.answer .fine { grid-column: 1 / -1; color: var(--color-accent); font-size: var(--text-m); }
+@media (min-width: 1000px) {
+  .cost { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  .cost h2 { grid-column: 1 / -1; }
+}
+
+/* ─── behind the counter: the three blends by the hour, the cup in three steps, under the sky the guide makes the cup under ─── */
+.cup { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-8); padding: var(--space-9) var(--inset); background: linear-gradient(var(--sky), var(--water) 60%); }
+.cup .made img { width: min(100%, 22rem); margin-inline: auto; }
+.hours { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3) var(--space-5); }
+.hours li { display: grid; align-content: start; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--color-rule-strong); }
+.hours .label { color: var(--color-muted); }
+.hours b { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.cup .of-sunshine { color: var(--flood-sunshine); } .cup .of-berry { color: var(--flood-berry); } .cup .of-rest { color: var(--flood-rest); }      /* on the sky a blend is named in the deep tone of its label, as on the honey's ground: the lighter one reads there at barely 3 : 1 */
+.steps { counter-reset: step; display: grid; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; gap: var(--space-1) 0; padding-block: var(--space-3) var(--space-4); border-top: 1px solid var(--color-rule-strong); }
+.steps li:last-child { border-bottom: 1px solid var(--color-rule-strong); }
+.steps li::before { content: counter(step); color: var(--color-accent); font: 700 var(--text-xl)/1 var(--font-display); }
+.steps b { font: 700 var(--text-xl)/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.steps p { grid-column: 2; max-width: 32rem; color: var(--color-muted); }
+.ways { display: grid; gap: var(--space-3); }
+.ways p { max-width: 36rem; }
+.ways b { font-weight: 600; }
+.ways a { color: var(--color-ink); }
+@media (min-width: 700px) { .hours { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {      /* the cup beside what makes it */
+  .cup { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .cup > :not(.made) { grid-column: 1; }
+  .cup .made { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+  .cup .made img { width: min(100%, 30rem); }
+}
+
+/* ─── if a guest asks, on the wood ─── */
+.guests { display: grid; gap: var(--space-7); padding: var(--space-9) var(--inset); background: var(--color-paper); }
+.guests ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-6); }
+.guests li { display: grid; align-content: start; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--color-rule); }
+.guests b { font: 700 var(--text-l)/1.05 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; }
+.guests p { max-width: 30rem; color: var(--color-muted); }
+.guests a { color: var(--color-ink); }
+@media (min-width: 700px) { .guests ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .guests ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ─── more jars, and who to write to ─── */
+.next { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7) var(--space-8); padding: var(--space-8) var(--inset); }
+.next > div { display: grid; align-content: start; justify-items: start; gap: var(--space-4); }
+.next h2 { font-size: var(--text-xl); line-height: 1; letter-spacing: 0.02em; }
+.next p { max-width: 34rem; }
+.next .label { color: var(--color-muted); }
+.write a { font: 700 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.1 var(--font-display); letter-spacing: 0.02em; overflow-wrap: anywhere; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.write a:hover { text-decoration-thickness: 2px; }
+.write a:not([href^="mailto:"]) { padding: 0.3em 0.6em; border: 1px dashed var(--color-rule-strong); border-radius: var(--radius); color: var(--color-muted); font-weight: 500; text-decoration: none; cursor: default; }      /* no address yet: a blank to fill, not a link to follow */
+@media (min-width: 860px) { .next { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+@media (prefers-reduced-motion: reduce) { .pills label:active { scale: none; } }
+</style>
+</head>
+
+<body>
+<header class="mast">
+  <a class="word" href="../" aria-label="High Forest" data-t-href="url.home"><svg class="mark" viewBox="0 0 520 270" aria-hidden="true"><use href="#mark"/></svg><span><b>High</b>Forest</span></a>
+  <nav aria-label="Site" data-t-aria-label="nav.label"><a href="../#blends" data-t="nav.blends" data-t-href="url.blends">Blends</a><a href="../guide/" data-t="nav.guide" data-t-href="url.guide">The guide</a><a href="../recipes/" data-t="nav.recipes" data-t-href="url.recipes">Recipes</a><a href="../honey/" data-t="nav.honey" data-t-href="url.honey">The honey</a><a href="../botanical-terpenes/" data-t="nav.terpenes">Terpenes</a><a href="../#shops" data-t="nav.shops" data-t-href="url.shops">Shops</a><a class="lang" href="fr.html" lang="fr" hreflang="fr" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">Français</a></nav>
+  <a class="btn line" href="https://highforest.ca/bundle-of-3-fr" data-t="nav.try" data-t-href="url.trio">Try all three<span class="from"> · CA$20</span> <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
+</header>
+<svg class="vh" aria-hidden="true"><defs><symbol id="mark" viewBox="0 0 520 270"><path d="M0 260h520v10h-520zM387 79c10-3 19-7 29-7 11 11 21 26 34 37 3 2 11 0 15 2 2 1 27 33 29 36 1 3-1 6-1 8-1-1-3 1-6 0-7-3-15-17-20-23-1-2-5-10-7-10l-2 4-4 12c-1-1-4 0-6 1-1 1 6-3 5-5l-7 1c-1-1 2-2 2-2 9-4-1-3-1-3 0-1 8-5 7-5-1 0-8 1-8 0 1-2 8-3 9-5-2 0-6 2-8 2-1 0 0-2-2-3-8-3-12-15-18-22-1 0-3 3-3 2-3-8-4-14-8-23-3 11-4 19-11 23l22 20c-9-6-20-13-29-20-1-1-5-7-6-7-5 0-8 7-12 10 1-1-4 2-4 1 0-1 7-4 8-5 2-2-10 1-5-1 4-2 8-6 9-7-1-1-6 2-7 1-3 0 7-4 4-5-10-4-20-11-30-17 1 6 4 13 2 19h-1c-2-5-3-5-6 0-1 3-4 10-7 12h-7c0 0 8-3 5-3l-4-1c-1-3 11-8 8-6l-3 1h-2c-2 1 10-7 10-7-1-3-8 1-12 0l15-6c-8 0-11 2-1-5-1 0-9 2-10 1-1-1 8-3 8-5-1-2-12 0-9-1l5-2h-8c-4 0 3-4-1-6-5-2-14-10-19-10-2 0 1 4-1 4-4-14-8-22-19-32-3 7-6 13-10 18-1 0-10 2-5 0 10-4 1-3-3-2 1-4 8-6 7-10l-6 1c-3 2-2-3-2-5 0-10-8-13-14-18-3 12-5 24-6 37-7 1 3-3-2-3-1 1-2 2-2 1 0-6-2 0-3 1l2 38c-11-5-1-11-7-10l-1 4c1 29 14 27 32 46-32-17-59-44-91-63 2 1-1 3 0 4 1 1 12 4 6 4-1 0-4-1-3 1 2 5 5 0 8 5-7-1-13-8-21-17l-8 52c-6-50-30 8-41 20-3 2-6 1-8 3 1-2 9-4 2-4-6 0 3-2 5-3 2-1-7 2-8 0 0-1 2-2 3-2l10-6c-16 3-3-2 3-6-4 1-15 3-6-1l7-4-11 2c0-1 13-4 12-7l-12 2c2-1 14-5 13-7 0-1-2 0-3 1l-10 1 28-11-24 5 34-13-31 9 34-15-10 2c-1 1-5 2-5 1 1-2 14-7 16-8-11 4-32 10-41 17-3 2-25 32-32 39 11-17 1-4-19 2-3 10-7 15-14 23-15 3 6-2-7-2-2 3-12 13-10 13l6-1c1 3-12 2-11 6v-1c4 0 13-1 5 2l-15 3 12-2-25 12c14-17 24-34 40-50 12-11 31-23 47-29 6-2 13-13 18-17 4-3 13-5 18-7 13-6 26-23 37-31 7 5 14 11 22 16 26-13 42-38 64-58 14 8 28 14 43 21 12 5 16 25 28 30 8 4 17 3 24 6 11 3 21 14 30 22zM37 251c-6 2-2 11-3 11-9 4-21 0-31 0-2 0 4-9-3-11 9-15 13-30 18-48 2 6 7 12 9 19 5 14-2 13 10 29zM99 236c8 6 13 7 12 15-3 1-9 5-9 9v2h-54c2-5-5-10-9-11 0-8 5-9 13-15-1-4-7-5-6-8 1-7 8-5 10-11 1-3-4-5-3-7 1-4 5-4 6-7 0-2-1-6-1-6 2-3 7 0 8-5 2-4-3-5-3-7 0-1 6-2 7-5 1-4-5-7-4-9 1-5 6-12 8-17 1 0 2 8 4 10l5 3c1 3-4 9-2 13 1 4 6 3 6 5 1 1-4 4-3 7 2 4 8 3 8 5 1 1-1 3 0 6 1 3 5 3 6 7 0 3-5 4-2 9 2 4 7 2 9 9 0 3-5 4-6 8zM155 98c1 2 1 6 2 8 0 2 4 2 4 4 1 2-3 4-1 8l8 9c0 3-5 3-3 8 1 4 10 4 10 6 1 1-4 2-6 2-2 1-1 4-2 5 4 5 9 8 12 12-1 2 2 5 2 6-1 6-9 4-8 13 1 6 6 4 9 7-1 2-6 3-7 6-1 2 5 20 7 20 3 2 8 1 8 2-3 2-10 3-12 7-2 7 5 6 7 9 9 12-3 9 16 16 1 0-1 3 0 3-4 2-12 3-15 6-2 2 0 7-3 7h-57-1c-2-1 0-5-2-7-3-3-11-4-15-6 1 0-1-3 0-3 10-4 15-3 15-15 0-4 15-4 7-12l-12-7c10-2 12-7 16-15 0-7-3-8-8-11 1-2 4-1 5-3 3-7-5-19-6-25 8-3 13-4 19-9 1-8-3-10-7-15 11-11 13-23 18-36zM259 88l4 16c1 1 7 5 6 6-4 15 9 25 19 32-6 9-5 15 7 19-8 8-12 11-10 22 7 2 13 0 21 0-15 11-22 10-14 30l28-1c-12 11-10 13-25 19 3 8 3 14 6 21 13-1 28-3 35-1-3 0-9 11-10 11h-133c-1 0-7-11-10-11 7-2 22 0 35 1 3-7 3-13 6-21-15-6-13-8-25-19 19 1 24 7 32-8-3-9 0-5-9-9l-8-11c4-1 13 1 20 1 4-15 4-19-6-32 1 0 10 2 12-2 3-8-3-8-4-13-1-2 3-2 4-4 5-17 15-25 19-46zM385 134c-5 6-8 7-7 16 6 4 11 5 17 8 0 2-6 21-5 23 1 3 6 4 6 5 1 1-3 2-3 3-2 5 1 5 2 8 0 2-3 5-2 9 0 5 8 6 11 7-3 1-10 3-12 5-8 8 5 8 7 13 5 12 4 12 15 18-4 2-12 3-16 6-1 2 1 6-2 7h-58c-2 0 0-5-2-7-4-3-11-4-16-6 12-6 11-6 16-18 2-5 11-3 7-11-2-4-9-4-12-6 13-7 11 2 9-16 0-3 3-4 2-7 0-2-3-3-3-5l6-2c3-1 2-5 4-6-10-15-11-19 5-29-1-1 1-5-2-6l-6-2c0-2 10-2 11-6 2-4-4-6-3-8 0-3 8-7 9-10 1-4-3-5-3-7 0-1 4-2 5-4 1-2 0-6 1-8 7 15 5 24 19 36zM447 154c1 3 9 15 9 17 0 3-5 4-4 9 1 3 6 3 7 5 0 2-5 3-4 7 2 5 8 3 8 5 1 1-1 3 0 6 1 3 5 3 6 7 0 2-4 4-2 8 2 4 8 3 8 9 0 3-4 5-5 8 8 6 13 7 11 16-2 0-7 4-7 6-1 2 2 5 1 5-18 7-38 0-56 0v-2c2-4-4-9-7-9-2-9 3-10 11-16-1-3-5-5-5-8 0-6 7-5 9-10 2-5-3-6-2-10 1-2 5-2 6-4 0-2-2-6-1-7 2-2 6 1 8-3v-1c1-3-4-6-4-7 1-2 6-2 7-5 1-4-3-12-2-13 0-1 4-1 5-2l3-11zM504 203c3 18 9 33 16 48-5 1 0 11-1 11-10 4-21 0-31 0-4 0 2-10-1-11 9-16 4-17 7-29 2-6 8-14 10-19z"/></symbol></defs></svg>
+
+<main>
+<header class="top">
+  <p class="label" data-t="top.for">For cafés, tea rooms, spas, inns and studios</p>
+  <h1 data-t="top.title">A spoonful of forest, by the cup</h1>
+  <p class="lede" data-t="top.lede">Unpasteurized Quebec honey infused with the scent of citrus peel, lavender and balsam fir. A heaping teaspoon in warm water makes a cup your guests smell before they taste.</p>
+</header>
+
+<section class="cost" id="cost" aria-labelledby="cost-h">
+  <h2 id="cost-h" data-t="cost.title">What the honey in a cup costs you</h2>
+  <table class="costs">
+    <caption class="label" data-t="cost.caption">At a heaping teaspoon a cup, before shipping</caption>
+    <thead><tr><th scope="col" data-t="cost.jar">Jar</th><th scope="col" data-t="cost.price">Price</th><th scope="col" data-t="cost.cups">Cups</th><th scope="col" data-t="cost.per">Per cup</th></tr></thead>
+    <tbody>
+      <tr data-jar="130"><th scope="row">130&nbsp;g</th><td data-t="price.130g">CA$15</td><td data-t="cups.130g">about 15</td><td data-t="per.130g">CA$1.00</td></tr>
+      <tr data-jar="260"><th scope="row">260&nbsp;g</th><td data-t="price.260g">CA$22</td><td data-t="cups.260g">about 30</td><td data-t="per.260g">CA$0.73</td></tr>
+      <tr data-jar="500"><th scope="row">500&nbsp;g</th><td data-t="price.500g">CA$35</td><td data-t="cups.500g">about 60</td><td data-t="per.500g">CA$0.58</td></tr>
+    </tbody>
+  </table>
+  <div class="till" hidden>
+    <h3 data-t="till.title">At your price</h3>
+    <fieldset class="jars">
+      <legend class="label" data-t="cost.jar">Jar</legend>
+      <div class="pills">
+        <label><input type="radio" name="jar" value="130" data-cents="1500" data-cups="15">130&nbsp;g</label>
+        <label><input type="radio" name="jar" value="260" data-cents="2200" data-cups="30">260&nbsp;g</label>
+        <label><input type="radio" name="jar" value="500" data-cents="3500" data-cups="60" checked>500&nbsp;g</label>
+      </div>
+    </fieldset>
+    <label class="price"><span class="label" data-t="till.price">What you would charge for a cup</span><span class="box"><span aria-hidden="true" data-t="till.before">CA$</span><input id="price" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="10" enterkeyhint="done"><span aria-hidden="true" data-t="till.after"></span></span></label>
+    <output class="answer" for="price" aria-live="polite"></output>
+  </div>
+</section>
+
+<section class="cup" id="cup" aria-labelledby="cup-h">
+  <h2 id="cup-h" data-t="cup.title">Behind the counter</h2>
+  <figure class="made"><img src="../assets/cup/made.webp" width="1000" height="1000" alt="A glass mug of pale golden honey water with a teaspoon standing in it, beside an open jar of Sunshine honey and its lid" data-t-alt="cup.photo" loading="lazy"></figure>
+  <ul class="hours">
+    <li><span class="label" data-t="cup.morning">Morning</span><b class="of-sunshine" data-t="names.sunshine">Sunshine</b><span data-t="cup.sunshine">Citrus peel, rosemary, pine</span></li>
+    <li><span class="label" data-t="cup.afternoon">Afternoon</span><b class="of-berry" data-t="names.berry">Soothing Berry</b><span data-t="cup.berry">Rose, geranium, verbena</span></li>
+    <li><span class="label" data-t="cup.evening">Evening</span><b class="of-rest" data-t="names.rest">Grounding Rest</b><span data-t="cup.rest">Balsam fir, hops, lavender</span></li>
+  </ul>
+  <ol class="steps" aria-label="The cup in three steps" data-t-aria-label="cup.steps">
+    <li><b data-t="steps.cold.title">Cold water</b><p data-t="steps.cold.text">In the cup first: half of it, or a little more.</p></li>
+    <li><b data-t="steps.boil.title">Boiling water</b><p data-t="steps.boil.text">To fill it. The cup should come to 40 to 50&nbsp;°C (104 to 122&nbsp;°F): warm, not hot.</p></li>
+    <li><b data-t="steps.honey.title">Honey</b><p data-t="steps.honey.text">A heaping teaspoon, stirred in until it dissolves. Never boiling water on the honey.</p></li>
+  </ol>
+  <div class="ways">
+    <p data-t="ways.ice"><b>Over ice:</b> dissolve it in a little warm water first, then add cold water and ice.</p>
+    <p data-t="ways.tea"><b>In tea or warm milk:</b> once it is warm and no longer hot.</p>
+    <p class="fine" data-t="ways.more">How much boiling water your cold water needs: <a href="../guide/#mix">the&nbsp;guide</a>. Nine drinks: <a href="../recipes/">the&nbsp;recipes</a>.</p>
+  </div>
+</section>
+
+<section class="guests" id="guests" aria-labelledby="guests-h" data-ground="wood">
+  <h2 id="guests-h" data-t="guests.title">If a guest asks</h2>
+  <ul>
+    <li><b data-t="guests.in.title">What is in it</b><p data-t="guests.in.text">Unpasteurized Quebec honey and terpenes, added as a flavouring. The label on the jar is the list to go by.</p></li>
+    <li><b data-t="safe.infants.title">No honey before one year old</b><p data-t="safe.infants.text"><a href="https://www.canada.ca/en/health-canada/services/food-safety-vulnerable-populations/infant-botulism.html">Health Canada</a>: “Do not give any type of honey to infants (babies who are less than one year old).”</p></li>
+    <li><b data-t="safe.allergy.title">Allergies</b><p data-t="safe.allergy.text">Allergic to honey, bee products or a botanical on the label: read the ingredients first.</p></li>
+    <li><b data-t="safe.cannabis.title">Not cannabis</b><p data-t="safe.cannabis.text">No cannabis, THC or CBD.</p></li>
+  </ul>
+</section>
+
+<section class="next" aria-label="More jars, and who to write to" data-t-aria-label="next.label">
+  <div id="more">
+    <h2 data-t="more.title">More jars</h2>
+    <p data-t="more.text">Three 500&nbsp;g jars come to CA$105 at the shop’s prices, and ship free: the shop ships free within Canada from CA$100.</p>
+    <p class="label" data-t="more.shop">Each blend in the shop</p>
+    <ul class="jump">
+      <li><a href="https://highforest.ca/sunshine-tea" style="--dot: var(--color-sunshine)" data-t="names.sunshine" data-t-href="url.sunshine">Sunshine</a></li>
+      <li><a href="https://highforest.ca/soothing-berry-fr" style="--dot: var(--color-berry)" data-t="names.berry" data-t-href="url.berry">Soothing Berry</a></li>
+      <li><a href="https://highforest.ca/grounding-rest-fr" style="--dot: var(--color-rest)" data-t="names.rest" data-t-href="url.rest">Grounding Rest</a></li>
+    </ul>
+  </div>
+  <div class="write" id="write">
+    <h2 data-t="write.title">Write to</h2>
+    <a href="#write" data-t="pour.write.address" data-t-href="url.write">address to come</a>
+  </div>
+</section>
+</main>
+
+<div class="end" data-ground="wood">
+  <svg class="drips" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V16H1403Q1391 16 1391 28V45A19 19 0 0 1 1353 45V28Q1353 16 1341 16H1295Q1283 16 1283 28V123A23 23 0 0 1 1237 123V28Q1237 16 1225 16H1173Q1161 16 1161 28V38A11 11 0 0 1 1139 38V28Q1139 16 1127 16H1033Q1021 16 1021 28V71A11 11 0 0 1 999 71V28Q999 16 987 16H953Q941 16 941 28V117A11 11 0 0 1 919 117V28Q919 16 907 16H842Q830 16 830 28V38A15 15 0 0 1 800 38V28Q800 16 788 16H663Q651 16 651 28V93A11 11 0 0 1 629 93V28Q629 16 617 16H595Q583 16 583 28V38A23 23 0 0 1 537 38V28Q537 16 525 16H447Q435 16 435 28V38A15 15 0 0 1 405 38V28Q405 16 393 16H303Q291 16 291 28V38A23 23 0 0 1 245 38V28Q245 16 233 16H213Q201 16 201 28V53A11 11 0 0 1 179 53V28Q179 16 167 16H93Q81 16 81 28V117A11 11 0 0 1 59 117V28Q59 16 47 16H0Z"/></svg>
+  <div class="crest" aria-hidden="true"></div>
+  <p class="giant" aria-hidden="true"><span><i>High</i></span><span><i>Forest</i></span></p>
+  <footer>
+    <nav class="ends" aria-label="More" data-t-aria-label="end.more"><a href="../" data-t="end.home" data-t-href="url.home">Home</a><a href="../guide/" data-t="nav.guide" data-t-href="url.guide">The guide</a><a href="../recipes/" data-t="nav.recipes" data-t-href="url.recipes">Recipes</a><a href="../honey/" data-t="nav.honey" data-t-href="url.honey">The honey</a><a href="../botanical-terpenes/" data-t="end.atlas">Terpene atlas</a><a href="../#shops" data-t="end.findShop" data-t-href="url.shops">Find a shop</a><a href="../#write" data-t="end.contact" data-t-href="url.contact">Contact</a><a href="fr.html" lang="fr" hreflang="fr" data-t="nav.lang.label" data-t-href="url.other" data-t-lang="nav.lang.code" data-t-hreflang="nav.lang.code">Français</a></nav>
+    <nav class="ends quiet" aria-label="Elsewhere" data-t-aria-label="end.elsewhere"><a href="https://www.instagram.com/highforestea/">Instagram</a><a href="https://www.facebook.com/highforestea">Facebook</a><a href="mailto:info@highforest.world">info@highforest.world</a><a href="https://highforest.ca/privacy-policy-highforest" data-t="end.privacy" data-t-href="url.privacy">Privacy</a><a href="https://highforest.ca/terms-of-service-highforest-terms-of-service" data-t="end.terms" data-t-href="url.terms">Terms</a></nav>
+    <p class="fine" data-t="end.fine">A food, not a supplement. Not for infants under 12 months.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="words">
+{
+  "money": "CA${n}",
+  "say": {
+    "brings": "About {cups} cups at {price} bring in",
+    "costs": "The honey in each cup costs you about",
+    "wrong": "Digits only, with a point or a comma before the cents."
+  }
+}
+</script>
+<script type="module">
+// The till: a jar is chosen and a price for a cup typed in; it answers with what the jar's cups bring in at that price and what the
+// honey in each cup costs. Money is counted in whole cents, so the sums are exact: the cups × the price, and the jar's price ÷ its
+// cups, rounded to the cent as money is. A price is read as either language types it: 4, 4.5, 4,50, $4.50, 4,50 $. Nothing is shown
+// until there is a price; what cannot be one says so. The table of the three jars lights the jar chosen.
+const till = document.querySelector('.till'), field = till.querySelector('#price'), answer = till.querySelector('output')
+const rows = [...document.querySelectorAll('.costs tbody tr')]
+const words = JSON.parse(document.getElementById('words').textContent)
+const locale = document.documentElement.lang === 'fr' ? 'fr-CA' : 'en-CA'
+const two = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), whole = new Intl.NumberFormat(locale)
+const money = c => words.money.replace('{n}', () => two.format(c / 100))
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => o[k] ?? m)
+const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text })
+const pair = (said, sum) => { const s = el('span', ''); s.append(el('span', 'label', said), ' ', el('b', '', sum), el('span', 'vh', '. ')); return s }      // heard as two sentences
+
+function cents(s) {      // a price in whole cents; 0 while there is none; NaN for what cannot be one
+  const t = s.trim().replace(/^(ca\s?\$|c\$|\$)\s*/i, '').replace(/\s*(\$|ca\s?\$|cad)$/i, '')
+  if (/^[.,]?$/.test(t)) return 0
+  const m = /^(\d*)(?:[.,](\d{0,2}))?$/.exec(t)      // as many dollars as the field holds; never more than two places of cents
+  return m ? +(m[1] || 0) * 100 + +(m[2] || '').padEnd(2, '0') : NaN
+}
+
+function show() {
+  const jar = till.querySelector('.jars :checked'), cups = +jar.dataset.cups, c = cents(field.value), wrong = Number.isNaN(c)
+  for (const tr of rows) tr.classList.toggle('on', tr.dataset.jar === jar.value)
+  till.classList.toggle('wrong', wrong)
+  field.setAttribute('aria-invalid', wrong)
+  answer.replaceChildren(...wrong ? [el('span', 'fine', words.say.wrong)] : c ? [
+    pair(fill(words.say.brings, { cups: whole.format(cups), price: money(c) }), money(cups * c)),
+    pair(words.say.costs, money(Math.round(jar.dataset.cents / cups)))
+  ] : [])
+}
+
+till.hidden = false
+field.addEventListener('input', show)
+field.addEventListener('keydown', e => { if (e.key === 'Enter') field.blur() })      // the keyboard's Done or Enter puts it away, and the answer under it is seen
+for (const radio of till.querySelectorAll('.jars input')) radio.addEventListener('change', show)
+show()
+</script>
+<script type="module" src="../assets/door.js"></script>
+</body>
+</html>
