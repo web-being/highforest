@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mark – High Forest</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* A working page for the owner: the shop's mark drawn from the maker's own drawing at any width, each width exportable.
+ * The drawing's paths are in assets/logo/trace.js, made by tools/trace-mark.py from the logo sheet; the page draws, reduces
+ * and redraws them here. Theme: the recipes page's (tokens.css, Barlow Condensed and Barlow, the bar, labels and buttons). */
+/* the paper's colour, kept where data-ground="wood" turns --color-paper into the wood */
+:root { --paper: var(--color-paper); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; background: var(--color-paper); }
+body { background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-m)/1.5 var(--font-text); -webkit-font-smoothing: antialiased; }
+svg, canvas { display: block; }
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.005em; text-transform: uppercase; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.label { font: 600 var(--text-xs)/1.3 var(--font-label); letter-spacing: 0.14em; text-transform: uppercase; }
+.fine { color: var(--color-muted); font-size: var(--text-s); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: var(--tap); padding-inline: 1.1rem; border: 1px solid var(--color-ink); border-radius: 3rem; background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), scale var(--dur) var(--ease-out); }
+.btn:hover { background: transparent; color: var(--color-ink); }
+.btn:active { scale: 0.97; }
+.btn.line { background: transparent; color: var(--color-ink); }
+.btn.line:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn.small { min-height: 2rem; padding-inline: 0.75rem; }
+
+/* the bar, as the site's, with the mark drawn here at its box */
+.mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.75rem var(--gutter); border-bottom: 1px solid var(--color-rule); }
+.word { display: inline-flex; align-items: center; gap: 0.5em; min-height: var(--tap); margin-left: -0.25rem; padding-inline: 0.25rem; font: 500 var(--text-l)/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.word b { font-weight: 700; }
+.word svg { flex: none; }
+.mast .label { color: var(--color-muted); }
+
+main { display: grid; gap: var(--space-8); padding: var(--space-7) var(--inset) var(--space-9); }
+section { display: grid; gap: var(--space-5); min-width: 0; }
+h1 { font-size: var(--text-2xl); line-height: 0.9; }
+h2 { font-size: var(--text-xl); line-height: 1; }
+.lede { max-width: var(--measure); font-size: var(--text-l); line-height: 1.35; }
+.lede + p { max-width: var(--measure); }
+
+/* ─── the live view: controls beside a stage ─── */
+.live { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.controls { display: grid; gap: var(--space-4); align-content: start; }
+.field { display: grid; gap: var(--space-2); min-width: 0; }
+.field > span:first-child, .field legend { color: var(--color-muted); }
+.field output { color: var(--color-ink); }
+fieldset.field { margin: 0; padding: 0; border: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+input[type="range"] { flex: 1 1 10rem; min-width: 0; height: var(--tap); margin: 0; accent-color: var(--color-ink); }
+input[type="number"], select { min-height: var(--tap); padding: 0 0.6rem; border: 1px solid var(--color-rule-strong); border-radius: var(--radius); background: var(--color-paper); color: var(--color-ink); font: 500 var(--text-s)/1 var(--font-text); }
+input[type="number"] { width: 6.5rem; }
+input:disabled, select:disabled { opacity: 0.45; }
+.check { display: inline-flex; align-items: center; gap: 0.6rem; min-height: var(--tap); cursor: pointer; }
+.check input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--color-ink); }
+.swatches { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.swatches label { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap); padding: 0 0.85rem 0 0.5rem; border: 1px solid var(--color-rule); border-radius: 3rem; cursor: pointer; }
+.swatches label::before { content: ""; width: 1.4rem; height: 1.4rem; border: 1px solid var(--color-rule-strong); border-radius: 50%; background: var(--sw); }
+.swatches input { position: absolute; opacity: 0; pointer-events: none; }
+.swatches label:has(:checked) { border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+.swatches label:has(:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.swatches label:has(:disabled) { opacity: 0.4; cursor: default; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.stage { display: grid; gap: var(--space-3); min-width: 0; }
+.board { --g: var(--color-paper); --i: var(--wood); position: relative; display: grid; place-items: center; min-height: 18rem; padding: var(--space-5); overflow: hidden; border: 1px solid var(--color-rule); border-radius: var(--round); background: var(--g); color: var(--i); }
+.board canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+.board .big { width: 100%; height: auto; max-height: 34rem; }
+.board .grid { position: absolute; pointer-events: none; background-image: linear-gradient(to right, color-mix(in oklab, currentColor 14%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, currentColor 14%, transparent) 1px, transparent 1px); }
+.true { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4) var(--space-5); }
+.true figure { display: grid; gap: var(--space-2); justify-items: start; min-width: 0; max-width: 100%; }
+.true .art { --g: var(--color-paper); --i: var(--wood); display: grid; place-items: center; max-width: 100%; padding: var(--space-3); overflow: hidden; border: 1px solid var(--color-rule); border-radius: var(--radius); background: var(--g); color: var(--i); }
+.true .art svg { max-width: 100%; height: auto; }
+.said { max-width: var(--measure); }
+@media (min-width: 960px) {
+  .live { grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+  .stage { position: sticky; top: var(--space-5); }
+}
+
+/* ─── the ladder: every width at its own size, on paper and on the wood ─── */
+.ladder { display: grid; gap: var(--space-4); }
+.rung { --g: var(--color-paper); --i: var(--wood); display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-5) var(--space-6); padding: var(--space-5); border-radius: var(--round); background: var(--g); color: var(--i); box-shadow: inset 0 0 0 1px var(--color-rule); }
+.rung[data-ground="wood"] { --g: var(--wood); --i: var(--paper); box-shadow: none; }
+.rung figure { display: grid; gap: var(--space-2); justify-items: start; min-width: 0; max-width: 100%; }
+.rung figure.wide { flex: 1 1 100%; }
+.rung .art { max-width: 100%; }
+.rung .art svg { max-width: 100%; height: auto; }
+.rung figure.wide .art svg { width: 100%; }
+.rung figcaption { display: grid; gap: var(--space-1); color: var(--color-ink); }
+.rung figcaption .fine { color: var(--color-muted); }
+.rung .acts { gap: var(--space-1); }
+.rung .btn { border-color: var(--color-rule-strong); }
+
+/* ─── where it goes ─── */
+.uses { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.use { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--color-rule); }
+.use h3 { font-size: var(--text-l); line-height: 1; }
+.use p { max-width: 34rem; }
+.scene { display: grid; gap: var(--space-2); }
+.tab { display: flex; align-items: center; gap: 0.5rem; width: max-content; max-width: 100%; padding: 0.45rem 0.9rem 0.45rem 0.6rem; border-radius: 0.6rem 0.6rem 0 0; background: var(--color-paper-2); font: 400 13px/1 var(--font-text); }
+.tab.dark { background: var(--wood); color: var(--wood-ink); }
+.bar { display: flex; align-items: center; gap: 0.5em; padding: 0.6rem 1rem; border-radius: var(--radius); font: 500 var(--text-l)/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; box-shadow: inset 0 0 0 1px var(--color-rule); }
+.bar b { font-weight: 700; }
+.bar[data-ground="wood"] { background: var(--wood); box-shadow: none; }
+.foot { position: relative; height: clamp(9rem, 22vw, 20rem); overflow: hidden; border-radius: var(--radius); background: var(--wood); color: var(--wood-ink); }
+.foot svg { position: absolute; inset: auto 0 0; width: 100%; height: auto; opacity: 0.07; }
+.foot p { position: absolute; left: 1rem; bottom: 0.6rem; font: 700 clamp(2.5rem, 9vw, 7rem)/0.8 var(--font-display); text-transform: uppercase; }
+@media (min-width: 900px) { .uses { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.how { display: grid; gap: var(--space-4); max-width: var(--measure); }
+.how dt { font: 600 var(--text-s)/1.3 var(--font-label); letter-spacing: 0.12em; text-transform: uppercase; }
+.how dd + dt { margin-top: var(--space-4); }
+.how dd { color: var(--color-muted); }
+.how code { font-size: 0.9em; }
+.toast { position: fixed; left: 50%; bottom: var(--space-5); z-index: var(--z-sheet); translate: -50% 0; padding: 0.7rem 1.1rem; border-radius: 3rem; background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: opacity var(--dur-modal) var(--ease-out); pointer-events: none; }
+.toast.on { opacity: 1; }
+</style>
+</head>
+
+<body>
+<header class="mast">
+  <a class="word" href="./"><svg id="barmark" aria-hidden="true"></svg><span><b>High</b>Forest</span></a>
+  <p class="label">The mark: a working page</p>
+</header>
+
+<main>
+<section aria-labelledby="top-h">
+  <h1 id="top-h">The mark</h1>
+  <p class="lede">The mountain over the spruces, from the maker’s logo sheet, drawn as vector at any width.</p>
+  <p>At 256&nbsp;px and wider it is his drawing, traced. From 64&nbsp;px up to that it is the same drawing, its thinnest strokes brought up to a pixel. Under 64&nbsp;px it is redrawn on the pixel grid from his ridge, his shaded faces and his spruces.</p>
+</section>
+
+<section class="live" aria-label="Live view">
+  <form class="controls" id="controls" onsubmit="return false">
+    <h2>Draw it</h2>
+    <label class="field"><span class="label">Width <output id="o-size"></output></span>
+      <span class="row"><input type="range" id="size-r" min="0" max="1000" step="1" aria-label="Width, on a scale from 16 to 1600 px"><input type="number" id="size" min="8" max="3200" step="1" aria-label="Width in px"></span></label>
+    <label class="check"><input type="checkbox" id="auto" checked> <span>Auto: detail, spruces and thinnest line from the width</span></label>
+    <label class="field"><span class="label">Detail <output id="o-detail"></output></span>
+      <input type="range" id="detail" min="1" max="5" step="1" aria-describedby="o-detail"></label>
+    <label class="field"><span class="label">Spruces</span>
+      <select id="trees"><option>3</option><option>5</option><option>7</option><option>9</option><option>11</option><option>13</option></select></label>
+    <label class="field"><span class="label">Thinnest line <output id="o-floor"></output></span>
+      <input type="range" id="floor" min="0.5" max="2" step="0.25" aria-describedby="o-floor"></label>
+    <label class="field"><span class="label">Rule</span>
+      <select id="rule"><option value="under">Under the drawing</option><option value="sheet">Across the sheet, as on the logo</option><option value="none">None</option></select></label>
+    <fieldset class="field"><legend class="label">Ink</legend>
+      <div class="swatches" id="ink"><label style="--sw: var(--wood)"><input type="radio" name="ink" value="wood" checked>Wood</label><label style="--sw: var(--color-paper)"><input type="radio" name="ink" value="paper">Paper</label><label style="--sw: var(--gold)"><input type="radio" name="ink" value="gold">Gold</label></div></fieldset>
+    <fieldset class="field"><legend class="label">Ground</legend>
+      <div class="swatches" id="ground"><label style="--sw: var(--color-paper)"><input type="radio" name="ground" value="paper" checked>Paper</label><label style="--sw: var(--wood)"><input type="radio" name="ground" value="wood">Wood</label><label style="--sw: var(--gold)"><input type="radio" name="ground" value="gold">Gold</label></div></fieldset>
+    <div class="acts"><button class="btn" type="button" id="dl">Download SVG</button><button class="btn line" type="button" id="cp">Copy SVG</button></div>
+    <p class="fine">The file carries the ink and the ground. Copy gives the code in <code>currentColor</code> and no ground, for a page to ink.</p>
+  </form>
+
+  <div class="stage">
+    <div class="board" id="board"></div>
+    <p class="fine said" id="said"></p>
+    <div class="true"><figure><div class="art" id="true"></div><figcaption class="fine" id="true-cap"></figcaption></figure></div>
+  </div>
+</section>
+
+<section aria-labelledby="ladder-h">
+  <h2 id="ladder-h">Every width</h2>
+  <p class="fine">Each drawn at its own width in CSS pixels, as Auto draws it, with the rule as set above. Wider than the column, it is shown smaller and says so.</p>
+  <div class="ladder" id="ladder"></div>
+</section>
+
+<section aria-labelledby="uses-h">
+  <h2 id="uses-h">Where it goes</h2>
+  <div class="uses">
+    <article class="use">
+      <h3>Favicon: 16&nbsp;px</h3>
+      <p id="fav-say"></p>
+      <div class="scene"><span class="tab" id="tab-light"></span><span class="tab dark" id="tab-dark"></span></div>
+      <div class="acts"><button class="btn small" type="button" data-fav="16">favicon.svg, 16</button><button class="btn small line" type="button" data-fav="32">32 px</button></div>
+    </article>
+    <article class="use">
+      <h3>The bar: <span id="bar-w"></span>&nbsp;px</h3>
+      <p id="bar-say"></p>
+      <div class="scene"><div class="bar" id="bar-light"></div><div class="bar" data-ground="wood" id="bar-dark"></div></div>
+      <div class="acts"><button class="btn small" type="button" data-use="bar">Download</button><button class="btn small line" type="button" data-copy="bar">Copy</button></div>
+    </article>
+    <article class="use">
+      <h3>The footer: his drawing</h3>
+      <p id="foot-say"></p>
+      <div class="foot" id="foot"></div>
+      <div class="acts"><button class="btn small" type="button" data-use="foot">Download</button><button class="btn small line" type="button" data-copy="foot">Copy</button></div>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="how-h">
+  <h2 id="how-h">How it is made</h2>
+  <dl class="how" id="how">
+    <dt>His drawing</dt>
+    <dd id="how-trace"></dd>
+    <dt>Reduced, 64 to 255 px</dt>
+    <dd>Strokes thinner than a pixel at that width for three pixels’ length or more, the outline and the ridges, are thickened along their middle to one pixel; a branch’s tapering tip is left as he drew it. White holes and black specks smaller than a pixel square go. Narrow white gaps stay: between the spruces a gap under a pixel draws as a lighter seam, and that seam keeps one tree from the next; closed, the forest turns into one block. On the shaded faces the snow lines draw as grey. The Thinnest line control picks the reduction made for the width divided by it.</dd>
+    <dt>Redrawn, under 64 px</dt>
+    <dd>From his drawing: the mountain’s ridge, simplified within 1.2, 0.6 or 0.25&nbsp;px by the Detail control; from Detail 2, the shaded faces of his peaks (his snow lines closed, his outline taken off), each that still covers a pixel and a half; the places and heights of his spruces, the tallest first (3, 5, 7… of his 13), a tree he drew taller kept a pixel taller; the rule’s place and weight. Redrawn: a spruce of his cannot stand in a few pixels, so each is a stack of triangles, his width plus one thinnest line a side; the outline is one even line, his outline’s width or the thinnest line, whichever is more; a spruce that would touch it stands lower, so a thinnest line of ground shows between them; tips, tiers and the rule sit on whole pixels, and under 24&nbsp;px the line and the spruces are drawn in whole pixels.</dd>
+    <dt>The rule</dt>
+    <dd>On the sheet it runs the logo’s width, 3019&nbsp;px against the drawing’s 2435, and stands 1.75&nbsp;px higher right of the spruces than left of them. Here it is one rectangle, its top half a pixel above the higher of the two, so left of the spruces it stands 2.25&nbsp;px taller than on the sheet (1.2&nbsp;px at 1600 wide). By default it runs under the drawing only.</dd>
+    <dt>Remaking it</dt>
+    <dd><code>python tools/trace-mark.py</code> reads the sheet (kept on this machine only, not in the repository) and writes <code>assets/logo/trace.js</code>.</dd>
+  </dl>
+</section>
+</main>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script type="module">
+import T from './assets/logo/trace.js'
+
+const $ = s => document.querySelector(s)
+const tok = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim()
+const TINT = { wood: '--wood', paper: '--paper', gold: '--gold' }
+const DETAIL = ['', 'his main peaks', 'his peaks and shaded faces', 'his whole ridge and faces', 'his drawing, reduced', 'his drawing']
+const TOL = [0, 1.2, 0.6, 0.25]                         // px: how far the redrawn ridge may stray from his
+const LADDER = [16, 24, 32, 48, 64, 96, 128, 256, 512, 0]
+const r2 = v => Math.round(v * 100) / 100
+
+// ─── what Auto picks: by the width at which one pixel stands for the thinnest line ───
+const auto = w => w >= 256 ? { detail: 5, trees: 13, floor: 1 } : w >= 64 ? { detail: 4, trees: 13, floor: 1 }
+  : { detail: w < 24 ? 1 : w < 40 ? 2 : 3, trees: w < 20 ? 3 : w < 40 ? 5 : 7, floor: 1 }
+
+function rdp(P, e) {
+  if (P.length < 3) return P
+  const [a, b] = [P[0], P.at(-1)], dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy) || 1
+  let at = 0, far = -1
+  for (let i = 1; i < P.length - 1; i++) { const d = Math.abs(dx * (P[i][1] - a[1]) - dy * (P[i][0] - a[0])) / n; if (d > far) far = d, at = i }
+  return far <= e ? [a, b] : [...rdp(P.slice(0, at + 1), e).slice(0, -1), ...rdp(P.slice(at), e)]
+}
+const poly = P => 'M' + P.map(([x, y]) => r2(x) + ' ' + r2(y)).join('L') + 'Z'
+// a closed loop simplified: split at the point farthest from its first, each half simplified as a line
+const rdpLoop = (P, e) => {
+  const m = P.reduce((b, p, i) => Math.hypot(p[0] - P[0][0], p[1] - P[0][1]) > Math.hypot(P[b][0] - P[0][0], P[b][1] - P[0][1]) ? i : b, 0)
+  return [...rdp(P.slice(0, m + 1), e).slice(0, -1), ...rdp([...P.slice(m), P[0]], e).slice(0, -1)]
+}
+const area = P => P.reduce((s, [x, y], i) => { const [u, v] = P[(i + 1) % P.length]; return s + x * v - u * y }, 0) / 2
+
+// the whole pixels a one-pixel line through these points covers (Bresenham), as runs along each row
+function pixels(P) {
+  const on = new Map()
+  for (let i = 1; i < P.length; i++) {
+    let [x, y] = P[i - 1].map(Math.floor); const [x1, y1] = P[i].map(Math.floor)
+    const dx = Math.abs(x1 - x), dy = -Math.abs(y1 - y), sx = x < x1 ? 1 : -1, sy = y < y1 ? 1 : -1
+    for (let err = dx + dy; ; ) {
+      on.set(y, (on.get(y) || new Set()).add(x))
+      if (x === x1 && y === y1) break
+      const e2 = 2 * err
+      if (e2 >= dy) err += dy, x += sx
+      if (e2 <= dx) err += dx, y += sy
+    }
+  }
+  let d = ''
+  for (const [y, xs] of on) {
+    const s = [...xs].sort((a, b) => a - b)
+    for (let i = 0; i < s.length; i++) { let j = i; while (s[j + 1] === s[j] + 1) j++; d += `M${s[i]} ${y}h${j - i + 1}v1h${i - j - 1}z`; i = j }
+  }
+  return d
+}
+
+// ─── his drawing, whole or reduced: paths in the sheet's pixels, the rule set on whole pixels of the width ───
+function traced(w, { detail, floor, rule }) {
+  const lv = detail === 5
+    ? T.full.filter(l => l.w >= 0.8 * w).at(-1) || T.full[0]
+    : T.reduced.reduce((a, l) => Math.abs(Math.log(l.w * floor / w)) < Math.abs(Math.log(a.w * floor / w)) ? l : a)
+  const k = w / T.w, foot = T.h - T.rule.top
+  const top = Math.floor(T.rule.top * k + 1e-6), thick = Math.max(Math.ceil(floor - 0.01), Math.round(foot * k))   // the rule: whole pixels
+  const H = rule === 'none' ? Math.ceil(T.rule.top * k - 1e-6) : top + thick
+  const [x0, x1] = rule === 'sheet' ? T.rule.sheet : [0, T.w]
+  const bar = rule === 'none' ? '' : `M${x0} ${r2(top / k)}H${x1}V${r2(H / k)}H${x0}Z`
+  return { vb: [x0, 0, r2(x1 - x0), r2(H / k)], width: r2((x1 - x0) * k), height: H, fill: lv.d + bar,
+    say: detail === 5 ? `His drawing, traced within ¼ px at ${lv.w} px wide` : `His drawing, reduced for ${lv.w} px: its long strokes at least a pixel there`,
+    trees: 13 }
+}
+
+// ─── redrawn on the pixel grid from his ridge and his spruces ───
+function redrawn(w, { detail, trees, floor, rule }) {
+  const k = w / T.w, D = Math.max(3, Math.round(T.rule.top * k)), ky = D / T.rule.top
+  const thick = Math.max(Math.ceil(floor - 0.01), Math.round((T.h - T.rule.top) * k)), H = rule === 'none' ? D : D + thick
+  const sw = Math.max(floor, T.stroke * k), whole = Math.abs(sw - Math.round(sw)) < 0.01, odd = whole && Math.round(sw) % 2
+  const ridge = rdp(T.ridge.map(([x, y]) => [x * k, y * ky]), TOL[detail])
+    .map(([x, y]) => [odd ? Math.floor(x) + 0.5 : x, (whole ? Math.round(y) : y) + sw / 2])
+  const half = v => Math.max(0.5, Math.round(v - 0.5) + 0.5), halfUp = v => Math.max(0.5, Math.ceil(v - 0.5) + 0.5)   // edges on pixel edges
+  // his tallest first; snapped to whole pixels, a tree he drew taller stays a pixel taller than the shorter ones
+  const pick = T.trees.map(([x, y]) => ({ x, y })).sort((a, b) => a.y - b.y).slice(0, trees)
+  for (let i = pick.length - 1; i >= 0; i--) {
+    const t = pick[i], next = pick.slice(i + 1).find(u => u.y - t.y > 0.01 * T.h)
+    t.ay = Math.max(1, Math.min(Math.round(t.y * ky), next ? next.ay - 1 : Infinity))
+  }
+  const crisp = sw === 1 && w < 24                     // so small, the line and the spruces are set on whole pixels, not smoothed
+  // the line's lower edge over a pixel's column; a spruce stands lower until a thinnest line of ground shows between them
+  const at = x => { for (let i = 1; i < ridge.length; i++) { const [x0, y0] = ridge[i - 1], [x1, y1] = ridge[i]; if (x >= x0 && x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0 || 1) } return -Infinity }
+  const under = x => Math.max(at(x - 0.5), at(x), at(x + 0.5)) + sw / 2
+  const width = th => (crisp ? half : halfUp)(T.slope * th + floor)
+  const clear = (ax, ay) => {
+    const th = D - ay, B = width(th)
+    for (let r = 0; r < th; r++) { const hw = Math.max(0.5, B * (r + 1) / th); for (let c = Math.floor(ax - hw); c < ax + hw; c++) if (under(c + 0.5) + floor > ay + r + 1e-6) return false }
+    return true
+  }
+  const shapes = pick.sort((a, b) => a.x - b.x).map(({ x, ay }) => {
+    const ax = Math.floor(x * k) + 0.5
+    while (D - ay > 2 && !clear(ax, ay)) ay++
+    const th = D - ay, B = width(th), tiers = th < 7 ? 1 : Math.min(Math.round(th / 3.2), 10)
+    const right = []
+    if (crisp) {                                         // a run of whole pixels to each row, a pixel at the tip
+      for (let r = 0; r < th; r++) { const hw = 0.5 + Math.round((B - 0.5) * r / Math.max(1, th - 1)); right.push([ax + hw, ay + r], [ax + hw, ay + r + 1]) }
+      return poly([...right, ...right.slice().reverse().map(([px, py]) => [2 * ax - px, py])])
+    }
+    for (let i = 1; i <= tiers; i++) {
+      const yb = i === tiers ? D : Math.round(ay + th * i / tiers), wb = i === tiers ? B : half(B * i / tiers)
+      right.push([ax + wb, yb])
+      if (i < tiers) { const ws = half(wb * 0.45); if (wb - ws >= floor) right.push([ax + ws, yb]) }
+    }
+    return poly([[ax, ay], ...right, ...right.slice().reverse().map(([px, py]) => [2 * ax - px, py])])
+  })
+  // the shaded faces of his peaks, from Detail 2, each that still covers a pixel and a half
+  const faces = detail < 2 ? [] : T.shade.map(P => P.map(([x, y]) => [x * k, y * ky])).filter(P => area(P) >= 1.5)
+    .map(P => poly(rdpLoop(P, TOL[detail])))
+  shapes.push(...faces)
+  const [x0, x1] = rule === 'sheet' ? T.rule.sheet.map(v => Math.round(v * k)) : [0, w]
+  if (rule !== 'none') shapes.push(`M${x0} ${D}H${x1}V${H}H${x0}Z`)
+  const l = Math.min(0, x0), r = Math.max(w, x1)
+  return { vb: [l, 0, r - l, H], width: r - l, height: H, fill: shapes.join('') + (crisp ? pixels(ridge) : ''), sw: r2(sw),
+    line: crisp ? '' : 'M' + ridge.map(([x, y]) => r2(x) + ' ' + r2(y)).join('L'),
+    say: `Redrawn: ${trees} of his 13 spruces, his ridge within ${TOL[detail]} px${faces.length ? `, ${faces.length} of his shaded faces` : ''}, `
+      + `lines ${r2(sw)} px${crisp ? ', line and spruces on whole pixels' : ''}`, trees }
+}
+
+const design = (w, o) => (o.detail >= 4 ? traced : redrawn)(w, o)
+
+// one SVG: ink and ground as written colours (a file cannot read tokens.css), or currentColor and no ground
+function svg(m, { ink = 'currentColor', ground = '', fluid = false } = {}) {
+  const [x, y, vw, vh] = m.vb
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${m.vb.join(' ')}"${fluid ? '' : ` width="${m.width}" height="${m.height}"`}>`
+    + (ground ? `<rect x="${x}" y="${y}" width="${vw}" height="${vh}" fill="${ground}"/>` : '')
+    + `<path fill="${ink}" d="${m.fill}"/>`
+    + (m.line ? `<path fill="none" stroke="${ink}" stroke-width="${m.sw}" stroke-linejoin="round" d="${m.line}"/>` : '')
+    + '</svg>'
+}
+const kb = s => (new Blob([s]).size / 1024).toFixed(1) + ' KB'
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600) }
+const save = (text, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Saved ' + name) }
+const copy = text => navigator.clipboard.writeText(text).then(() => toast('Copied'), () => toast('Copy was refused'))
+
+// the favicon: a square of the wood, the mark in paper across it, in the middle; the rounded corners stay clear of its rows
+function favicon(n) {
+  const p = 0, w = n, m = design(w, { ...auto(w), rule: 'under' })
+  const y = Math.round((n - m.height) / 2), ink = tok('--paper'), r = r2(n * 12 / 64)
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${n}" height="${n}"><rect width="${n}" height="${n}" rx="${r}" fill="${tok('--wood')}"/>`
+    + `<g transform="translate(${p} ${y})"><path fill="${ink}" d="${m.fill}"/>${m.line ? `<path fill="none" stroke="${ink}" stroke-width="${m.sw}" stroke-linejoin="round" d="${m.line}"/>` : ''}</g></svg>`
+}
+
+// ─── state and controls ───
+const S = { size: 48, auto: true, ...auto(48), rule: 'under', ink: 'wood', ground: 'paper' }
+const opts = () => S.auto ? { ...auto(S.size), rule: S.rule } : { detail: S.detail, trees: S.trees, floor: S.floor, rule: S.rule }
+const toR = s => Math.round(1000 * Math.log(s / 16) / Math.log(100)), fromR = v => Math.round(16 * 100 ** (v / 1000))
+
+function sync() {
+  const o = opts()
+  $('#size').value = S.size; $('#size-r').value = toR(S.size); $('#o-size').textContent = S.size + ' px'
+  $('#detail').value = o.detail; $('#o-detail').textContent = DETAIL[o.detail]
+  $('#trees').value = o.detail >= 4 ? 13 : o.trees
+  $('#floor').value = o.floor; $('#o-floor').textContent = o.floor + ' px'
+  for (const id of ['detail', 'floor']) $('#' + id).disabled = S.auto
+  $('#trees').disabled = S.auto || o.detail >= 4
+  draw()
+}
+
+async function draw() {
+  const o = opts(), m = design(S.size, o), ink = tok(TINT[S.ink]), ground = tok(TINT[S.ground]), file = svg(m)
+  const board = $('#board'), tr = $('#true')
+  for (const el of [board, tr]) { el.style.setProperty('--g', `var(${TINT[S.ground]})`); el.style.setProperty('--i', `var(${TINT[S.ink]})`) }
+  tr.innerHTML = svg(m, { ink: 'currentColor' })
+  $('#true-cap').textContent = `At its size: ${m.width} × ${m.height} px` + (tr.firstChild.getBoundingClientRect().width < m.width - 0.5 ? ', shown smaller here' : '')
+  $('#said').textContent = `${m.say}. ${kb(svg(m, { ink, ground }))} as a file.`
+  // the board: the pixels a screen at 1× draws, magnified, up to 192 px wide; above that, the vector across the board
+  const room = board.clientWidth - 48, roomH = Math.max(240, Math.min(560, innerHeight * 0.6))
+  if (m.width <= 192) {
+    const c = document.createElement('canvas'), z = Math.max(1, Math.floor(Math.min(room / m.width, roomH / m.height)))
+    c.width = Math.ceil(m.width); c.height = Math.ceil(m.height)
+    c.style.width = c.width * z + 'px'; c.style.height = c.height * z + 'px'
+    const img = new Image(), url = URL.createObjectURL(new Blob([svg(m, { ink })], { type: 'image/svg+xml' }))
+    await new Promise(ok => { img.onload = img.onerror = ok; img.src = url })
+    c.getContext('2d').drawImage(img, 0, 0, m.width, m.height); URL.revokeObjectURL(url)
+    const grid = document.createElement('div'); grid.className = 'grid'
+    Object.assign(grid.style, { width: c.style.width, height: c.style.height, backgroundSize: `${z}px ${z}px` })
+    c.setAttribute('aria-label', `The mark at ${m.width} px, as a screen draws it, magnified ${z} times`); c.setAttribute('role', 'img')
+    board.replaceChildren(c, ...(z >= 6 ? [grid] : []))
+  } else {
+    board.innerHTML = svg(m, { fluid: true }).replace('<svg ', '<svg class="big" role="img" aria-label="The mark, his drawing" ')
+  }
+}
+
+$('#size-r').addEventListener('input', e => { S.size = fromR(+e.target.value); sync() })
+$('#size').addEventListener('change', e => { S.size = Math.max(8, Math.min(3200, Math.round(+e.target.value) || 64)); sync() })
+$('#auto').addEventListener('change', e => { Object.assign(S, opts()); S.auto = e.target.checked; sync() })
+$('#detail').addEventListener('input', e => { S.detail = +e.target.value; sync() })
+$('#trees').addEventListener('change', e => { S.trees = +e.target.value; sync() })
+$('#floor').addEventListener('input', e => { S.floor = +e.target.value; sync() })
+$('#rule').addEventListener('change', e => { S.rule = e.target.value; sync(); ladder(); uses() })
+$('#ink').addEventListener('change', e => { S.ink = e.target.value; draw() })
+$('#ground').addEventListener('change', e => { S.ground = e.target.value; draw() })
+$('#dl').addEventListener('click', () => save(svg(design(S.size, opts()), { ink: tok(TINT[S.ink]), ground: tok(TINT[S.ground]) }), `high-forest-mark-${S.size}.svg`))
+$('#cp').addEventListener('click', () => copy(svg(design(S.size, opts()))))
+addEventListener('resize', () => { clearTimeout(draw.t); draw.t = setTimeout(draw, 150) })
+
+// ─── the ladder ───
+function ladder() {
+  const box = $('#ladder')
+  box.replaceChildren(...['paper', 'wood'].map(g => {
+    const rung = document.createElement('div'); rung.className = 'rung'
+    if (g === 'wood') rung.dataset.ground = 'wood'
+    rung.setAttribute('aria-label', g === 'wood' ? 'On the wood' : 'On paper'); rung.setAttribute('role', 'group')
+    const inkT = g === 'wood' ? '--paper' : '--wood', groundT = g === 'wood' ? '--wood' : '--paper'
+    for (const size of LADDER) {
+      const w = size || T.w, o = { ...auto(w), rule: S.rule }, m = design(w, o), f = document.createElement('figure')
+      if (!size) f.className = 'wide'
+      const name = size ? `${size} px` : `Full: ${T.w} px`
+      f.innerHTML = `<div class="art">${svg(m)}</div><figcaption><span class="label">${name}</span><span class="fine">${o.detail >= 4 ? DETAIL[o.detail] : `redrawn, ${o.trees} spruces`} · ${kb(svg(m, { ink: '#000' }))}<span class="small-note"></span></span>`
+        + `<span class="acts"><button class="btn small line" type="button">SVG</button><button class="btn small line" type="button">Copy</button><button class="btn small line" type="button">Open</button></span></figcaption>`
+      const [d, c, open] = f.querySelectorAll('button')
+      d.setAttribute('aria-label', `Download the mark at ${name}, ${g === 'wood' ? 'paper on the wood' : 'wood on paper'}`)
+      c.setAttribute('aria-label', `Copy the mark at ${name} as SVG code`); open.setAttribute('aria-label', `Open ${name} in the live view`)
+      d.onclick = () => save(svg(m, { ink: tok(inkT), ground: tok(groundT) }), `high-forest-mark-${size || 'full'}-${g === 'wood' ? 'on-wood' : 'on-paper'}.svg`)
+      c.onclick = () => copy(svg(m))
+      open.onclick = () => { S.size = w; sync(); $('#controls').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+      rung.append(f)
+    }
+    return rung
+  }))
+  requestAnimationFrame(() => box.querySelectorAll('figure:not(.wide)').forEach(f => {
+    const s = f.querySelector('svg'), shown = s.getBoundingClientRect().width
+    f.querySelector('.small-note').textContent = shown < +s.getAttribute('width') - 0.5 ? ` · shown at ${Math.round(shown)} px` : ''
+  }))
+}
+
+// ─── where it goes ───
+const BAR = 52, FOOT = T.w
+function uses() {
+  const bar = design(BAR, { ...auto(BAR), rule: S.rule }), o = auto(BAR)
+  $('#bar-w').textContent = `${bar.width} × ${bar.height}`
+  for (const id of ['bar-light', 'bar-dark']) $('#' + id).innerHTML = svg(bar) + '<span><b>High</b>Forest</span>'
+  $('#bar-dark').style.color = 'var(--wood-ink)'
+  $('#bar-say').textContent = `The bar’s box for the mark is 2.4 × 1.4 em of the name: 52.8 × 30.8 px, and 43 × 25 px under 360 px wide. Drawn for ${BAR} px and set at its own size in pixels, not in em, it fills the box on whole pixels: ${o.detail >= 4 ? DETAIL[o.detail] : `redrawn with ${o.trees} spruces`}, ${kb(svg(bar))}. Under 360 px, draw it for 43.`
+  $('#fav-say').textContent = `A browser draws a tab’s icon at 16 px, 32 on a sharp screen. Drawn for 16 px across a square of the wood: ${auto(16).trees} spruces and the main peaks, every edge on a whole pixel and a pixel of ground between the ridge and the trees, so it is sharp at 16 and at 32. The 32 px file is drawn for 32, with ${auto(32).trees} spruces and his shaded faces, for places that draw the icon larger.`
+  for (const id of ['tab-light', 'tab-dark']) $('#' + id).innerHTML = favicon(16).replace('<svg ', '<svg aria-hidden="true" ') + '<span>High Forest</span>'
+  const foot = design(FOOT, { ...auto(FOOT), rule: 'none' })
+  $('#foot').innerHTML = svg(foot, { fluid: true }).replace('<svg ', '<svg aria-hidden="true" ') + '<p aria-hidden="true">High Forest</p>'
+  $('#foot-say').textContent = `The footer sets the mark across the page, up to 1600 px and more, at 7% of the ink, with no rule. His drawing at full detail: ${kb(svg(foot))}, against 91 KB for today’s assets/mark-wide.webp, and sharp at any width.`
+  $('#barmark').outerHTML = svg(bar).replace('<svg ', '<svg id="barmark" aria-hidden="true" ')
+}
+document.querySelectorAll('[data-fav]').forEach(b => b.onclick = () => save(favicon(+b.dataset.fav), b.dataset.fav === '16' ? 'favicon.svg' : `favicon-${b.dataset.fav}.svg`))
+const useOf = k => k === 'bar' ? design(BAR, { ...auto(BAR), rule: S.rule }) : design(FOOT, { ...auto(FOOT), rule: 'none' })
+document.querySelectorAll('[data-use]').forEach(b => b.onclick = () => save(svg(useOf(b.dataset.use), { ink: tok('--wood') }), `high-forest-mark-${b.dataset.use}.svg`))
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy(svg(useOf(b.dataset.copy))))
+
+const c = T.check
+$('#how-trace').textContent = `The sheet’s grey is contoured at half ink and fitted with Bézier curves within a quarter pixel. Against the sheet at its own scale (3030 px across): IoU ${c.iou}; ${(c.differ * 100).toFixed(2)}% of the ink’s pixels differ, none farther than ${c.far} px from his edge (the rule’s left part among them: see The rule). At 1600 px wide, as the footer sets it, the grey differs by ${c.grey} of 255 on average.`
+
+sync(); ladder(); uses()
+</script>
+</body>
+</html>
