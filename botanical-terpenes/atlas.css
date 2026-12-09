@@ -64,14 +64,28 @@ a:hover { text-decoration-color: var(--color-accent); }
 .mast, main > section, .colophon { padding-inline: var(--inset); }
 
 /* ── masthead, over the wood that opens every page ────── */
-.mast { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-5); padding-block: var(--space-2); }
+.mast { position: absolute; inset: 0 0 auto; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: 0.75rem var(--gutter); }      /* laid out as the other pages' bar is (assets/site.css): the name at the window's left, the ways in the middle, the button at its right */
 /* the shop's logo, set as the main page's bar sets it: the mark in the ink of the words, the name close-set as on the shop's own sheet */
+.mast .logo { justify-self: start; } .try { justify-self: end; font-weight: 600; }
 .logo { display: inline-flex; align-items: center; gap: 0.5em; min-height: var(--tap); font: 500 var(--text-l) / 1 var(--font-label); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
 .logo b { font-weight: 700; }
-.mark { flex: none; width: 2.4em; height: 1.4em; fill: currentColor; stroke: currentColor; }
-.mast nav { display: flex; gap: var(--space-2); margin-inline: calc(var(--space-3) * -1); }
-.mast nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-3); text-decoration: none; white-space: nowrap; color: inherit; }
-.mast nav a:hover { color: var(--color-accent); }
+.mark { flex: none; width: 2.364em; height: 1.227em; fill: currentColor; }      /* the maker's mark at the size the other pages' bar gives it (assets/site.css) */
+/* the bar of every page of the site (assets/site.css has it for the others): the mark and the name, six ways through the site, the other
+   language's home, and the way to the three small jars; under 1280 px the ways take a row of their own, at 860 px and under they are
+   the foot's */
+.mast nav { display: flex; }
+.mast nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: 0.75rem; font: 600 var(--text-xs)/1 var(--font-label); letter-spacing: 0.14em; text-decoration: none; white-space: nowrap; color: inherit; }
+.mast nav a:hover, .mast nav [aria-current] { text-decoration: underline; text-underline-offset: 0.3em; }
+.mast .lang::before { content: ""; align-self: center; width: 1px; height: 1.1em; margin-right: 1.5rem; background: currentColor; opacity: 0.4; }
+.try { display: inline-flex; align-items: center; gap: 0.75em; min-height: var(--tap); padding-inline: 1.5rem; border: 1px solid currentColor; border-radius: 3rem; font: 600 var(--text-s)/1 var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), color 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+.try svg { width: 1em; height: 0.625em; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.try:hover { background: var(--color-ink); color: var(--color-paper); }
+.try:active { scale: 0.97; }
+@media (min-width: 861px) and (max-width: 1279px) { .mast { gap: 0.5rem; } .mast nav a { padding-inline: 0.5rem; letter-spacing: 0.1em; } .lang::before { margin-right: 1rem; } .try .from, .mast .try svg { display: none; } }      /* six ways, the language and the button on one row of a narrow desk, as on every page: closer set, the button without its price */
+@media (min-width: 861px) and (max-width: 980px) { .mast { padding-inline: 1.5rem; } .mast nav a { padding-inline: 0.35rem; letter-spacing: 0.05em; } .lang::before { margin-right: 0.7rem; } .mast .try { padding-inline: 1rem; letter-spacing: 0.06em; } }
+@media (max-width: 860px) { .mast { grid-template-columns: 1fr auto; } .mast nav { display: none; } }
+@media (max-width: 520px) { .try .from { display: none; } }
+@media (max-width: 400px) { .try { padding-inline: 1rem; letter-spacing: 0.06em; } .try svg { display: none; } }
 
 /* ── index hero: the wood ───────────────────────────────
    The title and the sentence under it in the first column. In the second, at the foot, three figures

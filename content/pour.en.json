@@ -2,7 +2,9 @@
   "page": {
     "lang": "en",
     "title": "By the cup – High Forest aromatic Quebec honey",
-    "description": "For a café, tea room, spa, inn or studio: what the honey in a cup of High Forest costs, with your own price worked out; how the cup is made behind the counter; how to get more jars."
+    "description": "For a café, tea room, spa, inn or studio: what the honey in a cup of High Forest costs, with your own price worked out; how the cup is made behind the counter; how to get more jars.",
+    "url": "https://web-being.org/highforest/pour/",
+    "card": "https://web-being.org/highforest/assets/og.jpg"
   },
   "url": {
     "home": "../",

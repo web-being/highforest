@@ -2,7 +2,9 @@
   "page": {
     "lang": "fr",
     "title": "High Forest – une cuillerée de forêt&nbsp;: miel du Québec pour la tasse",
-    "description": "Du miel du Québec infusé au parfum de l’écorce d’agrumes, de la lavande et du sapin baumier. Une cuillère dans l’eau chaude, et la tasse sent la forêt. Trois mélanges&nbsp;: matin, après-midi, soir."
+    "description": "Du miel du Québec infusé au parfum de l’écorce d’agrumes, de la lavande et du sapin baumier. Une cuillère dans l’eau chaude, et la tasse sent la forêt. Trois mélanges&nbsp;: matin, après-midi, soir.",
+    "url": "https://web-being.org/highforest/fr",
+    "card": "https://web-being.org/highforest/assets/og.fr.jpg"
   },
   "url": {
     "home": "fr.html",

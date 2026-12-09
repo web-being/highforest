@@ -2,7 +2,9 @@
   "page": {
     "lang": "fr",
     "title": "Le miel – miel aromatique du Québec High Forest",
-    "description": "Les trois miels du Québec non pasteurisés de High Forest, ce que veulent dire brut, non pasteurisé et pasteurisé pour le miel vendu au Canada, et la chaleur que le miel ne dépasse jamais&nbsp;: 50&nbsp;°C."
+    "description": "Les trois miels du Québec non pasteurisés de High Forest, ce que veulent dire brut, non pasteurisé et pasteurisé pour le miel vendu au Canada, et la chaleur que le miel ne dépasse jamais&nbsp;: 50&nbsp;°C.",
+    "url": "https://web-being.org/highforest/honey/fr",
+    "card": "https://web-being.org/highforest/assets/og.fr.jpg"
   },
   "url": {
     "home": "../fr.html",

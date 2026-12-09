@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the terpene atlas into ../botanical-terpenes/ from data.mjs, the PubChem structure records in
-// mol/ (as drawn) and mol3d/ (in space), the icons in icons/ and the shop's mark in mark.svg: the index,
+// mol/ (as drawn) and mol3d/ (in space), the icons in icons/ and the maker's mark in ../assets/logo/mark-bar.svg: the index,
 // a page per compound, the boiling-point page and the evidence page. The plate images it places are made
 // by tools/plates.mjs.
 // usage: node atlas/build.mjs
@@ -27,9 +27,12 @@ const size = file => {
 // a line icon from Lucide (ISC licence, icons/LICENSE): its paths, on an <svg> of our own
 const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${readFileSync(here(`icons/${name}.svg`), 'utf8').replace(/[\s\S]*<svg[^>]*>|<\/svg>/g, '').replace(/\s+/g, ' ').trim()}</svg>`
 // the shop's logo as the main page's bar sets it: its mark, inked in the colour of the words, and the name with "High" in bold.
-// The mark is drawn once on a page, as a symbol, and the logo at the top and the one at the foot show it
-const mark = `<svg class="sr" aria-hidden="true"><symbol id="mark" viewBox="0 0 48 28">${readFileSync(here('mark.svg'), 'utf8').replace(/[\s\S]*<svg[^>]*>|<\/svg>/g, '').trim()}</symbol></svg>`
-const logo = root => `<a class="logo" href="${root}../" aria-label="High Forest"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true"><use href="#mark"/></svg><span><b>High</b>Forest</span></a>`
+// The mark is the maker's own drawing, reduced for the bar's width: the symbol the other pages carry, read from the file they
+// take it from. It is drawn once on a page, as that symbol, and the logo at the top and the one at the foot show it
+const symbol = readFileSync(here('../assets/logo/mark-bar.svg'), 'utf8').match(/<symbol id="mark" viewBox="([^"]+)">[\s\S]*<\/symbol>/)
+if (!symbol) throw new Error('assets/logo/mark-bar.svg holds no <symbol id="mark"> with a viewBox')
+const mark = `<svg class="sr" aria-hidden="true">${symbol[0].trim()}</svg>`
+const logo = root => `<a class="logo" href="${root}../" aria-label="High Forest"><svg class="mark" viewBox="${symbol[1]}" aria-hidden="true"><use href="#mark"/></svg><span><b>High</b>Forest</span></a>`
 
 // ── structures ─────────────────────────────────────────────────────────────
 // A PubChem record (MDL molfile, V2000). The page's y runs down, so y is turned over; x and z are kept,
@@ -327,7 +330,10 @@ const venn = () => {
 }
 
 // ── the frame every page shares ────────────────────────────────────────────
-const site = 'https://highforest.ca/botanical-terpenes'
+// a page's canonical address is its folder with the closing slash: what a static host answers with the page, without a redirect
+// (tools/seo.py holds every page to that, and to the card a shared link shows: og:url, og:image). `home` is where the pages stand
+// today, since a card's picture and address must answer now; it and tools/seo.py's ORIGIN change on the day the pages move
+const home = 'https://web-being.org/highforest', site = `${home}/botanical-terpenes`
 // the shop and the guide are pages of the live site: full addresses, so they also work from a staging host
 const live = 'https://highforest.ca'
 // the cut-out photographs of the jars in assets/jars/, and in small/ the same 96 px high for a tooltip
@@ -352,6 +358,7 @@ const sources = (body, all) => {
 }
 
 // dir: the page's folder inside the atlas, '' for the index. body: root => html, root being the way back to the index.
+// Besides its own scripts a page loads the site's assets/door.js, which tells the shop by which door a visitor came in (?from=…)
 const written = []
 const page = ({ dir = '', title, desc, body, scripts = [], tail = '' }) => {
   const root = dir ? '../' : './', main = body(root)
@@ -364,16 +371,20 @@ const page = ({ dir = '', title, desc, body, scripts = [], tail = '' }) => {
 <meta name="description" content="${e(desc)}">
 <!-- Kept out of search while the atlas stands on web-being.org: this line goes on the day it moves to highforest.ca -->
 <meta name="robots" content="noindex">
-<link rel="canonical" href="${site}${dir && '/' + dir.slice(0, -1)}">
+<link rel="canonical" href="${site}/${dir}">
 <meta property="og:title" content="${e(title)}">
 <meta property="og:description" content="${e(desc)}">
 <meta property="og:type" content="article">
+<meta property="og:url" content="${site}/${dir}">
+<meta property="og:image" content="${home}/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="${root}../tokens.css">
 <link rel="stylesheet" href="${root}atlas.css">${[...scripts, 'jars.js'].map(src => `
 <script type="module" src="${root}${src}"></script>`).join('')}
+<script type="module" src="${root}../assets/door.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -381,11 +392,8 @@ ${mark}
 
 <header class="mast" data-ground="wood">
   ${logo(root)}
-  <nav aria-label="Site">
-    <a href="${live}/shop-wellness-honey">Shop</a>
-    <a href="${live}/unpasteurized-honey">The honey</a>
-    <a href="${live}/highforest-product-guide">Make a cup</a>
-  </nav>
+  <nav aria-label="Site"><a href="${root}../#blends">Blends</a><a href="${root}../guide/">The guide</a><a href="${root}../recipes/">Recipes</a><a href="${root}../honey/">The honey</a><a href="${root}"${dir ? '' : ' aria-current="page"'}>Terpenes</a><a href="${root}../#shops">Shops</a><a class="lang" href="${root}../fr.html" lang="fr" hreflang="fr">Français</a></nav>
+  <a class="try" href="${live}/bundle-of-3-fr">Try all three<span class="from"> · CA$20</span> <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a>
 </header>
 
 <main id="content">${main}

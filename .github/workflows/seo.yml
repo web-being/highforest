@@ -1,0 +1,17 @@
+# What each page hands a search engine, held after a push: tools/seo.py reads every page and fails on a canonical that is not the
+# page's own address, a missing title or description, two h1, hreflang that does not answer, a shared link without its card.
+# The rules themselves are tried first (tools/seo.test.py). Seconds, no browser. Like the page's check it does not gate the site.
+name: seo
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'atlas/build.mjs', 'tools/seo.py', 'tools/seo.test.py', '.github/workflows/seo.yml']
+  workflow_dispatch:
+jobs:
+  heads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/seo.test.py
+      - run: python3 tools/seo.py

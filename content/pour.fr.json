@@ -2,7 +2,9 @@
   "page": {
     "lang": "fr",
     "title": "À la tasse – miel aromatique du Québec High Forest",
-    "description": "Pour un café, un salon de thé, un spa, une auberge ou un studio&nbsp;: ce que coûte le miel d’une tasse de High Forest, calculé avec votre propre prix&nbsp;; comment préparer la tasse derrière le comptoir&nbsp;; comment obtenir d’autres pots."
+    "description": "Pour un café, un salon de thé, un spa, une auberge ou un studio&nbsp;: ce que coûte le miel d’une tasse de High Forest, calculé avec votre propre prix&nbsp;; comment préparer la tasse derrière le comptoir&nbsp;; comment obtenir d’autres pots.",
+    "url": "https://web-being.org/highforest/pour/fr",
+    "card": "https://web-being.org/highforest/assets/og.fr.jpg"
   },
   "url": {
     "home": "../fr.html",

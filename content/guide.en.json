@@ -2,7 +2,9 @@
   "page": {
     "lang": "en",
     "title": "The guide – High Forest aromatic Quebec honey",
-    "description": "How to make a cup of High Forest honey: water at 40 to 50 °C, how much boiling water your cold water needs, a heaping teaspoon of honey; and how to keep the jar."
+    "description": "How to make a cup of High Forest honey: water at 40 to 50 °C, how much boiling water your cold water needs, a heaping teaspoon of honey; and how to keep the jar.",
+    "url": "https://web-being.org/highforest/guide/",
+    "card": "https://web-being.org/highforest/assets/og.jpg"
   },
   "url": {
     "home": "../",

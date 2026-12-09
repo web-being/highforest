@@ -74,9 +74,11 @@ const select = id => {
 addEventListener('click', e => {
   const a = e.target.closest('a[href]')
   if (!a || e.defaultPrevented || a.closest('.viewer') || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-  // where it leads, from the attribute: a link inside a drawing (the circles of the honeys) has no href that is a string
-  const to = new URL(a.getAttribute('href'), a.baseURI).href
-  const el = entries.find(x => to === new URL(`${x.id}/`, location.href).href)
+  // where it leads, from the attribute: a link inside a drawing (the circles of the honeys) has no href that is a string.
+  // The mark of the door a visitor came in by (?from=…, which assets/door.js writes onto a link as it is pressed) is not part of where
+  const to = new URL(a.getAttribute('href'), a.baseURI)
+  to.searchParams.delete('from')
+  const el = entries.find(x => to.href === new URL(`${x.id}/`, location.href).href)
   if (!el) return
   select(el.id)
   e.preventDefault() // only once the dossier is open: if opening fails, the link still leads to the page

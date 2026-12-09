@@ -2,7 +2,9 @@
   "page": {
     "lang": "fr",
     "title": "Le guide – miel aromatique du Québec High Forest",
-    "description": "Comment préparer une tasse de miel High Forest&nbsp;: de l’eau entre 40 et 50&nbsp;°C, combien d’eau bouillante demande votre eau froide, une cuillère à thé comble de miel&nbsp;; et comment conserver le pot."
+    "description": "Comment préparer une tasse de miel High Forest&nbsp;: de l’eau entre 40 et 50&nbsp;°C, combien d’eau bouillante demande votre eau froide, une cuillère à thé comble de miel&nbsp;; et comment conserver le pot.",
+    "url": "https://web-being.org/highforest/guide/fr",
+    "card": "https://web-being.org/highforest/assets/og.fr.jpg"
   },
   "url": {
     "home": "../fr.html",

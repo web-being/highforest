@@ -2,7 +2,9 @@
   "page": {
     "lang": "en",
     "title": "High Forest – a spoonful of forest: Quebec honey for the cup",
-    "description": "Quebec honey infused with the scent of citrus peel, lavender and balsam fir. Stir a spoon into warm water and the cup smells of the forest. Three blends: morning, afternoon, evening."
+    "description": "Quebec honey infused with the scent of citrus peel, lavender and balsam fir. Stir a spoon into warm water and the cup smells of the forest. Three blends: morning, afternoon, evening.",
+    "url": "https://web-being.org/highforest/",
+    "card": "https://web-being.org/highforest/assets/og.jpg"
   },
   "url": {
     "home": "./",

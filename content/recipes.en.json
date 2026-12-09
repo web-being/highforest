@@ -2,7 +2,9 @@
   "page": {
     "lang": "en",
     "title": "Recipes – High Forest aromatic Quebec honey",
-    "description": "Nine drinks and nine things to eat with High Forest's three terpene-infused Quebec honeys. The honey is never cooked: it goes in last, once the dish is warm."
+    "description": "Nine drinks and nine things to eat with High Forest's three terpene-infused Quebec honeys. The honey is never cooked: it goes in last, once the dish is warm.",
+    "url": "https://web-being.org/highforest/recipes/",
+    "card": "https://web-being.org/highforest/assets/og.jpg"
   },
   "url": {
     "home": "../",

@@ -381,5 +381,52 @@ async (page) => {
     check(!split.length, `${url || 'the index'} at ${w}: a name is broken after its Greek letter in "${split.join('", "')}"`)
   }
 
+  // 7. The mark beside the name is the maker's own, the one the other pages carry (assets/logo/mark-bar.svg), in the bar and at
+  //    the foot: the same drawing, filled and not outlined, in the drawing's own proportions. The atlas once kept a redrawn mark
+  //    of its own after the other pages had changed theirs.
+  for (const url of ['', 'limonene/', 'do-terpenes-do-anything/']) {
+    await fresh(url)
+    const m = await page.evaluate(async () => {
+      const file = new DOMParser().parseFromString(await (await fetch(new URL('assets/logo/mark-bar.svg', document.querySelector('a.logo').href))).text(), 'image/svg+xml').querySelector('symbol#mark')
+      const own = document.querySelector('symbol#mark'), d = s => [...s.querySelectorAll('path')].map(p => p.getAttribute('d')).join('|')
+      const [, , w, h] = file.getAttribute('viewBox').split(' ').map(Number)
+      return { same: !!d(file) && d(own) === d(file) && own.getAttribute('viewBox') === file.getAttribute('viewBox') && own.children.length === file.children.length,
+        shown: [...document.querySelectorAll('a.logo svg.mark')].map(s => { const r = s.getBoundingClientRect(), c = getComputedStyle(s)
+          return { use: s.querySelector('use')?.getAttribute('href'), box: s.getAttribute('viewBox') === file.getAttribute('viewBox'), stroke: c.stroke, skew: +Math.abs(r.width / r.height - w / h).toFixed(3), w: Math.round(r.width) } }) }
+    })
+    check(m.same, `${url || 'the index'}: the mark's symbol is not the one in assets/logo/mark-bar.svg`)
+    check(m.shown.length === 2 && m.shown.every(s => s.use === '#mark' && s.box && s.stroke === 'none' && s.skew < 0.02 && s.w > 30), `${url || 'the index'}: the mark in the bar and at the foot is shown as ${JSON.stringify(m.shown)}`)
+  }
+
+  // 8. The bar is the site's one bar: the same links as the guide's, in its words and order, leading to the same places. The
+  //    language link is left out (the atlas has no French pages, so its own leads to the French home), and so is which link
+  //    is marked as the page one is on. The atlas once had three links of its own while the other pages had six.
+  for (const url of ['', 'limonene/']) {
+    await fresh(url)
+    const bars = await page.evaluate(async () => {
+      const guide = new URL('guide/', document.querySelector('a.logo').href)
+      const bar = (doc, base) => [...doc.querySelectorAll('.mast nav a:not(.lang)')].map(a => { const u = new URL(a.getAttribute('href'), base); return `${a.textContent.trim()} ${u.pathname}${u.hash}` })
+      return { own: bar(document, location.href), guide: bar(new DOMParser().parseFromString(await (await fetch(guide)).text(), 'text/html'), guide) }
+    })
+    check(bars.guide.length > 3 && bars.own.join() === bars.guide.join(), `${url || 'the index'}: the bar reads "${bars.own.join(', ')}", the guide's "${bars.guide.join(', ')}"`)
+  }
+
+  // 9. The door a visitor came in by (…/?from=cafe, assets/door.js) is told to the shop from the atlas as from the other pages: a
+  //    link to the shop, once pressed, names the door, the page and the part it stands in; a link to another of our pages carries
+  //    the door on; without a door the shop is told "none". (That a tile still opens its dossier in place with a door in the
+  //    address is check 2's: it comes in by ?from=elsewhere, and atlas.js leaves the door's mark out of where a link leads.)
+  for (const [url, door, content] of [['?from=cafe', 'cafe', 'botanical-terpenes-en'], ['limonene/?from=cafe', 'cafe', 'limonene-en'], ['', 'none', 'botanical-terpenes-en']]) {
+    await fresh(url)
+    const got = await page.evaluate(() => {
+      const press = a => { a.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return new URL(a.href) }
+      const utm = a => { const u = press(a); return ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(k => u.searchParams.get(k)).join(' ') }
+      const foot = document.querySelector('footer a[href*="highforest.ca"]')
+      return { bar: utm(document.querySelector('.mast a.try')), foot: foot && utm(foot), on: press(document.querySelector('.mast nav a[href$="guide/"]')).search }
+    })
+    check(got.bar === `highforest-landing referral ${door} ${content}-bar`, `${url || 'the index'}: the bar's way to the shop says "${got.bar}"`)
+    check(got.foot === `highforest-landing referral ${door} ${content}-foot`, `${url || 'the index'}: the foot's way to the shop says "${got.foot}"`)
+    check(got.on === (door === 'none' ? '' : `?from=${door}`), `${url || 'the index'}: the way to the guide carries "${got.on}"`)
+  }
+
   return failures
 }

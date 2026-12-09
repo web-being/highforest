@@ -2,7 +2,9 @@
   "page": {
     "lang": "en",
     "title": "The honey – High Forest aromatic Quebec honey",
-    "description": "High Forest’s three unpasteurized Quebec honeys, what raw, unpasteurized and pasteurized mean for honey sold in Canada, and the heat the honey never goes past: 50 °C."
+    "description": "High Forest’s three unpasteurized Quebec honeys, what raw, unpasteurized and pasteurized mean for honey sold in Canada, and the heat the honey never goes past: 50 °C.",
+    "url": "https://web-being.org/highforest/honey/",
+    "card": "https://web-being.org/highforest/assets/og.jpg"
   },
   "url": {
     "home": "../",
