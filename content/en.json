@@ -131,8 +131,8 @@
       "honey": "Buckwheat"
     },
     "intro": {
-      "title": "Terpene infused honey",
-      "lede": "Terpenes are the aroma compounds of citrus peel, lavender and balsam fir. <a href=\"botanical-terpenes/\">The terpene atlas</a> names each one.",
+      "title": "Honey, scented by plants",
+      "lede": "Terpenes are what make a lemon smell of lemon and a fir smell of fir. Blended into Quebec honey, they turn one spoon into a cupful of scent. <a href=\"botanical-terpenes/\">The terpene atlas</a> names each one.",
       "above": "A jar of Grounding Rest honey seen from above: a gold lid, a green label"
     },
     "facts": {
@@ -240,8 +240,8 @@
   },
   "field": {
     "label": "The terpenes and their plants",
-    "title": "Terpenes are the aroma compounds of citrus peel, lavender and balsam fir.",
-    "lede": "Eleven go into the jars. Each has a page of its own in <a href=\"botanical-terpenes/\">the terpene atlas</a>.",
+    "title": "Terpenes are what make a lemon smell of lemon and a fir smell of fir.",
+    "lede": "Eleven of them go into our jars: citrus, pine, rose, lavender, hops, clove. Meet each one in <a href=\"botanical-terpenes/\">the terpene atlas</a>.",
     "explore": "Explore the terpenes <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
     "note": "Each terpene, with a plant that makes it and the jars that carry it",
     "tour": {
@@ -261,7 +261,7 @@
     "isIn": "is in",
     "into": {
       "title": "Into Quebec honey",
-      "text": "It is these aroma compounds that go into the jar, blended into three unpasteurized honeys: one for the morning, one for the afternoon, one for the evening."
+      "text": "All that scent goes into three unpasteurized Quebec honeys: one bright for the morning, one floral for the afternoon, one deep for the evening."
     },
     "jarful": "The terpenes in each jar"
   },
@@ -282,28 +282,28 @@
     "also": "It also stirs into cold water, or goes straight from the spoon. A 130&nbsp;g jar makes about 15 cups: two weeks at a cup a day. <a class=\"more\" href=\"guide/\">Preparation and storage</a>"
   },
   "ways": {
-    "title": "Other ways to take it",
+    "title": "More ways to enjoy it",
     "try": "Taste all three · CA$20 <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
     "cold": {
       "title": "Cold",
-      "text": "Stir a heaping teaspoon into room-temperature water until it has dissolved, then add ice or chill it. In cold water honey dissolves slowly."
+      "text": "Stir a heaping teaspoon into room-temperature water until it dissolves, then pour it over ice: a cold cup for a hot day. In cold water honey dissolves slowly."
     },
     "spoon": {
       "title": "From the spoon",
-      "text": "Straight from the jar, a quarter teaspoon or a heaping one. It tastes much stronger than plain honey: it is made for the cup."
+      "text": "Straight from the jar, a quarter teaspoon at a time. It is far bolder than plain honey: it was made for the cup."
     },
     "tea": {
       "title": "In tea or milk",
-      "text": "In a tea that suits the blend, or in warm milk, once it is warm and no longer hot."
+      "text": "In green tea, in a herbal tea, in warm milk: stir it in once the cup is warm and no longer hot, and the scent stays whole."
     },
     "kitchen": {
       "title": "In the kitchen",
-      "text": "In a mocktail or a cocktail, in a vinaigrette, on a cheese board, in a smoothie, over yogurt. Kept under 50&nbsp;°C (122&nbsp;°F), as in the cup."
+      "text": "In a mocktail or a cocktail, in a vinaigrette, on a cheese board, in a smoothie, over yogurt. Always added last, under 50&nbsp;°C (122&nbsp;°F), as in the cup."
     }
   },
   "recipes": {
     "title": "Recipes",
-    "lede": "Nine drinks and nine things to eat. The honey is never cooked: it goes in last.",
+    "lede": "Honey soda with lemon, whipped cream scented with rose, warm milk with buckwheat honey: nine drinks and nine things to eat. The honey always goes in last.",
     "all": "All 18 recipes",
     "soda": {
       "blend": "Sunshine · morning",
@@ -323,9 +323,9 @@
   },
   "honey": {
     "photo": "Two beekeepers in bee suits stand in a flowering meadow at the edge of a wood",
-    "title": "Quebec honey, unpasteurized",
-    "source": "The honey comes from Miel Fontaine, a human-scale beekeeping company in Sainte-Cécile-de-Milton, Montérégie. Jacques and Louise have produced honey there since 2007.",
-    "kinds": "Summer wildflower honey goes into <b class=\"of-sunshine\">Sunshine</b>, wild blueberry blossom honey from Saguenay–Lac-Saint-Jean into <b class=\"of-berry\">Soothing Berry</b>, buckwheat honey into <b class=\"of-rest\">Grounding Rest</b>.",
+    "title": "Quebec honey, never pasteurized",
+    "source": "The honey comes from Miel Fontaine in Sainte-Cécile-de-Milton, Montérégie, where Jacques and Louise have kept bees since 2007. It began with two hives, bought out of curiosity.",
+    "kinds": "Light summer wildflower honey for <b class=\"of-sunshine\">Sunshine</b>. Wild blueberry blossom honey from Saguenay–Lac-Saint-Jean for <b class=\"of-berry\">Soothing Berry</b>. Dark, malty buckwheat honey for <b class=\"of-rest\">Grounding Rest</b>.",
     "marks": {
       "founded": "Founded, with two hives",
       "radiusNumber": "30–40&nbsp;km",
@@ -338,8 +338,8 @@
     "why": "Why unpasteurized"
   },
   "voices": {
-    "title": "What people say",
-    "intro": "The shop’s 15 Google reviews average 5.0. Four are quoted here: three as Google showed them on 7 December 2026, one as the shop’s own site quotes it.",
+    "title": "Five stars from those who tasted it",
+    "intro": "Fifteen Google reviews, 5.0 on average. Four of them here: three as Google showed them on 7 December 2026, one as the shop’s own site quotes it.",
     "stars": "5 out of 5 stars",
     "ago": {
       "year": "a year ago"
@@ -364,7 +364,7 @@
   },
   "inside": {
     "title": "What is in the jar",
-    "intro": "Each blend is a honey of its own with terpenes of its own. A terpene's name opens its page in the atlas. The label on the jar is the list to go by.",
+    "intro": "Every blend begins with a honey of its own and gets a bouquet of terpenes of its own. A terpene’s name opens its page in the atlas. The label on the jar is the list to go by.",
     "sunshine": {
       "photo": "The shop's photograph of a 130 g jar of Sunshine",
       "honey": "Unpasteurized summer wildflower honey, mostly of dandelion, clover, raspberry and wild apple blossom."
@@ -418,7 +418,7 @@
       "credit": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"
     },
     "title": "In <span class=\"w\"><span :text=\"shops\">14</span></span> shops in Quebec",
-    "intro": "The shop's own list, read on 7 December 2026. A name shows the shop on the map; the shop keeps <a href=\"https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg\" target=\"_blank\" rel=\"noopener\">a map of its own</a>.",
+    "intro": "Pick up a jar near you. A name shows the shop on the map; the list is the shop’s own, read on 7 December 2026, and it keeps <a href=\"https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg\" target=\"_blank\" rel=\"noopener\">a map of its own</a>.",
     "site": "Website",
     "phoneExt": "450-534-1671 ext. 800",
     "region": {
@@ -430,7 +430,7 @@
     "title": "Questions",
     "first": {
       "q": "Which blend first?",
-      "a": "<b class=\"of-sunshine\">Sunshine</b> is bright and citrusy, for mornings. <b class=\"of-berry\">Soothing Berry</b> is floral and fruity, for an afternoon pause. <b class=\"of-rest\">Grounding Rest</b> is warm and woody, for evenings. If you cannot say, <a href=\"https://highforest.ca/bundle-of-3-fr\">the trio</a> holds all three."
+      "a": "Begin with the hour you love most. <b class=\"of-sunshine\">Sunshine</b> is bright and citrusy, for mornings. <b class=\"of-berry\">Soothing Berry</b> is floral and fruity, for an afternoon pause. <b class=\"of-rest\">Grounding Rest</b> is warm and woody, for evenings. Cannot choose? <a href=\"https://highforest.ca/bundle-of-3-fr\">The trio</a> holds all three."
     },
     "sizes": {
       "q": "What sizes are there?",
@@ -455,7 +455,7 @@
   },
   "write": {
     "title": "Write to us",
-    "intro": "About a blend, an order, or a shop that carries the jars.",
+    "intro": "About a blend, an order, a gift, or a shop that would like to carry the jars.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
@@ -464,7 +464,7 @@
     "subject": "From the site: {name}"
   },
   "trio": {
-    "title": "Get all three",
+    "title": "A cup for every hour",
     "row": {
       "sunshine": "Morning, lively",
       "berry": "Afternoon, gentle",

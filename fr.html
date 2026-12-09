@@ -136,6 +136,7 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .word { justify-self: start; gap: 0.5em; margin-left: -0.75rem; font: 500 var(--text-l)/1 var(--font-display); letter-spacing: 0.08em; }
 .word b { font-weight: 700; }
 .mark { flex: none; width: 2.364em; height: 1.227em; fill: currentColor; }      /* the maker's mark, drawn for this width from his own drawing (logo.html; assets/logo/mark-bar.svg is the symbol each page carries): 52 by 27 px beside the name */
+@media (max-width: 359px) { :root { --top: 36svh; } .live .spot { height: 26svh; } .live .lede { font-size: var(--text-xs); line-height: 1.4; } }      /* the narrowest phone: a blend's sentence runs to more lines there, so the jar's room is a little lower and the sentence a little smaller, and the words end over the keys */
 @media (max-width: 359px) { .mast { gap: 0.5rem; } .word { font-size: var(--text-m); letter-spacing: 0.04em; } .mast .btn { padding-inline: 1rem; } .mast .btn svg, .live .act .btn svg { display: none; } .live .act { column-gap: 0.75rem; } }      /* the mark, the name and the button, on the narrowest phone */
 .mast .btn { justify-self: end; }
 @media (max-width: 520px) { .mast .from { display: none; } }
@@ -899,8 +900,8 @@ a.pot:hover img { translate: 0 -0.25rem; }
 
     <div class="intro">
       <img class="wood" src="assets/forest.webp" width="2000" height="1333" alt="" decoding="async">
-      <h2 class="rise" data-t="blends.intro.title">Miel infusé aux terpènes</h2>
-      <p class="lede" data-t="blends.intro.lede">Les terpènes parfument les agrumes, la lavande et le sapin baumier. <a href="botanical-terpenes/">L’atlas des terpènes</a> les nomme un à un.</p>
+      <h2 class="rise" data-t="blends.intro.title">Du miel, parfumé par les plantes</h2>
+      <p class="lede" data-t="blends.intro.lede">Les terpènes, c’est ce qui fait qu’un citron sent le citron et un sapin, le sapin. Mêlés à du miel du Québec, ils font d’une cuillère une tasse pleine de parfum. <a href="botanical-terpenes/">L’atlas des terpènes</a> les nomme un à un.</p>
       <div class="orbit">
         <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5"/></svg>
         <img class="above" src="assets/jars/photo/grounding-rest-above.webp" width="1009" height="989" alt="Un pot de miel Repos Enraciné vu d’en haut&nbsp;: un couvercle doré, une étiquette verte" data-t-alt="blends.intro.above" loading="lazy">
@@ -978,8 +979,8 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="field" id="terpenes" aria-label="Les terpènes et leurs plantes" data-t-aria-label="field.label">
   <div class="stage" data-at="0">
     <header class="say">
-      <h2 class="rise" data-t="field.title">Les terpènes parfument les agrumes, la lavande et le sapin baumier.</h2>
-      <p data-t="field.lede">Onze entrent dans les pots. Chacun a sa page dans <a href="botanical-terpenes/">l’atlas des terpènes</a>.</p>
+      <h2 class="rise" data-t="field.title">Les terpènes, c’est ce qui fait qu’un citron sent le citron et un sapin, le sapin.</h2>
+      <p data-t="field.lede">Onze d’entre eux entrent dans nos pots&nbsp;: agrumes, pin, rose, lavande, houblon, girofle. Découvrez chacun dans <a href="botanical-terpenes/">l’atlas des terpènes</a>.</p>
       <button class="btn explore" type="button" data-t="field.explore">Explorer les terpènes <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></button>
     </header>
     <p class="note label" data-t="field.note">Chaque terpène, avec une plante qui le produit et les pots qui le contiennent</p>
@@ -1070,7 +1071,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <div class="trio fore" aria-hidden="true"><figure><img class="before" src="assets/jars/photo/sunshine-open.webp" width="1296" height="1248" alt="" loading="lazy"><span class="lid"><img src="assets/jars/photo/lid.webp" width="1296" height="1248" alt="" loading="lazy"></span></figure><figure><img class="before" src="assets/jars/photo/soothing-berry-open.webp" width="1296" height="1248" alt="" loading="lazy"><span class="lid"><img src="assets/jars/photo/lid.webp" width="1296" height="1248" alt="" loading="lazy"></span></figure><figure><img class="before" src="assets/jars/photo/grounding-rest-open.webp" width="1296" height="1248" alt="" loading="lazy"><span class="lid"><img src="assets/jars/photo/lid.webp" width="1296" height="1248" alt="" loading="lazy"></span></figure></div>
       <div class="copy">
         <h3 data-t="field.into.title">Dans le miel du Québec</h3>
-        <p data-t="field.into.text">Ce sont ces composés aromatiques qui vont dans le pot, mélangés à trois miels non pasteurisés&nbsp;: un pour le matin, un pour l’après-midi, un pour le soir.</p>
+        <p data-t="field.into.text">Tout ce parfum entre dans trois miels non pasteurisés du Québec&nbsp;: un vif pour le matin, un floral pour l’après-midi, un profond pour le soir.</p>
       </div>
       <div class="copy fills">
         <ul class="jarful" aria-label="Les terpènes de chaque pot" data-t-aria-label="field.jarful">
@@ -1101,22 +1102,22 @@ a.pot:hover img { translate: 0 -0.25rem; }
 
 <section class="ways" id="ways" data-mast="day">
   <header>
-    <h2 class="rise" data-t="ways.title">Le prendre autrement</h2>
+    <h2 class="rise" data-t="ways.title">D’autres façons de le savourer</h2>
     <img src="assets/plants/teaspoon.webp" width="640" height="526" alt="" loading="lazy">
     <p class="act"><a class="btn" href="#trio" data-t="ways.try">Goûter les trois · 20&nbsp;$ <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
   </header>
   <ul>
-    <li><b data-t="ways.cold.title">Froid</b><p data-t="ways.cold.text">Mélangez une cuillère à thé comble dans de l’eau à température ambiante, laissez le miel se dissoudre, puis ajoutez des glaçons ou mettez au réfrigérateur. Dans l’eau froide, le miel se dissout lentement.</p></li>
-    <li><b data-t="ways.spoon.title">À la cuillère</b><p data-t="ways.spoon.text">Directement du pot, un quart de cuillère à thé ou une cuillère comble. Son goût est beaucoup plus prononcé que celui d’un miel ordinaire&nbsp;: il est fait pour la tasse.</p></li>
-    <li><b data-t="ways.tea.title">Dans le thé ou le lait</b><p data-t="ways.tea.text">Dans un thé qui s’accorde au mélange, ou dans du lait chaud, une fois qu’il est chaud sans être brûlant.</p></li>
-    <li><b data-t="ways.kitchen.title">En cuisine</b><p data-t="ways.kitchen.text">Dans un mocktail ou un cocktail, une vinaigrette, sur un plateau de fromages, dans une boisson frappée, sur du yogourt. Toujours sous 50&nbsp;°C (122&nbsp;°F), comme dans la tasse.</p></li>
+    <li><b data-t="ways.cold.title">Froid</b><p data-t="ways.cold.text">Mélangez une cuillère à thé comble dans de l’eau à température ambiante, laissez le miel se dissoudre, puis versez sur des glaçons&nbsp;: une tasse froide pour les jours chauds. Dans l’eau froide, le miel se dissout lentement.</p></li>
+    <li><b data-t="ways.spoon.title">À la cuillère</b><p data-t="ways.spoon.text">Directement du pot, un quart de cuillère à thé à la fois. Son goût est bien plus prononcé que celui d’un miel ordinaire&nbsp;: il a été fait pour la tasse.</p></li>
+    <li><b data-t="ways.tea.title">Dans le thé ou le lait</b><p data-t="ways.tea.text">Dans un thé vert, une tisane, du lait chaud&nbsp;: ajoutez-le quand la tasse est chaude sans être brûlante, et son parfum reste entier.</p></li>
+    <li><b data-t="ways.kitchen.title">En cuisine</b><p data-t="ways.kitchen.text">Dans un mocktail ou un cocktail, une vinaigrette, sur un plateau de fromages, dans une boisson frappée, sur du yogourt. Toujours ajouté à la fin, sous 50&nbsp;°C (122&nbsp;°F), comme dans la tasse.</p></li>
   </ul>
 </section>
 
 <section class="dishes" id="recipes" aria-labelledby="recipes-h" data-mast="day">
   <header>
     <h2 class="rise" id="recipes-h" data-t="recipes.title">Recettes</h2>
-    <p data-t="recipes.lede">Neuf boissons et neuf choses à manger. Le miel n’est jamais cuit&nbsp;: il s’ajoute à la fin.</p>
+    <p data-t="recipes.lede">Soda au miel et au citron, crème fouettée au parfum de rose, lait chaud au miel de sarrasin&nbsp;: neuf boissons et neuf choses à manger. Le miel s’ajoute toujours à la fin.</p>
     <a class="more" href="recipes/fr.html" data-t="recipes.all" data-t-href="url.recipes">Les 18 recettes</a>
   </header>
   <ul>
@@ -1129,9 +1130,9 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="people" id="honey" data-ground="wood" data-mast="day">
   <img class="view" src="assets/beekeepers.webp" width="1672" height="941" alt="Deux apiculteurs en combinaison dans un pré fleuri, à l’orée d’un bois" data-t-alt="honey.photo" loading="lazy">
   <div class="copy" data-mast="wood">
-    <h2 class="rise" data-t="honey.title">Miel du Québec, non pasteurisé</h2>
-    <p data-t="honey.source">Le miel vient de Miel Fontaine, une entreprise apicole à échelle humaine de Sainte-Cécile-de-Milton, en Montérégie. Jacques et Louise y produisent du miel depuis 2007.</p>
-    <p data-t="honey.kinds">Le miel de fleurs sauvages d’été va dans <b class="of-sunshine">Rayon de Soleil</b>, le miel de fleurs de bleuets sauvages du Saguenay–Lac-Saint-Jean dans <b class="of-berry">Baie Apaisante</b>, le miel de sarrasin dans <b class="of-rest">Repos Enraciné</b>.</p>
+    <h2 class="rise" data-t="honey.title">Miel du Québec, jamais pasteurisé</h2>
+    <p data-t="honey.source">Le miel vient de Miel Fontaine, à Sainte-Cécile-de-Milton, en Montérégie, où Jacques et Louise élèvent des abeilles depuis 2007. Tout a commencé par deux ruches, achetées par curiosité.</p>
+    <p data-t="honey.kinds">Un miel léger de fleurs sauvages d’été pour <b class="of-sunshine">Rayon de Soleil</b>. Un miel de fleurs de bleuets sauvages du Saguenay–Lac-Saint-Jean pour <b class="of-berry">Baie Apaisante</b>. Un miel de sarrasin foncé et malté pour <b class="of-rest">Repos Enraciné</b>.</p>
     <dl class="marks">
       <div><dt>2007</dt><dd data-t="honey.marks.founded">Fondée, avec deux ruches</dd></div>
       <div><dt data-t="honey.marks.radiusNumber">30–40&nbsp;km</dt><dd data-t="honey.marks.radius">autour de Sainte-Cécile-de-Milton&nbsp;: là où sont plusieurs de ses ruches</dd></div>
@@ -1144,7 +1145,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 
 <section class="voices" id="voices" data-mast="day">
   <div class="stage">
-    <header><h2 class="rise" data-t="voices.title">Ce qu’on en dit</h2><p class="fine" data-t="voices.intro">Les 15 avis Google de la boutique ont une moyenne de 5,0. Quatre sont cités ici&nbsp;: trois tels que Google les affichait le 7 décembre 2026, un tel que le site de la boutique le cite.</p></header>
+    <header><h2 class="rise" data-t="voices.title">Cinq étoiles, de la part de ceux qui l’ont goûté</h2><p class="fine" data-t="voices.intro">Quinze avis Google, 5,0 en moyenne. En voici quatre&nbsp;: trois tels que Google les affichait le 7 décembre 2026, un tel que le site de la boutique le cite.</p></header>
     <ul class="cards">
       <li style="--card: var(--field-hops)"><article class="voice"><header><i class="face" aria-hidden="true">Z</i><b>Zaché Hall</b><p><span class="stars" role="img" aria-label="5 étoiles sur 5" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">il y a un an</span></p></header><blockquote lang="en"><p>This is a high quality product. Purchased and tried all three flavours. I have them with green tea. The base honeys taste delicious and of high quality. The terpenes add to the natural flavour of the honeys without being overbearing or out of place.</p></blockquote><footer><a href="https://share.google/E8MCotH976yIQSajv" target="_blank" rel="noopener" data-t="voices.source">Avis Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
       <li style="--card: var(--field-lemon)"><article class="voice"><header><i class="face" aria-hidden="true">J</i><b>Jeen Kirwen</b><p><span class="stars" role="img" aria-label="5 étoiles sur 5" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">il y a un an</span></p></header><blockquote lang="en"><p>I love these products! Original and well done. I like the variety and am able to choose in the moment. The taste is marvellous.</p></blockquote><footer><a href="https://share.google/sVGPTjC1zPgEMN6HH" target="_blank" rel="noopener" data-t="voices.source">Avis Google <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
@@ -1167,7 +1168,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="inside" id="inside" data-mast="day">
   <header>
     <h2 class="rise" data-t="inside.title">Dans le pot</h2>
-    <p data-t="inside.intro">Chaque mélange a son propre miel et ses propres terpènes. Le nom d’un terpène ouvre sa page dans l’atlas. La liste qui fait foi est celle de l’étiquette du pot.</p>
+    <p data-t="inside.intro">Chaque mélange part de son propre miel et reçoit son propre bouquet de terpènes. Le nom d’un terpène ouvre sa page dans l’atlas. La liste qui fait foi est celle de l’étiquette du pot.</p>
   </header>
   <article class="blend sun">
     <img src="assets/jars/shop/sunshine-130.webp" width="1000" height="812" alt="La photo de la boutique d’un pot de 130&nbsp;g de Rayon de Soleil" data-t-alt="inside.sunshine.photo" loading="lazy">
@@ -1229,7 +1230,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <figure class="map"><div class="land" role="region" aria-label="Carte des magasins" data-t-aria-label="shops.map.label"></div></figure>
   <div class="list">
   <h2 class="rise" id="shops-h" data-t="shops.title"><span class="w"><span :text="shops">14</span></span> magasins au Québec</h2>
-  <p data-t="shops.intro">La liste de la boutique, lue le 7 décembre 2026. Un nom montre le magasin sur la carte&nbsp;; la boutique tient aussi <a href="https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg" target="_blank" rel="noopener">sa propre carte</a>.</p>
+  <p data-t="shops.intro">Trouvez un pot près de chez vous. Un nom montre le magasin sur la carte&nbsp;; la liste est celle de la boutique, lue le 7 décembre 2026, qui tient aussi <a href="https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg" target="_blank" rel="noopener">sa propre carte</a>.</p>
   <div class="regions">
     <div class="region">
       <h3>Montréal</h3>
@@ -1272,7 +1273,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="ask" id="questions" data-mast="day">
   <h2 class="rise" data-t="ask.title">Questions</h2>
   <div class="qa">
-    <details name="q"><summary data-t="ask.first.q">Par quel mélange commencer&nbsp;?</summary><p data-t="ask.first.a"><b class="of-sunshine">Rayon de Soleil</b>&nbsp;: vif, aux notes d’agrumes, pour le matin. <b class="of-berry">Baie Apaisante</b>&nbsp;: floral et fruité, pour une pause l’après-midi. <b class="of-rest">Repos Enraciné</b>&nbsp;: chaleureux et boisé, pour le soir. Si vous hésitez, <a href="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes">le trio</a> réunit les trois.</p></details>
+    <details name="q"><summary data-t="ask.first.q">Par quel mélange commencer&nbsp;?</summary><p data-t="ask.first.a">Commencez par le moment de la journée que vous préférez. <b class="of-sunshine">Rayon de Soleil</b>&nbsp;: vif, aux notes d’agrumes, pour le matin. <b class="of-berry">Baie Apaisante</b>&nbsp;: floral et fruité, pour une pause l’après-midi. <b class="of-rest">Repos Enraciné</b>&nbsp;: chaleureux et boisé, pour le soir. Vous hésitez&nbsp;? <a href="https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes">Le trio</a> réunit les trois.</p></details>
     <details name="q"><summary data-t="ask.sizes.q">Quels formats&nbsp;?</summary><p data-t="ask.sizes.a">Chaque mélange est offert en 130&nbsp;g (<b class="n">15&nbsp;$</b>), 260&nbsp;g (<b class="n">22&nbsp;$</b>) et 500&nbsp;g (<b class="n">35&nbsp;$</b>). Le trio réunit trois pots de 50&nbsp;g (<b class="n">20&nbsp;$</b>), de 130&nbsp;g (<b class="n">35&nbsp;$</b>) ou de 260&nbsp;g (<b class="n">55&nbsp;$</b>).</p></details>
     <details name="q"><summary data-t="ask.cups.q">Combien de tasses par pot&nbsp;?</summary><p data-t="ask.cups.a">Environ 15 dans un pot de 130&nbsp;g, à une cuillère à thé comble par tasse&nbsp;: deux semaines à une tasse par jour. Environ 30 dans un pot de 260&nbsp;g, un mois&nbsp;; environ 60 dans un pot de 500&nbsp;g, deux mois. Le tableau de la valeur nutritive compte une cuillère à thé pour 7&nbsp;g&nbsp;: 20 Calories, 6&nbsp;g de sucres.</p></details>
     <details name="q"><summary data-t="ask.keep.q">Comment le conserver&nbsp;?</summary><p data-t="ask.keep.a">Dans une armoire, couvercle fermé, pas au réfrigérateur. Un miel cristallisé n’est pas gâté&nbsp;: déposez le pot fermé dans de l’eau chaude, à environ 40&nbsp;°C (104&nbsp;°F) et jamais plus de 50&nbsp;°C (122&nbsp;°F), jusqu’à ce qu’il redevienne liquide. Il est meilleur avant trois ans après sa fabrication.</p></details>
@@ -1284,7 +1285,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="write" id="write" data-mast="day">
   <h2 class="rise" data-t="write.title">Écrivez-nous</h2>
   <form action="mailto:info@highforest.world" method="post" enctype="text/plain">
-    <p data-t="write.intro">Au sujet d’un mélange, d’une commande ou d’un magasin qui offre les pots.</p>
+    <p data-t="write.intro">Au sujet d’un mélange, d’une commande, d’un cadeau, ou d’un magasin qui aimerait offrir les pots.</p>
     <label data-t-text="write.name">Nom <input name="name" autocomplete="name" required></label>
     <label data-t-text="write.email">Courriel <input name="email" type="email" autocomplete="email" required></label>
     <label data-t-text="write.message">Message <textarea name="message" rows="5" required></textarea></label>
@@ -1293,7 +1294,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 </section>
 
 <section class="three" id="trio" data-mast="day">
-  <h2 class="rise" data-t="trio.title">Prenez les trois</h2>
+  <h2 class="rise" data-t="trio.title">Une tasse pour chaque moment</h2>
   <div class="shelf">
   <svg class="ribbon" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 190C150 60 330 290 600 170S1010 60 1240 170"/></svg>
   <ul class="row">
@@ -1431,7 +1432,7 @@ for (const pot of pots) {
   pot.addEventListener('click', e => {
     e.preventDefault()
     if (again) return again = false
-    const blend = $('span', pot).textContent, n = pots.filter(p => p.href === pot.href).length
+    const blend = $('span', pot).textContent, n = pots.filter(p => $('span', p).textContent === blend).length      // the jars of this blend in the field, counted by its name (their ways to the shop are marked as they are pressed, assets/door.js, and are no longer alike)
     $('.label span', said).innerHTML = $('.terp', pot.parentElement).innerHTML
     $('h3', said).textContent = blend
     $('.fine', said).textContent = spell(T.tip.note, { n })

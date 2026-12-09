@@ -396,7 +396,7 @@ async page => {
   // The sentence that says what terpenes are stands in the wood, under the jar in its ring (it stood over the jar), and leads to the
   // atlas; the field's heading says the same first sentence
   const sentence = await page.evaluate(() => { const text = el => el.textContent.replace(/\s+/g, ' ').trim(), lede = document.querySelector('.intro .lede'), head = document.querySelector('.say h2'); return { lede: text(lede), atlas: lede.querySelector('a')?.getAttribute('href'), head: text(head) } })
-  check(sentence.lede === 'Terpenes are the aroma compounds of citrus peel, lavender and balsam fir. The terpene atlas names each one.' && sentence.atlas === 'botanical-terpenes/' && sentence.lede.startsWith(sentence.head), `the sentence in the wood reads "${sentence.lede}" and leads to ${sentence.atlas}; the field's heading reads "${sentence.head}"`)
+  check(sentence.lede === 'Terpenes are what make a lemon smell of lemon and a fir smell of fir. Blended into Quebec honey, they turn one spoon into a cupful of scent. The terpene atlas names each one.' && sentence.atlas === 'botanical-terpenes/' && sentence.lede.startsWith(sentence.head), `the sentence in the wood reads "${sentence.lede}" and leads to ${sentence.atlas}; the field's heading reads "${sentence.head}"`)
   check(stands.paper === 1 && stands.words === 1 && stands.hand === '', `the field, come up: its ground stands at ${stands.paper}, its sentence at ${stands.words}, and a hand reaches ${stands.hand === 'none' ? 'through it' : 'it'}`)
   check(stands.veil === 'none', `the field, come up: over its plants lies ${stands.veil} (nothing should: a ground was once faded in behind the list of names, and the plants are to be seen there)`)
   // where each plant of the first kind stands, for those in sight: how near it is, and how far down the window
@@ -488,7 +488,7 @@ async page => {
   await pot.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500)
   const says = await page.evaluate(() => {
     const t = document.querySelector('#in-jar'), p = document.querySelector('.step[data-on] a.pot'), text = el => el.textContent.replace(/\s+/g, ' ').trim()
-    const key = { 'sunshine-tea': 'sunshine', 'soothing-berry-fr': 'berry', 'grounding-rest-fr': 'rest' }[p.href.split('/').pop()], blend = text(p.querySelector('span'))
+    const key = { 'sunshine-tea': 'sunshine', 'soothing-berry-fr': 'berry', 'grounding-rest-fr': 'rest' }[new URL(p.href).pathname.split('/').pop()], blend = text(p.querySelector('span'))
     return { said: text(t), due: `${text(p.closest('li').querySelector('.terp'))} is in ${blend} One of the ${document.querySelectorAll(`#in-${key} .rows a`).length} terpenes in this blend, added as a flavouring. The amounts are not published. Shop ${blend}`, way: t.querySelector('a.btn').href === p.href, held: document.activeElement === t.querySelector('a.btn') }
   })
   check(await open() === 'in-jar' && page.url() === here && says.said === says.due && says.way && says.held, `a terpene's jar, pressed: the tips open are "${await open()}" and the page is at ${page.url() === here ? 'its place' : page.url()}; the tip says "${says.said}" (it should say "${says.due}"), its key ${says.way ? 'leads' : 'does not lead'} where the jar did and ${says.held ? 'has' : 'has not'} the keyboard`)
@@ -765,7 +765,7 @@ async page => {
   let words5 = await honey()
   check(honeyed(1440, words5), `the words about the honey at 1440: ${honeys(words5)}`)
   const mid = await page.evaluate(() => { const h = document.querySelector('.people h2').getBoundingClientRect(), c = document.querySelector('.people .copy').getBoundingClientRect(), p = document.querySelector('.people').getBoundingClientRect(); return { head: Math.round(h.top - p.top - p.height / 2), foot: Math.round(p.bottom - c.bottom), high: Math.round(p.height) } })
-  check(mid.head <= 12 && mid.head >= -280 && mid.foot >= 16 && mid.high === 900, `the words about the honey at 1440: their heading begins ${mid.head}px under the middle of their part (at the middle, or over it by what the words need beyond half: the apiary's three figures and their sources stand under them now, about 200px of it), they end ${mid.foot}px over its foot, and the part is ${mid.high}px high`)
+  check(mid.head <= 12 && mid.head >= -340 && mid.foot >= 16 && mid.high === 900, `the words about the honey at 1440: their heading begins ${mid.head}px under the middle of their part (at the middle, or over it by what the words need beyond half: the apiary's three figures and their sources stand under them now, about 200px of it), they end ${mid.foot}px over its foot, and the part is ${mid.high}px high`)
   // what is struck out is cut out of the mark under the stroke, wider than the stroke, so that the ground shows between them (the stroke was
   // once laid over the mark with an edge in the ground's colour, which was the wrong colour wherever the ground was not flat)
   const struck = await page.evaluate(() => {
@@ -1042,7 +1042,7 @@ async page => {
   //    named and said. The picture that follows has almost this part's colour for its sky, and begins in it: a ground of this colour lies
   //    over the picture's top and thins out down it, so no line parts the two.
   const ways = await page.evaluate(() => `${document.querySelector('.ways h2').textContent.replace(/\s+/g, ' ').trim()}. ` + [...document.querySelectorAll('.ways li')].map(li => `${li.querySelector('b')?.textContent}: ${li.querySelector('p')?.textContent.length > 20}`).join('; '))
-  check(ways === 'Other ways to take it. Cold: true; From the spoon: true; In tea or milk: true; In the kitchen: true', `the other ways: ${ways}`)
+  check(ways === 'More ways to enjoy it. Cold: true; From the spoon: true; In tea or milk: true; In the kitchen: true', `the other ways: ${ways}`)
   const seam = await page.evaluate(() => {
     const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
     const rgb = c => { pen.clearRect(0, 0, 1, 1); pen.fillStyle = '#000'; pen.fillStyle = c; pen.fillRect(0, 0, 1, 1); return [...pen.getImageData(0, 0, 1, 1).data].join() }

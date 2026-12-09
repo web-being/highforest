@@ -135,6 +135,7 @@ h1 { font: 500 clamp(1rem, 0.8rem + 0.55vw, 1.3125rem)/1.25 var(--font-text); te
 .word { justify-self: start; gap: 0.5em; margin-left: -0.75rem; font: 500 var(--text-l)/1 var(--font-display); letter-spacing: 0.08em; }
 .word b { font-weight: 700; }
 .mark { flex: none; width: 2.364em; height: 1.227em; fill: currentColor; }      /* the maker's mark, drawn for this width from his own drawing (logo.html; assets/logo/mark-bar.svg is the symbol each page carries): 52 by 27 px beside the name */
+@media (max-width: 359px) { :root { --top: 36svh; } .live .spot { height: 26svh; } .live .lede { font-size: var(--text-xs); line-height: 1.4; } }      /* the narrowest phone: a blend's sentence runs to more lines there, so the jar's room is a little lower and the sentence a little smaller, and the words end over the keys */
 @media (max-width: 359px) { .mast { gap: 0.5rem; } .word { font-size: var(--text-m); letter-spacing: 0.04em; } .mast .btn { padding-inline: 1rem; } .mast .btn svg, .live .act .btn svg { display: none; } .live .act { column-gap: 0.75rem; } }      /* the mark, the name and the button, on the narrowest phone */
 .mast .btn { justify-self: end; }
 @media (max-width: 520px) { .mast .from { display: none; } }
@@ -898,8 +899,8 @@ a.pot:hover img { translate: 0 -0.25rem; }
 
     <div class="intro">
       <img class="wood" src="assets/forest.webp" width="2000" height="1333" alt="" decoding="async">
-      <h2 class="rise" data-t="blends.intro.title">Terpene infused honey</h2>
-      <p class="lede" data-t="blends.intro.lede">Terpenes are the aroma compounds of citrus peel, lavender and balsam fir. <a href="botanical-terpenes/">The terpene atlas</a> names each one.</p>
+      <h2 class="rise" data-t="blends.intro.title">Honey, scented by plants</h2>
+      <p class="lede" data-t="blends.intro.lede">Terpenes are what make a lemon smell of lemon and a fir smell of fir. Blended into Quebec honey, they turn one spoon into a cupful of scent. <a href="botanical-terpenes/">The terpene atlas</a> names each one.</p>
       <div class="orbit">
         <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5"/></svg>
         <img class="above" src="assets/jars/photo/grounding-rest-above.webp" width="1009" height="989" alt="A jar of Grounding Rest honey seen from above: a gold lid, a green label" data-t-alt="blends.intro.above" loading="lazy">
@@ -977,8 +978,8 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="field" id="terpenes" aria-label="The terpenes and their plants" data-t-aria-label="field.label">
   <div class="stage" data-at="0">
     <header class="say">
-      <h2 class="rise" data-t="field.title">Terpenes are the aroma compounds of citrus peel, lavender and balsam fir.</h2>
-      <p data-t="field.lede">Eleven go into the jars. Each has a page of its own in <a href="botanical-terpenes/">the terpene atlas</a>.</p>
+      <h2 class="rise" data-t="field.title">Terpenes are what make a lemon smell of lemon and a fir smell of fir.</h2>
+      <p data-t="field.lede">Eleven of them go into our jars: citrus, pine, rose, lavender, hops, clove. Meet each one in <a href="botanical-terpenes/">the terpene atlas</a>.</p>
       <button class="btn explore" type="button" data-t="field.explore">Explore the terpenes <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></button>
     </header>
     <p class="note label" data-t="field.note">Each terpene, with a plant that makes it and the jars that carry it</p>
@@ -1069,7 +1070,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
       <div class="trio fore" aria-hidden="true"><figure><img class="before" src="assets/jars/photo/sunshine-open.webp" width="1296" height="1248" alt="" loading="lazy"><span class="lid"><img src="assets/jars/photo/lid.webp" width="1296" height="1248" alt="" loading="lazy"></span></figure><figure><img class="before" src="assets/jars/photo/soothing-berry-open.webp" width="1296" height="1248" alt="" loading="lazy"><span class="lid"><img src="assets/jars/photo/lid.webp" width="1296" height="1248" alt="" loading="lazy"></span></figure><figure><img class="before" src="assets/jars/photo/grounding-rest-open.webp" width="1296" height="1248" alt="" loading="lazy"><span class="lid"><img src="assets/jars/photo/lid.webp" width="1296" height="1248" alt="" loading="lazy"></span></figure></div>
       <div class="copy">
         <h3 data-t="field.into.title">Into Quebec honey</h3>
-        <p data-t="field.into.text">It is these aroma compounds that go into the jar, blended into three unpasteurized honeys: one for the morning, one for the afternoon, one for the evening.</p>
+        <p data-t="field.into.text">All that scent goes into three unpasteurized Quebec honeys: one bright for the morning, one floral for the afternoon, one deep for the evening.</p>
       </div>
       <div class="copy fills">
         <ul class="jarful" aria-label="The terpenes in each jar" data-t-aria-label="field.jarful">
@@ -1100,22 +1101,22 @@ a.pot:hover img { translate: 0 -0.25rem; }
 
 <section class="ways" id="ways" data-mast="day">
   <header>
-    <h2 class="rise" data-t="ways.title">Other ways to take it</h2>
+    <h2 class="rise" data-t="ways.title">More ways to enjoy it</h2>
     <img src="assets/plants/teaspoon.webp" width="640" height="526" alt="" loading="lazy">
     <p class="act"><a class="btn" href="#trio" data-t="ways.try">Taste all three · CA$20 <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h15m-4-4 4 4-4 4"/></svg></a></p>
   </header>
   <ul>
-    <li><b data-t="ways.cold.title">Cold</b><p data-t="ways.cold.text">Stir a heaping teaspoon into room-temperature water until it has dissolved, then add ice or chill it. In cold water honey dissolves slowly.</p></li>
-    <li><b data-t="ways.spoon.title">From the spoon</b><p data-t="ways.spoon.text">Straight from the jar, a quarter teaspoon or a heaping one. It tastes much stronger than plain honey: it is made for the cup.</p></li>
-    <li><b data-t="ways.tea.title">In tea or milk</b><p data-t="ways.tea.text">In a tea that suits the blend, or in warm milk, once it is warm and no longer hot.</p></li>
-    <li><b data-t="ways.kitchen.title">In the kitchen</b><p data-t="ways.kitchen.text">In a mocktail or a cocktail, in a vinaigrette, on a cheese board, in a smoothie, over yogurt. Kept under 50&nbsp;°C (122&nbsp;°F), as in the cup.</p></li>
+    <li><b data-t="ways.cold.title">Cold</b><p data-t="ways.cold.text">Stir a heaping teaspoon into room-temperature water until it dissolves, then pour it over ice: a cold cup for a hot day. In cold water honey dissolves slowly.</p></li>
+    <li><b data-t="ways.spoon.title">From the spoon</b><p data-t="ways.spoon.text">Straight from the jar, a quarter teaspoon at a time. It is far bolder than plain honey: it was made for the cup.</p></li>
+    <li><b data-t="ways.tea.title">In tea or milk</b><p data-t="ways.tea.text">In green tea, in a herbal tea, in warm milk: stir it in once the cup is warm and no longer hot, and the scent stays whole.</p></li>
+    <li><b data-t="ways.kitchen.title">In the kitchen</b><p data-t="ways.kitchen.text">In a mocktail or a cocktail, in a vinaigrette, on a cheese board, in a smoothie, over yogurt. Always added last, under 50&nbsp;°C (122&nbsp;°F), as in the cup.</p></li>
   </ul>
 </section>
 
 <section class="dishes" id="recipes" aria-labelledby="recipes-h" data-mast="day">
   <header>
     <h2 class="rise" id="recipes-h" data-t="recipes.title">Recipes</h2>
-    <p data-t="recipes.lede">Nine drinks and nine things to eat. The honey is never cooked: it goes in last.</p>
+    <p data-t="recipes.lede">Honey soda with lemon, whipped cream scented with rose, warm milk with buckwheat honey: nine drinks and nine things to eat. The honey always goes in last.</p>
     <a class="more" href="recipes/" data-t="recipes.all" data-t-href="url.recipes">All 18 recipes</a>
   </header>
   <ul>
@@ -1128,9 +1129,9 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="people" id="honey" data-ground="wood" data-mast="day">
   <img class="view" src="assets/beekeepers.webp" width="1672" height="941" alt="Two beekeepers in bee suits stand in a flowering meadow at the edge of a wood" data-t-alt="honey.photo" loading="lazy">
   <div class="copy" data-mast="wood">
-    <h2 class="rise" data-t="honey.title">Quebec honey, unpasteurized</h2>
-    <p data-t="honey.source">The honey comes from Miel Fontaine, a human-scale beekeeping company in Sainte-Cécile-de-Milton, Montérégie. Jacques and Louise have produced honey there since 2007.</p>
-    <p data-t="honey.kinds">Summer wildflower honey goes into <b class="of-sunshine">Sunshine</b>, wild blueberry blossom honey from Saguenay–Lac-Saint-Jean into <b class="of-berry">Soothing Berry</b>, buckwheat honey into <b class="of-rest">Grounding Rest</b>.</p>
+    <h2 class="rise" data-t="honey.title">Quebec honey, never pasteurized</h2>
+    <p data-t="honey.source">The honey comes from Miel Fontaine in Sainte-Cécile-de-Milton, Montérégie, where Jacques and Louise have kept bees since 2007. It began with two hives, bought out of curiosity.</p>
+    <p data-t="honey.kinds">Light summer wildflower honey for <b class="of-sunshine">Sunshine</b>. Wild blueberry blossom honey from Saguenay–Lac-Saint-Jean for <b class="of-berry">Soothing Berry</b>. Dark, malty buckwheat honey for <b class="of-rest">Grounding Rest</b>.</p>
     <dl class="marks">
       <div><dt>2007</dt><dd data-t="honey.marks.founded">Founded, with two hives</dd></div>
       <div><dt data-t="honey.marks.radiusNumber">30–40&nbsp;km</dt><dd data-t="honey.marks.radius">round Sainte-Cécile-de-Milton: where several of its hives stand</dd></div>
@@ -1143,7 +1144,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 
 <section class="voices" id="voices" data-mast="day">
   <div class="stage">
-    <header><h2 class="rise" data-t="voices.title">What people say</h2><p class="fine" data-t="voices.intro">The shop’s 15 Google reviews average 5.0. Four are quoted here: three as Google showed them on 7 December 2026, one as the shop’s own site quotes it.</p></header>
+    <header><h2 class="rise" data-t="voices.title">Five stars from those who tasted it</h2><p class="fine" data-t="voices.intro">Fifteen Google reviews, 5.0 on average. Four of them here: three as Google showed them on 7 December 2026, one as the shop’s own site quotes it.</p></header>
     <ul class="cards">
       <li style="--card: var(--field-hops)"><article class="voice"><header><i class="face" aria-hidden="true">Z</i><b>Zaché Hall</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">a year ago</span></p></header><blockquote lang="en"><p>This is a high quality product. Purchased and tried all three flavours. I have them with green tea. The base honeys taste delicious and of high quality. The terpenes add to the natural flavour of the honeys without being overbearing or out of place.</p></blockquote><footer><a href="https://share.google/E8MCotH976yIQSajv" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
       <li style="--card: var(--field-lemon)"><article class="voice"><header><i class="face" aria-hidden="true">J</i><b>Jeen Kirwen</b><p><span class="stars" role="img" aria-label="5 out of 5 stars" data-t-aria-label="voices.stars">★★★★★</span><span data-t="voices.ago.year">a year ago</span></p></header><blockquote lang="en"><p>I love these products! Original and well done. I like the variety and am able to choose in the moment. The taste is marvellous.</p></blockquote><footer><a href="https://share.google/sVGPTjC1zPgEMN6HH" target="_blank" rel="noopener" data-t="voices.source">Google review <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9"/></svg></a></footer></article></li>
@@ -1166,7 +1167,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="inside" id="inside" data-mast="day">
   <header>
     <h2 class="rise" data-t="inside.title">What is in the jar</h2>
-    <p data-t="inside.intro">Each blend is a honey of its own with terpenes of its own. A terpene's name opens its page in the atlas. The label on the jar is the list to go by.</p>
+    <p data-t="inside.intro">Every blend begins with a honey of its own and gets a bouquet of terpenes of its own. A terpene’s name opens its page in the atlas. The label on the jar is the list to go by.</p>
   </header>
   <article class="blend sun">
     <img src="assets/jars/shop/sunshine-130.webp" width="1000" height="812" alt="The shop's photograph of a 130 g jar of Sunshine" data-t-alt="inside.sunshine.photo" loading="lazy">
@@ -1228,7 +1229,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
   <figure class="map"><div class="land" role="region" aria-label="Map of the shops" data-t-aria-label="shops.map.label"></div></figure>
   <div class="list">
   <h2 class="rise" id="shops-h" data-t="shops.title">In <span class="w"><span :text="shops">14</span></span> shops in Quebec</h2>
-  <p data-t="shops.intro">The shop's own list, read on 7 December 2026. A name shows the shop on the map; the shop keeps <a href="https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg" target="_blank" rel="noopener">a map of its own</a>.</p>
+  <p data-t="shops.intro">Pick up a jar near you. A name shows the shop on the map; the list is the shop’s own, read on 7 December 2026, and it keeps <a href="https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg" target="_blank" rel="noopener">a map of its own</a>.</p>
   <div class="regions">
     <div class="region">
       <h3>Montréal</h3>
@@ -1271,7 +1272,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="ask" id="questions" data-mast="day">
   <h2 class="rise" data-t="ask.title">Questions</h2>
   <div class="qa">
-    <details name="q"><summary data-t="ask.first.q">Which blend first?</summary><p data-t="ask.first.a"><b class="of-sunshine">Sunshine</b> is bright and citrusy, for mornings. <b class="of-berry">Soothing Berry</b> is floral and fruity, for an afternoon pause. <b class="of-rest">Grounding Rest</b> is warm and woody, for evenings. If you cannot say, <a href="https://highforest.ca/bundle-of-3-fr">the trio</a> holds all three.</p></details>
+    <details name="q"><summary data-t="ask.first.q">Which blend first?</summary><p data-t="ask.first.a">Begin with the hour you love most. <b class="of-sunshine">Sunshine</b> is bright and citrusy, for mornings. <b class="of-berry">Soothing Berry</b> is floral and fruity, for an afternoon pause. <b class="of-rest">Grounding Rest</b> is warm and woody, for evenings. Cannot choose? <a href="https://highforest.ca/bundle-of-3-fr">The trio</a> holds all three.</p></details>
     <details name="q"><summary data-t="ask.sizes.q">What sizes are there?</summary><p data-t="ask.sizes.a">Each blend comes in 130&nbsp;g (<b class="n">CA$15</b>), 260&nbsp;g (<b class="n">CA$22</b>) and 500&nbsp;g (<b class="n">CA$35</b>). The trio comes as three jars of 50&nbsp;g (<b class="n">CA$20</b>), 130&nbsp;g (<b class="n">CA$35</b>) or 260&nbsp;g (<b class="n">CA$55</b>).</p></details>
     <details name="q"><summary data-t="ask.cups.q">How many cups in a jar?</summary><p data-t="ask.cups.a">About 15 in a 130&nbsp;g jar, at one heaping teaspoon a cup: two weeks at a cup a day. About 30 in a 260&nbsp;g jar, a month; about 60 in a 500&nbsp;g jar, two months. The nutrition table counts a teaspoon as 7&nbsp;g: 20 Calories, 6&nbsp;g of sugars.</p></details>
     <details name="q"><summary data-t="ask.keep.q">How do I keep it?</summary><p data-t="ask.keep.a">In a cupboard, lid closed, not in the fridge. Honey that has crystallized has not spoiled: stand the closed jar in warm water, about 40&nbsp;°C (104&nbsp;°F) and no hotter than 50&nbsp;°C (122&nbsp;°F), until it runs again. It is best before three years from the day it was made.</p></details>
@@ -1283,7 +1284,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 <section class="write" id="write" data-mast="day">
   <h2 class="rise" data-t="write.title">Write to us</h2>
   <form action="mailto:info@highforest.world" method="post" enctype="text/plain">
-    <p data-t="write.intro">About a blend, an order, or a shop that carries the jars.</p>
+    <p data-t="write.intro">About a blend, an order, a gift, or a shop that would like to carry the jars.</p>
     <label data-t-text="write.name">Name <input name="name" autocomplete="name" required></label>
     <label data-t-text="write.email">Email <input name="email" type="email" autocomplete="email" required></label>
     <label data-t-text="write.message">Message <textarea name="message" rows="5" required></textarea></label>
@@ -1292,7 +1293,7 @@ a.pot:hover img { translate: 0 -0.25rem; }
 </section>
 
 <section class="three" id="trio" data-mast="day">
-  <h2 class="rise" data-t="trio.title">Get all three</h2>
+  <h2 class="rise" data-t="trio.title">A cup for every hour</h2>
   <div class="shelf">
   <svg class="ribbon" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 190C150 60 330 290 600 170S1010 60 1240 170"/></svg>
   <ul class="row">
@@ -1430,7 +1431,7 @@ for (const pot of pots) {
   pot.addEventListener('click', e => {
     e.preventDefault()
     if (again) return again = false
-    const blend = $('span', pot).textContent, n = pots.filter(p => p.href === pot.href).length
+    const blend = $('span', pot).textContent, n = pots.filter(p => $('span', p).textContent === blend).length      // the jars of this blend in the field, counted by its name (their ways to the shop are marked as they are pressed, assets/door.js, and are no longer alike)
     $('.label span', said).innerHTML = $('.terp', pot.parentElement).innerHTML
     $('h3', said).textContent = blend
     $('.fine', said).textContent = spell(T.tip.note, { n })

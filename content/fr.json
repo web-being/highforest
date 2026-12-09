@@ -125,8 +125,8 @@
       "mood": "Paisible"
     },
     "intro": {
-      "title": "Miel infusé aux terpènes",
-      "lede": "Les terpènes parfument les agrumes, la lavande et le sapin baumier. <a href=\"botanical-terpenes/\">L’atlas des terpènes</a> les nomme un à un.",
+      "title": "Du miel, parfumé par les plantes",
+      "lede": "Les terpènes, c’est ce qui fait qu’un citron sent le citron et un sapin, le sapin. Mêlés à du miel du Québec, ils font d’une cuillère une tasse pleine de parfum. <a href=\"botanical-terpenes/\">L’atlas des terpènes</a> les nomme un à un.",
       "above": "Un pot de miel Repos Enraciné vu d’en haut&nbsp;: un couvercle doré, une étiquette verte"
     },
     "facts": {
@@ -240,8 +240,8 @@
   },
   "field": {
     "label": "Les terpènes et leurs plantes",
-    "title": "Les terpènes parfument les agrumes, la lavande et le sapin baumier.",
-    "lede": "Onze entrent dans les pots. Chacun a sa page dans <a href=\"botanical-terpenes/\">l’atlas des terpènes</a>.",
+    "title": "Les terpènes, c’est ce qui fait qu’un citron sent le citron et un sapin, le sapin.",
+    "lede": "Onze d’entre eux entrent dans nos pots&nbsp;: agrumes, pin, rose, lavande, houblon, girofle. Découvrez chacun dans <a href=\"botanical-terpenes/\">l’atlas des terpènes</a>.",
     "explore": "Explorer les terpènes <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
     "note": "Chaque terpène, avec une plante qui le produit et les pots qui le contiennent",
     "tour": {
@@ -261,7 +261,7 @@
     "isIn": "est dans",
     "into": {
       "title": "Dans le miel du Québec",
-      "text": "Ce sont ces composés aromatiques qui vont dans le pot, mélangés à trois miels non pasteurisés&nbsp;: un pour le matin, un pour l’après-midi, un pour le soir."
+      "text": "Tout ce parfum entre dans trois miels non pasteurisés du Québec&nbsp;: un vif pour le matin, un floral pour l’après-midi, un profond pour le soir."
     },
     "jarful": "Les terpènes de chaque pot"
   },
@@ -282,30 +282,30 @@
     "also": "Il se mélange aussi à l’eau froide, ou se prend directement à la cuillère. Un pot de 130&nbsp;g donne environ 15 tasses&nbsp;: deux semaines à une tasse par jour. <a class=\"more\" href=\"guide/fr.html\">Préparation et conservation</a>"
   },
   "ways": {
-    "title": "Le prendre autrement",
+    "title": "D’autres façons de le savourer",
     "try": "Goûter les trois · 20&nbsp;$ <svg viewBox=\"0 0 16 10\" aria-hidden=\"true\"><path d=\"M0 5h15m-4-4 4 4-4 4\"/></svg>",
     "cold": {
       "title": "Froid",
-      "text": "Mélangez une cuillère à thé comble dans de l’eau à température ambiante, laissez le miel se dissoudre, puis ajoutez des glaçons ou mettez au réfrigérateur. Dans l’eau froide, le miel se dissout lentement."
+      "text": "Mélangez une cuillère à thé comble dans de l’eau à température ambiante, laissez le miel se dissoudre, puis versez sur des glaçons&nbsp;: une tasse froide pour les jours chauds. Dans l’eau froide, le miel se dissout lentement."
     },
     "spoon": {
       "title": "À la cuillère",
-      "text": "Directement du pot, un quart de cuillère à thé ou une cuillère comble. Son goût est beaucoup plus prononcé que celui d’un miel ordinaire&nbsp;: il est fait pour la tasse."
+      "text": "Directement du pot, un quart de cuillère à thé à la fois. Son goût est bien plus prononcé que celui d’un miel ordinaire&nbsp;: il a été fait pour la tasse."
     },
     "tea": {
       "title": "Dans le thé ou le lait",
-      "text": "Dans un thé qui s’accorde au mélange, ou dans du lait chaud, une fois qu’il est chaud sans être brûlant."
+      "text": "Dans un thé vert, une tisane, du lait chaud&nbsp;: ajoutez-le quand la tasse est chaude sans être brûlante, et son parfum reste entier."
     },
     "kitchen": {
       "title": "En cuisine",
-      "text": "Dans un mocktail ou un cocktail, une vinaigrette, sur un plateau de fromages, dans une boisson frappée, sur du yogourt. Toujours sous 50&nbsp;°C (122&nbsp;°F), comme dans la tasse."
+      "text": "Dans un mocktail ou un cocktail, une vinaigrette, sur un plateau de fromages, dans une boisson frappée, sur du yogourt. Toujours ajouté à la fin, sous 50&nbsp;°C (122&nbsp;°F), comme dans la tasse."
     }
   },
   "honey": {
     "photo": "Deux apiculteurs en combinaison dans un pré fleuri, à l’orée d’un bois",
-    "title": "Miel du Québec, non pasteurisé",
-    "source": "Le miel vient de Miel Fontaine, une entreprise apicole à échelle humaine de Sainte-Cécile-de-Milton, en Montérégie. Jacques et Louise y produisent du miel depuis 2007.",
-    "kinds": "Le miel de fleurs sauvages d’été va dans <b class=\"of-sunshine\">Rayon de Soleil</b>, le miel de fleurs de bleuets sauvages du Saguenay–Lac-Saint-Jean dans <b class=\"of-berry\">Baie Apaisante</b>, le miel de sarrasin dans <b class=\"of-rest\">Repos Enraciné</b>.",
+    "title": "Miel du Québec, jamais pasteurisé",
+    "source": "Le miel vient de Miel Fontaine, à Sainte-Cécile-de-Milton, en Montérégie, où Jacques et Louise élèvent des abeilles depuis 2007. Tout a commencé par deux ruches, achetées par curiosité.",
+    "kinds": "Un miel léger de fleurs sauvages d’été pour <b class=\"of-sunshine\">Rayon de Soleil</b>. Un miel de fleurs de bleuets sauvages du Saguenay–Lac-Saint-Jean pour <b class=\"of-berry\">Baie Apaisante</b>. Un miel de sarrasin foncé et malté pour <b class=\"of-rest\">Repos Enraciné</b>.",
     "fontaine": "Rencontrez Miel Fontaine",
     "why": "Pourquoi non pasteurisé",
     "marks": {
@@ -318,8 +318,8 @@
     }
   },
   "voices": {
-    "title": "Ce qu’on en dit",
-    "intro": "Les 15 avis Google de la boutique ont une moyenne de 5,0. Quatre sont cités ici&nbsp;: trois tels que Google les affichait le 7 décembre 2026, un tel que le site de la boutique le cite.",
+    "title": "Cinq étoiles, de la part de ceux qui l’ont goûté",
+    "intro": "Quinze avis Google, 5,0 en moyenne. En voici quatre&nbsp;: trois tels que Google les affichait le 7 décembre 2026, un tel que le site de la boutique le cite.",
     "stars": "5 étoiles sur 5",
     "ago": {
       "year": "il y a un an"
@@ -344,7 +344,7 @@
   },
   "inside": {
     "title": "Dans le pot",
-    "intro": "Chaque mélange a son propre miel et ses propres terpènes. Le nom d’un terpène ouvre sa page dans l’atlas. La liste qui fait foi est celle de l’étiquette du pot.",
+    "intro": "Chaque mélange part de son propre miel et reçoit son propre bouquet de terpènes. Le nom d’un terpène ouvre sa page dans l’atlas. La liste qui fait foi est celle de l’étiquette du pot.",
     "sunshine": {
       "photo": "La photo de la boutique d’un pot de 130&nbsp;g de Rayon de Soleil",
       "honey": "Miel de fleurs sauvages d’été non pasteurisé, surtout de pissenlit, de trèfle, de framboisier et de pommier sauvage."
@@ -398,7 +398,7 @@
       "credit": "© les contributeurs d’<a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
     },
     "title": "<span class=\"w\"><span :text=\"shops\">14</span></span> magasins au Québec",
-    "intro": "La liste de la boutique, lue le 7 décembre 2026. Un nom montre le magasin sur la carte&nbsp;; la boutique tient aussi <a href=\"https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg\" target=\"_blank\" rel=\"noopener\">sa propre carte</a>.",
+    "intro": "Trouvez un pot près de chez vous. Un nom montre le magasin sur la carte&nbsp;; la liste est celle de la boutique, lue le 7 décembre 2026, qui tient aussi <a href=\"https://www.google.com/maps/d/viewer?mid=1lVhcM66w0uuQ0iWD3rss8DdMiyxvmHg\" target=\"_blank\" rel=\"noopener\">sa propre carte</a>.",
     "site": "Site web",
     "phoneExt": "450-534-1671, poste 800",
     "region": {
@@ -410,7 +410,7 @@
     "title": "Questions",
     "first": {
       "q": "Par quel mélange commencer&nbsp;?",
-      "a": "<b class=\"of-sunshine\">Rayon de Soleil</b>&nbsp;: vif, aux notes d’agrumes, pour le matin. <b class=\"of-berry\">Baie Apaisante</b>&nbsp;: floral et fruité, pour une pause l’après-midi. <b class=\"of-rest\">Repos Enraciné</b>&nbsp;: chaleureux et boisé, pour le soir. Si vous hésitez, <a href=\"https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes\">le trio</a> réunit les trois."
+      "a": "Commencez par le moment de la journée que vous préférez. <b class=\"of-sunshine\">Rayon de Soleil</b>&nbsp;: vif, aux notes d’agrumes, pour le matin. <b class=\"of-berry\">Baie Apaisante</b>&nbsp;: floral et fruité, pour une pause l’après-midi. <b class=\"of-rest\">Repos Enraciné</b>&nbsp;: chaleureux et boisé, pour le soir. Vous hésitez&nbsp;? <a href=\"https://highforest.ca/trio-de-miels-aromatiques-aux-terpenes\">Le trio</a> réunit les trois."
     },
     "sizes": {
       "q": "Quels formats&nbsp;?",
@@ -435,7 +435,7 @@
   },
   "write": {
     "title": "Écrivez-nous",
-    "intro": "Au sujet d’un mélange, d’une commande ou d’un magasin qui offre les pots.",
+    "intro": "Au sujet d’un mélange, d’une commande, d’un cadeau, ou d’un magasin qui aimerait offrir les pots.",
     "name": "Nom",
     "email": "Courriel",
     "message": "Message",
@@ -444,7 +444,7 @@
     "subject": "Depuis le site&nbsp;: {name}"
   },
   "trio": {
-    "title": "Prenez les trois",
+    "title": "Une tasse pour chaque moment",
     "row": {
       "sunshine": "Matin, entraînant",
       "berry": "Après-midi, délicat",
@@ -479,7 +479,7 @@
   },
   "recipes": {
     "title": "Recettes",
-    "lede": "Neuf boissons et neuf choses à manger. Le miel n’est jamais cuit&nbsp;: il s’ajoute à la fin.",
+    "lede": "Soda au miel et au citron, crème fouettée au parfum de rose, lait chaud au miel de sarrasin&nbsp;: neuf boissons et neuf choses à manger. Le miel s’ajoute toujours à la fin.",
     "all": "Les 18 recettes",
     "soda": {
       "blend": "Rayon de Soleil · matin",
